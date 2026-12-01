@@ -36,7 +36,7 @@ function home(){
     '<div class="row"><a class="button primary" href="#/templates">'+tr('ابدأ التصميم','Start creating')+'</a><a class="button" href="#/challenges">'+tr('انضم إلى التحدي','Join a challenge')+'</a></div></div>'+
     '<div class="hero-art"><canvas id="hero-preview" width="960" height="540" aria-label="'+tr('عرض موشن من قالب أبعاد','Animated Dimension template preview')+'"></canvas></div></div>'+
     '<section><h2>'+tr('اختر نقطة البداية','Pick a starting point')+'</h2>'+cards()+'</section>'+
-    '<footer class="section row"><a href="../">'+tr('العودة إلى موقع الورشة','Back to the workshop')+'</a><a href="#/learn">'+tr('دليل الاستوديو','Studio guide')+'</a><a href="#/admin">'+tr('إدارة الفعالية','Event administration')+'</a></footer></section>';
+    '<footer class="section row"><a href="../library.html">'+tr('العودة إلى موقع الورشة','Back to the workshop')+'</a><a href="#/learn">'+tr('دليل الاستوديو','Studio guide')+'</a><a href="#/admin">'+tr('إدارة الفعالية','Event administration')+'</a></footer></section>';
   bindCards();
   const context=$('#hero-preview').getContext('2d'),p=project('dimension',language());
   let tick;const start=performance.now();

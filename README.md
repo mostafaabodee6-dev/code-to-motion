@@ -24,3 +24,9 @@
 ## ملفات
 - `code-to-motion.zip`: مشروع الورشة (Remotion).
 - `final.mp4`: فيديو المشروع النهائي.
+
+## الصفحة الرئيسية الجديدة — مكتبة Claude Code Templates
+- `index.html` صارت نسخة من [claude-code-templates](https://github.com/davila7/claude-code-templates) لـ Daniel (San) Ávila (رخصة MIT، نصها في `LICENSE` ولازم يبقى).
+- الرئيسية القديمة (مكتبة الورشة والعد التنازلي والمعرض) انتقلت إلى `library.html`، وروابط «الرئيسية» في `workshop/` و`arena/` توديك لها.
+- ملفات النسخة: `component.html`، `plugin.html`، `trending.html`، `workflows.html`، `components.json`، ومجلدات `css/` و`js/` و`static/` و`images/`.
+- انشال من الأصل: التحليلات والرعاة والمدونة والنشرة والتعليقات، والروابط صارت تشتغل على GitHub Pages (`?type=agents` بدل `/agents`).
