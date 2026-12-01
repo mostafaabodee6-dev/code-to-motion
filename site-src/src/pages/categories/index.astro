@@ -12,7 +12,7 @@ const m = buildMeta();
         <span class="hub-cat-num font-ui-mono">{String(i + 1).padStart(2, '0')}</span>
         <span class="hub-cat-name"><span class="ctm-en">{c.en}</span><span class="ctm-ar">{c.ar}</span></span>
         <span class="hub-cat-desc"><span class="ctm-en">{CATEGORY_TEXT[c.id]?.en}</span><span class="ctm-ar">{CATEGORY_TEXT[c.id]?.ar}</span></span>
-        <span class="hub-cat-count font-ui-mono">{c.count.toLocaleString('en')}</span>
+        <span class="hub-cat-count font-ui-mono" data-hub={`cat:${c.id}`}>{c.count.toLocaleString('en')}</span>
       </a>
     ))}
   </div>

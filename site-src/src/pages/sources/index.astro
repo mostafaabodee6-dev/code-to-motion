@@ -11,24 +11,25 @@ const d = (t?: number) => (t ? new Date(t * 1000).toISOString().slice(0, 10) : '
   en="Sources" ar="المصادر"
   introEn={`Skilo syncs ${m.sources} open sources every day. Content is copied only when the item's own license allows it; otherwise we show a description and a link.`}
   introAr={`Skilo يزامن ${m.sources} مصدر مفتوح كل يوم. المحتوى ينسخ فقط لو ترخيص العنصر نفسه يسمح، وإلا نعرض الوصف ورابط المصدر.`}>
-  <p class="hub-note"><span class="ctm-en">Last sync:</span><span class="ctm-ar">آخر مزامنة:</span> <span class="font-ui-mono">{new Date(m.generated * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC</span></p>
+  <p class="hub-note"><span class="ctm-en">Last sync:</span><span class="ctm-ar">آخر مزامنة:</span> <span class="font-ui-mono" data-hub="generated">{new Date(m.generated * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC</span></p>
   <div class="hub-sources">
     {reps.map((r) => (
       <article id={`s${r.id}`} class="hub-src">
         <header>
           <span class="font-ui-mono hub-muted">{r.id}</span>
           <h2 data-no-i18n>{r.name}</h2>
-          <span class:list={['hub-badge', r.trust === 'official' ? 'hub-badge-off' : '', r.status === 'error' ? 'hub-badge-warn' : '']}>
-            {r.status === 'error' ? <><span class="ctm-en">Last sync failed — showing last good data</span><span class="ctm-ar">فشلت آخر مزامنة — نعرض آخر نسخة سليمة</span></> : r.trust === 'official' ? <><span class="ctm-en">Official</span><span class="ctm-ar">رسمي</span></> : <><span class="ctm-en">Community</span><span class="ctm-ar">مجتمعي</span></>}
+          <span class:list={['hub-badge', r.trust === 'official' ? 'hub-badge-off' : '']}>
+            {r.trust === 'official' ? <><span class="ctm-en">Official</span><span class="ctm-ar">رسمي</span></> : <><span class="ctm-en">Community</span><span class="ctm-ar">مجتمعي</span></>}
           </span>
+          <span class="hub-badge hub-badge-warn" data-hub={`src:${r.id}:status`} hidden={r.status !== 'error'}><span class="ctm-en">Last sync failed — showing last good data</span><span class="ctm-ar">فشلت آخر مزامنة — نعرض آخر نسخة سليمة</span></span>
         </header>
         <dl>
-          <dt><span class="ctm-en">Indexed</span><span class="ctm-ar">مفهرس</span></dt><dd class="font-ui-mono">{r.indexed ?? 0}</dd>
-          <dt><span class="ctm-en">Content shown</span><span class="ctm-ar">بمحتواه</span></dt><dd class="font-ui-mono">{r.imported_with_content ?? 0}</dd>
-          <dt><span class="ctm-en">Link only</span><span class="ctm-ar">رابط فقط</span></dt><dd class="font-ui-mono">{r.link_only ?? 0}</dd>
-          <dt><span class="ctm-en">Duplicates merged</span><span class="ctm-ar">مكررات مدمجة</span></dt><dd class="font-ui-mono">{r.duplicates ?? 0}</dd>
+          <dt><span class="ctm-en">Indexed</span><span class="ctm-ar">مفهرس</span></dt><dd class="font-ui-mono" data-hub={`src:${r.id}:indexed`}>{r.indexed ?? 0}</dd>
+          <dt><span class="ctm-en">Content shown</span><span class="ctm-ar">بمحتواه</span></dt><dd class="font-ui-mono" data-hub={`src:${r.id}:imported_with_content`}>{r.imported_with_content ?? 0}</dd>
+          <dt><span class="ctm-en">Link only</span><span class="ctm-ar">رابط فقط</span></dt><dd class="font-ui-mono" data-hub={`src:${r.id}:link_only`}>{r.link_only ?? 0}</dd>
+          <dt><span class="ctm-en">Duplicates merged</span><span class="ctm-ar">مكررات مدمجة</span></dt><dd class="font-ui-mono" data-hub={`src:${r.id}:duplicates`}>{r.duplicates ?? 0}</dd>
           <dt><span class="ctm-en">License</span><span class="ctm-ar">الترخيص</span></dt><dd data-no-i18n>{r.license || '—'}</dd>
-          <dt><span class="ctm-en">Last success</span><span class="ctm-ar">آخر نجاح</span></dt><dd class="font-ui-mono">{d(r.last_success)}</dd>
+          <dt><span class="ctm-en">Last success</span><span class="ctm-ar">آخر نجاح</span></dt><dd class="font-ui-mono" data-hub={`src:${r.id}:last_success`}>{d(r.last_success)}</dd>
         </dl>
         {r.by_type && Object.keys(r.by_type).length > 0 && <p class="hub-small font-ui-mono" data-no-i18n>{Object.entries(r.by_type).map(([k, v]) => `${k} ${v}`).join(' · ')}</p>}
         {r.note && <p class="hub-small" data-no-i18n>{r.note}</p>}

@@ -1785,3 +1785,4 @@ html[dir="rtl"] .hub-card::before { border-radius: 3px 0 0 3px; }
 .hub-cat:hover::after { opacity: .16; transform: rotate(8deg) scale(1.08); }
 .hub-h1 { background: linear-gradient(90deg, var(--color-text-primary) 60%, #ff2e9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (prefers-reduced-motion: reduce) { .hub-cat::after { transition: none; } }
+[hidden].hub-badge { display: none !important; }

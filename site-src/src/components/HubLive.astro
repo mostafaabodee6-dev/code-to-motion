@@ -1,0 +1,32 @@
+---
+// Keeps numbers that were baked in at build time in step with the latest daily sync (hub/*.json).
+---
+<script>
+  async function live() {
+    const nodes = document.querySelectorAll<HTMLElement>('[data-hub]');
+    if (!nodes.length) return;
+    const fmt = (n: number) => n.toLocaleString('en');
+    try {
+      const meta = await fetch('/hub/meta.json').then((r) => r.json());
+      const needSrc = [...nodes].some((n) => n.dataset.hub!.startsWith('src:'));
+      const src: any[] = needSrc ? await fetch('/hub/sources.json').then((r) => r.json()) : [];
+      const day = (t?: number) => (t ? new Date(t * 1000).toISOString().slice(0, 10) : '—');
+      for (const n of nodes) {
+        const [kind, a, b] = n.dataset.hub!.split(':');
+        if (kind === 'total') n.textContent = fmt(meta.total);
+        else if (kind === 'sources') n.textContent = String(meta.sources);
+        else if (kind === 'cat') { const c = meta.categories.find((x: any) => x.id === a); if (c) n.textContent = fmt(c.count); }
+        else if (kind === 'type') n.textContent = fmt(meta.by_type[a] || 0);
+        else if (kind === 'generated') n.textContent = new Date(meta.generated * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+        else if (kind === 'src') {
+          const r = src.find((x) => x.id === a);
+          if (!r) continue;
+          if (b === 'status') n.hidden = r.status !== 'error';
+          else if (b === 'last_success') n.textContent = day(r.last_success);
+          else if (b in r) n.textContent = String(r[b] ?? 0);
+        }
+      }
+    } catch { /* keep the built-in numbers */ }
+  }
+  live();
+</script>

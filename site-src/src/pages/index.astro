@@ -170,7 +170,7 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
             <h1 class="skilo-hero-title">
               <span class="sr-only">Skilo: </span><span class="ctm-en">Find the right skill for your AI tool</span><span class="ctm-ar">دوّر على السكل المناسب لأداة الذكاء الاصطناعي حقتك</span>
             </h1>
-            <p class="skilo-hero-sub"><span class="ctm-en">{hub.total.toLocaleString('en-US')} skills, prompts, agents and MCP servers from {hub.sources} open sources, in ten clear categories. Each one shows its license and which tools it works with.</span><span class="ctm-ar">{hub.total.toLocaleString('en-US')} سكل وبرومبت وإيجنت وخادم MCP من {hub.sources} مصدر مفتوح، في عشرة تصنيفات واضحة. كل واحد يوضح ترخيصه والأدوات اللي يشتغل معها.</span></p>
+            <p class="skilo-hero-sub"><span class="ctm-en"><span data-hub="total">{hub.total.toLocaleString('en-US')}</span> skills, prompts, agents and MCP servers from <span data-hub="sources">{hub.sources}</span> open sources, in ten clear categories. Each one shows its license and which tools it works with.</span><span class="ctm-ar"><span data-hub="total">{hub.total.toLocaleString('en-US')}</span> سكل وبرومبت وإيجنت وخادم MCP من <span data-hub="sources">{hub.sources}</span> مصدر مفتوح، في عشرة تصنيفات واضحة. كل واحد يوضح ترخيصه والأدوات اللي يشتغل معها.</span></p>
             <button type="button" class="home-calm-search" data-hub-search>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
               <span class="ctm-en">Search: video, design, PDF, react…</span><span class="ctm-ar">ابحث: فيديو، تصميم، PDF، react…</span><kbd>Ctrl K</kbd>
@@ -206,7 +206,7 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
                 <span class="hub-cat-num font-ui-mono">{String(i + 1).padStart(2, '0')}</span>
                 <span class="hub-cat-name"><span class="ctm-en">{c.en}</span><span class="ctm-ar">{c.ar}</span></span>
                 <span class="hub-cat-desc"><span class="ctm-en">{CATEGORY_TEXT[c.id]?.en}</span><span class="ctm-ar">{CATEGORY_TEXT[c.id]?.ar}</span></span>
-                <span class="hub-cat-count font-ui-mono">{c.count.toLocaleString('en')}</span>
+                <span class="hub-cat-count font-ui-mono" data-hub={`cat:${c.id}`}>{c.count.toLocaleString('en')}</span>
               </a>
             ))}
           </div>

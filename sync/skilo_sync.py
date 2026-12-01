@@ -318,9 +318,8 @@ def a_mcp_registry(src, base):
             if not cursor: break
             time.sleep(0.3)
     except Exception as e:
-        status = f"api-unavailable ({type(e).__name__}); used repository seed"
-        seed = base / "data" / "seed.json"
-        servers = json.loads(seed.read_text()) if seed.exists() else []
+        # keep the last good registry data (run() falls back to it) instead of the tiny repository seed
+        raise RuntimeError(f"MCP Registry API unavailable ({type(e).__name__})")
     items = []; seen = set()
     for s in servers:
         name = s.get("name") or "";
