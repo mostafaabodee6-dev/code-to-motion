@@ -1,0 +1,41 @@
+# Publishes the large workshop downloads to GitHub Releases.
+# Cloudflare Workers serves files up to 25 MiB, so files above that limit are
+# downloaded from the release instead (see library.html). The files stay in the
+# repo for GitHub Pages; .assetsignore keeps them out of the Cloudflare upload.
+name: Publish kit release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'kit/CODE-TO-MOTION-KIT.zip'
+      - '.github/workflows/kit-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kit-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Create or update the kit-v1 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          FILE=kit/CODE-TO-MOTION-KIT.zip
+          SUM=$(sha256sum "$FILE" | cut -d' ' -f1)
+          NOTES="Large CODE TO MOTION workshop downloads, served from GitHub Releases because Cloudflare Workers limits each file to 25 MiB.
+
+          - CODE-TO-MOTION-KIT.zip: the full workshop kit
+            SHA-256: ${SUM}"
+          if ! gh release view kit-v1 >/dev/null 2>&1; then
+            gh release create kit-v1 --title "CODE TO MOTION kit" --notes "$NOTES" --target "$GITHUB_SHA"
+          else
+            gh release edit kit-v1 --notes "$NOTES"
+          fi
+          gh release upload kit-v1 "$FILE" --clobber
+          gh release view kit-v1 --json assets --jq '.assets[] | "\(.name) \(.size)"'
