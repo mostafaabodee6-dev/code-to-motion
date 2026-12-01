@@ -55,6 +55,10 @@ const fallbackStars = formatStars(FALLBACK_STARS);
           <span id="github-star-count" data-stars={String(FALLBACK_STARS)}>{fallbackStars}</span>
         </span>
       </a>
+      <button id="ctm-lang-toggle" type="button" data-no-i18n
+        class="px-2.5 sm:px-3 py-2 rounded border border-[var(--color-border)] text-[13px] font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150">
+        <span class="ctm-lang-en">English</span><span class="ctm-lang-ar">العربية</span>
+      </button>
       <ThemeToggle client:load />
       <div id="cart-button-mount"></div>
     </div>

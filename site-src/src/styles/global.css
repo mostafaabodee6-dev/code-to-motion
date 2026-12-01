@@ -1371,3 +1371,52 @@ html.light {
 .blog-flow-toggle .i-play { display: none; }
 .blog-flow.is-paused .blog-flow-toggle .i-play { display: inline; }
 .blog-flow.is-paused .blog-flow-toggle .i-pause { display: none; }
+
+/* ───────── CODE TO MOTION additions ───────── */
+
+/* Headings: orange, monospace, like code (the Claude wordmark colour) */
+:root { --ctm-orange: #d97757; }
+main h1, main h2, .ctm-modal-title {
+  font-family: 'Geist Mono', 'IBM Plex Sans Arabic', 'JetBrains Mono', monospace !important;
+  color: var(--ctm-orange) !important;
+  letter-spacing: -0.01em;
+}
+main h1::before { content: '> '; opacity: .55; }
+html[dir="rtl"] main h1::before { content: none; }
+/* Arabic letters must stay joined: no letter-spacing, no uppercase tricks */
+html[lang="ar"] body *:not(pre):not(code) { letter-spacing: normal !important; }
+
+/* Arabic font */
+html[lang="ar"] body { font-family: 'IBM Plex Sans Arabic', var(--font-sans); }
+html[lang="ar"] .font-ui-mono, html[lang="ar"] .font-mono { font-family: 'Geist Mono', 'IBM Plex Sans Arabic', 'JetBrains Mono', monospace; }
+html[lang="ar"] .terminal-prompt, html[lang="ar"] #searchTrigger { font-family: 'Geist Mono', 'IBM Plex Sans Arabic', monospace; }
+
+/* Language toggle label */
+html[lang="ar"] .ctm-lang-ar, html:not([lang="ar"]) .ctm-lang-en { display: none; }
+
+/* RTL layout: sidebar on the right */
+html[dir="rtl"] #sidebar { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--color-border); }
+html[dir="rtl"] #sidebar.-translate-x-full { translate: 100% 0; }
+@media (min-width: 768px) {
+  html[dir="rtl"] #sidebar.md\:translate-x-0, html[dir="rtl"] #sidebar { translate: 0 0; }
+  html[dir="rtl"] #main-content.md\:ml-\[220px\] { margin-left: 0; margin-right: 220px; }
+  html[dir="rtl"] #main-content.md\:ml-\[72px\] { margin-left: 0; margin-right: 72px; }
+}
+html[dir="rtl"] pre, html[dir="rtl"] code, html[dir="rtl"] kbd, html[dir="rtl"] .markdown-body pre { direction: ltr; text-align: left; unicode-bidi: isolate; }
+html[dir="rtl"] .markdown-body, html[dir="rtl"] [data-no-i18n] { direction: ltr; text-align: left; }
+
+/* Sign-in modal */
+#ctm-signin { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; }
+#ctm-signin .ctm-modal-backdrop { position: absolute; inset: 0; background: rgb(0 0 0 / .55); }
+#ctm-signin .ctm-modal { position: relative; width: min(92vw, 400px); padding: 28px 24px 22px; border-radius: 14px;
+  background: var(--color-surface-1); border: 1px solid var(--color-border); color: var(--color-text-primary);
+  display: flex; flex-direction: column; gap: 12px; box-shadow: 0 20px 60px rgb(0 0 0 / .35); }
+#ctm-signin .ctm-modal-title { font-size: 20px; font-weight: 600; margin: 0; }
+#ctm-signin .ctm-modal-sub { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; margin: 0; }
+#ctm-signin .ctm-modal-input { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--color-border);
+  background: var(--color-surface-0); color: var(--color-text-primary); font-size: 14px; }
+#ctm-signin .ctm-modal-input:focus { outline: 2px solid var(--ctm-orange); outline-offset: 1px; }
+#ctm-signin .ctm-modal-btn { padding: 10px 12px; border-radius: 8px; background: var(--ctm-orange); color: #fff; font-weight: 600; font-size: 14px; }
+#ctm-signin .ctm-modal-btn:disabled { opacity: .6; }
+#ctm-signin .ctm-modal-msg { font-size: 12.5px; color: var(--color-text-secondary); min-height: 1em; margin: 0; }
+#ctm-signin .ctm-modal-x { position: absolute; top: 8px; inset-inline-end: 12px; font-size: 22px; color: var(--color-text-tertiary); }

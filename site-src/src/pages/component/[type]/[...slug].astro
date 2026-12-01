@@ -403,6 +403,7 @@ const componentSchema = component
       ],
     }
   : null;
+const liveKey = component ? `${pluralType(component.type ?? type ?? '')}/${String(component.path ?? component.name).replace(/\.(md|json)$/, '').replace(/^\/+|\/+$/g, '')}` : '';
 ---
 
 <DashboardLayout
@@ -482,7 +483,7 @@ const componentSchema = component
               <p class="lg:hidden text-[15px] leading-relaxed text-[var(--color-text-primary)] line-clamp-3">{aboutDescription}</p>
             )}
             <p class="lg:hidden -mt-2 font-mono text-[12.5px] leading-relaxed text-[var(--color-text-tertiary)]">
-              {(component.downloads ?? 0) > 0 && `${formatCount(component.downloads ?? 0, 'download', 'downloads')} · `}
+              <span data-ctm-dl={liveKey}>0</span> downloads · 
               {metaFiles.length > 0 && `${formatCount(fileTotals.files, 'file', 'files')} · ${formatBytes(fileTotals.bytes)} · `}
               <a href={sourceUrl} data-outbound="source" target="_blank" rel="noopener noreferrer" class="text-[var(--color-accent)] whitespace-nowrap">Source ↗</a>
             </p>
@@ -547,9 +548,7 @@ const componentSchema = component
               )}
               <ul class="flex flex-col gap-2 text-[13.5px] text-[var(--color-text-secondary)]">
                 <li>
-                  {(component.downloads ?? 0) > 0
-                    ? <Fragment><b class="font-medium text-[var(--color-text-primary)]">{(component.downloads ?? 0).toLocaleString('en-US')}</b> downloads</Fragment>
-                    : 'No downloads yet'}
+                  <b class="font-medium text-[var(--color-text-primary)]" data-ctm-dl={liveKey}>0</b> downloads
                 </li>
                 {metaFiles.length > 0 && (
                   <li><b class="font-medium text-[var(--color-text-primary)]">{formatCount(fileTotals.files, 'file', 'files')}</b> · {formatBytes(fileTotals.bytes)}</li>

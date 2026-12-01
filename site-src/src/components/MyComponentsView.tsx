@@ -592,7 +592,7 @@ export default function MyComponentsView() {
 
     // If already shared, open modal with existing link
     if (isCurrentlyPublic && (selectedCollection as any).share_slug) {
-      openShareModal(`${window.location.origin}/c/${(selectedCollection as any).share_slug}`);
+      openShareModal(`${window.location.origin}/code-to-motion/c/?s=${(selectedCollection as any).share_slug}`);
       return;
     }
 
@@ -600,20 +600,15 @@ export default function MyComponentsView() {
     try {
       const token = await getToken();
       if (!token) return;
-      const res = await fetch('/api/collections/share', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ collectionId: selectedCollection.id, enable: true }),
-      });
-      const data = await res.json();
-      if (res.ok) {
+      const data = await collectionsApi.share(selectedCollection.id);
+      {
         setCollections(prev => prev.map(c =>
           c.id === selectedCollection.id
             ? { ...c, share_slug: data.share_slug, is_public: data.is_public } as any
             : c
         ));
         if (data.is_public && data.share_slug) {
-          openShareModal(`${window.location.origin}/c/${data.share_slug}`);
+          openShareModal(`${window.location.origin}/code-to-motion/c/?s=${data.share_slug}`);
         }
       }
     } catch (err) {

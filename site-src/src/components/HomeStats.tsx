@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { HomeStat } from '../lib/home-stats';
+import { getCounts, totalDownloads, type Counts } from '../lib/ctm-supabase';
 
 /**
  * Compact counter strip for the home hero.
@@ -174,8 +175,16 @@ function StatCell({ stat, rolling }: { stat: HomeStat; rolling: boolean }) {
   );
 }
 
-export default function HomeStats({ stats }: { stats: HomeStat[] }) {
+export default function HomeStats({ stats: initial }: { stats: HomeStat[] }) {
   const [rolling, setRolling] = useState(false);
+  const [stats, setStats] = useState(initial);
+  useEffect(() => {
+    const apply = (c: Counts) => setStats((s) => s.map((x) => (x.key === 'downloads' ? { ...x, value: totalDownloads(c) } : x)));
+    getCounts().then(apply);
+    const on = (e: Event) => apply((e as CustomEvent).detail as Counts);
+    window.addEventListener('ctm:counts', on);
+    return () => window.removeEventListener('ctm:counts', on);
+  }, []);
 
   useEffect(() => {
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

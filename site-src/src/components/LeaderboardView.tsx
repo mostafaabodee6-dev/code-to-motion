@@ -3,6 +3,7 @@ import { TYPE_CONFIG } from '../lib/icons';
 import TypeIcon from './TypeIcon';
 import { AGENT_NAMES } from './AgentSplitView';
 import { componentPath } from '../lib/component-url';
+import { getCounts, type Counts } from '../lib/ctm-supabase';
 import { formatName, formatNumber } from '../lib/trending-share';
 import {
   LEADERBOARD_TYPES, INSTALL_BUCKETS,
@@ -90,7 +91,25 @@ function Bar({ value, max, color }: { value: number; max: number; color?: string
   );
 }
 
-export default function LeaderboardView({ lists, rising, harness, lastUpdated }: Props) {
+export default function LeaderboardView({ lists: staticLists, rising, harness, lastUpdated }: Props) {
+  // Live installs from Supabase, re-ranked in the browser.
+  const [live, setLive] = useState<Counts | null>(null);
+  useEffect(() => {
+    getCounts().then((c) => setLive({ ...c }));
+    const on = (e: Event) => setLive({ ...((e as CustomEvent).detail as Counts) });
+    window.addEventListener('ctm:counts', on);
+    return () => window.removeEventListener('ctm:counts', on);
+  }, []);
+  const lists = useMemo(() => {
+    if (!live) return staticLists;
+    const out = {} as LeaderboardLists;
+    for (const t of LEADERBOARD_TYPES) {
+      out[t] = (staticLists[t] ?? [])
+        .map(([path]) => [path, live[`${t}/${path}`]?.total ?? 0] as [string, number])
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    }
+    return out;
+  }, [live, staticLists]);
   const [tab, setTab] = useState<Tab>('overview');
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');

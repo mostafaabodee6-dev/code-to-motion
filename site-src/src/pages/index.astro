@@ -84,12 +84,12 @@ const companies = parseCompanies(readJson<unknown>('companies.json')).slice(0, 8
 
 // Hero counters: measured values only (see lib/home-stats.ts). A source that
 // cannot be read at build time drops its counter.
-const [prs, npm] = await Promise.all([mergedPrs(), npmDownloads(now.toISOString().slice(0, 10))]);
+const [prs, npm] = [null, null];
 const downloads = trending?.globalStats?.totalDownloads;
 const heroStats = buildHomeStats({
-  downloads: typeof downloads === 'number' && downloads > 0 ? downloads : null,
-  mergedPrs: prs,
-  npmInstalls: npm,
+  downloads: 0, // live from Supabase in the browser
+  mergedPrs: null,
+  npmInstalls: null,
 });
 
 const fmt = (n: number) => n.toLocaleString('en-US');

@@ -1,6 +1,6 @@
 import re, sys, pathlib
 root = pathlib.Path(sys.argv[1]); B = "/code-to-motion"
-P = r"(?:component/|components\b|component-content|skills\b|agents\b|commands\b|settings\b|hooks\b|mcps\b|mods\b|plugins\b|loops\b|templates\b|companies\b|trending\b|leaderboard\b|jobs\b|certifications\b|about\b|security\b|developers/|search-index\.json|trending-data\.json|counts\.json|companies\.json|plugins\.json|claude-jobs\.json|certifications\.json|logos/|static/|css/|favicon|logo\.|library\.html|og/|llms|openapi\.json|marketplace\.json|site\.webmanifest|icon-|apple-touch|claude-code-logo|_astro/)"
+P = r"(?:component/|components\b|component-content|skills\b|agents\b|commands\b|settings\b|hooks\b|mcps\b|mods\b|plugins\b|loops\b|templates\b|companies\b|my-components\b|c/\?|trending\b|leaderboard\b|jobs\b|certifications\b|about\b|security\b|developers/|search-index\.json|trending-data\.json|counts\.json|companies\.json|plugins\.json|claude-jobs\.json|certifications\.json|logos/|static/|css/|favicon|logo\.|library\.html|og/|llms|openapi\.json|marketplace\.json|site\.webmanifest|icon-|apple-touch|claude-code-logo|_astro/)"
 lit = re.compile(r'([\"\'`])/(' + P + ')')
 attr = re.compile(r'\b(href|src|action|poster|data-href|data-url)=(["\'])/(?!/|code-to-motion)')
 ent = re.compile(r'(&quot;|&#34;)/(' + P + ')')

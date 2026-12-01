@@ -9,16 +9,16 @@
  * to the value below so the button is never blank.
  */
 
-export const GITHUB_REPO = 'davila7/claude-code-templates';
+export const GITHUB_REPO = 'mostafaabodee6-dev/code-to-motion';
 export const GITHUB_REPO_URL = `https://github.com/${GITHUB_REPO}`;
 
 /**
  * Last known count, baked in at build time. Refresh it whenever it drifts far
  * enough to look wrong on first paint (checked 2026-09-19: 30,809).
  */
-export const FALLBACK_STARS = 30809;
+export const FALLBACK_STARS = 0;
 
-export const STARS_CACHE_KEY = 'cct:github-stars';
+export const STARS_CACHE_KEY = 'ctm:github-stars';
 export const STARS_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
 /** `30809` → `"30.8k"`, `999` → `"999"`, `1_200_000` → `"1.2M"`. */

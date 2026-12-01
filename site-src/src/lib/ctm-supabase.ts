@@ -1,0 +1,238 @@
+// CODE TO MOTION — Supabase backend for the static site (GitHub Pages).
+// Replaces the original site's Clerk sign-in and server API:
+//  - window.Clerk is a small shim backed by Supabase Auth (email magic link),
+//    so the existing Save / My Components / Stack components keep working.
+//  - Download counts start at zero and grow with every install command copied
+//    from this site (RPC ctm_track_download / ctm_download_counts).
+// The publishable key is public by design; the database enforces access (RLS).
+import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
+
+export const SUPABASE_URL = 'https://jymqwpfiecacwzpkjmjc.supabase.co';
+export const SUPABASE_KEY = 'sb_publishable_O88OJ8myJEClZWvWmV_R2Q_XrDRrn-S';
+
+const w = (typeof window !== 'undefined' ? window : undefined) as any;
+
+export function sb(): SupabaseClient {
+  if (!w) throw new Error('browser only');
+  if (!w.__ctmSb) {
+    w.__ctmSb = createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' },
+    });
+  }
+  return w.__ctmSb;
+}
+
+export function isArabic(): boolean {
+  try { return (localStorage.getItem('ctm-lang') ?? 'ar') === 'ar'; } catch { return true; }
+}
+const t = (ar: string, en: string) => (isArabic() ? ar : en);
+
+// ── Clerk shim ───────────────────────────────────────────────────────────
+type Listener = (e: { user: unknown }) => void;
+const listeners = new Set<Listener>();
+
+function avatar(name: string): string {
+  const ch = (name.trim()[0] ?? '?').toUpperCase().replace(/[<>&"']/g, '');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="32" fill="#d97757"/><text x="32" y="42" font-size="28" font-family="sans-serif" text-anchor="middle" fill="#fff">${ch}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function toClerkUser(u: User | null) {
+  if (!u) return null;
+  const email = u.email ?? '';
+  const name = (u.user_metadata?.full_name as string) || email.split('@')[0];
+  return {
+    id: u.id,
+    firstName: name,
+    fullName: name,
+    imageUrl: (u.user_metadata?.avatar_url as string) || avatar(name),
+    primaryEmailAddress: { emailAddress: email },
+  };
+}
+
+function emit() {
+  const clerk = w.Clerk;
+  listeners.forEach((fn) => { try { fn({ user: clerk.user }); } catch { /* ignore */ } });
+  w.dispatchEvent(new Event('clerk:session'));
+}
+
+export function initAuth() {
+  if (!w || w.__ctmAuthInit) return;
+  w.__ctmAuthInit = true;
+  const clerk: any = {
+    loaded: false,
+    user: null,
+    session: null,
+    openSignIn: () => openSignInModal(),
+    signOut: async () => { await sb().auth.signOut(); },
+    addListener: (fn: Listener) => { listeners.add(fn); return () => listeners.delete(fn); },
+  };
+  w.Clerk = clerk;
+  const apply = (user: User | null) => {
+    clerk.user = toClerkUser(user);
+    clerk.session = user ? { getToken: async () => 'supabase' } : null;
+    clerk.loaded = true;
+    emit();
+  };
+  sb().auth.getSession().then(({ data }) => apply(data.session?.user ?? null));
+  sb().auth.onAuthStateChange((_e, session) => {
+    apply(session?.user ?? null);
+    if (session?.user) closeSignInModal();
+  });
+}
+
+// ── Sign-in modal (email magic link) ─────────────────────────────────────
+function closeSignInModal() {
+  document.getElementById('ctm-signin')?.remove();
+}
+
+export function openSignInModal() {
+  if (document.getElementById('ctm-signin')) return;
+  const el = document.createElement('div');
+  el.id = 'ctm-signin';
+  el.setAttribute('dir', isArabic() ? 'rtl' : 'ltr');
+  el.innerHTML = `
+    <div class="ctm-modal-backdrop" data-close></div>
+    <form class="ctm-modal" novalidate>
+      <button type="button" class="ctm-modal-x" data-close aria-label="close">×</button>
+      <h2 class="ctm-modal-title">${t('تسجيل الدخول', 'Sign in')}</h2>
+      <p class="ctm-modal-sub">${t('اكتب إيميلك ويوصلك رابط دخول. ما تحتاج كلمة مرور، ونفس الرابط ينشئ لك حساب لو ما عندك.', "Enter your email and we'll send you a sign-in link. No password; the same link creates an account if you don't have one.")}</p>
+      <input type="email" required autocomplete="email" placeholder="name@example.com" class="ctm-modal-input" dir="ltr" />
+      <button type="submit" class="ctm-modal-btn">${t('أرسل رابط الدخول', 'Send sign-in link')}</button>
+      <p class="ctm-modal-msg" role="status"></p>
+    </form>`;
+  document.body.appendChild(el);
+  const form = el.querySelector('form') as HTMLFormElement;
+  const input = el.querySelector('input') as HTMLInputElement;
+  const msg = el.querySelector('.ctm-modal-msg') as HTMLElement;
+  const btn = el.querySelector('.ctm-modal-btn') as HTMLButtonElement;
+  el.querySelectorAll('[data-close]').forEach((x) => x.addEventListener('click', closeSignInModal));
+  setTimeout(() => input.focus(), 50);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = input.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      msg.textContent = t('اكتب إيميل صحيح.', 'Enter a valid email.');
+      return;
+    }
+    btn.disabled = true;
+    msg.textContent = t('جاري الإرسال…', 'Sending…');
+    const { error } = await sb().auth.signInWithOtp({
+      email,
+      options: { emailRedirectTo: location.href.split('#')[0] },
+    });
+    btn.disabled = false;
+    msg.textContent = error
+      ? t('ما قدرنا نرسل الرابط، جرب بعد شوي.', "Couldn't send the link. Try again shortly.")
+      : t('أرسلنا لك رابط الدخول، افتح إيميلك واضغط عليه.', 'Check your email and click the sign-in link.');
+  });
+}
+
+// ── Download counts ──────────────────────────────────────────────────────
+export type Counts = Record<string, { total: number; week: number }>;
+
+export function componentKey(type: string, path: string): string {
+  const plural = type.endsWith('s') ? type : `${type}s`;
+  return `${plural}/${(path ?? '').replace(/\.(md|json)$/, '').replace(/^\/+|\/+$/g, '')}`;
+}
+
+export function getCounts(): Promise<Counts> {
+  if (!w) return Promise.resolve({});
+  if (!w.__ctmCounts) {
+    w.__ctmCounts = sb()
+      .rpc('ctm_download_counts')
+      .then(({ data, error }: any) => {
+        const out: Counts = {};
+        if (!error && Array.isArray(data)) {
+          for (const r of data) out[r.component_key] = { total: Number(r.total) || 0, week: Number(r.week) || 0 };
+        }
+        return out;
+      })
+      .catch(() => ({}));
+  }
+  return w.__ctmCounts;
+}
+
+export function totalDownloads(c: Counts): number {
+  return Object.values(c).reduce((s, v) => s + v.total, 0);
+}
+
+const FLAG_TYPES: Record<string, string> = {
+  agent: 'agents', command: 'commands', mcp: 'mcps', setting: 'settings', hook: 'hooks',
+  skill: 'skills', mod: 'mods', loop: 'loops', plugin: 'plugins', template: 'templates', sandbox: 'sandbox',
+};
+
+/** Component keys named in an install command: `--skill a/b,c/d --mcp x/y`. */
+export function keysFromCommand(text: string): string[] {
+  if (!text || !/claude-code-templates|\/plugin install/.test(text)) return [];
+  const keys = new Set<string>();
+  const re = /--(agent|command|mcp|setting|hook|skill|mod|loop|plugin|template|sandbox)s?(?:=|\s+)([^\s]+)/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    for (const p of m[2].split(',')) {
+      const clean = p.replace(/^["']|["']$/g, '').trim();
+      if (clean && !clean.startsWith('-')) keys.add(`${FLAG_TYPES[m[1]]}/${clean.replace(/\.(md|json)$/, '')}`);
+    }
+  }
+  const plug = /\/plugin install ([a-z0-9._-]+)@/i.exec(text);
+  if (plug) keys.add(`plugins/${plug[1]}`);
+  return [...keys];
+}
+
+/** Counts each key once per browser per day, so one visitor can't inflate it. */
+export async function trackDownloads(keys: string[]) {
+  if (!w || keys.length === 0) return;
+  const day = new Date().toISOString().slice(0, 10);
+  let seen: Record<string, string> = {};
+  try { seen = JSON.parse(localStorage.getItem('ctm-dl-seen') || '{}'); } catch { /* ignore */ }
+  const fresh = keys.filter((k) => seen[k] !== day).slice(0, 50);
+  if (fresh.length === 0) return;
+  fresh.forEach((k) => (seen[k] = day));
+  try { localStorage.setItem('ctm-dl-seen', JSON.stringify(seen)); } catch { /* ignore */ }
+  const { error } = await sb().rpc('ctm_track_download', { p_keys: fresh });
+  if (!error) {
+    const counts = await getCounts();
+    fresh.forEach((k) => {
+      const c = (counts[k] ??= { total: 0, week: 0 });
+      c.total += 1; c.week += 1;
+    });
+    w.dispatchEvent(new CustomEvent('ctm:counts', { detail: counts }));
+    paintCounts(counts);
+  }
+}
+
+function fmt(n: number): string {
+  return n.toLocaleString('en-US');
+}
+
+/** Fills every [data-ctm-dl="type/path"] and [data-ctm-total] on the page. */
+export function paintCounts(c: Counts) {
+  document.querySelectorAll<HTMLElement>('[data-ctm-dl]').forEach((el) => {
+    el.textContent = fmt(c[el.dataset.ctmDl!]?.total ?? 0);
+  });
+  document.querySelectorAll<HTMLElement>('[data-ctm-total]').forEach((el) => {
+    el.textContent = fmt(totalDownloads(c));
+  });
+}
+
+export function initDownloads() {
+  if (!w || w.__ctmDlInit) return;
+  w.__ctmDlInit = true;
+  // Every copy button on the site goes through navigator.clipboard.writeText.
+  const clip = navigator.clipboard;
+  if (clip?.writeText) {
+    const orig = clip.writeText.bind(clip);
+    clip.writeText = (text: string) => {
+      trackDownloads(keysFromCommand(String(text)));
+      return orig(text);
+    };
+  }
+  // Manual select + copy of a command.
+  document.addEventListener('copy', () => {
+    trackDownloads(keysFromCommand(String(document.getSelection() ?? '')));
+  });
+  getCounts().then((c) => {
+    paintCounts(c);
+    w.dispatchEvent(new CustomEvent('ctm:counts', { detail: c }));
+  });
+}

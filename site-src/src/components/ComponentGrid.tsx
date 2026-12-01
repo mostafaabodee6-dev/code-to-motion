@@ -8,6 +8,7 @@ import { fetchActiveAds, findSponsoredIndex, type ActiveAd } from '../lib/ads';
 import SaveToCollectionButton from './SaveToCollectionButton';
 import { componentRef, track } from '../lib/analytics';
 import { componentPath, pluralType } from '../lib/component-url';
+import { getCounts, componentKey, type Counts } from '../lib/ctm-supabase';
 
 type GridComponent = Component & { sponsored?: boolean };
 
@@ -55,6 +56,14 @@ export default function ComponentGrid({ initialType }: Props) {
   const [minDownloads, setMinDownloads] = useState(0);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [ads, setAds] = useState<ActiveAd[]>([]);
+  // Live download counts from Supabase (start at zero, grow with each copy).
+  const [live, setLive] = useState<Counts>({});
+  useEffect(() => {
+    getCounts().then((c) => setLive({ ...c }));
+    const on = (e: Event) => setLive({ ...((e as CustomEvent).detail as Counts) });
+    window.addEventListener('ctm:counts', on);
+    return () => window.removeEventListener('ctm:counts', on);
+  }, []);
 
   // Sync activeType when initialType changes (e.g. sidebar navigation)
   useEffect(() => {
@@ -74,7 +83,7 @@ export default function ComponentGrid({ initialType }: Props) {
         // has the sponsored card pinned. They are optional though: the catalog
         // never waits more than ADS_FIRST_PAINT_WAIT_MS for them — if the ads
         // endpoint is slow or down, render without ads and apply them late.
-        const adsPromise = fetchActiveAds(); // never throws
+        const adsPromise = (async (..._a: any[]) => [] as ActiveAd[])(); // never throws
         const adsOrTimeout = Promise.race<ActiveAd[] | null>([
           adsPromise,
           new Promise((resolve) => setTimeout(() => resolve(null), ADS_FIRST_PAINT_WAIT_MS)),
@@ -132,7 +141,7 @@ export default function ComponentGrid({ initialType }: Props) {
   }, [typeComponents]);
 
   const filtered = useMemo(() => {
-    let items = typeComponents;
+    let items = typeComponents.map((c) => ({ ...c, downloads: live[componentKey(c.type ?? activeType, c.path ?? c.name)]?.total ?? 0 }));
     
     // Apply either single-category OR multi-category filter, not both
     if (selectedCategories.length > 0) {
@@ -177,7 +186,7 @@ export default function ComponentGrid({ initialType }: Props) {
     }
 
     return sorted;
-  }, [typeComponents, category, selectedCategories, search, sortBy, minDownloads, ads]);
+  }, [typeComponents, category, selectedCategories, search, sortBy, minDownloads, ads, live, activeType]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
   const paged = filtered.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);

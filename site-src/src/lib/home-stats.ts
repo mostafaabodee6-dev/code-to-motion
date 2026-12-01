@@ -84,7 +84,7 @@ export async function mergedPrs(token = process.env.GITHUB_TOKEN): Promise<numbe
 /** The counters with a value, in display order. */
 export function buildHomeStats(values: { downloads: number | null; mergedPrs: number | null; npmInstalls: number | null }): HomeStat[] {
   const stats: Array<HomeStat | null> = [
-    values.downloads ? {
+    values.downloads != null ? {
       key: 'downloads',
       label: 'Downloads',
       value: values.downloads,

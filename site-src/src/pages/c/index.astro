@@ -1,0 +1,8 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import SharedCollection from '../../components/SharedCollection.tsx';
+export const prerender = true;
+---
+<DashboardLayout title="Shared collection - CODE TO MOTION">
+  <SharedCollection client:load />
+</DashboardLayout>
