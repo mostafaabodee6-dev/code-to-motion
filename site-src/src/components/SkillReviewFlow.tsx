@@ -148,7 +148,7 @@ const SCENARIOS: Scenario[] = [
       {
         moves: [{ edge: 'gate>catalog', label: 'merge to main' }],
         title: 'The site shows the pinned files',
-        body: 'The generator fetches the pinned commit and puts its files in the component page, so what you read on Agentry is what the CLI installs.',
+        body: 'The generator fetches the pinned commit and puts its files in the component page, so what you read on Skilo is what the CLI installs.',
         source: 'scripts/generate_components_json.py',
       },
       {

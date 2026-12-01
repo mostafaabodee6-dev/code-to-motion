@@ -1,0 +1,28 @@
+# Files Cloudflare must not upload as public assets (gitignore syntax).
+# Nothing here is deleted: it stays in the repo and on GitHub Pages.
+
+# Repo, tooling and deploy config
+.git
+.github
+.gitignore
+.assetsignore
+.nojekyll
+.wrangler
+node_modules
+wrangler.jsonc
+wrangler.toml
+cloudflare/
+
+# Source of the Skilo pages (the built pages are at the repo root)
+site-src/
+
+# Docs and tests that are not part of the website
+README.md
+arena/README.md
+arena/docs/
+arena/tests/
+arena/supabase/
+
+# Over the 25 MiB Cloudflare limit: downloaded from GitHub Releases instead
+# (https://github.com/mostafaabodee6-dev/code-to-motion/releases/tag/kit-v1)
+kit/CODE-TO-MOTION-KIT.zip

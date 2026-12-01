@@ -114,7 +114,7 @@ function gain(week: number, prev: number | null) {
 const shortDate = (day: string) =>
   new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const typeIcon = (type: string) => (ICONS[type] ?? '');
-// Agentry: "Start here" (Remotion / motion path) and Abdulrahman's picks.
+// Skilo: "Start here" (Remotion / motion path) and Abdulrahman's picks.
 const SING: Record<string, string> = { skills: 'skill', agents: 'agent', commands: 'command', mcps: 'mcp', settings: 'setting', hooks: 'hook', mods: 'mod', plugins: 'plugin', loops: 'loop' };
 function lookup(key: string) {
   const type = key.split('/')[0];
@@ -140,7 +140,7 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Agentry",
+    "name": "Skilo",
     "description": meta.schemaDescription,
     "url": "https://www.aitmpl.com/",
     "applicationCategory": "DeveloperApplication",
@@ -161,12 +161,12 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
       <!-- ASCII hero banner -->
       <div class="px-4 sm:px-6 pt-4 sm:pt-5 pb-1">
         <div class="agentry-hero flex items-center justify-center gap-4 overflow-hidden">
-          <AsciiTitle text="agentry" />
+          <AsciiTitle text="skilo" />
           <img src="/agentry-mascot.svg" alt="" width="84" height="66" class="agentry-mascot shrink-0" fetchpriority="high" />
         </div>
         <div class="mt-3 sm:mt-4 flex flex-col items-center gap-2 text-center">
           <h1 class="text-[20px] sm:text-[24px] leading-tight font-semibold text-[var(--color-text-primary)] text-balance">
-            <span class="sr-only">Agentry: </span>The best components for Claude Code, ready to install
+            <span class="sr-only">Skilo: </span>The best components for Claude Code, ready to install
           </h1>
           <p class="text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] antialiased max-w-[60ch]">
             Skills, agents, MCP servers, hooks, settings, mods, loops and plugins. Every component is a plain file you can read before you install it.
@@ -290,11 +290,11 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
 
       <!-- Plain-HTML summary: readable without JavaScript (agents, crawlers, no-JS browsers) -->
       <section class="px-6 pt-10 pb-2 max-w-3xl text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
-        <h2 class="text-[14px] font-semibold text-[var(--color-text-primary)] mb-2">What is Agentry?</h2>
+        <h2 class="text-[14px] font-semibold text-[var(--color-text-primary)] mb-2">What is Skilo?</h2>
         <p class="mb-2">
-          Agentry is an open-source catalog of {total.toLocaleString('en-US')}+ components for
+          Skilo is an open-source catalog of {total.toLocaleString('en-US')}+ components for
           Claude Code: subagents, slash commands, skills, hooks, MCP server configurations, settings, loops and mods.
-          Every component is a plain file you can read before installing. Agentry is made by Abdulrahman Mostafa
+          Every component is a plain file you can read before installing. Skilo is made by Abdulrahman Mostafa
           (CODE TO MOTION) and built on the open-source
           <a href="https://github.com/davila7/claude-code-templates" class="underline hover:text-[var(--color-text-primary)]">Claude Code Templates</a> catalog (MIT).
         </p>

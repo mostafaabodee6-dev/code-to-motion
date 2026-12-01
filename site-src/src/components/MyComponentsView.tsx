@@ -592,7 +592,7 @@ export default function MyComponentsView() {
 
     // If already shared, open modal with existing link
     if (isCurrentlyPublic && (selectedCollection as any).share_slug) {
-      openShareModal(`${window.location.origin}/code-to-motion/c/?s=${(selectedCollection as any).share_slug}`);
+      openShareModal(`${window.location.origin}${window.location.pathname.startsWith('/code-to-motion') ? '/code-to-motion' : ''}/c/?s=${(selectedCollection as any).share_slug}`);
       return;
     }
 
@@ -608,7 +608,7 @@ export default function MyComponentsView() {
             : c
         ));
         if (data.is_public && data.share_slug) {
-          openShareModal(`${window.location.origin}/code-to-motion/c/?s=${data.share_slug}`);
+          openShareModal(`${window.location.origin}${window.location.pathname.startsWith('/code-to-motion') ? '/code-to-motion' : ''}/c/?s=${data.share_slug}`);
         }
       }
     } catch (err) {

@@ -5,7 +5,7 @@ import { FEATURED_ITEMS } from '../lib/constants';
 
 export const prerender = true;
 
-const SITE = 'https://www.aitmpl.com';
+const SITE = 'https://skilo.site';
 
 interface UrlOpts {
   priority?: string;

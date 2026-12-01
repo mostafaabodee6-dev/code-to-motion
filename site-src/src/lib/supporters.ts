@@ -20,7 +20,7 @@ export const SUPPORT_PROGRAMS: SupportProgram[] = [
     org: 'NVIDIA',
     program: 'NVIDIA Inception',
     kind: 'Startup program',
-    description: "NVIDIA's program for companies building with AI. Agentry was accepted in November 2026.",
+    description: "NVIDIA's program for companies building with AI. Skilo was accepted in November 2026.",
     url: 'https://www.nvidia.com/en-us/startups/',
     linkLabel: 'nvidia.com/startups',
     // Official NVIDIA green, not recolored (NVIDIA brand guidelines).
@@ -31,7 +31,7 @@ export const SUPPORT_PROGRAMS: SupportProgram[] = [
     org: 'Z.ai',
     program: 'Z.ai',
     kind: 'Sponsor',
-    description: 'Z.ai, the team behind the GLM models, sponsored Agentry and helped keep it running.',
+    description: 'Z.ai, the team behind the GLM models, sponsored Skilo and helped keep it running.',
     url: 'https://z.ai',
     linkLabel: 'z.ai',
     // Official mark from z.ai (z-cdn.chatglm.cn/z-ai/static/logo.svg), vendored so the page doesn't hotlink it.

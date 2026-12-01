@@ -30,7 +30,7 @@ export interface DocBase {
 }
 
 /**
- * A README read on Agentry would resolve `docs/x.svg` against aitmpl.com (and
+ * A README read on Skilo would resolve `docs/x.svg` against aitmpl.com (and
  * the filter drops such relative URLs anyway), so its images break and its links
  * go nowhere. With a base, relative `src`/`href` resolve against the component's
  * source: raw files for images, the GitHub page for links. Absolute URLs,

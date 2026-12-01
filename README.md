@@ -25,10 +25,16 @@
 - `code-to-motion.zip`: مشروع الورشة (Remotion).
 - `final.mp4`: فيديو المشروع النهائي.
 
-## الصفحة الرئيسية — Agentry
-- الرئيسية وكل صفحات `skills/` و`agents/` و`component/`… هي موقع **Agentry**، مبني على [claude-code-templates](https://github.com/davila7/claude-code-templates) لـ Daniel (San) Ávila (رخصة MIT، نصها في `LICENSE` ولازم يبقى).
+## الصفحة الرئيسية — Skilo (skilo.site)
+- الرئيسية وكل صفحات `skills/` و`agents/` و`component/`… هي موقع **Skilo**، مبني على [claude-code-templates](https://github.com/davila7/claude-code-templates) لـ Daniel (San) Ávila (رخصة MIT، نصها في `LICENSE` ولازم يبقى).
 - المصدر في `site-src/`، وطريقة البناء مكتوبة هناك.
 - **اختيارات عبدالرحمن:** عدّل `site-src/src/data/picks.json` (اكتب رأيك في `note` و`noteEn`).
 - **ابدأ من هنا:** `site-src/src/data/start-here.json`.
 - **إحصائيات الزيارات والتحميلات:** تبويب «إحصائيات Agentry» في `admin.html`.
 - مكتبة الورشة القديمة صارت `library.html`.
+
+## النشر
+- **Cloudflare Workers (skilo.site):** `wrangler.jsonc` + `cloudflare/worker.js`. نفس ملفات الريبو تنخدم من جذر الدومين، والـ Worker يشيل `/code-to-motion` من الروابط، ويحول الروابط القديمة `/code-to-motion/...` للجديدة.
+- **`.assetsignore`:** ملفات ما تنرفع لـ Cloudflare (المصدر والإعدادات والاختبارات)، وما تنحذف من الريبو.
+- **الملفات فوق 25 ميجا** (حد Cloudflare): `kit/CODE-TO-MOTION-KIT.zip` ينزل من [GitHub Releases](https://github.com/mostafaabodee6-dev/code-to-motion/releases/tag/kit-v1)، والـ workflow `kit-release.yml` يرفعه تلقائيًا كل ما تغير الملف.
+- **GitHub Pages** شغال زي ما هو على `mostafaabodee6-dev.github.io/code-to-motion/`.

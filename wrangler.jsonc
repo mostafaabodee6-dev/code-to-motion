@@ -1,0 +1,20 @@
+{
+  // Skilo (skilo.site) — static site on Cloudflare Workers.
+  // The repo root is the site (the same files GitHub Pages serves under /code-to-motion/).
+  // cloudflare/worker.js serves them at the domain root and redirects old /code-to-motion/ links.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "code-to-motion",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-11-29",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // The Worker runs first so it can fix links inside pages and scripts.
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

@@ -3,7 +3,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://mostafaabodee6-dev.github.io',
+  site: 'https://skilo.site',
   base: '/code-to-motion',
   trailingSlash: 'ignore',
   output: 'static',

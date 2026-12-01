@@ -112,14 +112,14 @@ export function typeList(counts: Record<string, number>, max = 3): string {
 
 export function companyMeta(c: CompanySummary): { title: string; description: string } {
   return {
-    title: `${c.name} components for Claude Code: ${typeList(c.counts)} | Agentry`,
+    title: `${c.name} components for Claude Code: ${typeList(c.counts)} | Skilo`,
     description: `${fmt(c.components)} Claude Code components for ${c.name}, ${fmt(c.official)} published by ${c.name}, with ${fmt(c.installs)} installs. ${c.description}`.slice(0, 300),
   };
 }
 
 export const RELATIONSHIP_NOTE: Record<string, (name: string) => string> = {
-  sponsor: (name) => `${name} sponsors Agentry. Sponsorship does not change which components appear here or their order.`,
-  'oss-program': (name) => `Agentry is part of ${name}'s open source program. That does not change which components appear here or their order.`,
+  sponsor: (name) => `${name} sponsors Skilo. Sponsorship does not change which components appear here or their order.`,
+  'oss-program': (name) => `Skilo is part of ${name}'s open source program. That does not change which components appear here or their order.`,
 };
 
 export function companyJsonLd(c: CompanyDetail, site: string): Record<string, unknown> {

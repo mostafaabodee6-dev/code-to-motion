@@ -27,9 +27,11 @@ def fix_tag(m):
 
 stats = {"html": 0, "js": 0}
 for f in root.rglob("*"):
-    if f.suffix not in (".html", ".js", ".mjs", ".css", ".webmanifest"):
+    if f.suffix not in (".html", ".js", ".mjs", ".css", ".webmanifest", ".xml", ".txt"):
         continue
     t = f.read_text(encoding="utf-8", errors="ignore"); o = t
+    # Canonical / sitemap / og URLs: the main domain serves the site at its root.
+    t = t.replace("https://skilo.site" + B + "/", "https://skilo.site/").replace("https://skilo.site" + B + '"', 'https://skilo.site/"')
     if f.suffix == ".html":
         t = TAG.sub(fix_tag, t)
         t = SCRIPT.sub(lambda m: m[1] + (m[2] if 'application/ld+json' in m[1] else LIT.sub(lambda a: f"{a[1]}{B}/{a[2]}", m[2])) + m[3], t)

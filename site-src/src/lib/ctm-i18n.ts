@@ -34,7 +34,7 @@ const AR: Record<string, string> = {
   'Unique installers in the last 7 days, bulk installers left out': 'عدد المثبتين في آخر 7 أيام',
   'Leaderboard →': 'الترتيب ←', 'Trending →': 'الرائج ←', 'Rising': 'صاعد', 'RISING': 'صاعد',
   'New and already in use': 'جديد ومستخدم', 'Collections': 'مجموعات', 'Picked by the maintainers': 'مختارة',
-  'What is Agentry?': 'وش هو Agentry؟', 'Component type': 'نوع المكون',
+  'What is Skilo?': 'وش هو Skilo؟', 'Component type': 'نوع المكون',
   'Rising this week': 'صاعد هالأسبوع', 'new this week': 'جديد هالأسبوع',
   // Lists
   'All categories': 'كل التصنيفات', 'Filters': 'فلاتر', 'Sort by': 'ترتيب حسب', 'Most Popular': 'الأكثر شعبية',
