@@ -1,5 +1,6 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
+import SkiloNav from '../components/SkiloNav.astro';
 import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
@@ -28,7 +29,7 @@ interface Props {
 
 const {
   title = 'Skilo',
-  description = 'Browse and install open-source components for Claude Code: AI agents, slash commands, MCP integrations, hooks, settings, and skills. Free, open-source CLI tool.',
+  description = 'Skilo: مكتبة سكلز وإيجنتس وأوامر لـ Claude Code بالعربي والإنجليزي. Claude Code skills, agents, commands, hooks and MCPs in Arabic and English.',
   ogImage = '/og/site.png',
   ogImageAlt,
   noindex = false,
@@ -178,6 +179,7 @@ const schemaData = JSON.stringify({
 
       <!-- Main content -->
       <main id="main-content" class="flex-1 min-w-0 md:ml-[220px] overflow-y-auto bg-[var(--color-surface-0)] transition-all duration-300 ease-in-out">
+        <SkiloNav />
         <slot />
         <footer class="border-t border-[var(--color-border)] mt-12 py-6 px-6 text-center text-sm text-[var(--color-text-secondary)]">
           <nav aria-label="Site" class="flex items-center justify-center gap-4 flex-wrap mb-4 text-[12px]">
@@ -185,6 +187,14 @@ const schemaData = JSON.stringify({
             <a href="/library.html" class="hover:text-[var(--color-text-primary)] transition-colors">CODE TO MOTION</a>
             <a href="https://docs.aitmpl.com" class="hover:text-[var(--color-text-primary)] transition-colors">Docs</a>
           </nav>
+          <form id="skiloNews" class="skilo-news" novalidate>
+            <label for="skiloNewsEmail"><span class="ctm-en">New skills by email</span><span class="ctm-ar">وصلني جديد السكلز على الإيميل</span></label>
+            <div class="skilo-news-row">
+              <input id="skiloNewsEmail" type="email" required placeholder="name@example.com" dir="ltr" class="skilo-input" />
+              <button type="submit" class="skilo-btn skilo-btn-main"><span class="ctm-en">Subscribe</span><span class="ctm-ar">اشترك</span></button>
+            </div>
+            <p class="skilo-news-msg" role="status"></p>
+          </form>
           <p class="text-[12px]" dir="rtl">© 2026 عبدالرحمن مصطفى · مبني على <a href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--color-text-primary)]">Claude Code Templates</a> (MIT)</p>
         </footer>
       </main>
@@ -198,6 +208,19 @@ const schemaData = JSON.stringify({
       initDownloads();
       initViews();
       document.getElementById('ctm-lang-toggle')?.addEventListener('click', toggleLang);
+      import { subscribe, isArabic } from '../lib/ctm-supabase';
+      const nf = document.getElementById('skiloNews') as HTMLFormElement | null;
+      nf?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = nf.querySelector('input') as HTMLInputElement;
+        const msg = nf.querySelector('.skilo-news-msg') as HTMLElement;
+        const t = (ar: string, en: string) => (isArabic() ? ar : en);
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) { msg.textContent = t('اكتب إيميل صحيح.', 'Enter a valid email.'); return; }
+        msg.textContent = t('جاري الاشتراك…', 'Subscribing…');
+        const err = await subscribe(input.value);
+        msg.textContent = err ? t('ما قدرنا نسجلك، جرب بعد شوي.', 'Could not subscribe, try again soon.') : t('تم! بيوصلك الجديد أول بأول.', 'Done! You will get new skills first.');
+        if (!err) input.value = '';
+      });
     </script>
 
     <script>

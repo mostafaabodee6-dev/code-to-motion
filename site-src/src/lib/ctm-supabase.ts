@@ -227,6 +227,24 @@ export function initDownloads() {
       return orig(text);
     };
   }
+  // Explicit download/copy buttons: <a|button data-ctm-track="type/key"> and data-copy-url.
+  document.addEventListener('click', async (e) => {
+    const el = (e.target as Element)?.closest?.('[data-ctm-track],[data-copy-url]') as HTMLElement | null;
+    if (!el) return;
+    if (el.dataset.ctmTrack) trackDownloads([el.dataset.ctmTrack]);
+    const url = el.dataset.copyUrl;
+    if (url) {
+      e.preventDefault();
+      try {
+        const res = await fetch(new URL(url, location.href).toString());
+        const text = await res.text();
+        await (clip?.writeText ? clip.writeText.call(clip, text) : Promise.resolve());
+        const label = el.innerHTML;
+        el.textContent = isArabic() ? 'تم النسخ ✓' : 'Copied ✓';
+        setTimeout(() => (el.innerHTML = label), 1600);
+      } catch { /* ignore */ }
+    }
+  });
   // Manual select + copy of a command.
   document.addEventListener('copy', () => {
     trackDownloads(keysFromCommand(String(document.getSelection() ?? '')));
@@ -251,4 +269,34 @@ export function initViews() {
     sessionStorage.setItem('ctm-viewed', JSON.stringify(seen));
     sb().rpc('ctm_track_view', { p_path: path, p_visitor: v }).then(() => {}, () => {});
   } catch { /* ignore */ }
+}
+
+// ── Public numbers, likes, suggestions, newsletter ───────────────────────
+export type PublicStats = { visitors: number; views: number; downloads: number; likes: number };
+export function getPublicStats(): Promise<PublicStats | null> {
+  if (!w) return Promise.resolve(null);
+  if (!w.__ctmPub) {
+    w.__ctmPub = sb().rpc('ctm_public_stats').then(({ data, error }: any) => (error ? null : (data as PublicStats))).catch(() => null);
+  }
+  return w.__ctmPub;
+}
+
+export async function likeInfo(key: string): Promise<{ count: number; liked: boolean } | null> {
+  const { data, error } = await sb().rpc('ctm_like_info', { p_key: key });
+  return error ? null : (data as { count: number; liked: boolean });
+}
+export async function toggleLike(key: string): Promise<{ count: number; liked: boolean } | null> {
+  const { data, error } = await sb().rpc('ctm_toggle_like', { p_key: key });
+  return error ? null : (data as { count: number; liked: boolean });
+}
+
+export async function suggest(title: string, url: string, note: string, email: string): Promise<string | null> {
+  const { error } = await sb().rpc('ctm_suggest', { p_title: title, p_url: url, p_note: note, p_email: email });
+  return error ? error.message : null;
+}
+
+export async function subscribe(email: string): Promise<string | null> {
+  const { error } = await sb().from('subscribers').insert({ email: email.trim().toLowerCase(), lang: isArabic() ? 'ar' : 'en' });
+  if (!error) return null;
+  return /duplicate|unique/i.test(error.message) ? null : error.message;
 }

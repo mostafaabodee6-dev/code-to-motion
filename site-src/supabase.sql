@@ -98,3 +98,10 @@ grant select on public.ctm_collections, public.ctm_collection_items to anon;
 -- ───────── 3) Page views (admin stats tab) ─────────
 -- Applied as migration "ctm_page_views": table ctm_page_views, rpc ctm_track_view(p_path, p_visitor),
 -- rpc ctm_view_stats() (admins only, via public.is_admin()).
+
+-- ───────── 4) Skilo v2 (migration "skilo_guarded_counters_likes_suggestions") ─────────
+-- ctm_client_key(): hashed client IP (never stored in plain form) used to limit counting:
+--   downloads once per component per client per day (max 100/day), views once per path per 30 min (max 600/day).
+-- ctm_public_stats(): visitors, views, downloads, likes for the home page.
+-- ctm_likes + ctm_toggle_like / ctm_like_info / ctm_like_counts: one like per component per client.
+-- ctm_suggestions + ctm_suggest(): "suggest a component" (5/day per client), readable by admins only.

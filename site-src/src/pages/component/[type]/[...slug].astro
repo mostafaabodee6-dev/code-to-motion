@@ -3,6 +3,7 @@ import DashboardLayout from '../../../layouts/DashboardLayout.astro';
 import SearchModal from '../../../components/SearchModal.tsx';
 import CartSidebar from '../../../components/CartSidebar.tsx';
 import SaveToCollectionButton from '../../../components/SaveToCollectionButton.tsx';
+import LikeButton from '../../../components/LikeButton.tsx';
 import MarkdownViewer from '../../../components/MarkdownViewer.tsx';
 import JsonViewer from '../../../components/JsonViewer.tsx';
 import SkillExplorer from '../../../components/SkillExplorer.tsx';
@@ -194,7 +195,7 @@ const config = TYPE_CONFIG[typePlural ?? 'agents'];
 const installCmd = component ? getInstallCommand(component) : '';
 // Social preview rendered at build time by scripts/generate-og-images.mjs.
 const ogImage = component && config
-  ? encodeURI(`/og/${typePlural}/${component.path?.replace(/\.(md|json)$/, '') ?? component.name}.png`)
+  ? `/og/${typePlural}.png`
   : undefined;
 const frontmatter = component ? parseFrontmatter(component.content, typePlural ?? '') : {};
 // Skills over MCP: the skills an MCP component declares its server serves (first server only).
@@ -457,6 +458,7 @@ const liveKey = component ? `${pluralType(component.type ?? type ?? '')}/${Strin
             </span>
           </nav>
           <div class="hidden md:flex items-center gap-2 shrink-0">
+            <LikeButton client:idle itemKey={liveKey} />
             <SaveToCollectionButton
               client:idle
               variant="button"

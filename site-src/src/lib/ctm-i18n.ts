@@ -28,7 +28,7 @@ const AR: Record<string, string> = {
   'The best components for Claude Code, ready to install': 'أفضل المكونات لـ Claude Code، جاهزة للتثبيت',
   'Skills, agents, MCP servers, hooks, settings, mods, loops and plugins. Every component is a plain file you can read before you install it.':
     'سكلز وإيجنتس وسيرفرات MCP وهوكس وإعدادات ومودز ولوبس وبلقنز. كل مكون ملف عادي تقدر تقرأه قبل ما تثبته.',
-  'Downloads': 'التحميلات', 'DOWNLOADS': 'التحميلات',
+  'Visitors': 'الزوار', 'Likes': 'الإعجابات', 'Like': 'إعجاب', 'Downloads': 'التحميلات', 'DOWNLOADS': 'التحميلات',
   'What each company publishes, and what the community built for it': 'وش تنشر كل شركة، ووش بناه المجتمع لها',
   'All companies →': 'كل الشركات ←', 'Most installed this week': 'الأكثر تثبيتًا هالأسبوع',
   'Unique installers in the last 7 days, bulk installers left out': 'عدد المثبتين في آخر 7 أيام',

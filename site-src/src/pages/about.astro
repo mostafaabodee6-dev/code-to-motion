@@ -2,72 +2,50 @@
 import AsciiTitle from '../components/AsciiTitle.astro';
 import DashboardLayout from '../layouts/DashboardLayout.astro';
 import TopBar from '../components/TopBar.astro';
-import ProsePage from '../components/ProsePage.astro';
 import SearchModal from '../components/SearchModal.tsx';
 
 export const prerender = true;
 ---
 
 <DashboardLayout
-  title="About Skilo | Skilo"
-  description="Skilo is an open-source registry and CLI for finding, inspecting and installing Claude Code components: agents, commands, skills, hooks, MCPs and settings."
+  title="About Skilo — by Abdulrahman Mostafa (CODE TO MOTION)"
+  description="Skilo is a bilingual Arabic and English library of Claude Code skills, agents, commands, hooks and MCPs, made by Abdulrahman Mostafa from the CODE TO MOTION workshop."
 >
   <TopBar />
-  <div class="px-4 sm:px-6 pt-5 max-w-7xl mx-auto"><AsciiTitle text="about" /></div>
-  <ProsePage heading="About Skilo">
-    <p>
-      Skilo, at aitmpl.com, is an open-source registry and command-line tool for discovering, inspecting
-      and installing components for Claude Code: subagents, slash commands, skills, hooks, MCP server configurations,
-      settings, loops and mods. It is maintained by <a href="https://github.com/davila7">Daniel Avila</a> together with
-      community contributors, and every component lives in the public
-      <a href="https://github.com/davila7/claude-code-templates">GitHub repository</a>.
+  <div class="px-4 sm:px-6 pt-5 max-w-4xl mx-auto"><AsciiTitle text="about" /></div>
+  <article class="px-4 sm:px-6 pb-12 max-w-4xl mx-auto text-[14.5px] leading-[1.8] text-[var(--color-text-secondary)]">
+    <h1 class="text-2xl sm:text-3xl font-bold text-[var(--color-text-primary)]"><span class="ctm-en">About Skilo</span><span class="ctm-ar">عن Skilo</span></h1>
+
+    <p class="mt-3">
+      <span class="ctm-en">Skilo is a library of ready parts for Claude Code: skills, agents, commands, hooks, settings and MCP connections. It is in Arabic and English, and every component is a plain file you can read before you install it.</span>
+      <span class="ctm-ar">Skilo مكتبة قطع جاهزة لـ Claude Code: سكلز، وإيجنتس، وأوامر، وهوكس، وإعدادات، وتوصيلات MCP. الموقع بالعربي والإنجليزي، وكل مكون ملف عادي تقدر تقرأه قبل ما تثبته.</span>
     </p>
 
-    <h2>Why it exists</h2>
-    <p>
-      Claude Code is configured through small, composable files, but good ones are scattered across personal repositories,
-      gists and blog posts. There was no reliable way to find them, judge whether they are safe to run, or install them
-      without copying files by hand. Hooks and MCP servers matter most here, because they run code with your local
-      permissions. Component authors had the opposite problem: no neutral place to show their work to the people who would use it.
+    <h2 class="mt-8 text-[18px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">Who made it</span><span class="ctm-ar">مين سواه</span></h2>
+    <p class="mt-2">
+      <span class="ctm-en">Skilo is made by Abdulrahman Mostafa: graphic designer, video editor, photographer and builder of digital projects with AI. He is a member of the Madinah AI Alliance (MAIA) in the marketing and content track, and the founder of Hawiyatak. Skilo grew out of his CODE TO MOTION workshop on motion graphics with code and AI agents.</span>
+      <span class="ctm-ar">سوّاه عبدالرحمن مصطفى: مصمم جرافيك، ومونتير، ومصور، ومطور مشاريع رقمية باستخدام الذكاء الاصطناعي. عضو في تحالف المدينة المنورة للذكاء الاصطناعي (MAIA) ضمن مسار التسويق وصناعة المحتوى، ومؤسس منصة «هويتك». وSkilo طلع من ورشته CODE TO MOTION عن الموشن جرافيك بالكود والإيجنتس.</span>
     </p>
 
-    <h2>What it does</h2>
-    <ul>
-      <li><strong>Web catalog.</strong> Every component has a page with its source, description, install command and a preview of the files it writes.</li>
-      <li><strong>CLI.</strong> <code>npx claude-code-templates@latest</code> installs any component, or several at once, into the right project or user location and merges existing configuration instead of overwriting it.</li>
-      <li><strong>Plain files.</strong> Components are not a black box. You can read, fork and edit them after installing, and each one links back to its source so changes can go upstream.</li>
-    </ul>
-
-    <h2>Security review</h2>
-    <p>
-      Every pull request that adds or changes a component goes through automated code review, a component validation
-      pipeline and, for skills, the SkillSpector static security scanner. Components that execute code, such as hooks and
-      MCP servers, get extra scrutiny of what they run and what they access. Still, read a component before you install it,
-      especially one that runs commands. <a href="/security">See how skills are reviewed and scanned</a>.
+    <h2 class="mt-8 text-[18px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">Where the components come from</span><span class="ctm-ar">من وين جت المكونات</span></h2>
+    <p class="mt-2">
+      <span class="ctm-en">Most of the catalog comes from the open-source <a class="underline" href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener">Claude Code Templates</a> project by Daniel Ávila (MIT license), and its CLI installs them. The <a class="underline" href="/mine/">Made by Abdulrahman</a> section holds his own skills and agents from the workshop.</span>
+      <span class="ctm-ar">أغلب المكونات من المشروع المفتوح <a class="underline" href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener">Claude Code Templates</a> لـ Daniel Ávila (رخصة MIT)، وأداته هي اللي تثبتها. وقسم <a class="underline" href="/mine/">من صنع عبدالرحمن</a> فيه سكلزه وإيجنتساته من الورشة.</span>
     </p>
 
-    <h2>Sponsored placements</h2>
-    <p>
-      Component authors and companies can pay for a sponsored placement: one component shown in a slot at the top of search
-      results and as the first card of the component grid. That slot always carries a "Sponsored" label and the component
-      passes the same review as any other. Payment never changes the order of the other results, the categories or the
-      install recommendations. The revenue pays for hosting, security tooling and maintainer time.
+    <h2 class="mt-8 text-[18px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">The numbers</span><span class="ctm-ar">الأرقام</span></h2>
+    <p class="mt-2">
+      <span class="ctm-en">Visitors, downloads and likes are counted on Skilo itself, starting from zero. A download is counted when someone copies an install command or downloads a file here, once per component per visitor per day.</span>
+      <span class="ctm-ar">الزوار والتحميلات والإعجابات تنحسب في Skilo نفسه وبدأت من صفر. التحميل ينحسب لما أحد ينسخ أمر تثبيت أو يحمل ملف من هنا، مرة وحدة لكل مكون لكل زائر في اليوم.</span>
     </p>
 
-    <h2>Neutrality</h2>
-    <p>
-      The project is not a company and is not raising money. Components are judged on quality and safety, not on who built
-      them or who paid. The code is MIT licensed.
-    </p>
-
-    <h2>Contact</h2>
-    <p>
-      Bugs, component requests and contributions go to
-      <a href="https://github.com/davila7/claude-code-templates/issues">GitHub issues</a>. Security reports follow the
-      <a href="https://github.com/davila7/claude-code-templates/security/policy">security policy</a>. For anything else,
-      email <a href="mailto:daniel@aitmpl.com">daniel@aitmpl.com</a>. Documentation is at
-      <a href="https://docs.aitmpl.com">docs.aitmpl.com</a>.
-    </p>
-  </ProsePage>
+    <h2 class="mt-8 text-[18px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">Get in touch</span><span class="ctm-ar">تواصل</span></h2>
+    <div class="flex flex-wrap gap-2 mt-3">
+      <a class="skilo-btn" href="https://x.com/mostafaabodee8" target="_blank" rel="noopener">X @mostafaabodee8</a>
+      <a class="skilo-btn" href="mailto:mostafaabodee9@gmail.com">mostafaabodee9@gmail.com</a>
+      <a class="skilo-btn" href="/suggest/"><span class="ctm-en">Suggest a component</span><span class="ctm-ar">اقترح مكون</span></a>
+      <a class="skilo-btn" href="/library.html">CODE TO MOTION</a>
+    </div>
+  </article>
   <SearchModal client:idle />
 </DashboardLayout>

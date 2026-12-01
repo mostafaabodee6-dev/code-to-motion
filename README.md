@@ -30,7 +30,10 @@
 - المصدر في `site-src/`، وطريقة البناء مكتوبة هناك.
 - **اختيارات عبدالرحمن:** عدّل `site-src/src/data/picks.json` (اكتب رأيك في `note` و`noteEn`).
 - **ابدأ من هنا:** `site-src/src/data/start-here.json`.
-- **إحصائيات الزيارات والتحميلات:** تبويب «إحصائيات Agentry» في `admin.html`.
+- **إحصائيات الزيارات والتحميلات:** تبويب «إحصائيات Skilo» في `admin.html`.
+- **الاقتراحات:** تبويب «اقتراحات Skilo» في `admin.html` (من صفحة `/suggest/`).
+- **من صنعي:** صفحات `/mine/` تنبني من `kit/06-AI-Skills.zip` و`kit/07-AI-Agents.zip` عن طريق `site-src/scripts/gen-mine.py`.
+- **صور المشاركة:** `site-src/scripts/gen-og.py` يرسم صور `/og/`.
 - مكتبة الورشة القديمة صارت `library.html`.
 
 ## النشر

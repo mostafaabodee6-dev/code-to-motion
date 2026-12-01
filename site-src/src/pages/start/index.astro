@@ -1,0 +1,66 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import AsciiTitle from '../../components/AsciiTitle.astro';
+export const prerender = true;
+
+const types = [
+  { en: 'Skills', ar: 'السكلز', path: '/skills', enD: 'Instructions and files Claude loads when a task needs them, like a guide for Remotion or for code review.', arD: 'تعليمات وملفات يقرأها Claude لما تحتاجها المهمة، مثل دليل لـ Remotion أو لمراجعة الكود.' },
+  { en: 'Agents', ar: 'الإيجنتس', path: '/agents', enD: 'Specialists Claude hands part of the work to, each with its own role and tools.', arD: 'متخصصين يعطيهم Claude جزء من الشغل، لكل واحد دوره وأدواته.' },
+  { en: 'Commands', ar: 'الأوامر', path: '/commands', enD: 'Shortcuts you type as /name to run a ready prompt.', arD: 'اختصارات تكتبها بصيغة /الاسم وتشغل برومبت جاهز.' },
+  { en: 'MCPs', ar: 'MCPs', path: '/mcps', enD: 'Connections to outside tools: databases, the browser, GitHub, Supabase.', arD: 'توصيلات لأدوات خارجية: قواعد بيانات، والمتصفح، وGitHub، وSupabase.' },
+  { en: 'Hooks', ar: 'الهوكس', path: '/hooks', enD: 'Scripts that run on their own at set moments, like after every file edit.', arD: 'سكربتات تشتغل لحالها في لحظات معينة، مثل بعد كل تعديل على ملف.' },
+  { en: 'Settings', ar: 'الإعدادات', path: '/settings', enD: 'Ready settings for Claude Code: permissions, status line, environment.', arD: 'إعدادات جاهزة لـ Claude Code: الصلاحيات، وسطر الحالة، والبيئة.' },
+];
+const steps = [
+  { enT: 'Install Node.js', arT: 'ثبّت Node.js', enD: 'The install command runs with npx, which comes with Node.js (version 18 or newer).', arD: 'أمر التثبيت يشتغل بـ npx، وهذا يجي مع Node.js (الإصدار 18 أو أحدث).', code: 'node -v' },
+  { enT: 'Install Claude Code', arT: 'ثبّت Claude Code', enD: 'Follow the official install guide, then run claude inside your project folder.', arD: 'اتبع دليل التثبيت الرسمي، وبعدها شغّل claude داخل مجلد مشروعك.', code: 'claude' },
+  { enT: 'Pick a component', arT: 'اختر مكون', enD: 'Open any skill or agent on Skilo, read its file, and copy the install command.', arD: 'افتح أي سكل أو إيجنت في Skilo، اقرأ ملفه، وانسخ أمر التثبيت.', code: 'npx claude-code-templates@latest --skill video/remotion --yes' },
+  { enT: 'Run it in your project', arT: 'شغّله في مشروعك', enD: 'Paste the command in the terminal inside your project. The files land in the .claude folder.', arD: 'الصق الأمر في الطرفية داخل مشروعك، والملفات تنحفظ في مجلد .claude.', code: 'ls .claude' },
+  { enT: 'Ask Claude', arT: 'اطلب من Claude', enD: 'Claude picks the skill when your request matches it. You can also name it in your request.', arD: 'Claude يستخدم السكل لما طلبك يناسبها، وتقدر تذكر اسمها في طلبك.', code: 'Use the remotion skill to make a 10 second intro' },
+];
+---
+<DashboardLayout ogImage="/og/start.png" title="Start here: Claude Code skills and agents explained — Skilo" description="A short Arabic and English guide: what skills, agents, commands, MCPs and hooks are, and how to install them in Claude Code.">
+  <TopBar />
+  <div class="px-4 sm:px-6 pt-5 max-w-5xl mx-auto"><AsciiTitle text="start" /></div>
+  <article class="px-4 sm:px-6 pb-12 max-w-5xl mx-auto">
+    <h1 class="text-2xl sm:text-3xl font-bold"><span class="ctm-en">New to Claude Code? Start here</span><span class="ctm-ar">جديد على Claude Code؟ ابدأ من هنا</span></h1>
+    <p class="mt-2 max-w-[70ch] text-[14.5px] leading-relaxed text-[var(--color-text-secondary)]">
+      <span class="ctm-en">Claude Code is an AI assistant that works inside your project. Skilo collects ready parts that make it better at specific jobs. Five minutes is enough to install your first one.</span>
+      <span class="ctm-ar">Claude Code مساعد ذكاء اصطناعي يشتغل داخل مشروعك. وSkilo يجمع لك قطع جاهزة تخليه أشطر في شغلات معينة. خمس دقايق تكفيك عشان تثبت أول وحدة.</span>
+    </p>
+
+    <h2 class="mt-9 text-[18px] font-semibold"><span class="ctm-en">What is in Skilo</span><span class="ctm-ar">وش فيه Skilo</span></h2>
+    <div class="home-grid mt-3">
+      {types.map((t) => (
+        <a href={t.path} class="agentry-card flex flex-col gap-1.5 p-4">
+          <span class="text-[15px] font-semibold"><span class="ctm-en">{t.en}</span><span class="ctm-ar">{t.ar}</span></span>
+          <span class="text-[13px] leading-[1.6] text-[var(--color-text-secondary)]"><span class="ctm-en">{t.enD}</span><span class="ctm-ar">{t.arD}</span></span>
+        </a>
+      ))}
+    </div>
+
+    <h2 class="mt-10 text-[18px] font-semibold"><span class="ctm-en">Install your first component</span><span class="ctm-ar">ثبّت أول مكون</span></h2>
+    <ol class="agentry-timeline mt-2">
+      {steps.map((s, i) => (
+        <li class="agentry-step">
+          <span class="agentry-step-dot font-ui-mono">{String(i + 1).padStart(2, '0')}</span>
+          <div class="agentry-card agentry-step-card p-4">
+            <span class="block text-[14.5px] font-semibold"><span class="ctm-en">{s.enT}</span><span class="ctm-ar">{s.arT}</span></span>
+            <span class="block mt-1 text-[13px] leading-[1.6] text-[var(--color-text-secondary)]"><span class="ctm-en">{s.enD}</span><span class="ctm-ar">{s.arD}</span></span>
+            <code class="block mt-2 font-ui-mono text-[12px] rounded-md px-2 py-1.5 bg-[var(--color-surface-0)] border border-[var(--color-border)] overflow-x-auto whitespace-nowrap" dir="ltr">{s.code}</code>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="skilo-install mt-10">
+      <p class="text-[14px]"><span class="ctm-en">Into motion graphics? The CODE TO MOTION path on the home page has the exact skills from the workshop.</span><span class="ctm-ar">مهتم بالموشن جرافيك؟ مسار CODE TO MOTION في الرئيسية فيه نفس سكلز الورشة.</span></p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <a href="/" class="skilo-btn skilo-btn-main"><span class="ctm-en">The motion path</span><span class="ctm-ar">مسار الموشن</span></a>
+        <a href="/mine/" class="skilo-btn"><span class="ctm-en">Made by Abdulrahman</span><span class="ctm-ar">من صنع عبدالرحمن</span></a>
+        <a href="https://docs.claude.com/en/docs/claude-code/overview" class="skilo-btn" target="_blank" rel="noopener"><span class="ctm-en">Claude Code docs</span><span class="ctm-ar">توثيق Claude Code</span></a>
+      </div>
+    </div>
+  </article>
+</DashboardLayout>

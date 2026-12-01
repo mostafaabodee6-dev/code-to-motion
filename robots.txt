@@ -1,5 +1,5 @@
-# robots.txt - Claude Code Templates
-# https://www.aitmpl.com
+# robots.txt - Skilo
+# https://skilo.site
 
 User-agent: *
 Allow: /
@@ -21,4 +21,4 @@ Allow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://www.aitmpl.com/sitemap.xml
+Sitemap: https://skilo.site/sitemap.xml

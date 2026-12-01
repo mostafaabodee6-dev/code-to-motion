@@ -58,8 +58,8 @@ export function homePageMeta(total: number | undefined): HomePageMeta {
   }
   const n = `${formatCount(Math.floor(total / 10) * 10)}+`;
   return {
-    title: `Skilo: ${n} Agents, Commands, Skills & MCP Integrations`,
-    description: `Browse and install ${n} pre-built components for Claude Code: AI agents, slash commands, skills, MCP integrations, hooks, and settings. Free, open-source CLI tool.`,
+    title: `Skilo — سكلز وإيجنتس لـ Claude Code | ${n} Claude Code skills & agents`,
+    description: `مكتبة عربية وإنجليزية فيها ${n} سكل وإيجنت وأمر وهوك وMCP لـ Claude Code، ومسار CODE TO MOTION للموشن جرافيك. Browse ${n} Claude Code skills, agents, commands, hooks and MCPs in Arabic and English.`,
     schemaDescription: `CLI tool and catalog of Claude Code components. Over ${n.slice(0, -1)} agents, commands, skills, settings, hooks, and MCP integrations.`,
   };
 }

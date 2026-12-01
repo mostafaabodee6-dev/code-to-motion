@@ -10,7 +10,7 @@ import TopBar from '../components/TopBar.astro';
 import SearchModal from '../components/SearchModal.tsx';
 import CartSidebar from '../components/CartSidebar.tsx';
 import HomeCard from '../components/HomeCard.astro';
-import HomeStats from '../components/HomeStats.tsx';
+import SkiloStats from '../components/SkiloStats.tsx';
 import CompanyMark from '../components/CompanyMark.astro';
 import { parseCompanies, companyPath, compactNumber } from '../lib/companies';
 
@@ -158,22 +158,29 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
   <div class="flex min-h-0">
     <!-- Left: main content -->
     <div class="flex-1 min-w-0">
-      <!-- ASCII hero banner -->
-      <div class="px-4 sm:px-6 pt-4 sm:pt-5 pb-1">
-        <div class="agentry-hero flex items-center justify-center gap-4 overflow-hidden">
-          <AsciiTitle text="skilo" />
-          <img src="/agentry-mascot.svg" alt="" width="84" height="66" class="agentry-mascot shrink-0" fetchpriority="high" />
+      <!-- Skilo hero -->
+      <section class="skilo-hero px-4 sm:px-6 pt-5 sm:pt-7">
+        <div class="skilo-hero-card">
+          <div class="skilo-hero-text">
+            <span class="skilo-kicker font-ui-mono"><span class="ctm-en">CODE TO MOTION · Claude Code library</span><span class="ctm-ar">CODE TO MOTION · مكتبة Claude Code</span></span>
+            <h1 class="skilo-hero-title">
+              <span class="sr-only">Skilo: </span><span class="ctm-en">Skills and agents that make Claude Code yours</span><span class="ctm-ar">سكلز وإيجنتس تخلّي Claude Code على مقاسك</span>
+            </h1>
+            <p class="skilo-hero-sub"><span class="ctm-en">{total.toLocaleString('en-US')}+ skills, agents, commands, hooks and MCPs. Read every file before you install it, with one command.</span><span class="ctm-ar">أكثر من {total.toLocaleString('en-US')} سكل وإيجنت وأمر وهوك وMCP. اقرأ كل ملف قبل ما تثبته، وثبّت بأمر واحد.</span></p>
+            <div class="skilo-cta">
+              <a href="/skills" class="skilo-btn skilo-btn-main"><span class="ctm-en">Browse skills</span><span class="ctm-ar">تصفح السكلز</span></a>
+              <a href="/start/" class="skilo-btn"><span class="ctm-en">New here? Start</span><span class="ctm-ar">جديد؟ ابدأ هنا</span></a>
+              <a href="/mine/" class="skilo-btn"><span class="ctm-en">Made by Abdulrahman</span><span class="ctm-ar">من صنع عبدالرحمن</span></a>
+            </div>
+            <SkiloStats client:load />
+          </div>
+          <div class="skilo-hero-art" aria-hidden="true">
+            <div class="skilo-orbit"><img src="/agentry-mascot.svg" alt="" width="132" height="104" class="agentry-mascot" fetchpriority="high" /></div>
+            <AsciiTitle text="skilo" />
+            <div class="skilo-tracks"><i></i><i></i><i></i></div>
+          </div>
         </div>
-        <div class="mt-3 sm:mt-4 flex flex-col items-center gap-2 text-center">
-          <h1 class="text-[20px] sm:text-[24px] leading-tight font-semibold text-[var(--color-text-primary)] text-balance">
-            <span class="sr-only">Skilo: </span>The best components for Claude Code, ready to install
-          </h1>
-          <p class="text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] antialiased max-w-[60ch]">
-            Skills, agents, MCP servers, hooks, settings, mods, loops and plugins. Every component is a plain file you can read before you install it.
-          </p>
-          {heroStats.length > 0 && <HomeStats client:load stats={heroStats} />}
-        </div>
-      </div>
+      </section>
 
       <div class="home-shelves px-4 sm:px-6 pt-8 pb-4 flex flex-col gap-10">
         {/* Paid slot (CCT Ads): outside every shelf, labeled, renders nothing while PUBLIC_ADS_ENABLED is off. */}

@@ -34,7 +34,7 @@ async function start(session) {
   $('#me').textContent = session.user.email; $('#out').hidden = false;
   const {data: ok} = await sb.rpc('is_admin');
   if (!ok) { show2('denied'); return; }
-  show2('panel'); loadWorks(); loadSubs(); loadNext(); counts(); loadStats();
+  show2('panel'); loadWorks(); loadSubs(); loadNext(); counts(); loadStats(); loadSugg();
 }
 sb.auth.onAuthStateChange((ev, session) => { if (ev === 'PASSWORD_RECOVERY') { show2('setpw'); return; } start(session); });
 
@@ -126,7 +126,7 @@ $('#nClear').addEventListener('click', () => saveNext(true));
 }
 
 
-// ── إحصائيات Agentry (الصفحة الرئيسية الجديدة)
+// ── إحصائيات Skilo (الصفحة الرئيسية الجديدة)
 async function loadStats() {
   const box = $('#stats');
   const {data, error} = await sb.rpc('ctm_view_stats');
@@ -149,3 +149,30 @@ async function loadStats() {
     ${data.top_downloads.length ? `<table><thead><tr><th>المكون</th><th>التحميلات</th></tr></thead><tbody>${data.top_downloads.map(r => `<tr><td class="mono" dir="ltr">${esc(r.key)}</td><td>${n(r.n)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه تحميلات للحين</div>'}`;
 }
 document.addEventListener('click', e => { if (e.target.closest('#statsReload')) loadStats(); });
+
+
+// ── اقتراحات Skilo
+async function loadSugg() {
+  const box = $('#sugg');
+  const {data, error} = await sb.from('ctm_suggestions').select('id,title,url,note,email,status,created_at').order('created_at', {ascending: false}).limit(200);
+  if (error) { box.innerHTML = '<div class="empty">ما قدرنا نجيب الاقتراحات</div>'; return; }
+  const fresh = data.filter(s => s.status === 'new').length;
+  $('#cSugg').textContent = fresh ? ` ${fresh}` : '';
+  const label = {new: 'جديد', done: 'تمت إضافته', rejected: 'مرفوض'};
+  box.innerHTML = data.length ? `<table><thead><tr><th>الاقتراح</th><th>الرابط</th><th>ملاحظة</th><th>الإيميل</th><th>الحالة</th><th></th></tr></thead><tbody>${data.map(s => `<tr>
+    <td><b>${esc(s.title)}</b><br><small>${fmt(s.created_at)}</small></td>
+    <td>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(s.url.replace(/^https?:\/\//, '').slice(0, 40))}</a>` : '—'}</td>
+    <td>${esc(s.note || '—')}</td><td class="mono">${esc(s.email || '—')}</td><td>${label[s.status] || s.status}</td>
+    <td style="white-space:nowrap"><button class="btn sm" data-sugg="${s.id}" data-st="done">تمت</button> <button class="btn sm" data-sugg="${s.id}" data-st="rejected">رفض</button> <button class="btn bad sm" data-sugg="${s.id}" data-st="delete">حذف</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه اقتراحات للحين</div>';
+}
+document.addEventListener('click', async e => {
+  if (e.target.closest('#suggReload')) return loadSugg();
+  const b = e.target.closest('[data-sugg]'); if (!b) return;
+  b.disabled = true;
+  const q = b.dataset.st === 'delete'
+    ? sb.from('ctm_suggestions').delete().eq('id', b.dataset.sugg)
+    : sb.from('ctm_suggestions').update({status: b.dataset.st}).eq('id', b.dataset.sugg);
+  const {error} = await q;
+  if (error) alertMsg(error.message);
+  loadSugg();
+});

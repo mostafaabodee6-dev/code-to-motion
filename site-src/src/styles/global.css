@@ -1475,3 +1475,129 @@ html[lang="ar"] .ctm-en, html:not([lang="ar"]) .ctm-ar { display: none; }
 .agentry-step:nth-child(6) .agentry-card { animation-delay: .3s }
 @media (max-width: 640px) { .agentry-timeline { grid-template-columns: 1fr; padding-top: 6px; }
   .agentry-timeline::before { display: none; } .agentry-step-dot { position: static; display: inline-block; margin-bottom: 6px; } }
+
+/* ═══════════ Skilo v2 layout ═══════════ */
+
+/* Desktop: top navigation instead of the side menu */
+.skilo-nav { display: none; }
+@media (min-width: 1024px) {
+  #sidebar, #sidebar-overlay { display: none !important; }
+  #main-content, html[dir="rtl"] #main-content { margin-left: 0 !important; margin-right: 0 !important; }
+  .skilo-nav {
+    display: flex; align-items: center; gap: 18px; position: sticky; top: 0; z-index: 30;
+    padding: 10px 24px; border-bottom: 1px solid var(--color-border);
+    background: color-mix(in oklab, var(--color-surface-0) 82%, transparent); backdrop-filter: blur(14px);
+  }
+  /* the old per-page top bar: hide its menu button, keep search and actions */
+  #mobile-menu-toggle, [aria-label="Toggle menu"], [aria-label="القائمة"] { display: none !important; }
+}
+.skilo-nav-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+.skilo-nav-links { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.skilo-nav-links::-webkit-scrollbar { display: none; }
+.skilo-nav-link { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 1500px) { .skilo-nav-link small { display: none; } .skilo-nav-link { padding: 6px 9px; } }
+.skilo-nav-link {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; font-size: 13px; font-weight: 500;
+  color: var(--color-text-secondary); text-decoration: none; transition: background .2s, color .2s;
+}
+.skilo-nav-link small { font-size: 10px; opacity: .65; }
+.skilo-nav-link:hover { color: var(--color-text-primary); background: var(--color-surface-2); }
+.skilo-nav-link.is-on { color: #fff; background: var(--agentry-grad); }
+.skilo-nav-link.is-on small { opacity: .9; }
+.skilo-nav-link-soft { font-size: 12.5px; }
+.skilo-nav-sep { width: 1px; height: 18px; background: var(--color-border-strong); margin: 0 6px; }
+.skilo-nav-ctm { color: var(--color-accent); font-weight: 600; }
+
+/* Hero */
+.skilo-hero-card {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center;
+  padding: clamp(22px, 4vw, 48px); border-radius: 28px; border: 1px solid var(--color-border);
+  background: radial-gradient(70% 90% at 100% 0%, #ff2e9a26, transparent 60%), radial-gradient(60% 80% at 0% 100%, #2f6bff26, transparent 60%), var(--color-surface-1);
+}
+.skilo-hero-card::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 59px, color-mix(in oklab, var(--color-border) 60%, transparent) 59px 60px); opacity: .35;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 40%, transparent); mask: linear-gradient(180deg, transparent, #000 40%, transparent); }
+.skilo-hero-text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.skilo-kicker { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--color-accent); }
+.skilo-hero-title { font-size: clamp(28px, 4.2vw, 50px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; color: var(--color-text-primary); margin: 0; text-wrap: balance; }
+html[lang="ar"] .skilo-hero-title { line-height: 1.35; }
+.skilo-hero-sub { font-size: 15px; line-height: 1.7; color: var(--color-text-secondary); max-width: 52ch; margin: 0; }
+.skilo-cta { display: flex; flex-wrap: wrap; gap: 8px; }
+.skilo-hero-art { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; }
+.skilo-hero-art .ctm-ascii-wrap { width: min(100%, 420px); }
+.skilo-hero-art .ctm-ascii-wrap::after { display: none; }
+.skilo-orbit { position: relative; width: 190px; height: 190px; display: grid; place-items: center; }
+.skilo-orbit::before, .skilo-orbit::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1.5px dashed #ff2e9a66; animation: skilo-spin 18s linear infinite; }
+.skilo-orbit::after { inset: 24px; border-color: #7b2cff66; animation-duration: 12s; animation-direction: reverse; }
+@keyframes skilo-spin { to { transform: rotate(360deg); } }
+.skilo-tracks { width: min(100%, 420px); display: grid; gap: 6px; }
+.skilo-tracks i { display: block; height: 10px; border-radius: 4px; background: var(--color-surface-3); position: relative; overflow: hidden; }
+.skilo-tracks i::after { content: ''; position: absolute; inset: 0; width: 38%; border-radius: 4px; background: var(--agentry-grad); animation: skilo-clip 5s ease-in-out infinite alternate; }
+.skilo-tracks i:nth-child(2)::after { width: 24%; animation-delay: -1.6s; opacity: .8; }
+.skilo-tracks i:nth-child(3)::after { width: 52%; animation-delay: -3.1s; opacity: .6; }
+@keyframes skilo-clip { from { transform: translateX(0); } to { transform: translateX(160%); } }
+@media (max-width: 860px) { .skilo-hero-card { grid-template-columns: 1fr; } .skilo-hero-art { order: -1; } .skilo-orbit { width: 140px; height: 140px; } .skilo-orbit img { width: 100px; height: auto; } }
+
+/* Buttons */
+.skilo-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
+  border: 1px solid var(--color-border-strong); color: var(--color-text-primary); background: var(--color-surface-2); text-decoration: none; cursor: pointer;
+  transition: transform .15s, background .2s, border-color .2s; }
+.skilo-btn:hover { transform: translateY(-1px); border-color: var(--color-accent); }
+.skilo-btn-main { border-color: transparent; color: #fff; background: var(--agentry-grad); box-shadow: 0 8px 24px #ff2e9a33; }
+.skilo-btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 10px; }
+.skilo-btn:disabled { opacity: .6; cursor: default; }
+
+/* Live stats */
+.skilo-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.skilo-stat { display: flex; flex-direction: column; padding: 10px 16px; border-radius: 14px; border: 1px solid var(--color-border); background: var(--color-surface-0); min-width: 108px; }
+.skilo-stat-value { font-size: 22px; font-weight: 700; color: var(--color-text-primary); }
+.skilo-stat-visitors .skilo-stat-value { background: var(--agentry-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.skilo-stat-label { font-size: 11.5px; color: var(--color-text-tertiary); }
+
+/* Like */
+.skilo-like { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-1); color: var(--color-text-secondary); font-size: 13px; cursor: pointer; transition: color .2s, border-color .2s, transform .15s; }
+.skilo-like:hover { border-color: #ff2e9a; color: #ff4fae; }
+.skilo-like.is-liked { color: #ff4fae; border-color: #ff2e9a88; background: #ff2e9a14; }
+.skilo-like:active { transform: scale(.94); }
+
+/* Forms, newsletter, install box, markdown */
+.skilo-form { display: flex; flex-direction: column; gap: 14px; }
+.skilo-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--color-text-secondary); }
+.skilo-input { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--color-border-strong); background: var(--color-surface-1); color: var(--color-text-primary); font-size: 14px; }
+.skilo-input:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+.skilo-news { max-width: 460px; margin: 0 auto 18px; display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.skilo-news label { font-size: 13px; color: var(--color-text-secondary); }
+.skilo-news-row { display: flex; gap: 8px; }
+.skilo-news-row .skilo-input { flex: 1; min-width: 0; }
+.skilo-news-msg { font-size: 12px; min-height: 1em; margin: 0; }
+.skilo-install { padding: 16px 18px; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-surface-1); }
+.skilo-md { padding: 22px; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-surface-1); color: var(--color-text-secondary); font-size: 14px; line-height: 1.75; }
+.skilo-md h1, .skilo-md h2, .skilo-md h3 { color: var(--color-text-primary); font-weight: 700; margin: 1.2em 0 .5em; }
+.skilo-md h1 { font-size: 1.5em; } .skilo-md h2 { font-size: 1.25em; } .skilo-md h3 { font-size: 1.08em; }
+.skilo-md p, .skilo-md ul, .skilo-md ol { margin: .6em 0; } .skilo-md ul { list-style: disc; padding-left: 1.3em; } .skilo-md ol { list-style: decimal; padding-left: 1.3em; }
+.skilo-md code { font-family: var(--font-mono); font-size: .9em; background: var(--color-surface-3); padding: 1px 5px; border-radius: 5px; }
+.skilo-md pre { background: var(--color-surface-0); border: 1px solid var(--color-border); border-radius: 12px; padding: 14px; overflow-x: auto; margin: .8em 0; }
+.skilo-md pre code { background: none; padding: 0; }
+.skilo-md a { color: var(--color-accent); text-decoration: underline; }
+.skilo-md table { border-collapse: collapse; margin: .8em 0; } .skilo-md th, .skilo-md td { border: 1px solid var(--color-border); padding: 6px 10px; }
+
+/* List pages: headers as a film-strip band instead of the original gradient header */
+.relative.overflow-hidden.border-b:has(> .relative.px-4 .ctm-ascii-wrap) {
+  background: var(--color-surface-1) !important;
+  border-bottom: 0 !important; margin: 16px 24px 0; border-radius: 24px; border: 1px solid var(--color-border);
+}
+.relative.overflow-hidden.border-b:has(> .relative.px-4 .ctm-ascii-wrap) > .absolute { display: none; }
+.relative.overflow-hidden.border-b:has(> .relative.px-4 .ctm-ascii-wrap) .animate-float { border-radius: 18px !important; animation: none; box-shadow: none !important; }
+
+/* Cards: type colour strip on top */
+.agentry-card { overflow: hidden; }
+.agentry-card::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--agentry-grad); opacity: .55; }
+
+@media (max-width: 640px) {
+  .skilo-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .skilo-stat { min-width: 0; padding: 9px 10px; }
+  .skilo-stat-value { font-size: 19px; }
+  .skilo-tracks { display: none; }
+  .skilo-hero-art .ctm-ascii-wrap { width: min(100%, 260px); }
+}

@@ -1,0 +1,39 @@
+---
+import DashboardLayout from '../../../layouts/DashboardLayout.astro';
+import TopBar from '../../../components/TopBar.astro';
+import LikeButton from '../../../components/LikeButton.tsx';
+import { marked } from 'marked';
+import mine from '../../../data/mine.json';
+export const prerender = true;
+export function getStaticPaths() {
+  return mine.filter((i) => i.kind === 'skill').map((i) => ({ params: { slug: i.slug }, props: { item: i } }));
+}
+const { item } = Astro.props;
+const body = item.content.replace(/^---\n[\s\S]*?\n---\n?/, '');
+const html = marked.parse(body, { async: false }) as string;
+const fileUrl = `/mine-files/${item.kind}s/${item.slug}.md`;
+const key = `mine/${item.kind}-${item.slug}`;
+---
+<DashboardLayout ogImage="/og/mine.png" title={`${item.title} — ${item.kind} by Abdulrahman | Skilo`} description={item.description}>
+  <TopBar />
+  <article class="px-4 sm:px-6 py-6 max-w-5xl mx-auto">
+    <nav class="text-[13px] text-[var(--color-text-tertiary)] mb-3"><a href="/mine/" class="hover:text-[var(--color-accent)]"><span class="ctm-en">Made by Abdulrahman</span><span class="ctm-ar">من صنع عبدالرحمن</span></a> / {item.kind}</nav>
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div class="min-w-0">
+        <h1 class="text-2xl sm:text-3xl font-bold">{item.title}</h1>
+        <p class="mt-2 max-w-[75ch] text-[14px] leading-relaxed text-[var(--color-text-secondary)]" dir="ltr">{item.description}</p>
+      </div>
+      <LikeButton client:idle itemKey={key} />
+    </div>
+    <div class="skilo-install mt-5">
+      <p class="text-[13px] text-[var(--color-text-secondary)]"><span class="ctm-en">Save this file in your project at</span><span class="ctm-ar">احفظ الملف في مشروعك هنا:</span></p>
+      <code class="block mt-1 font-ui-mono text-[13px]" dir="ltr">{item.installPath}</code>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <button type="button" class="skilo-btn skilo-btn-main" data-copy-url={fileUrl} data-ctm-track={key}><span class="ctm-en">Copy file</span><span class="ctm-ar">انسخ الملف</span></button>
+        <a class="skilo-btn" href={fileUrl} download={`${item.slug}.md`} data-ctm-track={key}><span class="ctm-en">Download .md</span><span class="ctm-ar">حمّل الملف</span></a>
+        <a class="skilo-btn" href={`/${item.bundle}`} download data-ctm-track={`mine/${item.kind}s-bundle`}><span class="ctm-en">Download the whole set (ZIP)</span><span class="ctm-ar">حمّل المجموعة كاملة</span></a>
+      </div>
+    </div>
+    <div class="markdown-body prose mt-8 skilo-md" dir="ltr" set:html={html} />
+  </article>
+</DashboardLayout>

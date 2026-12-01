@@ -1,0 +1,52 @@
+---
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import AsciiTitle from '../../components/AsciiTitle.astro';
+export const prerender = true;
+---
+<DashboardLayout title="Suggest a component — Skilo" description="Know a great skill, agent or MCP for Claude Code? Suggest it for Skilo.">
+  <TopBar />
+  <div class="px-4 sm:px-6 pt-5 max-w-3xl mx-auto"><AsciiTitle text="suggest" /></div>
+  <section class="px-4 sm:px-6 pb-12 max-w-3xl mx-auto">
+    <h1 class="text-2xl sm:text-3xl font-bold"><span class="ctm-en">Suggest a component</span><span class="ctm-ar">اقترح مكون</span></h1>
+    <p class="mt-2 text-[14px] leading-relaxed text-[var(--color-text-secondary)]"><span class="ctm-en">A skill, agent, command or MCP you want on Skilo, or one you made. Abdulrahman reviews every suggestion.</span><span class="ctm-ar">سكل أو إيجنت أو أمر أو MCP تبيه في Skilo، أو شي سويته بنفسك. عبدالرحمن يراجع كل اقتراح.</span></p>
+    <form id="suggestForm" class="skilo-form mt-6" novalidate>
+      <label><span><span class="ctm-en">What is it?</span><span class="ctm-ar">وش هو؟</span> *</span>
+        <input name="title" required minlength="2" maxlength="120" class="skilo-input" />
+      </label>
+      <label><span><span class="ctm-en">Link (GitHub or page)</span><span class="ctm-ar">الرابط (GitHub أو صفحة)</span></span>
+        <input name="url" type="url" maxlength="300" placeholder="https://" dir="ltr" class="skilo-input" />
+      </label>
+      <label><span><span class="ctm-en">Why is it useful?</span><span class="ctm-ar">ليش مفيد؟</span></span>
+        <textarea name="note" rows="4" maxlength="1000" class="skilo-input"></textarea>
+      </label>
+      <label><span><span class="ctm-en">Your email (optional, for a reply)</span><span class="ctm-ar">إيميلك (اختياري، عشان نرد عليك)</span></span>
+        <input name="email" type="email" maxlength="200" dir="ltr" class="skilo-input" />
+      </label>
+      <button type="submit" class="skilo-btn skilo-btn-main"><span class="ctm-en">Send suggestion</span><span class="ctm-ar">أرسل الاقتراح</span></button>
+      <p id="suggestMsg" class="text-[13px] text-[var(--color-text-secondary)] min-h-[1.2em]" role="status"></p>
+    </form>
+  </section>
+  <script>
+    import { suggest, isArabic } from '../../lib/ctm-supabase';
+    const form = document.getElementById('suggestForm') as HTMLFormElement;
+    const msg = document.getElementById('suggestMsg')!;
+    const t = (ar: string, en: string) => (isArabic() ? ar : en);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const title = String(d.get('title') || '').trim();
+      const url = String(d.get('url') || '').trim();
+      const email = String(d.get('email') || '').trim();
+      if (title.length < 2) { msg.textContent = t('اكتب اسم المكون.', 'Write the component name.'); return; }
+      if (url && !/^https?:\/\//i.test(url)) { msg.textContent = t('الرابط لازم يبدأ بـ https://', 'The link must start with https://'); return; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = t('الإيميل غير صحيح.', 'That email looks wrong.'); return; }
+      const btn = form.querySelector('button') as HTMLButtonElement;
+      btn.disabled = true; msg.textContent = t('جاري الإرسال…', 'Sending…');
+      const err = await suggest(title, url, String(d.get('note') || ''), email);
+      btn.disabled = false;
+      if (err) { msg.textContent = /too many/.test(err) ? t('وصلت حد الاقتراحات اليوم، جرب بكرة.', 'Daily limit reached, try tomorrow.') : t('ما قدرنا نرسل، جرب بعد شوي.', 'Could not send, try again soon.'); return; }
+      form.reset(); msg.textContent = t('وصل اقتراحك، شكرًا!', 'Got it, thank you!');
+    });
+  </script>
+</DashboardLayout>

@@ -1,0 +1,47 @@
+---
+// Desktop top navigation (replaces the side menu from 1024px up).
+// On smaller screens the side menu stays as a drawer behind the ☰ button.
+import counts from '../../public/counts.json';
+const path = Astro.url.pathname.replace(/^\/code-to-motion/, '') || '/';
+const c = counts as Record<string, number>;
+const items: Array<{ href: string; en: string; ar: string; n?: number }> = [
+  { href: '/skills', en: 'Skills', ar: 'السكلز', n: c.skills },
+  { href: '/agents', en: 'Agents', ar: 'الإيجنتس', n: c.agents },
+  { href: '/commands', en: 'Commands', ar: 'الأوامر', n: c.commands },
+  { href: '/mcps', en: 'MCPs', ar: 'MCPs', n: c.mcps },
+  { href: '/hooks', en: 'Hooks', ar: 'الهوكس', n: c.hooks },
+  { href: '/settings', en: 'Settings', ar: 'الإعدادات', n: c.settings },
+  { href: '/mods', en: 'Mods', ar: 'المودز', n: c.mods },
+  { href: '/plugins', en: 'Plugins', ar: 'البلقنز' },
+];
+const more: Array<{ href: string; en: string; ar: string }> = [
+  { href: '/mine/', en: 'Made by me', ar: 'من صنعي' },
+  { href: '/start/', en: 'Start here', ar: 'ابدأ هنا' },
+  { href: '/leaderboard', en: 'Leaderboard', ar: 'الترتيب' },
+  { href: '/companies/', en: 'Companies', ar: 'الشركات' },
+  { href: '/suggest/', en: 'Suggest', ar: 'اقترح' },
+  { href: '/my-components', en: 'My components', ar: 'مكوناتي' },
+];
+const on = (h: string) => (h === '/' ? path === '/' : path.replace(/\/$/, '').startsWith(h.replace(/\/$/, '')));
+---
+<nav class="skilo-nav" aria-label="Skilo">
+  <a href="/" class="skilo-nav-brand" aria-label="Skilo home">
+    <span class="agentry-logo-tile w-8 h-8 rounded-lg grid place-items-center"><img src="/agentry-mascot.svg" alt="" width="22" height="18" /></span>
+    <span class="agentry-wordmark text-[17px] font-bold">Skilo</span>
+  </a>
+  <div class="skilo-nav-links">
+    {items.map((i) => (
+      <a href={i.href} class:list={['skilo-nav-link', on(i.href) && 'is-on']}>
+        <span class="ctm-en">{i.en}</span><span class="ctm-ar">{i.ar}</span>
+        {i.n ? <small class="font-ui-mono">{i.n}</small> : null}
+      </a>
+    ))}
+    <span class="skilo-nav-sep" aria-hidden="true"></span>
+    {more.map((i) => (
+      <a href={i.href} class:list={['skilo-nav-link skilo-nav-link-soft', on(i.href) && 'is-on']}>
+        <span class="ctm-en">{i.en}</span><span class="ctm-ar">{i.ar}</span>
+      </a>
+    ))}
+    <a href="/library.html" class="skilo-nav-link skilo-nav-ctm">CODE TO MOTION</a>
+  </div>
+</nav>

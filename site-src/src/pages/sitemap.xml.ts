@@ -1,3 +1,4 @@
+import mineItems from '../data/mine.json';
 import type { APIRoute } from 'astro';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -85,19 +86,17 @@ export const GET: APIRoute = () => {
   urls.push(buildUrl('/plugins/', { priority: '0.9', changefreq: 'weekly' }));
   urls.push(buildUrl('/leaderboard/', { priority: '0.7', changefreq: 'daily' }));
   urls.push(buildUrl('/about/', { priority: '0.5', changefreq: 'monthly' }));
-  urls.push(buildUrl('/supporters/', { priority: '0.4', changefreq: 'monthly' }));
+  urls.push(buildUrl('/start/', { priority: '0.8', changefreq: 'monthly' }));
+  urls.push(buildUrl('/mine/', { priority: '0.9', changefreq: 'weekly' }));
+  urls.push(buildUrl('/suggest/', { priority: '0.4', changefreq: 'yearly' }));
+  for (const m of mineItems) urls.push(buildUrl(`/mine/${m.kind}/${m.slug}/`, { priority: '0.8', changefreq: 'monthly' }));
   urls.push(buildUrl('/security/', { priority: '0.5', changefreq: 'monthly' }));
-  urls.push(buildUrl('/privacy/', { priority: '0.3', changefreq: 'yearly' }));
   urls.push(buildUrl('/developers/catalog-api/', { priority: '0.4', changefreq: 'monthly' }));
 
   for (const type of ['agents', 'commands', 'skills', 'mcps', 'hooks', 'settings', 'mods', 'loops']) {
     urls.push(buildUrl(`/${type}/`, { priority: '0.9', changefreq: 'daily' }));
   }
 
-  urls.push(buildUrl('/blog/', { priority: '0.7', changefreq: 'weekly' }));
-  for (const blogPath of blogPaths()) {
-    urls.push(buildUrl(blogPath, { priority: '0.6', changefreq: 'monthly' }));
-  }
 
   for (const item of FEATURED_ITEMS) {
     urls.push(buildUrl(item.url, { priority: '0.7', changefreq: 'monthly' }));
