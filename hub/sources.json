@@ -24,9 +24,9 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
+   "prompt": 29,
    "skill": 20,
-   "agent": 8,
-   "prompt": 29
+   "agent": 8
   },
   "licenses": {
    "Skilo Original": 57
@@ -152,7 +152,7 @@
   "indexed": 4,
   "imported_with_content": 4,
   "link_only": 0,
-  "duplicates": 1,
+  "duplicates": 0,
   "by_type": {
    "skill": 4
   },
@@ -287,7 +287,7 @@
   "indexed": 198,
   "imported_with_content": 174,
   "link_only": 24,
-  "duplicates": 2,
+  "duplicates": 0,
   "by_type": {
    "plugin": 57,
    "skill": 60,
@@ -323,16 +323,16 @@
   "indexed": 2106,
   "imported_with_content": 0,
   "link_only": 2106,
-  "duplicates": 13,
+  "duplicates": 0,
   "by_type": {
-   "skill": 990,
    "agent": 424,
-   "command": 288,
-   "mcp": 173,
    "setting": 88,
+   "skill": 990,
+   "mcp": 173,
    "hook": 65,
-   "mod": 51,
    "loop": 18,
+   "mod": 51,
+   "command": 288,
    "plugin": 8,
    "template": 1
   },
@@ -396,7 +396,7 @@
   "indexed": 63,
   "imported_with_content": 0,
   "link_only": 63,
-  "duplicates": 7,
+  "duplicates": 0,
   "by_type": {
    "skill": 63
   },
@@ -428,7 +428,7 @@
   "indexed": 278,
   "imported_with_content": 0,
   "link_only": 278,
-  "duplicates": 14,
+  "duplicates": 0,
   "by_type": {
    "skill": 278
   },
@@ -460,7 +460,7 @@
   "indexed": 1962,
   "imported_with_content": 1589,
   "link_only": 373,
-  "duplicates": 4245,
+  "duplicates": 0,
   "by_type": {
    "skill": 1962
   },
@@ -495,7 +495,7 @@
   "indexed": 858,
   "imported_with_content": 4,
   "link_only": 854,
-  "duplicates": 6,
+  "duplicates": 0,
   "by_type": {
    "skill": 858
   },
@@ -561,7 +561,7 @@
   "indexed": 7,
   "imported_with_content": 7,
   "link_only": 0,
-  "duplicates": 6,
+  "duplicates": 0,
   "by_type": {
    "skill": 7
   },
@@ -596,11 +596,11 @@
   "indexed": 1613,
   "imported_with_content": 1613,
   "link_only": 0,
-  "duplicates": 169,
+  "duplicates": 0,
   "by_type": {
-   "skill": 944,
    "agent": 278,
-   "command": 391
+   "command": 391,
+   "skill": 944
   },
   "licenses": {
    "MIT": 1612,
@@ -631,7 +631,7 @@
   "indexed": 3250,
   "imported_with_content": 3250,
   "link_only": 0,
-  "duplicates": 9,
+  "duplicates": 0,
   "by_type": {
    "prompt": 3250
   },
@@ -691,7 +691,7 @@
   "indexed": 265,
   "imported_with_content": 265,
   "link_only": 0,
-  "duplicates": 2,
+  "duplicates": 0,
   "by_type": {
    "prompt": 265
   },
@@ -775,20 +775,20 @@
    "mcp_registry"
   ],
   "enabled": true,
-  "status": "error",
-  "errors": [
-   "RuntimeError: MCP Registry API unavailable (URLError)"
-  ],
+  "status": "ok",
+  "errors": [],
   "commit": "e7178ca54d8fede85cb68685ec89b4f59d10e189",
   "license": "MIT",
-  "last_success": null,
-  "synced": 1796145800,
-  "seconds": 1.0,
-  "found": 1833,
+  "api": "api",
+  "changed": true,
+  "last_success": 1796146183,
+  "synced": 1796146183,
+  "seconds": 34.2,
+  "found": 1911,
   "indexed": 1833,
   "imported_with_content": 0,
   "link_only": 1833,
-  "duplicates": 0,
+  "duplicates": 78,
   "by_type": {
    "mcp": 1833
   },
@@ -820,7 +820,7 @@
   "indexed": 4991,
   "imported_with_content": 0,
   "link_only": 4991,
-  "duplicates": 53,
+  "duplicates": 0,
   "by_type": {
    "mcp": 4991
   },
