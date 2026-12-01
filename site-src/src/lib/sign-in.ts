@@ -120,7 +120,7 @@ function showInAppDialog(info: InAppBrowser) {
   const btnBase =
     'display:block;width:100%;box-sizing:border-box;padding:11px 14px;border-radius:8px;font-size:14px;' +
     'font-weight:500;text-align:center;text-decoration:none;cursor:pointer;font-family:inherit;';
-  const primary = btnBase + 'background:var(--color-accent,#d57455);color:#fff;border:0;margin-bottom:8px;';
+  const primary = btnBase + 'background:var(--color-accent,#ff2e9a);color:#fff;border:0;margin-bottom:8px;';
   const secondary =
     btnBase + 'background:transparent;color:var(--color-text-primary,#faf9f5);' +
     'border:1px solid var(--color-border-strong,#3d3c38);margin-bottom:8px;';

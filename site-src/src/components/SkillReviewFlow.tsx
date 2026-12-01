@@ -148,7 +148,7 @@ const SCENARIOS: Scenario[] = [
       {
         moves: [{ edge: 'gate>catalog', label: 'merge to main' }],
         title: 'The site shows the pinned files',
-        body: 'The generator fetches the pinned commit and puts its files in the component page, so what you read on aitmpl.com is what the CLI installs.',
+        body: 'The generator fetches the pinned commit and puts its files in the component page, so what you read on Agentry is what the CLI installs.',
         source: 'scripts/generate_components_json.py',
       },
       {
@@ -532,7 +532,7 @@ export default function SkillReviewFlow() {
       </div>
 
       <style>{`
-        .srf { --srf-fail: #e5534b; --srf-fail-bg: rgba(229, 83, 75, 0.1); --srf-lit-bg: rgba(213, 116, 85, 0.08); }
+        .srf { --srf-fail: #e5534b; --srf-fail-bg: rgba(229, 83, 75, 0.1); --srf-lit-bg: rgba(255, 46, 154, 0.08); }
         .srf text { font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif); }
         .srf text.srf-mono { font-family: var(--font-mono, ui-monospace, monospace); }
         .srf-node rect { transition: fill 300ms, stroke 300ms; }

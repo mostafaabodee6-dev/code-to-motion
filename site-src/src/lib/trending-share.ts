@@ -161,7 +161,7 @@ export function findShareEntry(data: TrendingShareData, type: string, path: stri
 export function shareText(e: ShareEntry): string {
   const who = formatName(e.name);
   const count = e.installersWeek ? ` ${e.installersWeek.toLocaleString('en-US')} unique installers in the last 7 days.` : '';
-  return `${who} is ${e.headline} on Claude Code Templates.${count}`;
+  return `${who} is ${e.headline} on Agentry.${count}`;
 }
 
 export function xShareUrl(text: string, url: string): string {

@@ -860,7 +860,7 @@ export default function MyComponentsView() {
                   )}
                   {shareCopied ? 'Link Copied!' : (selectedCollection as any)?.is_public ? 'Shared' : 'Share'}
                 </button>
-                {canSendToRepo && (
+                {false && canSendToRepo && (
                   <button
                     onClick={() => setShowSendToRepo(true)}
                     className="flex items-center gap-2 px-4 py-2 bg-[var(--color-surface-2)] hover:bg-[var(--color-surface-3)] text-[var(--color-text-primary)] border border-[var(--color-border)] rounded-lg text-[13px] font-medium transition-colors"
@@ -994,7 +994,7 @@ export default function MyComponentsView() {
         )}
       </div>
 
-      {showSendToRepo && selectedCollection && (
+      {false && showSendToRepo && selectedCollection && (
         <SendToRepoModal
           items={selectedItems}
           collectionName={selectedCollection.name}

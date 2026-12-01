@@ -25,8 +25,10 @@
 - `code-to-motion.zip`: مشروع الورشة (Remotion).
 - `final.mp4`: فيديو المشروع النهائي.
 
-## الصفحة الرئيسية — نسخة AI Templates
-- الرئيسية وكل صفحات `skills/` و`agents/` و`component/`… مبنية من [claude-code-templates](https://github.com/davila7/claude-code-templates) لـ Daniel (San) Ávila (رخصة MIT، نصها في `LICENSE` ولازم يبقى).
+## الصفحة الرئيسية — Agentry
+- الرئيسية وكل صفحات `skills/` و`agents/` و`component/`… هي موقع **Agentry**، مبني على [claude-code-templates](https://github.com/davila7/claude-code-templates) لـ Daniel (San) Ávila (رخصة MIT، نصها في `LICENSE` ولازم يبقى).
 - المصدر في `site-src/`، وطريقة البناء مكتوبة هناك.
-- الرئيسية القديمة (مكتبة الورشة والعد التنازلي والمعرض) صارت `library.html`.
-- انشال من الأصل: تسجيل الدخول، والإعلانات والرعاة، والمدونة، والتتبع.
+- **اختيارات عبدالرحمن:** عدّل `site-src/src/data/picks.json` (اكتب رأيك في `note` و`noteEn`).
+- **ابدأ من هنا:** `site-src/src/data/start-here.json`.
+- **إحصائيات الزيارات والتحميلات:** تبويب «إحصائيات Agentry» في `admin.html`.
+- مكتبة الورشة القديمة صارت `library.html`.

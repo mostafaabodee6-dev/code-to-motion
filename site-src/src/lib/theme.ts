@@ -1,17 +1,13 @@
 // Theme management utility
 export type Theme = 'light' | 'dark';
 
-export const THEME_KEY = 'claude-theme';
+export const THEME_KEY = 'agentry-theme';
 
 export function getTheme(): Theme {
   if (typeof window === 'undefined') return 'dark';
   const stored = localStorage.getItem(THEME_KEY);
   if (stored === 'light' || stored === 'dark') {
     return stored;
-  }
-  // Detect OS preference on first visit
-  if (window.matchMedia?.('(prefers-color-scheme: light)').matches) {
-    return 'light';
   }
   return 'dark';
 }

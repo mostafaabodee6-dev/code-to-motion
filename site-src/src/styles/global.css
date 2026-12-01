@@ -15,56 +15,43 @@
   --color-accent-50: #fdf2ee;
   --color-accent-100: #f9dcd2;
   --color-accent-200: #f0b5a0;
-  --color-accent-300: #e38d6e;
-  --color-accent-400: #d57455;
-  --color-accent-500: #d57455;
+  --color-accent-300: var(--color-accent-hover);
+  --color-accent-400: var(--color-accent);
+  --color-accent-500: var(--color-accent);
   --color-accent-600: #b35c3e;
   --color-accent-700: #8c472f;
   --color-accent-800: #663320;
   --color-accent-900: #3f1f13;
 
-  --font-sans: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Geist Mono', 'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'Space Grotesk', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Sans Arabic', monospace;
 }
 
-/* Dark mode (default) — near-black warm neutrals (Anthropic), orange as the single accent */
+/* Agentry — dark (default): deep violet night, pink/violet accent (CODE TO MOTION palette) */
 :root,
 html.dark {
-  /* Backgrounds */
-  --color-surface-0: #0b0b0a;
-  --color-surface-1: #141413;
-  --color-surface-2: #1c1c1a;
-  --color-surface-3: #262624;
-  --color-surface-4: #302f2c;
-
-  /* Borders - Sharp terminal borders */
-  --color-border: #2a2926;
-  --color-border-hover: #d57455;
-  --color-border-strong: #3d3c38;
-
-  /* Text colors */
-  --color-text-primary: #faf9f5;
-  /* Reading text follows GitHub dark / X: body copy near-white, muted only for metadata.
-     On #0b0b0a: primary 18.7:1, secondary 10.9:1, tertiary 7.2:1 (6.3:1 on surface-2). */
-  --color-text-secondary: #c3c1b7;
-  --color-text-tertiary: #9f9d93;
-
-  /* Accent color */
-  --color-accent: #d57455;
-  --color-accent-hover: #e38d6e;
-  --color-accent-light: rgba(213, 116, 85, 0.1);
-
-  /* Terminal green */
-  --color-success: #3fb950;
-  --color-success-bg: rgba(63, 185, 80, 0.1);
-
-  /* Card backgrounds */
-  --color-card-bg: #141413;
-  --color-card-hover: #1c1c1a;
-
-  /* Card shadows — flat terminal look */
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-card-hover: 0 0 0 1px #d57455, 0 4px 12px rgba(0, 0, 0, 0.4);
+  --color-surface-0: #0b0720;
+  --color-surface-1: #120a2e;
+  --color-surface-2: #1a1040;
+  --color-surface-3: #23174f;
+  --color-surface-4: #2d1f5e;
+  --color-border: #2a1d55;
+  --color-border-hover: #ff2e9a;
+  --color-border-strong: #3a2a70;
+  --color-text-primary: #f4f0ff;
+  --color-text-secondary: #cfc4ff;
+  --color-text-tertiary: #a99ed6;
+  --color-accent: #ff4fae;
+  --color-accent-hover: #ff7cc3;
+  --color-accent-light: rgba(255, 46, 154, 0.12);
+  --color-success: #3fe0a5;
+  --color-success-bg: rgba(63, 224, 165, 0.1);
+  --color-card-bg: #120a2e;
+  --color-card-hover: #1a1040;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(5, 2, 20, 0.45);
+  --shadow-card-hover: 0 0 0 1px #ff2e9a66, 0 12px 32px rgba(123, 44, 255, 0.25);
+  --agentry-grad: linear-gradient(100deg, #7b2cff 0%, #ff2e9a 60%, #ffb36b 100%);
+  --agentry-glow: radial-gradient(60% 80% at 85% 0%, #ff2e9a22, transparent 70%), radial-gradient(50% 70% at 5% 100%, #2f6bff22, transparent 70%);
 }
 
 html.dark .oss-icon {
@@ -73,35 +60,26 @@ html.dark .oss-icon {
 
 /* Light mode */
 html.light {
-  /* Backgrounds - Clean whites */
   --color-surface-0: #ffffff;
-  --color-surface-1: #fafafa;
-  --color-surface-2: #f5f5f5;
-  --color-surface-3: #efefef;
-  --color-surface-4: #e8e8e8;
-
-  /* Borders - Soft grays */
-  --color-border: #e5e5e5;
-  --color-border-hover: #d4d4d4;
-  --color-border-strong: #cbd5e0;
-
-  /* Text colors */
-  --color-text-primary: #0f0f0f;
-  --color-text-secondary: #525252;
-  --color-text-tertiary: #737373; /* 4.7:1 on white (#8a8a8a failed AA at 3.4:1) */
-
-  /* Accent color */
-  --color-accent: #d57455;
-  --color-accent-hover: #c5654a;
-  --color-accent-light: rgba(213, 116, 85, 0.08);
-
-  /* Card backgrounds */
+  --color-surface-1: #f8f6ff;
+  --color-surface-2: #f1ecff;
+  --color-surface-3: #e6e0fa;
+  --color-surface-4: #dcd5ff;
+  --color-border: #e2dbfb;
+  --color-border-hover: #7b2cff;
+  --color-border-strong: #cfc4ff;
+  --color-text-primary: #14063f;
+  --color-text-secondary: #43376f;
+  --color-text-tertiary: #645896;
+  --color-accent: #7b2cff;
+  --color-accent-hover: #6a1fe6;
+  --color-accent-light: rgba(123, 44, 255, 0.08);
   --color-card-bg: #ffffff;
-  --color-card-hover: #fafafa;
-  
-  /* Card shadows */
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+  --color-card-hover: #f8f6ff;
+  --shadow-card: 0 1px 2px rgba(20, 6, 63, 0.06), 0 6px 18px rgba(20, 6, 63, 0.06);
+  --shadow-card-hover: 0 0 0 1px #7b2cff55, 0 12px 28px rgba(123, 44, 255, 0.16);
+  --agentry-grad: linear-gradient(100deg, #7b2cff 0%, #ff2e9a 70%, #ff8a3d 100%);
+  --agentry-glow: radial-gradient(60% 80% at 85% 0%, #ff2e9a14, transparent 70%), radial-gradient(50% 70% at 5% 100%, #2f6bff14, transparent 70%);
 }
 
 html.light .oss-icon {
@@ -326,7 +304,7 @@ body {
 
 /* Selection — orange terminal highlight */
 ::selection {
-  background: rgba(213, 116, 85, 0.3);
+  background: rgba(255, 46, 154, 0.3);
 }
 
 /* Terminal focus ring — orange accent */
@@ -622,7 +600,7 @@ a svg, button svg {
   border-left: 3px solid var(--color-accent-400);
   padding: 0.5em 1em;
   margin: 1em 0;
-  background: rgba(213, 116, 85, 0.05);
+  background: rgba(255, 46, 154, 0.05);
   border-radius: 0 6px 6px 0;
   color: var(--color-text-secondary);
 }
@@ -686,7 +664,7 @@ a svg, button svg {
 
 /* Search highlights in markdown preview */
 mark.md-search-hl {
-  background: rgba(213, 116, 85, 0.3);
+  background: rgba(255, 46, 154, 0.3);
   color: var(--color-text-primary);
   border-radius: 2px;
   padding: 0 1px;
@@ -1379,8 +1357,8 @@ html[lang="ar"] body *:not(pre):not(code) { letter-spacing: normal !important; }
 
 /* Arabic font */
 html[lang="ar"] body { font-family: 'IBM Plex Sans Arabic', var(--font-sans); }
-html[lang="ar"] .font-ui-mono, html[lang="ar"] .font-mono { font-family: 'Geist Mono', 'IBM Plex Sans Arabic', 'JetBrains Mono', monospace; }
-html[lang="ar"] .terminal-prompt, html[lang="ar"] #searchTrigger { font-family: 'Geist Mono', 'IBM Plex Sans Arabic', monospace; }
+html[lang="ar"] .font-ui-mono, html[lang="ar"] .font-mono { font-family: 'JetBrains Mono', 'IBM Plex Sans Arabic', monospace; }
+html[lang="ar"] .terminal-prompt, html[lang="ar"] #searchTrigger { font-family: 'JetBrains Mono', 'IBM Plex Sans Arabic', monospace; }
 
 /* Language toggle label */
 html[lang="ar"] .ctm-lang-ar, html:not([lang="ar"]) .ctm-lang-en { display: none; }
@@ -1406,15 +1384,94 @@ html[dir="rtl"] .markdown-body, html[dir="rtl"] [data-no-i18n] { direction: ltr;
 #ctm-signin .ctm-modal-sub { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; margin: 0; }
 #ctm-signin .ctm-modal-input { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--color-border);
   background: var(--color-surface-0); color: var(--color-text-primary); font-size: 14px; }
-#ctm-signin .ctm-modal-input:focus { outline: 2px solid #d97757; outline-offset: 1px; }
-#ctm-signin .ctm-modal-btn { padding: 10px 12px; border-radius: 8px; background: #d97757; color: #fff; font-weight: 600; font-size: 14px; }
+#ctm-signin .ctm-modal-input:focus { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+#ctm-signin .ctm-modal-btn { padding: 10px 12px; border-radius: 8px; background: var(--color-accent); color: #fff; font-weight: 600; font-size: 14px; }
 #ctm-signin .ctm-modal-btn:disabled { opacity: .6; }
 #ctm-signin .ctm-modal-msg { font-size: 12.5px; color: var(--color-text-secondary); min-height: 1em; margin: 0; }
 #ctm-signin .ctm-modal-x { position: absolute; top: 8px; inset-inline-end: 12px; font-size: 22px; color: var(--color-text-tertiary); }
 
-:root { --ctm-orange: #d97757; }
+:root { --ctm-orange: var(--color-accent); }
 /* Page banners in the "AI TEMPLATES" ASCII style; scale to fit any screen */
 .ctm-ascii-wrap { container-type: inline-size; width: 100%; padding: 4px 0 10px; direction: ltr; }
-.ctm-ascii { font-family: 'Geist Mono', 'JetBrains Mono', monospace !important; letter-spacing: 0 !important;
+.ctm-ascii { font-family: 'JetBrains Mono', monospace !important; letter-spacing: 0 !important;
   font-size: min(0.62rem, calc(100cqw / (var(--cols) * 0.62))); line-height: 1.08; text-align: left; }
 html[dir="rtl"] .ctm-ascii-wrap { display: flex; justify-content: flex-end; }
+
+/* ───────── Agentry design layer ───────── */
+body { background-image: var(--agentry-glow); background-attachment: fixed; }
+html.dark body { background-color: var(--color-surface-0); }
+
+/* Gradient wordmark + ASCII banners */
+.agentry-wordmark, .ctm-ascii, .agentry-hero .ascii-art {
+  background: var(--agentry-grad); -webkit-background-clip: text; background-clip: text; color: transparent !important;
+}
+.agentry-logo-tile { background: linear-gradient(135deg, #1a1040, #23174f); box-shadow: 0 0 0 1px #3a2a70, 0 4px 14px #7b2cff40; }
+html.light .agentry-logo-tile { background: #14063f; }
+.agentry-mascot { image-rendering: pixelated; filter: drop-shadow(0 6px 18px #ff2e9a55); animation: agentry-bob 3.2s ease-in-out infinite; }
+@keyframes agentry-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+.agentry-hero .ctm-ascii-wrap { flex: 0 1 auto; width: min(560px, 72vw); }
+html[dir="rtl"] .agentry-hero { flex-direction: row-reverse; }
+
+/* Timeline ruler under banners — like an editing timeline */
+.ctm-ascii-wrap::after {
+  content: ''; display: block; height: 12px; margin-top: 8px; max-width: 100%;
+  background:
+    linear-gradient(90deg, #7b2cff, #ff2e9a) 0 100% / var(--agentry-play, 38%) 2px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-border-strong) 0 1px, transparent 1px 12px) 0 100% / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-text-tertiary) 0 1px, transparent 1px 60px) 0 100% / 100% 12px no-repeat;
+  opacity: .8; animation: agentry-play 6s ease-in-out infinite alternate;
+}
+@property --agentry-play { syntax: '<percentage>'; inherits: false; initial-value: 20%; }
+@keyframes agentry-play { from { --agentry-play: 12%; } to { --agentry-play: 88%; } }
+
+/* Cards: soft glass, rounded, gradient edge on hover, rise-in motion */
+.agentry-card {
+  border-radius: 16px !important;
+  border-color: var(--color-border) !important;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-card-bg) 92%, #7b2cff 8%), var(--color-card-bg)) !important;
+  box-shadow: var(--shadow-card);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, border-color .25s !important;
+  animation: agentry-rise .5s cubic-bezier(.2,.8,.2,1) both;
+}
+.agentry-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); border-color: transparent !important; }
+.agentry-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: var(--agentry-grad); opacity: 0; transition: opacity .25s;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.agentry-card:hover::before { opacity: 1; }
+.agentry-row { border-radius: 12px !important; }
+@keyframes agentry-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .agentry-card, .agentry-mascot, .ctm-ascii-wrap::after { animation: none !important; } }
+
+/* Sidebar: gradient active pill */
+#sidebar { background: color-mix(in oklab, var(--color-surface-0) 88%, #7b2cff 12%) !important; }
+#sidebar > div { background: transparent !important; }
+#sidebar nav a.bg-\[var\(--color-surface-3\)\] {
+  background: linear-gradient(90deg, #7b2cff33, #ff2e9a22) !important; box-shadow: inset 0 0 0 1px #ff2e9a40 !important;
+}
+#sidebar nav a .bg-\[var\(--color-accent\)\] { background: var(--agentry-grad) !important; }
+
+/* Buttons and chips */
+button.bg-\[var\(--color-accent\)\], a.bg-\[var\(--color-accent\)\], .bg-\[var\(--color-accent\)\].rounded-full { background: var(--agentry-grad) !important; }
+::selection { background: #ff2e9a55; }
+.agentry-card { position: relative; }
+
+/* Bilingual spans: <span class="ctm-en">…</span><span class="ctm-ar">…</span> */
+html[lang="ar"] .ctm-en, html:not([lang="ar"]) .ctm-ar { display: none; }
+
+/* Start-here timeline (like clips on an editing timeline) */
+.agentry-timeline { list-style: none; margin: 0; padding: 22px 0 4px; display: grid; gap: 26px 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); position: relative; }
+@media (max-width: 1100px) { .agentry-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.agentry-timeline::before { content: ''; position: absolute; top: 9px; inset-inline: 6px; height: 2px;
+  background: var(--agentry-grad); border-radius: 2px; opacity: .7; }
+.agentry-step { position: relative; }
+.agentry-step-dot { position: absolute; top: -22px; inset-inline-start: 0; font-size: 10.5px; font-weight: 700;
+  padding: 1px 7px; border-radius: 999px; color: #fff; background: var(--agentry-grad); box-shadow: 0 0 0 3px var(--color-surface-0); }
+.agentry-step-card { height: 100%; text-decoration: none; }
+.agentry-step:nth-child(2) .agentry-card { animation-delay: .06s } .agentry-step:nth-child(3) .agentry-card { animation-delay: .12s }
+.agentry-step:nth-child(4) .agentry-card { animation-delay: .18s } .agentry-step:nth-child(5) .agentry-card { animation-delay: .24s }
+.agentry-step:nth-child(6) .agentry-card { animation-delay: .3s }
+@media (max-width: 640px) { .agentry-timeline { grid-template-columns: 1fr; padding-top: 6px; }
+  .agentry-timeline::before { display: none; } .agentry-step-dot { position: static; display: inline-block; margin-bottom: 6px; } }

@@ -94,3 +94,7 @@ create policy ctm_item_public_read on public.ctm_collection_items
 
 grant select, insert, update, delete on public.ctm_collections, public.ctm_collection_items to authenticated;
 grant select on public.ctm_collections, public.ctm_collection_items to anon;
+
+-- ───────── 3) Page views (admin stats tab) ─────────
+-- Applied as migration "ctm_page_views": table ctm_page_views, rpc ctm_track_view(p_path, p_visitor),
+-- rpc ctm_view_stats() (admins only, via public.is_admin()).

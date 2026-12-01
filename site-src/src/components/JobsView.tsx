@@ -29,7 +29,7 @@ type LocationFilter = 'all' | 'remote' | 'onsite';
 type SortOption = 'recent' | 'company' | 'salary';
 
 const SOURCE_COLORS: Record<string, string> = {
-  HackerNews: 'bg-orange-500/15 text-orange-400 border-orange-500/20',
+  HackerNews: 'bg-fuchsia-500/15 text-fuchsia-400 border-fuchsia-500/20',
   RemoteOK: 'bg-blue-500/15 text-blue-400 border-blue-500/20',
   Greenhouse: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20',
   Ashby: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/20',
@@ -503,9 +503,9 @@ export default function JobsView() {
                 </span>
               )}
               {sourceFilter !== 'all' && (
-                <span className="inline-flex items-center gap-1 text-[11px] bg-orange-500/15 text-orange-400 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[11px] bg-fuchsia-500/15 text-fuchsia-400 px-2 py-0.5 rounded-full">
                   {sourceFilter}
-                  <button onClick={() => setSourceFilter('all')} className="hover:text-orange-300">×</button>
+                  <button onClick={() => setSourceFilter('all')} className="hover:text-fuchsia-300">×</button>
                 </span>
               )}
               {companyFilter !== 'all' && (

@@ -1,0 +1,8 @@
+[
+  { "key": "skills/video/remotion", "ar": "ابدأ هنا: أساسيات Remotion وكيف تصنع فيديو بكود React.", "en": "Start here: Remotion basics, making video with React code." },
+  { "key": "skills/creative-design/remotion-best-practices", "ar": "أفضل الممارسات عشان مشاهدك تطلع نظيفة وسلسة.", "en": "Best practices so your scenes come out clean and smooth." },
+  { "key": "skills/creative-design/frontend-design", "ar": "ذوق التصميم: خطوط وألوان وتكوين ما يطلع شكله قالب.", "en": "Design taste: type, color and layout that don't look templated." },
+  { "key": "skills/video/motion-canvas", "ar": "بديل لـ Remotion لرسوم متحركة بالكود.", "en": "An alternative to Remotion for code-driven animation." },
+  { "key": "agents/ffmpeg-clip-team/video-editor", "ar": "إيجنت مونتاج: قص، وانتقالات، وتأثيرات بـ FFmpeg.", "en": "An editing agent: cuts, transitions and effects with FFmpeg." },
+  { "key": "agents/ffmpeg-clip-team/social-media-clip-creator", "ar": "يجهز مقاطعك لكل منصة سوشال بالمقاس الصح.", "en": "Prepares your clips for each social platform at the right size." }
+]

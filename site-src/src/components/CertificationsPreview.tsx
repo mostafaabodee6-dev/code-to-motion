@@ -24,7 +24,7 @@ export default function CertificationsPreview() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] font-bold text-[var(--color-text-primary)] uppercase tracking-wider">Certifications</span>
-            <span className="font-mono text-[9px] font-medium bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded border border-orange-500/20">
+            <span className="font-mono text-[9px] font-medium bg-fuchsia-500/15 text-fuchsia-400 px-1.5 py-0.5 rounded border border-fuchsia-500/20">
               {data.items.length}
             </span>
           </div>

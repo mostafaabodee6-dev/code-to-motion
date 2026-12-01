@@ -33,7 +33,7 @@ const listeners = new Set<Listener>();
 
 function avatar(name: string): string {
   const ch = (name.trim()[0] ?? '?').toUpperCase().replace(/[<>&"']/g, '');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="32" fill="#d97757"/><text x="32" y="42" font-size="28" font-family="sans-serif" text-anchor="middle" fill="#fff">${ch}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" rx="32" fill="#ff2e9a"/><text x="32" y="42" font-size="28" font-family="sans-serif" text-anchor="middle" fill="#fff">${ch}</text></svg>`;
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 
@@ -235,4 +235,20 @@ export function initDownloads() {
     paintCounts(c);
     w.dispatchEvent(new CustomEvent('ctm:counts', { detail: c }));
   });
+}
+
+// ── Page views (stats for the admin panel) ───────────────────────────────
+export function initViews() {
+  if (!w || w.__ctmViews) return;
+  w.__ctmViews = true;
+  try {
+    let v = localStorage.getItem('ctm-visitor');
+    if (!v) { v = crypto.randomUUID().replace(/-/g, ''); localStorage.setItem('ctm-visitor', v); }
+    const path = location.pathname;
+    const seen = JSON.parse(sessionStorage.getItem('ctm-viewed') || '{}');
+    if (seen[path] && Date.now() - seen[path] < 30 * 60 * 1000) return;
+    seen[path] = Date.now();
+    sessionStorage.setItem('ctm-viewed', JSON.stringify(seen));
+    sb().rpc('ctm_track_view', { p_path: path, p_visitor: v }).then(() => {}, () => {});
+  } catch { /* ignore */ }
 }

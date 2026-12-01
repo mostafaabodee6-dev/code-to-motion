@@ -54,7 +54,7 @@ export default function TrendingGrowthHero({ installers, weeklyDownloads, totalC
             source="trending"
             label="Share these numbers"
             url={shareUrl}
-            text={`Claude Code Templates: ${installers.total.toLocaleString('en-US')} unique installers so far, ${installers.activeWeek.toLocaleString('en-US')} in the last 7 days.`}
+            text={`Agentry: ${installers.total.toLocaleString('en-US')} unique installers so far, ${installers.activeWeek.toLocaleString('en-US')} in the last 7 days.`}
           />
         </div>
       </div>

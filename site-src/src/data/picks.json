@@ -1,0 +1,15 @@
+{
+  "_note": "اختيارات عبدالرحمن: عدّل القائمة وأضف رأيك في note (عربي) و noteEn (إنجليزي). العنصر بدون رأي يظهر بوصفه العادي.",
+  "items": [
+    { "key": "skills/creative-design/frontend-design", "note": "", "noteEn": "" },
+    { "key": "skills/creative-design/ui-ux-pro-max", "note": "", "noteEn": "" },
+    { "key": "skills/creative-design/canvas-design", "note": "", "noteEn": "" },
+    { "key": "skills/creative-design/3d-web-experience", "note": "", "noteEn": "" },
+    { "key": "skills/creative-design/scroll-experience", "note": "", "noteEn": "" },
+    { "key": "skills/creative-design/premium-web-design", "note": "", "noteEn": "" },
+    { "key": "skills/video/remotion", "note": "", "noteEn": "" },
+    { "key": "agents/ffmpeg-clip-team/video-editor", "note": "", "noteEn": "" },
+    { "key": "skills/productivity/humanizer", "note": "", "noteEn": "" },
+    { "key": "skills/development/code-reviewer", "note": "", "noteEn": "" }
+  ]
+}

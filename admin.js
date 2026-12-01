@@ -34,7 +34,7 @@ async function start(session) {
   $('#me').textContent = session.user.email; $('#out').hidden = false;
   const {data: ok} = await sb.rpc('is_admin');
   if (!ok) { show2('denied'); return; }
-  show2('panel'); loadWorks(); loadSubs(); loadNext(); counts();
+  show2('panel'); loadWorks(); loadSubs(); loadNext(); counts(); loadStats();
 }
 sb.auth.onAuthStateChange((ev, session) => { if (ev === 'PASSWORD_RECOVERY') { show2('setpw'); return; } start(session); });
 
@@ -124,3 +124,28 @@ async function saveNext(clear) {
 $('#nextForm').addEventListener('submit', e => { e.preventDefault(); saveNext(false); });
 $('#nClear').addEventListener('click', () => saveNext(true));
 }
+
+
+// ── إحصائيات Agentry (الصفحة الرئيسية الجديدة)
+async function loadStats() {
+  const box = $('#stats');
+  const {data, error} = await sb.rpc('ctm_view_stats');
+  if (error || !data) { box.innerHTML = '<div class="empty">ما قدرنا نجيب الإحصائيات</div>'; return; }
+  const n = x => Number(x || 0).toLocaleString('en-US');
+  const card = (label, v) => `<div class="card" style="padding:14px 16px;min-width:130px"><div style="font-size:12px;opacity:.7">${label}</div><div style="font-size:24px;font-weight:700">${n(v)}</div></div>`;
+  const max = Math.max(1, ...data.daily.map(d => d.views));
+  box.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+      ${card('كل الزيارات', data.total)}${card('اليوم', data.today)}${card('آخر 7 أيام', data.week)}
+      ${card('زوار مختلفين (7 أيام)', data.week_visitors)}${card('زوار مختلفين (الكل)', data.visitors)}${card('نسخ أوامر التثبيت', data.downloads)}
+    </div>
+    <h4 style="margin:10px 0 6px">آخر 14 يوم</h4>
+    <div style="display:flex;align-items:flex-end;gap:4px;height:90px;direction:ltr">
+      ${data.daily.map(d => `<div title="${esc(d.day)}: ${n(d.views)}" style="flex:1;background:linear-gradient(#ff2e9a,#7b2cff);border-radius:4px 4px 0 0;height:${Math.max(4, d.views / max * 90)}px"></div>`).join('') || '<div class="empty">ما فيه زيارات للحين</div>'}
+    </div>
+    <h4 style="margin:16px 0 6px">أكثر الصفحات زيارة (30 يوم)</h4>
+    ${data.top_pages.length ? `<table><thead><tr><th>الصفحة</th><th>الزيارات</th></tr></thead><tbody>${data.top_pages.map(r => `<tr><td class="mono" dir="ltr">${esc(r.path.replace('/code-to-motion', '') || '/')}</td><td>${n(r.views)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه بيانات للحين</div>'}
+    <h4 style="margin:16px 0 6px">أكثر المكونات تحميلًا</h4>
+    ${data.top_downloads.length ? `<table><thead><tr><th>المكون</th><th>التحميلات</th></tr></thead><tbody>${data.top_downloads.map(r => `<tr><td class="mono" dir="ltr">${esc(r.key)}</td><td>${n(r.n)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه تحميلات للحين</div>'}`;
+}
+document.addEventListener('click', e => { if (e.target.closest('#statsReload')) loadStats(); });

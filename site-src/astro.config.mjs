@@ -10,6 +10,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [react()],
   vite: {
+    build: { assetsInlineLimit: 0 },
     plugins: [
       tailwindcss(),
       {

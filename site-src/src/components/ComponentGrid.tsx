@@ -618,7 +618,7 @@ export default function ComponentGrid({ initialType }: Props) {
             return (
               <div
                 key={component.path ?? component.name}
-                className={`group relative flex items-center gap-5 p-4 rounded-md bg-[var(--color-card-bg)] border hover:bg-[var(--color-card-hover)] transition-all duration-150 cursor-pointer animate-fade-in-up ${
+                className={`agentry-card agentry-row group relative flex items-center gap-5 p-4 rounded-md bg-[var(--color-card-bg)] border hover:bg-[var(--color-card-hover)] transition-all duration-150 cursor-pointer animate-fade-in-up ${
                   component.sponsored
                     ? 'border-[var(--color-primary-500)] ring-1 ring-[var(--color-primary-500)]/40'
                     : 'border-[var(--color-border)] hover:border-[var(--color-accent)]'
@@ -714,7 +714,7 @@ export default function ComponentGrid({ initialType }: Props) {
           return (
             <div
               key={component.path ?? component.name}
-              className={`group relative flex items-start gap-4 p-5 rounded-md bg-[var(--color-card-bg)] border hover:bg-[var(--color-card-hover)] transition-all duration-150 cursor-pointer animate-fade-in-up ${
+              className={`agentry-card group relative flex items-start gap-4 p-5 rounded-md bg-[var(--color-card-bg)] border hover:bg-[var(--color-card-hover)] transition-all duration-150 cursor-pointer animate-fade-in-up ${
                 component.sponsored
                   ? 'border-[var(--color-primary-500)] ring-1 ring-[var(--color-primary-500)]/40'
                   : 'border-[var(--color-border)] hover:border-[var(--color-accent)]'

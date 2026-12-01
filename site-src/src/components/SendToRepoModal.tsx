@@ -205,7 +205,7 @@ export default function SendToRepoModal({ items, collectionName, onClose }: Prop
           ...Object.keys(files).map((f) => `- \`${f}\``),
           '',
           '---',
-          `Sent from [AI Templates](https://app.aitmpl.com/my-components)`,
+          `Sent from [Agentry](https://app.aitmpl.com/my-components)`,
         ].join('\n')
       );
 

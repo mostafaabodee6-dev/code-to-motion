@@ -1,4 +1,4 @@
-# Claude Code Templates (aitmpl.com)
+# Agentry
 
 > Open-source catalog and CLI of 2097+ ready-to-use components for Claude Code: agents, slash commands, skills, hooks, MCP server configurations, settings, loops and mods. Every component is a plain file with its source on GitHub, and installs into a project with one `npx claude-code-templates@latest` command.
 

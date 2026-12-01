@@ -91,6 +91,7 @@ a{color:var(--pink)}
       <button type="button" data-tab="works" aria-pressed="true">الأعمال<small id="cPending"></small></button>
       <button type="button" data-tab="subs" aria-pressed="false">المشتركين<small id="cSubs"></small></button>
       <button type="button" data-tab="next" aria-pressed="false">الورشة الجاية</button>
+      <button type="button" data-tab="stats" aria-pressed="false">إحصائيات Agentry</button>
       <button type="button" data-tab="account" aria-pressed="false">الحساب</button>
     </div>
 
@@ -116,6 +117,10 @@ a{color:var(--pink)}
         <div class="bar"><button class="btn p" type="submit">احفظ</button><button class="btn" type="button" id="nClear">امسح الموعد (يطلع «قريبًا»)</button></div>
         <p class="msg" id="nMsg" role="status"></p>
       </form>
+    </div>
+    <div data-panel="stats" hidden>
+      <div class="bar"><b>زيارات وتحميلات موقع Agentry</b><button class="btn sm" id="statsReload" type="button">تحديث</button></div>
+      <div id="stats"><div class="empty">جاري التحميل…</div></div>
     </div>
     <div data-panel="account" hidden>
       <form class="form card" id="acctForm">

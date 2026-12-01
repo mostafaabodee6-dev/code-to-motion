@@ -4,6 +4,13 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+import '@fontsource/space-grotesk/latin-400.css';
+import '@fontsource/space-grotesk/latin-500.css';
+import '@fontsource/space-grotesk/latin-600.css';
+import '@fontsource/space-grotesk/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
 import '../styles/global.css';
 
 interface Props {
@@ -20,7 +27,7 @@ interface Props {
 }
 
 const {
-  title = 'Claude Code Templates',
+  title = 'Agentry',
   description = 'Browse and install open-source components for Claude Code: AI agents, slash commands, MCP integrations, hooks, settings, and skills. Free, open-source CLI tool.',
   ogImage = '/og/site.png',
   ogImageAlt,
@@ -41,37 +48,36 @@ const schemaData = JSON.stringify({
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://www.aitmpl.com/#website",
-      "url": "https://www.aitmpl.com/",
-      "name": "Claude Code Templates",
-      "description": "Marketplace for Claude Code components: agents, commands, skills, settings, hooks, and MCPs",
-      "publisher": { "@id": "https://www.aitmpl.com/#organization" }
+      "@id": "https://mostafaabodee6-dev.github.io/code-to-motion/#website",
+      "url": "https://mostafaabodee6-dev.github.io/code-to-motion/",
+      "name": "Agentry",
+      "description": "Agentry by CODE TO MOTION: Claude Code skills, agents, commands, hooks, settings and MCPs",
+      "publisher": { "@id": "https://mostafaabodee6-dev.github.io/code-to-motion/#organization" }
     },
     {
       "@type": "Organization",
-      "@id": "https://www.aitmpl.com/#organization",
-      "name": "Claude Code Templates",
-      "url": "https://www.aitmpl.com/",
+      "@id": "https://mostafaabodee6-dev.github.io/code-to-motion/#organization",
+      "name": "Agentry",
+      "url": "https://mostafaabodee6-dev.github.io/code-to-motion/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.aitmpl.com/logo.png"
+        "url": "https://mostafaabodee6-dev.github.io/code-to-motion/agentry-mascot.svg"
       },
       "sameAs": [
-        "https://github.com/davila7/claude-code-templates",
-        "https://www.npmjs.com/package/claude-code-templates",
-        "https://docs.aitmpl.com"
+        "https://github.com/mostafaabodee6-dev/code-to-motion",
+        "https://x.com/mostafaabodee8"
       ],
       "founder": {
         "@type": "Person",
-        "name": "Daniel Avila",
-        "sameAs": ["https://x.com/dani_avila7"]
+        "name": "Abdulrahman Mostafa",
+        "sameAs": ["https://x.com/mostafaabodee8"]
       },
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "technical support",
-        "email": "daniel@aitmpl.com",
-        "url": "https://github.com/davila7/claude-code-templates/issues",
-        "availableLanguage": ["English", "Spanish"]
+        "email": "mostafaabodee9@gmail.com",
+        "url": "https://github.com/mostafaabodee6-dev/code-to-motion/issues",
+        "availableLanguage": ["Arabic", "English"]
       }
     }
   ]
@@ -98,7 +104,7 @@ const schemaData = JSON.stringify({
     {ogImageSized && <meta property="og:image:width" content="1200" />}
     {ogImageSized && <meta property="og:image:height" content="630" />}
     {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
-    <meta property="og:site_name" content="Claude Code Templates" />
+    <meta property="og:site_name" content="Agentry" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -117,10 +123,6 @@ const schemaData = JSON.stringify({
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Preload LCP image (sidebar logo, visible on every page above the fold) -->
-    <link rel="preload" href="/logo.webp" as="image" type="image/webp" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     {gaId && (
       <>
         <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
@@ -132,8 +134,6 @@ const schemaData = JSON.stringify({
         </script>
       </>
     )}
-
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <script is:inline>
       (function () {
         try { var l = localStorage.getItem('ctm-lang') === 'en' ? 'en' : 'ar'; } catch (e) { var l = 'ar'; }
@@ -146,9 +146,9 @@ const schemaData = JSON.stringify({
     <script is:inline>
       // Initialize theme on page load (prevent flash)
       (function() {
-        var stored = localStorage.getItem('claude-theme');
+        var stored = localStorage.getItem('agentry-theme');
         var theme = (stored === 'light' || stored === 'dark') ? stored
-          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          : 'dark';
         var html = document.documentElement;
         html.classList.remove('light', 'dark');
         html.classList.add(theme);
@@ -192,10 +192,11 @@ const schemaData = JSON.stringify({
 
     <script>
       import { initI18n, toggleLang } from '../lib/ctm-i18n';
-      import { initAuth, initDownloads } from '../lib/ctm-supabase';
+      import { initAuth, initDownloads, initViews } from '../lib/ctm-supabase';
       initI18n();
       initAuth();
       initDownloads();
+      initViews();
       document.getElementById('ctm-lang-toggle')?.addEventListener('click', toggleLang);
     </script>
 

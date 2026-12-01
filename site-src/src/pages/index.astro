@@ -1,10 +1,12 @@
 ---
+import startHere from '../data/start-here.json';
+import picksData from '../data/picks.json';
+import { componentPath } from '../lib/component-url';
+import AsciiTitle from '../components/AsciiTitle.astro';
 import DashboardLayout from '../layouts/DashboardLayout.astro';
 import TopBar from '../components/TopBar.astro';
 // Featured section hidden. To bring it back, import it and render <FeaturedSection /> above the shelves.
 // import FeaturedSection from '../components/FeaturedSection.astro';
-import JobsPreview from '../components/JobsPreview.tsx';
-import CertificationsPreview from '../components/CertificationsPreview.tsx';
 import SearchModal from '../components/SearchModal.tsx';
 import CartSidebar from '../components/CartSidebar.tsx';
 import HomeCard from '../components/HomeCard.astro';
@@ -112,6 +114,23 @@ function gain(week: number, prev: number | null) {
 const shortDate = (day: string) =>
   new Date(`${day}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const typeIcon = (type: string) => (ICONS[type] ?? '');
+// Agentry: "Start here" (Remotion / motion path) and Abdulrahman's picks.
+const SING: Record<string, string> = { skills: 'skill', agents: 'agent', commands: 'command', mcps: 'mcp', settings: 'setting', hooks: 'hook', mods: 'mod', plugins: 'plugin', loops: 'loop' };
+function lookup(key: string) {
+  const type = key.split('/')[0];
+  const path = key.slice(type.length + 1);
+  const e = index.get(key);
+  if (!e) return null;
+  return { type, path, name: (e.name ?? path.split('/').pop() ?? '').replace(/[-_]/g, ' '), description: e.description ?? '', href: componentPath(type, path) };
+}
+const startSteps = (startHere as Array<{ key: string; ar: string; en: string }>).map((s) => ({ ...s, c: lookup(s.key) })).filter((s) => s.c);
+const startCmd = (() => {
+  const by: Record<string, string[]> = {};
+  for (const s of startSteps) (by[SING[s.c!.type]] ??= []).push(s.c!.path);
+  return 'npx claude-code-templates@latest ' + Object.entries(by).map(([t, ps]) => `--${t} ${ps.join(',')}`).join(' ') + ' --yes';
+})();
+const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: string }>).map((p) => ({ ...p, c: lookup(p.key) })).filter((p) => p.c);
+
 ---
 
 <DashboardLayout
@@ -121,7 +140,7 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Claude Code Templates",
+    "name": "Agentry",
     "description": meta.schemaDescription,
     "url": "https://www.aitmpl.com/",
     "applicationCategory": "DeveloperApplication",
@@ -141,22 +160,13 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
     <div class="flex-1 min-w-0">
       <!-- ASCII hero banner -->
       <div class="px-4 sm:px-6 pt-4 sm:pt-5 pb-1">
-        <div class="hidden md:flex items-center justify-center gap-4 overflow-hidden">
-          <pre class="ascii-art shrink-0" aria-hidden="true">
- █████╗ ██╗    ████████╗███████╗███╗   ███╗██████╗ ██╗      █████╗ ████████╗███████╗███████╗
-██╔══██╗██║    ╚══██╔══╝██╔════╝████╗ ████║██╔══██╗██║     ██╔══██╗╚══██╔══╝██╔════╝██╔════╝
-███████║██║       ██║   █████╗  ██╔████╔██║██████╔╝██║     ███████║   ██║   █████╗  ███████╗
-██╔══██║██║       ██║   ██╔══╝  ██║╚██╔╝██║██╔═══╝ ██║     ██╔══██║   ██║   ██╔══╝  ╚════██║
-██║  ██║██║       ██║   ███████╗██║ ╚═╝ ██║██║     ███████╗██║  ██║   ██║   ███████╗███████║
-╚═╝  ╚═╝╚═╝       ╚═╝   ╚══════╝╚═╝     ╚═╝╚═╝     ╚══════╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚══════╝</pre>
-          <picture>
-            <source srcset="/claude-code-logo.webp" type="image/webp" />
-            <img src="/claude-code-logo.png" alt="Claude Code" class="w-20 h-20 shrink-0 object-contain" fetchpriority="high" />
-          </picture>
+        <div class="agentry-hero flex items-center justify-center gap-4 overflow-hidden">
+          <AsciiTitle text="agentry" />
+          <img src="/agentry-mascot.svg" alt="" width="84" height="66" class="agentry-mascot shrink-0" fetchpriority="high" />
         </div>
         <div class="mt-3 sm:mt-4 flex flex-col items-center gap-2 text-center">
           <h1 class="text-[20px] sm:text-[24px] leading-tight font-semibold text-[var(--color-text-primary)] text-balance">
-            <span class="sr-only">Claude Code Templates: </span>The best components for Claude Code, ready to install
+            <span class="sr-only">Agentry: </span>The best components for Claude Code, ready to install
           </h1>
           <p class="text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] antialiased max-w-[60ch]">
             Skills, agents, MCP servers, hooks, settings, mods, loops and plugins. Every component is a plain file you can read before you install it.
@@ -168,6 +178,56 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
       <div class="home-shelves px-4 sm:px-6 pt-8 pb-4 flex flex-col gap-10">
         {/* Paid slot (CCT Ads): outside every shelf, labeled, renders nothing while PUBLIC_ADS_ENABLED is off. */}
         
+
+
+        <section aria-labelledby="home-start" class="agentry-start">
+          <div class="flex items-baseline justify-between gap-3 mb-3">
+            <div>
+              <h2 id="home-start" class="text-[16px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">Start here: motion with code</span><span class="ctm-ar">ابدأ من هنا: الموشن بالكود</span></h2>
+              <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5"><span class="ctm-en">The path from the CODE TO MOTION workshop, step by step</span><span class="ctm-ar">نفس مسار ورشة CODE TO MOTION، خطوة بخطوة</span></p>
+            </div>
+            <a href="/library.html" class="shrink-0 text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]"><span class="ctm-en">Workshop library →</span><span class="ctm-ar">مكتبة الورشة ←</span></a>
+          </div>
+          <ol class="agentry-timeline">
+            {startSteps.map((s, i) => (
+              <li class="agentry-step">
+                <span class="agentry-step-dot font-ui-mono">{String(i + 1).padStart(2, '0')}</span>
+                <a href={s.c!.href} class="agentry-card agentry-step-card block p-3.5">
+                  <span class="block font-ui-mono text-[10.5px] uppercase text-[var(--color-text-tertiary)]">{s.c!.type.replace(/s$/, '')}</span>
+                  <span class="block text-[14px] font-semibold text-[var(--color-text-primary)] capitalize">{s.c!.name}</span>
+                  <span class="block mt-1 text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)]"><span class="ctm-en">{s.en}</span><span class="ctm-ar">{s.ar}</span></span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <button type="button" data-no-i18n
+            class="home-copy group mt-3 flex items-center gap-2 w-full min-w-0 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-1)] px-2.5 py-2 font-ui-mono text-[11px] text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] text-left"
+            data-copy={startCmd} aria-label="Copy the install command for the whole path" dir="ltr">
+            <span class="text-[var(--color-accent)]">$</span>
+            <span class="truncate min-w-0">{startCmd}</span>
+            <span class="home-copy-label ml-auto shrink-0 text-[10.5px] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 group-hover:text-[var(--color-text-primary)]">Copy</span>
+          </button>
+        </section>
+
+        <section aria-labelledby="home-picks">
+          <div class="flex items-baseline justify-between gap-3 mb-3">
+            <div>
+              <h2 id="home-picks" class="text-[16px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">Abdulrahman's picks</span><span class="ctm-ar">اختيارات عبدالرحمن</span></h2>
+              <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5"><span class="ctm-en">Components picked for designers and motion makers</span><span class="ctm-ar">مكونات مختارة للمصممين وصناع الموشن</span></p>
+            </div>
+          </div>
+          <div class="home-grid">
+            {picks.map((p) => (
+              <a href={p.c!.href} class="agentry-card flex flex-col gap-1.5 min-w-0 p-3.5">
+                <span class="font-ui-mono text-[10.5px] uppercase text-[var(--color-text-tertiary)]">{p.c!.type.replace(/s$/, '')}</span>
+                <span class="text-[14px] font-semibold text-[var(--color-text-primary)] capitalize truncate">{p.c!.name}</span>
+                {p.note
+                  ? <span class="text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)]"><span class="ctm-en">{p.noteEn || p.note}</span><span class="ctm-ar">{p.note}</span></span>
+                  : <span class="home-card-desc text-[12.5px] leading-[1.45] text-[var(--color-text-secondary)]">{p.c!.description}</span>}
+              </a>
+            ))}
+          </div>
+        </section>
 
         {companies.length >= 4 && (
           <section aria-labelledby="home-companies">
@@ -184,82 +244,9 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
                   <CompanyMark company={c} size={36} />
                   <span class="flex flex-col gap-0.5 min-w-0">
                     <span class="text-[13.5px] font-semibold text-[var(--color-text-primary)] truncate">{c.name}</span>
-                    <span class="font-ui-mono text-[11px] text-[var(--color-text-tertiary)] truncate">{c.components} components · {compactNumber(c.installs)} installs</span>
+                    <span class="font-ui-mono text-[11px] text-[var(--color-text-tertiary)] truncate">{c.components} components</span>
                   </span>
                 </a>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {topTabs.length > 0 && (
-          <section aria-labelledby="home-top">
-            <div class="flex items-baseline justify-between gap-3 mb-3">
-              <div>
-                <h2 id="home-top" class="text-[16px] font-semibold text-[var(--color-text-primary)]">Most installed this week</h2>
-                <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">Unique installers in the last 7 days, bulk installers left out</p>
-              </div>
-              <a href="/leaderboard" class="font-ui-mono text-[12px] text-[var(--color-accent)] hover:underline whitespace-nowrap">Leaderboard →</a>
-            </div>
-            <div class="home-tabs flex gap-1 overflow-x-auto pb-1 mb-3" role="tablist" aria-label="Component type">
-              {topTabs.map((t, i) => (
-                <button
-                  type="button"
-                  role="tab"
-                  id={`home-tab-${t.type}`}
-                  aria-controls={`home-panel-${t.type}`}
-                  aria-selected={i === 0 ? 'true' : 'false'}
-                  tabindex={i === 0 ? 0 : -1}
-                  class="home-tab shrink-0 rounded-md border px-2.5 py-1 text-[12.5px] font-medium whitespace-nowrap"
-                >{t.label}</button>
-              ))}
-            </div>
-            {topTabs.map((t, i) => (
-              <div
-                id={`home-panel-${t.type}`}
-                role="tabpanel"
-                aria-labelledby={`home-tab-${t.type}`}
-                class="home-grid"
-                hidden={i !== 0}
-              >
-                {t.cards.map((c, n) => (
-                  <HomeCard type={c.type} name={c.name} description={c.description} href={c.href} rank={n + 1}
-                    stat={plural(c.week, 'installer', 'installers')} change={gain(c.week, c.prev)} />
-                ))}
-              </div>
-            ))}
-          </section>
-        )}
-
-        {rising.length > 0 && (
-          <section aria-labelledby="home-rising">
-            <div class="flex items-baseline justify-between gap-3 mb-3">
-              <div>
-                <h2 id="home-rising" class="text-[16px] font-semibold text-[var(--color-text-primary)]">Rising</h2>
-                <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">At least 25% more installers than the week before</p>
-              </div>
-              <a href="/trending" class="font-ui-mono text-[12px] text-[var(--color-accent)] hover:underline whitespace-nowrap">Trending →</a>
-            </div>
-            <div class="home-grid">
-              {rising.map((c) => (
-                <HomeCard type={c.type} name={c.name} description={c.description} href={c.href}
-                  stat={`${fmt(c.week)} this week`} change={change(c.week, c.prev)} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        {fresh.length >= 3 && (
-          <section aria-labelledby="home-new">
-            <div class="mb-3">
-              <h2 id="home-new" class="text-[16px] font-semibold text-[var(--color-text-primary)]">New and already in use</h2>
-              <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5">Added in the last 14 days, one per author, by installs since they arrived</p>
-            </div>
-            <div class="home-grid">
-              {fresh.map((c) => (
-                <HomeCard type={c.type} name={c.name} description={c.description} href={c.href}
-                  stat={`added ${shortDate(c.addedAt)}`}
-                  extra={`${plural(c.installs, 'install', 'installs')}${c.more > 0 ? ` · +${c.more} more${c.author ? ` from ${c.author}` : ''}` : ''}`} />
               ))}
             </div>
           </section>
@@ -276,7 +263,7 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-2.5">
               {collections.map((c) => (
                 <div class="flex flex-col gap-2.5 min-w-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] p-3.5">
-                  <a href={c.href} class="text-[14px] font-semibold text-[var(--color-text-primary)] hover:text-[var(--color-accent)]">{c.title}</a>
+                  <span class="text-[14px] font-semibold text-[var(--color-text-primary)]">{c.title}</span>
                   <p class="text-[12.5px] leading-[1.45] text-[var(--color-text-secondary)]">{c.blurb}</p>
                   <ul class="flex flex-wrap gap-1.5">
                     {c.items.map((it) => (
@@ -303,12 +290,13 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
 
       <!-- Plain-HTML summary: readable without JavaScript (agents, crawlers, no-JS browsers) -->
       <section class="px-6 pt-10 pb-2 max-w-3xl text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
-        <h2 class="text-[14px] font-semibold text-[var(--color-text-primary)] mb-2">What is Claude Code Templates?</h2>
+        <h2 class="text-[14px] font-semibold text-[var(--color-text-primary)] mb-2">What is Agentry?</h2>
         <p class="mb-2">
-          Claude Code Templates (aitmpl.com) is an open-source catalog of {total.toLocaleString('en-US')}+ components for
+          Agentry is an open-source catalog of {total.toLocaleString('en-US')}+ components for
           Claude Code: subagents, slash commands, skills, hooks, MCP server configurations, settings, loops and mods.
-          Every component is a plain file you can read before installing, with its source on
-          <a href="https://github.com/davila7/claude-code-templates" class="underline hover:text-[var(--color-text-primary)]">GitHub</a>.
+          Every component is a plain file you can read before installing. Agentry is made by Abdulrahman Mostafa
+          (CODE TO MOTION) and built on the open-source
+          <a href="https://github.com/davila7/claude-code-templates" class="underline hover:text-[var(--color-text-primary)]">Claude Code Templates</a> catalog (MIT).
         </p>
         <p>
           Install any of them into your project with the CLI, for example
@@ -318,16 +306,6 @@ const typeIcon = (type: string) => (ICONS[type] ?? '');
         </p>
       </section>
     </div>
-
-    <!-- Right: sticky sidebar, jobs on top half and certifications on the bottom half; each half scrolls on its own -->
-    <aside class="hidden xl:flex flex-col w-[260px] shrink-0 border-l border-[var(--color-border)] sticky top-14 h-[calc(100vh-3.5rem)] bg-[var(--color-surface-0)]">
-      <div class="flex-1 min-h-0 flex flex-col">
-        <JobsPreview client:idle variant="sidebar" />
-      </div>
-      <div class="flex-1 min-h-0 flex flex-col border-t border-[var(--color-border)]">
-        <CertificationsPreview client:idle />
-      </div>
-    </aside>
   </div>
   <SearchModal client:idle />
   <CartSidebar client:idle />

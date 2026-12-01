@@ -4,6 +4,15 @@
 // keeps doing it for anything React renders later (MutationObserver).
 // Component names, descriptions, file contents and code stay as they are.
 
+import AR_DESC from '../data/ar-descriptions.json';
+
+// FNV-1a of a component description -> short Arabic description (top components).
+function fnv(s: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16);
+}
+
 const AR: Record<string, string> = {
   // Navigation
   'Workplace': 'مساحتي', 'My Components': 'مكوناتي', 'My components': 'مكوناتي',
@@ -25,7 +34,7 @@ const AR: Record<string, string> = {
   'Unique installers in the last 7 days, bulk installers left out': 'عدد المثبتين في آخر 7 أيام',
   'Leaderboard →': 'الترتيب ←', 'Trending →': 'الرائج ←', 'Rising': 'صاعد', 'RISING': 'صاعد',
   'New and already in use': 'جديد ومستخدم', 'Collections': 'مجموعات', 'Picked by the maintainers': 'مختارة',
-  'What is Claude Code Templates?': 'وش هو Claude Code Templates؟', 'Component type': 'نوع المكون',
+  'What is Agentry?': 'وش هو Agentry؟', 'Component type': 'نوع المكون',
   'Rising this week': 'صاعد هالأسبوع', 'new this week': 'جديد هالأسبوع',
   // Lists
   'All categories': 'كل التصنيفات', 'Filters': 'فلاتر', 'Sort by': 'ترتيب حسب', 'Most Popular': 'الأكثر شعبية',
@@ -84,6 +93,10 @@ function tr(s: string): string | null {
   if (!key) return null;
   const hit = AR[key];
   if (hit) return s.replace(key, hit);
+  if (key.length > 40) {
+    const d = (AR_DESC as Record<string, string>)[fnv(key)];
+    if (d) return d;
+  }
   for (const [re, fn] of RULES) {
     const m = key.match(re);
     if (m) return s.replace(key, fn(m));
@@ -93,11 +106,17 @@ function tr(s: string): string | null {
 
 const SKIP = new Set(['SCRIPT', 'STYLE', 'CODE', 'PRE', 'TEXTAREA', 'KBD']);
 
-function walk(root: Node) {
+const ready = new WeakSet<Element>();
+function islandReady(n: Node): boolean {
+  const el = (n.nodeType === 1 ? (n as Element) : n.parentElement)?.closest('astro-island');
+  return !el || ready.has(el);
+}
+
+function walk(root: Node, skipIslands = false) {
   const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(n) {
       const p = n.parentElement;
-      if (!p || SKIP.has(p.tagName) || p.closest('.markdown-body, .prose, [data-no-i18n], pre, code, astro-island[ssr]')) return NodeFilter.FILTER_REJECT;
+      if (!p || SKIP.has(p.tagName) || p.closest(skipIslands ? '.markdown-body, .prose, [data-no-i18n], pre, code, astro-island' : '.markdown-body, .prose, [data-no-i18n], pre, code, astro-island[ssr]')) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     },
   });
@@ -109,7 +128,7 @@ function walk(root: Node) {
   }
   if (root instanceof Element || root instanceof Document) {
     (root as ParentNode).querySelectorAll?.('[placeholder],[title],[aria-label],[data-tooltip]').forEach((el) => {
-      if (el.closest('astro-island[ssr]')) return;
+      if (el.closest(skipIslands ? 'astro-island' : 'astro-island[ssr]')) return;
       for (const a of ['placeholder', 'title', 'aria-label', 'data-tooltip']) {
         const val = el.getAttribute(a);
         if (val) { const v = tr(val); if (v) el.setAttribute(a, v); }
@@ -124,7 +143,13 @@ export function initI18n() {
   html.lang = l;
   html.dir = l === 'ar' ? 'rtl' : 'ltr';
   if (l !== 'ar') return;
-  walk(document.body);
+  // Page text now; each React island only once it has finished hydrating.
+  walk(document.body, true);
+  const later = (el: Element) => {
+    const go = () => setTimeout(() => { if (el.isConnected && !el.hasAttribute('ssr')) { ready.add(el); walk(el); } }, 600);
+    (window as any).requestIdleCallback ? (window as any).requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 900);
+  };
+  document.querySelectorAll('astro-island:not([ssr])').forEach(later);
   let pending = false;
   const queue = new Set<Node>();
   new MutationObserver((muts) => {
@@ -133,12 +158,12 @@ export function initI18n() {
         // React may still be hydrating when Astro drops [ssr]; wait before touching it.
         const el = m.target as Element;
         if (!el.hasAttribute('ssr')) {
-          const go = () => setTimeout(() => el.isConnected && walk(el), 600);
+          const go = () => setTimeout(() => { if (el.isConnected) { ready.add(el); walk(el); } }, 600);
           (window as any).requestIdleCallback ? (window as any).requestIdleCallback(go, { timeout: 2500 }) : setTimeout(go, 900);
         }
         continue;
       }
-      if ((m.target as Element).closest?.('astro-island[ssr]')) continue;
+      if (!islandReady(m.target)) continue;
       if (m.type === 'characterData') queue.add(m.target.parentNode ?? m.target);
       m.addedNodes.forEach((n) => queue.add(n.nodeType === 3 ? (n.parentNode ?? n) : n));
     }
@@ -147,7 +172,7 @@ export function initI18n() {
     requestAnimationFrame(() => {
       pending = false;
       const list = [...queue]; queue.clear();
-      list.forEach((n) => n.isConnected && walk(n));
+      list.forEach((n) => n.isConnected && islandReady(n) && walk(n));
     });
   }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['ssr'] });
 }

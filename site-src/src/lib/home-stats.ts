@@ -88,7 +88,7 @@ export function buildHomeStats(values: { downloads: number | null; mergedPrs: nu
       key: 'downloads',
       label: 'Downloads',
       value: values.downloads,
-      href: '/trending',
+      href: '/leaderboard',
       title: 'Components installed through the CLI, all time',
     } : null,
     values.mergedPrs ? {

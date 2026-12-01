@@ -40,7 +40,7 @@ export interface CompanyDetail extends CompanySummary {
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const HEX_RE = /^#[0-9a-fA-F]{6}$/;
-export const DEFAULT_ACCENT = '#d57455';
+export const DEFAULT_ACCENT = '#ff2e9a';
 /** Most official components the "install" box puts in one command. */
 export const OFFICIAL_SET_MAX = 6;
 
@@ -112,14 +112,14 @@ export function typeList(counts: Record<string, number>, max = 3): string {
 
 export function companyMeta(c: CompanySummary): { title: string; description: string } {
   return {
-    title: `${c.name} components for Claude Code: ${typeList(c.counts)} | Claude Code Templates`,
+    title: `${c.name} components for Claude Code: ${typeList(c.counts)} | Agentry`,
     description: `${fmt(c.components)} Claude Code components for ${c.name}, ${fmt(c.official)} published by ${c.name}, with ${fmt(c.installs)} installs. ${c.description}`.slice(0, 300),
   };
 }
 
 export const RELATIONSHIP_NOTE: Record<string, (name: string) => string> = {
-  sponsor: (name) => `${name} sponsors Claude Code Templates. Sponsorship does not change which components appear here or their order.`,
-  'oss-program': (name) => `Claude Code Templates is part of ${name}'s open source program. That does not change which components appear here or their order.`,
+  sponsor: (name) => `${name} sponsors Agentry. Sponsorship does not change which components appear here or their order.`,
+  'oss-program': (name) => `Agentry is part of ${name}'s open source program. That does not change which components appear here or their order.`,
 };
 
 export function companyJsonLd(c: CompanyDetail, site: string): Record<string, unknown> {

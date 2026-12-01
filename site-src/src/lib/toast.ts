@@ -42,7 +42,7 @@ export function showToast({ message, action, duration = 6000 }: ToastOptions): v
       link.rel = 'noopener noreferrer';
     }
     link.style.cssText =
-      'flex-shrink:0;padding:7px 12px;border-radius:6px;background:var(--color-accent,#d57455);color:#fff;' +
+      'flex-shrink:0;padding:7px 12px;border-radius:6px;background:var(--color-accent,#ff2e9a);color:#fff;' +
       'font-weight:500;text-decoration:none;white-space:nowrap;';
     link.addEventListener('click', () => close());
     box.append(link);

@@ -196,7 +196,7 @@ export default function HomeStats({ stats: initial }: { stats: HomeStat[] }) {
       {stats.map((stat, i) => (
         <div className="hs-item" key={stat.key}>
           {i > 0 && <span className="hs-divider" aria-hidden="true" />}
-          <StatCell stat={stat} rolling={rolling} />
+          <StatCell key={`${stat.key}-${stat.value}`} stat={stat} rolling={rolling} />
         </div>
       ))}
     </div>

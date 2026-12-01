@@ -49,12 +49,12 @@ function shortDate(iso: string): string {
 
 function RisingTag() {
   return (
-    <a href="/trending" className="hot-badge shrink-0" title="Rising this week on /trending">
+    <span className="hot-badge shrink-0">
       <svg className="w-2.5 h-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 10l7-7m0 0l7 7m-7-7v18" />
       </svg>
       Rising
-    </a>
+    </span>
   );
 }
 
@@ -344,7 +344,7 @@ function Overview({ ranked, stats, lists, risingSet, harness, onSelect }: {
                 </ul>
                 <p className="mt-3 text-[12px] text-[var(--color-text-secondary)] antialiased">
                   Installs run by an AI agent{harness?.since ? ` since ${shortDate(harness.since)}` : ''}, by the agent that ran them.{' '}
-                  <a href="/trending#agents" className="underline hover:text-[var(--color-text-primary)]">Agents vs people</a>
+                  <a href="/leaderboard" className="underline hover:text-[var(--color-text-primary)]">Agents vs people</a>
                 </p>
               </>
             ) : (

@@ -21,7 +21,7 @@ interface JobsData {
 }
 
 const SOURCE_COLORS: Record<string, string> = {
-  HackerNews: 'bg-orange-500/15 text-orange-400 border-orange-500/20',
+  HackerNews: 'bg-fuchsia-500/15 text-fuchsia-400 border-fuchsia-500/20',
   RemoteOK: 'bg-blue-500/15 text-blue-400 border-blue-500/20',
   Greenhouse: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/20',
   Ashby: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/20',
@@ -96,7 +96,7 @@ export default function JobsPreview({ variant = 'preview' }: Props) {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="font-mono text-[11px] font-bold text-[var(--color-text-primary)] uppercase tracking-wider">Jobs</span>
-              <span className="font-mono text-[9px] font-medium bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded border border-orange-500/20">
+              <span className="font-mono text-[9px] font-medium bg-fuchsia-500/15 text-fuchsia-400 px-1.5 py-0.5 rounded border border-fuchsia-500/20">
                 {data.totalJobs}
               </span>
             </div>
@@ -164,7 +164,7 @@ export default function JobsPreview({ variant = 'preview' }: Props) {
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <h2 className="text-sm font-semibold text-[var(--color-text-primary)]">Jobs Using Claude Code</h2>
-          <span className="text-[10px] font-medium bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded">
+          <span className="text-[10px] font-medium bg-fuchsia-500/15 text-fuchsia-400 px-1.5 py-0.5 rounded">
             {data.totalJobs} jobs
           </span>
         </div>

@@ -113,10 +113,10 @@ function UserMenu({ user }: { user: ClerkUser }) {
           <img
             src={user.imageUrl}
             alt={displayName}
-            className="w-6 h-6 rounded-full shrink-0 ring-2 ring-orange-500"
+            className="w-6 h-6 rounded-full shrink-0 ring-2 ring-fuchsia-500"
           />
         ) : (
-          <div className="w-6 h-6 rounded-full bg-orange-500 flex items-center justify-center shrink-0 text-[11px] font-bold text-white ring-2 ring-orange-500">
+          <div className="w-6 h-6 rounded-full bg-fuchsia-500 flex items-center justify-center shrink-0 text-[11px] font-bold text-white ring-2 ring-fuchsia-500">
             {displayName.charAt(0).toUpperCase()}
           </div>
         )}
