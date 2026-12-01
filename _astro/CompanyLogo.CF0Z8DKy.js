@@ -1,0 +1,1 @@
+import{j as e}from"./jsx-runtime.D_zvdyIk.js";import{r as i}from"./index.DiEladB3.js";function m({company:s,icon:r,imgClassName:t,initialClassName:a,invertOnDark:o}){const[n,p]=i.useState(!1);return!r||n?e.jsx("span",{className:a,children:s.charAt(0).toUpperCase()}):e.jsx("img",{src:r,alt:"",className:o?`${t} logo-invert-dark`:t,onError:()=>p(!0)})}export{m as C};

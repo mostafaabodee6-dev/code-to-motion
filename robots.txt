@@ -1,29 +1,24 @@
+# robots.txt - Claude Code Templates
+# https://www.aitmpl.com
+
 User-agent: *
 Allow: /
+# /api/, /my-components and /github-callback are not blocked here on purpose:
+# they answer with `X-Robots-Tag: noindex` (src/lib/robots.ts), and Google can
+# only see that header if it may crawl them. A Disallow kept linked URLs
+# "indexed, though blocked by robots.txt".
 
-# Filter pages - high priority for crawling
-Allow: /agents
-Allow: /commands
-Allow: /settings
-Allow: /hooks
-Allow: /mcps
-Allow: /templates
-Allow: /skills
+# AI Crawlers
+User-agent: GPTBot
+Allow: /
 
-# Blog content
-Allow: /blog/
+User-agent: ClaudeBot
+Allow: /
 
-# Component pages
-Allow: /component/
+User-agent: PerplexityBot
+Allow: /
 
-# Important pages
-Allow: /trending.html
+User-agent: CCBot
+Disallow: /
 
-# Disallow temporary or admin files
-Disallow: /node_modules/
-Disallow: /.git/
-Disallow: /.vercel/
-Disallow: /dev-server.js
-
-# Sitemap location (fixed: was pointing to GitHub Pages instead of aitmpl.com)
-Sitemap: https://mostafaabodee6-dev.github.io/code-to-motion/sitemap.xml
+Sitemap: https://www.aitmpl.com/sitemap.xml
