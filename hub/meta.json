@@ -1,95 +1,95 @@
 {
- "generated": 1796140035,
- "total": 16786,
- "raw": 21283,
+ "generated": 1796141748,
+ "total": 18587,
+ "raw": 23192,
  "by_type": {
   "agent": 986,
   "command": 712,
   "hook": 65,
   "instruction": 197,
   "loop": 18,
-  "mcp": 5201,
+  "mcp": 7004,
   "mod": 51,
   "plugin": 65,
   "prompt": 3544,
   "setting": 88,
-  "skill": 5772,
+  "skill": 5770,
   "template": 1,
   "tool": 13,
   "workflow": 73
  },
  "by_category": {
-  "video-motion": 537,
-  "design": 1055,
-  "ai": 5568,
-  "data": 1013,
-  "security": 1449,
-  "automation": 1445,
-  "business": 1026,
-  "productivity": 1371,
-  "education": 555,
-  "development": 2705
+  "video-motion": 578,
+  "design": 1073,
+  "ai": 7054,
+  "data": 1072,
+  "security": 1470,
+  "automation": 1461,
+  "business": 1108,
+  "productivity": 1400,
+  "education": 571,
+  "development": 2731
  },
  "categories": [
   {
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 537
+   "count": 578
   },
   {
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1055
+   "count": 1073
   },
   {
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 5568
+   "count": 7054
   },
   {
    "id": "data",
    "en": "Data & Analytics",
    "ar": "البيانات والتحليل",
-   "count": 1013
+   "count": 1072
   },
   {
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 1449
+   "count": 1470
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 1445
+   "count": 1461
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1026
+   "count": 1108
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 1371
+   "count": 1400
   },
   {
    "id": "education",
    "en": "Education & Research",
    "ar": "التعليم والأبحاث",
-   "count": 555
+   "count": 571
   },
   {
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 2705
+   "count": 2731
   }
  ],
  "tools": [
@@ -258,6 +258,6 @@
    "url": "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions"
   }
  ],
- "review_queue": 972,
+ "review_queue": 979,
  "sources": 28
 }
