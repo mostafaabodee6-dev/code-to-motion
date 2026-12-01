@@ -1,0 +1,12 @@
+---
+// Page banner in the same ASCII style as the home "AI TEMPLATES" title (ANSI Shadow).
+// Rendered at build time; screen readers get the page's real <h1> instead.
+import figlet from 'figlet';
+interface Props { text: string }
+const { text } = Astro.props;
+const art = figlet.textSync(text.toUpperCase(), { font: 'ANSI Shadow' }).replace(/\s+$/gm, '').replace(/\n+$/, '');
+const cols = Math.max(...art.split('\n').map((l) => l.length));
+---
+<div class="ctm-ascii-wrap" aria-hidden="true">
+  <pre class="ascii-art ctm-ascii" style={`--cols:${cols}`} set:text={art}></pre>
+</div>

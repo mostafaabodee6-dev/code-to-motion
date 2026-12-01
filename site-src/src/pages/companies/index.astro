@@ -1,4 +1,5 @@
 ---
+import AsciiTitle from '../../components/AsciiTitle.astro';
 // /companies/: every company that passes the bar in scripts/companies.py,
 // ordered by the installs of its components. Editorial: never paid.
 import fs from 'node:fs';
@@ -24,6 +25,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
   description={`Claude Code components for ${companies.slice(0, 6).map((c) => c.name).join(', ')} and more: what each company publishes and what the community built for it, by installs. Never paid.`}
 >
   <TopBar />
+  <div class="px-4 sm:px-6 pt-5 max-w-7xl mx-auto"><AsciiTitle text="companies" /></div>
   <div class="px-4 sm:px-6 pt-6 pb-12 max-w-[1280px]">
     <h1 class="text-[22px] sm:text-[24px] font-semibold text-[var(--color-text-primary)]">Companies</h1>
     <p class="mt-1.5 text-[13.5px] leading-relaxed text-[var(--color-text-secondary)] antialiased max-w-[72ch]">

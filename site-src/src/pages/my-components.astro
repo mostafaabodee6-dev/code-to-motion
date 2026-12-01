@@ -1,4 +1,5 @@
 ---
+import AsciiTitle from '../components/AsciiTitle.astro';
 import DashboardLayout from '../layouts/DashboardLayout.astro';
 import MyComponentsView from '../components/MyComponentsView.tsx';
 import SearchModal from '../components/SearchModal.tsx';
@@ -8,6 +9,7 @@ export const prerender = true;
 ---
 
 <DashboardLayout title="My Components - Claude Code Templates">
+  <div class="px-4 sm:px-6 pt-5 max-w-7xl mx-auto"><AsciiTitle text="saved" /></div>
   <div class="h-full">
     <MyComponentsView client:load />
   </div>
