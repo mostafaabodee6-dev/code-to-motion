@@ -683,12 +683,17 @@ if __name__ == "__main__":
     only = set(sys.argv[1:]) or None
     rep, items = run(only)
     if only:
-        # partial runs merge with the last good state of the other sources
-        for f in sorted(STATE.glob("*.json")):
-            sid = f.stem
-            if sid not in only and sid != "_":
-                items += json.loads(f.read_text())["items"]
-                rep.append({"id": sid, "name": sid, "status": "kept", "errors": []})
+        # partial runs keep the other sources: last cached state, else the published hub
+        ids = ["00"] + [x["id"] for x in json.loads((SYNC / "sources.json").read_text())["sources"]]
+        old_rep = {r["id"]: r for r in (json.loads((HUB / "sources.json").read_text()) if (HUB / "sources.json").exists() else [])}
+        for sid in ids:
+            if sid in only: continue
+            f = STATE / f"{sid}.json"
+            prev = json.loads(f.read_text()) if f.exists() else published(sid)
+            if prev and prev.get("items"): items += prev["items"]
+            if (prev and prev.get("items")) or sid in old_rep:
+                rep.append(old_rep.get(sid) or {"id": sid, "name": sid, "status": "ok", "errors": []})
+        rep.sort(key=lambda r: r["id"])
     meta = write(rep, items)
     bad = [r for r in rep if r["status"] == "error"]
     print(json.dumps({"total": meta["total"], "by_type": meta["by_type"], "errors": len(bad)}, indent=1))
