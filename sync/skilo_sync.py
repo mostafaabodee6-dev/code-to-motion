@@ -549,8 +549,34 @@ def dedupe(items):
         if n: it["id"] = f"{base}-{n+1}"
     return primary
 
+SUPABASE = "https://jymqwpfiecacwzpkjmjc.supabase.co"
+SUPABASE_KEY = "sb_publishable_O88OJ8myJEClZWvWmV_R2Q_XrDRrn-S"  # public by design; RLS lets anyone read decisions only
+
+def review_decisions():
+    """Decisions made in admin.html (Supabase table ctm_hub_decisions). Falls back to the last copy."""
+    cache = SYNC / "decisions.json"
+    try:
+        req = urllib.request.Request(f"{SUPABASE}/rest/v1/ctm_hub_decisions?select=item_id,action,category",
+                                     headers={"apikey": SUPABASE_KEY, "Authorization": f"Bearer {SUPABASE_KEY}", "User-Agent": "skilo-sync"})
+        with urllib.request.urlopen(req, timeout=20) as r: rows = json.load(r)
+        data = {x["item_id"]: x for x in rows}
+        cache.write_text(json.dumps(data, ensure_ascii=False, indent=0))
+        return data
+    except Exception as e:
+        log("decisions: using cached copy", type(e).__name__)
+        return json.loads(cache.read_text()) if cache.exists() else {}
+
 def write(report, items):
     primary = dedupe(items)
+    DEC = review_decisions()
+    hidden = 0
+    for it in primary:
+        d = DEC.get(it["id"])
+        if not d: continue
+        if d["action"] == "hide": it["_hide"] = True; hidden += 1
+        elif d["action"] == "category" and d.get("category") in CATEGORY_IDS: it["category"] = d["category"]; it["reviewed"] = True
+        elif d["action"] == "approve": it["reviewed"] = True
+    primary = [i for i in primary if not i.get("_hide")]
     dup_count = {}
     for it in items:
         if "_dup" in it: dup_count[it["source"]["id"]] = dup_count.get(it["source"]["id"], 0) + 1
@@ -571,8 +597,18 @@ def write(report, items):
     # outputs
     items_dir = HUB / "items"; items_dir.mkdir(parents=True, exist_ok=True)
     shards = {}
+    # hand-written Arabic descriptions (sync/ar-descriptions.json, keyed by item id)
+    ar_path = SYNC / "ar-descriptions.json"
+    AR = json.loads(ar_path.read_text()) if ar_path.exists() else {}
+    for it in primary:
+        if AR.get(it["id"]): it["ar"] = AR[it["id"]]
+    STATIC_SOURCES = {"15", "16", "20"}
     for it in primary:
         it.pop("_src_order", None); it.pop("norm", None)
+        # items that get their own static, indexable page (/i/<id>/): content we may show, from official,
+        # original or hand-picked community sources, and nothing flagged for caution
+        it["static"] = bool(it.get("content")) and not it.get("caution") and (
+            it["review"] in ("official", "skilo-original") or it["source"]["id"] in STATIC_SOURCES)
         it["shard"] = int(hashlib.md5(it["id"].encode()).hexdigest(), 16) % SHARDS
         shards.setdefault(it["shard"], []).append(it)
     for old in items_dir.glob("*.json"):
@@ -582,17 +618,28 @@ def write(report, items):
         body = json.dumps({x["id"]: x for x in sorted(shards.get(n, []), key=lambda x: x["id"])}, ensure_ascii=False, separators=(",", ":"))
         if not p.exists() or p.read_text() != body: p.write_text(body)
     types = sorted({i["type"] for i in primary})
-    for t in types:
-        idx = []
-        for i in primary:
-            if i["type"] != t: continue
-            idx.append({"id": i["id"], "n": i["title"] or i["name"], "k": i["name"], "d": i["description"][:200], "c": i["category"],
-                        "g": i["tags"], "s": i["source"]["id"], "l": i["license"]["spdx"], "r": i["review"],
-                        "x": [k for k, v in i["compat"].items() if v in ("native", "compatible")], "h": i["shard"],
-                        "u": i["source"]["url"] if i.get("local_page") or i.get("original") else None,
-                        "o": 1 if i.get("original") else 0, "f": 1 if i.get("content") else 0})
-        idx.sort(key=lambda e: (e["o"] == 0, e["r"] not in ("official", "skilo-original"), e["n"].lower()))
-        (HUB / f"index-{t}.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
+    # one compact search file (columns + lookup tables) instead of one big index per type
+    for old in HUB.glob("index-*.json"): old.unlink()
+    T = {"t": types, "c": CATEGORY_IDS, "s": sorted({i["source"]["id"] for i in primary}),
+         "l": sorted({i["license"]["spdx"] for i in primary}), "r": ["official", "skilo-original", "community", "requires-caution"],
+         "x": [t["id"] for t in COMPAT["tools"]]}
+    ix = {k: {v: n for n, v in enumerate(vals)} for k, vals in T.items()}
+    def order(i): return (0 if i.get("original") else 1, 0 if i["review"] == "official" else 1, 0 if i.get("content") else 1, (i["title"] or i["name"]).lower())
+    rows = []
+    for i in sorted(primary, key=order):
+        mask = 0
+        for k, v in i["compat"].items():
+            if v in ("native", "compatible") and k in ix["x"]: mask |= 1 << ix["x"][k]
+        title = i["title"] or i["name"]
+        flags = (1 if i.get("original") else 0) | (2 if i.get("content") else 0) | (4 if i.get("static") else 0)
+        u = i["source"]["url"] if (i.get("local_page") or i.get("original")) else 0
+        rows.append([i["id"], title, i["name"] if slugify(i["name"]) != slugify(title) else 0, i["description"][:120],
+                     ix["t"][i["type"]], ix["c"].get(i["category"], -1), ix["s"][i["source"]["id"]], ix["l"][i["license"]["spdx"]],
+                     ix["r"][i["review"]], mask, i["shard"], flags, u, i.get("ar") or 0])
+    for old in HUB.glob("search*.json"): old.unlink()
+    for ti, t in enumerate(types):
+        part = [r for r in rows if r[4] == ti]
+        (HUB / f"search-{t}.json").write_text(json.dumps({"v": 1, **T, "rows": part}, ensure_ascii=False, separators=(",", ":")))
     # collections: real items picked by rules in sync/collections.json
     cols = []
     rank = lambda i: (0 if i.get("original") else 1, 0 if i["review"] == "official" else 1, 0 if i.get("content") else 1, len(i["description"]) < 40, i["title"].lower())
@@ -610,18 +657,19 @@ def write(report, items):
         byid = {i["id"]: i for i in pick}
         cols.append({k: c[k] for k in ("id", "en", "ar", "den", "dar")} | {"matches": len(pick), "items": [
             {"id": x, "n": byid[x]["title"] or byid[x]["name"], "t": byid[x]["type"], "d": byid[x]["description"][:160], "h": byid[x]["shard"],
-             "s": byid[x]["source"]["name"], "o": 1 if byid[x].get("original") else 0} for x in ids]})
+             "s": byid[x]["source"]["name"], "o": 1 if byid[x].get("original") else 0, "p": 1 if byid[x].get("static") else 0} for x in ids]})
     (HUB / "collections.json").write_text(json.dumps(cols, ensure_ascii=False))
-    review = [{"id": i["id"], "title": i["title"], "type": i["type"], "source": i["source"]["id"],
+    review = [{"id": i["id"], "title": i["title"], "type": i["type"], "source": i["source"]["id"], "h": i["shard"], "p": 1 if i.get("static") else 0,
+               "c": i.get("category"), "d": i["description"][:160], "url": i["source"]["url"],
                "why": (["no category"] if not i.get("category") else []) + (["license unknown"] if i["license"]["spdx"] in ("Unknown",) else []) + i.get("caution", [])}
-              for i in primary if not i.get("category") or i["review"] == "requires-caution" or i["license"]["spdx"] == "Unknown"]
+              for i in primary if not i.get("reviewed") and (not i.get("category") or i["review"] == "requires-caution" or i["license"]["spdx"] == "Unknown")]
     (HUB / "review.json").write_text(json.dumps(review, ensure_ascii=False))
     counts = {t: sum(1 for i in primary if i["type"] == t) for t in types}
     cats = {c[0]: sum(1 for i in primary if i["category"] == c[0]) for c in CATEGORIES}
     meta = {"generated": int(time.time()), "total": len(primary), "raw": len(items), "by_type": counts, "by_category": cats,
             "categories": [{"id": c[0], "en": c[1], "ar": c[2], "count": cats[c[0]]} for c in CATEGORIES],
             "tools": COMPAT["tools"], "compat_sources": COMPAT["evidence"], "review_queue": len(review),
-            "sources": len([r for r in report if r["id"] != "00"])}
+            "sources": len([r for r in report if r["id"] != "00"]), "hidden_by_review": hidden}
     (HUB / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     (HUB / "sources.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
     logf = HUB / "sync-log.json"

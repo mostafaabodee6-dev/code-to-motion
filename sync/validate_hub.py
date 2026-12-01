@@ -6,12 +6,14 @@ HUB = Path(__file__).resolve().parent.parent / "hub"
 errors = []
 meta = json.loads((HUB / "meta.json").read_text())
 seen = set(); total = 0
-for f in HUB.glob("index-*.json"):
-    for e in json.loads(f.read_text()):
-        total += 1
-        if e["id"] in seen: errors.append(f"duplicate id {e['id']}")
-        seen.add(e["id"])
-        if e["c"] is not None and e["c"] not in {c["id"] for c in meta["categories"]}: errors.append(f"bad category {e['id']}")
+rows_all = []
+for f in HUB.glob("search-*.json"):
+    idx = json.loads(f.read_text()); rows_all += idx["rows"]
+for r in rows_all:
+    total += 1
+    if r[0] in seen: errors.append(f"duplicate id {r[0]}")
+    seen.add(r[0])
+    if r[5] >= len(idx["c"]): errors.append(f"bad category {r[0]}")
 if total != meta["total"]: errors.append(f"index has {total} items, meta says {meta['total']}")
 for f in (HUB / "items").glob("*.json"):
     if f.stat().st_size > 5 * 1024 * 1024: errors.append(f"{f.name} is over 5 MB")

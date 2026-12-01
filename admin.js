@@ -34,7 +34,7 @@ async function start(session) {
   $('#me').textContent = session.user.email; $('#out').hidden = false;
   const {data: ok} = await sb.rpc('is_admin');
   if (!ok) { show2('denied'); return; }
-  show2('panel'); loadWorks(); loadSubs(); loadNext(); counts(); loadStats(); loadSugg();
+  show2('panel'); loadWorks(); loadSubs(); loadNext(); counts(); loadStats(); loadSugg(); loadReview();
 }
 sb.auth.onAuthStateChange((ev, session) => { if (ev === 'PASSWORD_RECOVERY') { show2('setpw'); return; } start(session); });
 
@@ -176,3 +176,57 @@ document.addEventListener('click', async e => {
   if (error) alertMsg(error.message);
   loadSugg();
 });
+
+// ── مراجعة عناصر Skilo Hub (تصنيف غير واضح، ترخيص غير معروف، أو يحتاج حذر)
+const HUB_CATS = {'video-motion': 'الفيديو والموشن', design: 'التصميم والإبداع', ai: 'الذكاء الاصطناعي', data: 'البيانات والتحليل', security: 'الأمان والجودة', automation: 'الأتمتة والنشر', business: 'الأعمال والتسويق', productivity: 'الإنتاجية والمستندات', education: 'التعليم والأبحاث', development: 'البرمجة والتطوير'};
+let reviewItems = [], reviewDec = {}, reviewPage = 0;
+async function loadReview() {
+  const box = $('#review');
+  try {
+    const [r, d] = await Promise.all([fetch('hub/review.json').then(x => x.json()), sb.from('ctm_hub_decisions').select('item_id,action,category,updated_at')]);
+    reviewItems = r; reviewDec = Object.fromEntries((d.data || []).map(x => [x.item_id, x]));
+  } catch { box.innerHTML = '<div class="empty">ما قدرنا نجيب قائمة المراجعة</div>'; return; }
+  renderReview();
+}
+function renderReview() {
+  const box = $('#review'), f = $('#revFilter').value, q = $('#revQ').value.trim().toLowerCase();
+  const list = reviewItems.filter(i => (!f || (f === 'done' ? reviewDec[i.id] : !reviewDec[i.id] && (f === 'caution' ? i.why.some(w => w !== 'no category' && w !== 'license unknown') : i.why.some(w => w.includes(f))))) && (!q || (i.title + ' ' + i.id).toLowerCase().includes(q)));
+  const open = reviewItems.filter(i => !reviewDec[i.id]).length;
+  $('#cReview').textContent = open ? ` ${open}` : '';
+  const page = list.slice(reviewPage * 40, reviewPage * 40 + 40);
+  const act = {approve: 'اعتُمد', hide: 'مخفي', category: 'تصنيف'};
+  box.innerHTML = `<p class="msg">${list.length} عنصر · القرارات تنطبق في المزامنة الجاية (يوميًا) أو لما تشغلها يدويًا من GitHub Actions.</p>` + (page.length ? `<table><thead><tr><th>العنصر</th><th>السبب</th><th>القرار</th></tr></thead><tbody>${page.map(i => {
+    const d = reviewDec[i.id];
+    const link = i.p ? `i/${encodeURIComponent(i.id)}/` : `item/?id=${encodeURIComponent(i.id)}&h=${i.h}`;
+    return `<tr><td><a href="${link}" target="_blank" rel="noopener"><b>${esc(i.title)}</b></a><br><small>${esc(i.type)} · ${esc(i.source)} · ${esc(i.d || '')}</small><br><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" dir="ltr"><small>المصدر</small></a></td>
+    <td>${i.why.map(esc).join('<br>')}</td>
+    <td style="white-space:nowrap">${d ? `<small>${act[d.action]}${d.category ? ': ' + esc(HUB_CATS[d.category] || d.category) : ''}</small> <button class="btn sm" data-rev="${esc(i.id)}" data-ract="undo">تراجع</button>` : `
+      <select class="f" data-revcat="${esc(i.id)}" style="max-width:150px"><option value="">صنّفه…</option>${Object.entries(HUB_CATS).map(([k, v]) => `<option value="${k}" ${i.c === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      <button class="btn sm" data-rev="${esc(i.id)}" data-ract="approve">اعتمد</button> <button class="btn bad sm" data-rev="${esc(i.id)}" data-ract="hide">أخفِ</button>`}</td></tr>`;
+  }).join('')}</tbody></table>` : '<div class="empty">ما فيه عناصر هنا</div>') +
+  `<div class="bar">${reviewPage > 0 ? '<button class="btn sm" data-rpage="-1">السابق</button>' : ''}${(reviewPage + 1) * 40 < list.length ? '<button class="btn sm" data-rpage="1">التالي</button>' : ''}</div>`;
+}
+document.addEventListener('click', async e => {
+  if (e.target.closest('#reviewReload')) return loadReview();
+  const pg = e.target.closest('[data-rpage]'); if (pg) { reviewPage += Number(pg.dataset.rpage); return renderReview(); }
+  const b = e.target.closest('[data-rev]'); if (!b) return;
+  b.disabled = true;
+  const id = b.dataset.rev;
+  const {error} = b.dataset.ract === 'undo'
+    ? await sb.from('ctm_hub_decisions').delete().eq('item_id', id)
+    : await sb.from('ctm_hub_decisions').upsert({item_id: id, action: b.dataset.ract, category: null, updated_at: new Date().toISOString()});
+  if (error) { alertMsg(error.message); b.disabled = false; return; }
+  if (b.dataset.ract === 'undo') delete reviewDec[id]; else reviewDec[id] = {item_id: id, action: b.dataset.ract};
+  renderReview();
+});
+document.addEventListener('change', async e => {
+  const s = e.target.closest('[data-revcat]');
+  if (s && s.value) {
+    const id = s.dataset.revcat;
+    const {error} = await sb.from('ctm_hub_decisions').upsert({item_id: id, action: 'category', category: s.value, updated_at: new Date().toISOString()});
+    if (error) return alertMsg(error.message);
+    reviewDec[id] = {item_id: id, action: 'category', category: s.value}; renderReview();
+  }
+  if (e.target.closest('#revFilter')) { reviewPage = 0; renderReview(); }
+});
+document.addEventListener('input', e => { if (e.target.closest('#revQ')) { reviewPage = 0; renderReview(); } });

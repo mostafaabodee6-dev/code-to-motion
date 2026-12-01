@@ -1,14 +1,14 @@
 {
- "generated": 1796140035,
- "total": 16786,
- "raw": 21283,
+ "generated": 1796145507,
+ "total": 16787,
+ "raw": 21284,
  "by_type": {
   "agent": 986,
   "command": 712,
   "hook": 65,
   "instruction": 197,
   "loop": 18,
-  "mcp": 5201,
+  "mcp": 5202,
   "mod": 51,
   "plugin": 65,
   "prompt": 3544,
@@ -21,7 +21,7 @@
  "by_category": {
   "video-motion": 537,
   "design": 1055,
-  "ai": 5568,
+  "ai": 5569,
   "data": 1013,
   "security": 1449,
   "automation": 1445,
@@ -47,7 +47,7 @@
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 5568
+   "count": 5569
   },
   {
    "id": "data",
@@ -259,5 +259,6 @@
   }
  ],
  "review_queue": 972,
- "sources": 28
+ "sources": 28,
+ "hidden_by_review": 0
 }

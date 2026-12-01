@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { getIndex, search, isAr, L, TYPE_LABEL, itemUrl, type Entry } from '../lib/hub';
+import { getIndex, search, isAr, L, TYPE_LABEL, itemUrl, entryUrl, type Entry } from '../lib/hub';
 import { TypeMark } from './HubExplorer';
 
 // Global quick search: Ctrl/Cmd + K or "/" from anywhere, or any [data-hub-search] button.
@@ -33,7 +33,7 @@ export default function HubSearch() {
   useEffect(() => { if (all) { setRes(q.trim() ? search(all, q, 12) : []); setSel(0); } }, [q, all]);
 
   if (!open) return null;
-  const go = (e?: Entry) => { location.href = e ? (e.u && e.u.startsWith('/') ? e.u : itemUrl(e.id, e.h)) : `/explore/?q=${encodeURIComponent(q)}`; };
+  const go = (e?: Entry) => { location.href = e ? entryUrl(e) : `/explore/?q=${encodeURIComponent(q)}`; };
   return (
     <div className="hub-modal" role="dialog" aria-modal="true" aria-label={ar ? 'بحث سريع' : 'Quick search'} data-no-i18n
       onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>

@@ -4,6 +4,7 @@ import picksData from '../data/picks.json';
 import { componentPath } from '../lib/component-url';
 import AsciiTitle from '../components/AsciiTitle.astro';
 import { buildMeta, hubJSON, CATEGORY_TEXT } from '../lib/hub-build';
+import ToolLogo from '../components/ToolLogo.tsx';
 import DashboardLayout from '../layouts/DashboardLayout.astro';
 import TopBar from '../components/TopBar.astro';
 // Featured section hidden. To bring it back, import it and render <FeaturedSection /> above the shelves.
@@ -207,6 +208,15 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
                 <span class="hub-cat-desc"><span class="ctm-en">{CATEGORY_TEXT[c.id]?.en}</span><span class="ctm-ar">{CATEGORY_TEXT[c.id]?.ar}</span></span>
                 <span class="hub-cat-count font-ui-mono">{c.count.toLocaleString('en')}</span>
               </a>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="home-tools">
+          <h2 id="home-tools" class="text-[18px] font-semibold text-[var(--color-text-primary)] mb-3"><span class="ctm-en">Pick your tool</span><span class="ctm-ar">اختر أداتك</span></h2>
+          <div class="hub-chips">
+            {hub.tools.filter((t) => !['flowise', 'crewai'].includes(t.id)).map((t) => (
+              <a href={`/explore/?tool=${t.id}`} class="hub-toolchip"><ToolLogo id={t.id} name={t.name} size={15} /><span data-no-i18n>{t.name}</span></a>
             ))}
           </div>
         </section>

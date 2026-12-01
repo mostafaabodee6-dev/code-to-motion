@@ -2,7 +2,7 @@
 import HubPage from '../../components/HubPage.astro';
 import { hubJSON } from '../../lib/hub-build';
 export const prerender = true;
-type Col = { id: string; en: string; ar: string; den: string; dar: string; matches: number; items: { id: string; n: string; t: string; d: string; h: number; s: string; o: number }[] };
+type Col = { id: string; en: string; ar: string; den: string; dar: string; matches: number; items: { id: string; n: string; t: string; d: string; h: number; s: string; o: number; p?: number }[] };
 const cols = hubJSON<Col[]>('collections.json', []);
 const T: Record<string, string> = { skill: 'SK', prompt: 'PR', agent: 'AG', mcp: 'MC', command: 'CM', plugin: 'PL', hook: 'HK', workflow: 'WF', tool: 'TL', instruction: 'IN' };
 ---
@@ -24,7 +24,7 @@ const T: Record<string, string> = { skill: 'SK', prompt: 'PR', agent: 'AG', mcp:
         {c.items.map((i) => (
           <li class="hub-row">
             <span class={`hub-mark hub-mark-${i.t}`} aria-hidden="true">{T[i.t] || '··'}</span>
-            <a href={`/item/?id=${encodeURIComponent(i.id)}&h=${i.h}`} dir="auto" data-no-i18n>{i.n}</a>
+            <a href={i.p ? `/i/${i.id}/` : `/item/?id=${encodeURIComponent(i.id)}&h=${i.h}`} dir="auto" data-no-i18n>{i.n}</a>
             <small class="hub-muted" data-no-i18n>{i.s}</small>
           </li>
         ))}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { getIndex, getMeta, search, isAr, L, TYPE_LABEL, REVIEW_LABEL, itemUrl, toggleFav, lib, type Entry, type Meta } from '../lib/hub';
+import { getIndex, getMeta, search, isAr, L, TYPE_LABEL, REVIEW_LABEL, itemUrl, entryUrl, toggleFav, lib, type Entry, type Meta } from '../lib/hub';
 
 type Preset = { type?: string; category?: string; original?: boolean; types?: string[] };
 const PAGE = 48;
@@ -13,7 +13,7 @@ export function Card({ e, meta, ar }: { e: Entry; meta: Meta | null; ar: boolean
   const [fav, setFav] = useState(false);
   useEffect(() => { setFav(!!lib().fav[e.id]); }, [e.id]);
   const cat = meta?.categories.find((c) => c.id === e.c);
-  const href = e.u && e.u.startsWith('/') ? e.u : itemUrl(e.id, e.h);
+  const href = entryUrl(e);
   return (
     <article className="hub-card">
       <div className="hub-card-top">
@@ -29,7 +29,7 @@ export function Card({ e, meta, ar }: { e: Entry; meta: Meta | null; ar: boolean
         </button>
       </div>
       <a href={href} className="hub-card-title" dir="auto">{e.n}</a>
-      <p className="hub-card-desc" dir="auto">{e.d || (ar ? 'بدون وصف من المصدر.' : 'No description from the source.')}</p>
+      <p className="hub-card-desc" dir="auto">{(ar && e.a) || e.d || (ar ? 'بدون وصف من المصدر.' : 'No description from the source.')}</p>
       <div className="hub-card-foot">
         {cat ? <span>{ar ? cat.ar : cat.en}</span> : <span className="hub-muted">{ar ? 'بدون تصنيف' : 'Uncategorized'}</span>}
         <span className="hub-dot" aria-hidden="true" />

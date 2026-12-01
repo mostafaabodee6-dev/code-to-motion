@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { getItem, getMeta, isAr, L, TYPE_LABEL, REVIEW_LABEL, STATUS_LABEL, renderMarkdown, installFor, toggleFav, lib, pushHistory,
   preferredTool, setPreferredTool, copy, itemUrl, type Item, type Meta } from '../lib/hub';
 import { TypeMark } from './HubExplorer';
+import ToolLogo from './ToolLogo';
 
 function CopyBtn({ text, ar, label }: { text: string; ar: boolean; label?: string }) {
   const [ok, setOk] = useState(false);
@@ -18,16 +19,22 @@ function download(name: string, text: string) {
   a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-export default function HubItem() {
+export default function HubItem({ initialItem, initialMeta }: { initialItem?: Item; initialMeta?: Meta }) {
   const [ar, setAr] = useState(true);
-  const [item, setItem] = useState<Item | null | undefined>(undefined);
-  const [meta, setMeta] = useState<Meta | null>(null);
+  const [item, setItem] = useState<Item | null | undefined>(initialItem);
+  const [meta, setMeta] = useState<Meta | null>(initialMeta || null);
   const [tool, setTool] = useState('claude-code');
   const [fav, setFav] = useState(false);
   const [raw, setRaw] = useState(false);
 
   useEffect(() => {
     setAr(isAr()); setTool(preferredTool());
+    if (initialItem) {
+      setFav(!!lib().fav[initialItem.id]);
+      pushHistory({ id: initialItem.id, n: initialItem.title || initialItem.name, t: initialItem.type, h: initialItem.shard ?? -1 });
+      if (!initialMeta) getMeta().then(setMeta);
+      return;
+    }
     const p = new URLSearchParams(location.search);
     const id = p.get('id') || '';
     const h = p.get('h');
@@ -69,7 +76,8 @@ export default function HubItem() {
         <TypeMark t={item.type} />
         <div>
           <h1 dir="auto">{item.title || item.name}</h1>
-          <p className="hub-item-desc" dir="auto">{item.description || (ar ? 'بدون وصف من المصدر.' : 'No description from the source.')}</p>
+          <p className="hub-item-desc" dir="auto">{(ar && item.ar) || item.description || (ar ? 'بدون وصف من المصدر.' : 'No description from the source.')}</p>
+          {ar && item.ar && item.description && <p className="hub-small" dir="ltr">{item.description}</p>}
           <div className="hub-tags">
             <span className={`hub-badge ${item.review === 'official' ? 'hub-badge-off' : item.review === 'skilo-original' ? 'hub-badge-orig' : item.review === 'requires-caution' ? 'hub-badge-warn' : ''}`}>{L(REVIEW_LABEL[item.review], ar)}</span>
             {item.tags.slice(0, 8).map((t) => <a key={t} className="hub-tag" href={`/explore/?q=${encodeURIComponent(t)}`}>{t}</a>)}
@@ -96,7 +104,7 @@ export default function HubItem() {
             return (
               <button type="button" role="radio" aria-checked={tool === t.id} key={t.id} className={`hub-tool st-${st}${tool === t.id ? ' is-on' : ''}`}
                 onClick={() => { setTool(t.id); setPreferredTool(t.id); }}>
-                <span>{t.name}</span><small>{L(STATUS_LABEL[st], ar)}</small>
+                <span className="hub-tool-name"><ToolLogo id={t.id} name={t.name} />{t.name}</span><small>{L(STATUS_LABEL[st], ar)}</small>
               </button>
             );
           })}

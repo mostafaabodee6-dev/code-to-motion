@@ -1,0 +1,768 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Visual Studio Extension Development with Community.VisualStudio.Toolkit — instructions file · Skilo</title><meta name="description" content="Guidelines for Visual Studio extension (VSIX) development using Community.VisualStudio.Toolkit"><link rel="canonical" href="https://skilo.site/i/05-instruction-instructions-vsixtoolkit-instructions-md/"><link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:url" content="https://skilo.site/i/05-instruction-instructions-vsixtoolkit-instructions-md/"><meta property="og:title" content="Visual Studio Extension Development with Community.VisualStudio.Toolkit — instructions file · Skilo"><meta property="og:description" content="Guidelines for Visual Studio extension (VSIX) development using Community.VisualStudio.Toolkit"><meta property="og:image" content="https://skilo.site/og/site.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Skilo"><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Visual Studio Extension Development with Community.VisualStudio.Toolkit — instructions file · Skilo"><meta name="twitter:description" content="Guidelines for Visual Studio extension (VSIX) development using Community.VisualStudio.Toolkit"><meta name="twitter:image" content="https://skilo.site/og/site.png"><!-- Structured Data --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://skilo.site/#website","url":"https://skilo.site/","name":"Skilo","description":"Skilo by CODE TO MOTION: Claude Code skills, agents, commands, hooks, settings and MCPs","publisher":{"@id":"https://skilo.site/#organization"}},{"@type":"Organization","@id":"https://skilo.site/#organization","name":"Skilo","url":"https://skilo.site/","logo":{"@type":"ImageObject","url":"https://skilo.site/agentry-mascot.svg"},"sameAs":["https://github.com/mostafaabodee6-dev/code-to-motion","https://x.com/mostafaabodee8"],"founder":{"@type":"Person","name":"Abdulrahman Mostafa","sameAs":["https://x.com/mostafaabodee8"]},"contactPoint":{"@type":"ContactPoint","contactType":"technical support","email":"mostafaabodee9@gmail.com","url":"https://github.com/mostafaabodee6-dev/code-to-motion/issues","availableLanguage":["Arabic","English"]}}]}</script><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- Preload LCP image (sidebar logo, visible on every page above the fold) --><script>
+      (function () {
+        try { var l = localStorage.getItem('ctm-lang') === 'en' ? 'en' : 'ar'; } catch (e) { var l = 'ar'; }
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      })();
+    </script><link rel="stylesheet" href="/_astro/_id_.D1nxIboF.css"></head> <body class="bg-[var(--color-surface-0)] text-[var(--color-text-primary)] transition-colors duration-200 overflow-x-hidden"> <script>
+      // Initialize theme on page load (prevent flash)
+      (function() {
+        var stored = localStorage.getItem('agentry-theme');
+        var theme = (stored === 'light' || stored === 'dark') ? stored
+          : 'dark';
+        var html = document.documentElement;
+        html.classList.remove('light', 'dark');
+        html.classList.add(theme);
+      })();
+    </script> <!-- `relative` makes this box the containing block of absolutely positioned
+         descendants that have no positioned ancestor (every `sr-only` label).
+         Without it they resolve against the viewport, escape main's scroll box
+         and stretch the document, which then scrolls a blank area past the footer. --> <div class="relative flex h-screen overflow-hidden"> <!-- Mobile sidebar overlay --> <div id="sidebar-overlay" class="hidden md:hidden fixed inset-0 bg-black/50 z-30"></div> <!-- Sidebar (fixed and out of flow — width/position must not affect
+           the flex layout below, or it pushes main content off-screen) --> <aside id="sidebar" class="w-[220px] flex flex-col border-r border-[var(--color-border)] bg-[var(--color-surface-0)] fixed inset-y-0 left-0 z-40 -translate-x-full md:translate-x-0 transition-all duration-300 ease-in-out" data-collapsed="false" data-mobile-open="false"> <div class="flex flex-col h-full bg-[var(--color-surface-0)] relative"> <!-- Logo --> <div class="px-4 py-4 border-b border-[var(--color-border)] flex items-center justify-between min-h-[65px] transition-all duration-300 bg-[var(--color-surface-0)]"> <a href="/" class="flex items-center gap-2.5 group min-w-0 overflow-hidden transition-all duration-300"> <span class="agentry-logo-tile w-8 h-8 shrink-0 rounded-lg grid place-items-center"><img src="/agentry-mascot.svg" alt="" width="22" height="18"></span> <span class="sidebar-text agentry-wordmark text-[15px] font-bold tracking-tight whitespace-nowrap transition-all duration-300">Skilo</span> </a> <button id="sidebar-toggle" class="hidden md:flex shrink-0 w-8 h-8 items-center justify-center rounded-lg hover:bg-[var(--color-surface-2)] transition-all duration-200 text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] active:scale-95 hover:rotate-180" aria-label="Toggle sidebar" title="Collapse sidebar"> <svg class="w-4 h-4 transition-transform duration-300 ease-in-out" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path> </svg> </button> <button id="mobile-sidebar-close" class="md:hidden shrink-0 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[var(--color-surface-2)] transition-all duration-200 text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] active:scale-95" onclick="window.toggleSidebar && window.toggleSidebar()" aria-label="Close menu"> <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> </div> <!-- Navigation --> <nav class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-3 space-y-1 scrollbar-thin scrollbar-thumb-[var(--color-surface-3)] scrollbar-track-transparent transition-all duration-300"> <a href="/library.html" data-tooltip="CODE TO MOTION" class="flex items-center gap-3 px-3 py-2 mb-2 rounded-lg text-[13px] font-medium transition-all duration-200 group overflow-hidden text-[#ff2e9a] hover:bg-[var(--color-surface-2)]"> <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <svg class="w-full h-full block m-auto" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg> </span> <span class="sidebar-text transition-all duration-300">CODE TO MOTION</span> </a> <!-- Skilo hub --> <div class="px-2 pt-1 pb-2 overflow-hidden"><span class="sidebar-text font-ui-mono text-[10px] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none block">Skilo</span></div> <a href="/explore/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Explore</span><span class="ctm-ar">استكشف</span></span></a> <a href="/categories/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Categories</span><span class="ctm-ar">التصنيفات</span></span></a> <a href="/collections/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Collections</span><span class="ctm-ar">المجموعات</span></span></a> <a href="/my-library/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">My Library</span><span class="ctm-ar">مكتبتي</span></span></a> <a href="/originals/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Skilo Originals</span><span class="ctm-ar">من Skilo</span></span></a> <a href="/prompts/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Prompts</span><span class="ctm-ar">البرومبتات</span></span></a> <a href="/prompt-builder/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Prompt Builder</span><span class="ctm-ar">منشئ البرومبت</span></span></a> <a href="/sources/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Sources</span><span class="ctm-ar">المصادر</span></span></a> <a href="/docs/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Docs</span><span class="ctm-ar">التوثيق</span></span></a> <a href="/faq/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">FAQ</span><span class="ctm-ar">الأسئلة الشائعة</span></span></a> <div class="my-4 mx-2 border-t border-[var(--color-border)] opacity-60"></div> <!-- Workplace section --> <div class="px-2 pt-1 pb-2 overflow-hidden"> <span class="sidebar-text font-ui-mono text-[10px] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">Workplace</span> </div> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="24iwbc" prefix="r7" component-url="/_astro/MyComponentsSidebarItem.od6Asa_X.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{&quot;isActive&quot;:[0,false]}" ssr client="load" opts="{&quot;name&quot;:&quot;MyComponentsSidebarItem&quot;,&quot;value&quot;:true}" await-children><div class="flex items-center gap-3 px-3 py-2 rounded-lg"><div class="w-[18px] h-[18px] flex items-center justify-center shrink-0"><div class="w-[18px] h-[18px] rounded bg-[var(--color-surface-3)] animate-pulse"></div></div><div class="sidebar-text w-24 h-3.5 rounded bg-[var(--color-surface-3)] animate-pulse"></div></div><!--astro:end--></astro-island> <div class="my-4 mx-2 border-t border-[var(--color-border)] opacity-60"></div> <!-- Browse section --> <div class="px-2 pt-1 pb-2 overflow-hidden"> <span class="sidebar-text font-ui-mono text-[10px] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">Browse</span> </div> <a href="/skills" data-nav-type="skills" data-tooltip="Skills" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Skills</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="skills"></span> </a><a href="/agents" data-nav-type="agents" data-tooltip="Agents" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><path d="M9 17h6"/><path d="M12 2v2"/><path d="M2 10h2"/><path d="M20 10h2"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Agents</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="agents"></span> </a><a href="/commands" data-nav-type="commands" data-tooltip="Commands" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Commands</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="commands"></span> </a><a href="/settings" data-nav-type="settings" data-tooltip="Settings" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 00-2 2v.18a2 2 0 01-1 1.73l-.43.25a2 2 0 01-2 0l-.15-.08a2 2 0 00-2.73.73l-.22.38a2 2 0 00.73 2.73l.15.1a2 2 0 011 1.72v.51a2 2 0 01-1 1.74l-.15.09a2 2 0 00-.73 2.73l.22.38a2 2 0 002.73.73l.15-.08a2 2 0 012 0l.43.25a2 2 0 011 1.73V20a2 2 0 002 2h.44a2 2 0 002-2v-.18a2 2 0 011-1.73l.43-.25a2 2 0 012 0l.15.08a2 2 0 002.73-.73l.22-.39a2 2 0 00-.73-2.73l-.15-.08a2 2 0 01-1-1.74v-.5a2 2 0 011-1.74l.15-.09a2 2 0 00.73-2.73l-.22-.38a2 2 0 00-2.73-.73l-.15.08a2 2 0 01-2 0l-.43-.25a2 2 0 01-1-1.73V4a2 2 0 00-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Settings</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="settings"></span> </a><a href="/hooks" data-nav-type="hooks" data-tooltip="Hooks" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Hooks</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="hooks"></span> </a><a href="/mcps" data-nav-type="mcps" data-tooltip="MCPs" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1115.71 8h1.79a4.5 4.5 0 012.5 8.242"/><path d="M12 12v9"/><path d="M8 17l4 4 4-4"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">MCPs</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="mcps"></span> </a><a href="/mods" data-nav-type="mods" data-tooltip="Mods" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 00-2 2v3c0 1.1-.9 2-2 2 1.1 0 2 .9 2 2v3a2 2 0 002 2h2"/><path d="M16 4h2a2 2 0 012 2v3c0 1.1.9 2 2 2-1.1 0-2 .9-2 2v3a2 2 0 01-2 2h-2"/><path d="M10 15l2-6 2 6"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Mods</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="mods"></span> </a> <!-- Plugins (external marketplaces) --> <a href="/plugins" data-nav-type="plugins" data-tooltip="Plugins" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"> <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"></path> </svg> </span> </span> <span class="sidebar-text truncate transition-all duration-300">Plugins</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="plugins"></span> </a> <!-- Companies (editorial pages, /companies/) --> <a href="/companies/" data-nav-type="companies" data-tooltip="Companies" class="sidebar-nav-link flex items-center gap-2 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"> <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 21h18M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M15 9h2a2 2 0 012 2v10M9 7h2M9 11h2M9 15h2"></path> </svg> </span> </span> <span class="sidebar-text shrink-0 transition-all duration-300 ml-1">Companies</span> <span class="sidebar-text ml-auto text-[8px] font-bold uppercase tracking-normal bg-fuchsia-500/15 text-fuchsia-400 px-1 py-0.5 rounded-md shadow-sm transition-all duration-300">New</span> <span class="sidebar-nav-count font-ui-mono text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-1.5 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="companies"></span> </a> <!-- Divider --> <div class="my-4 mx-2 border-t border-[var(--color-border)] opacity-60"></div> <!-- Resources --> <div class="px-2 pt-1 pb-2 overflow-hidden"> <span class="sidebar-text font-ui-mono text-[10px] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">Resources</span> </div> <a href="/leaderboard" data-tooltip="Leaderboard" class="flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] transition-all duration-200 group overflow-hidden text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] hover:shadow-sm"> <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"> <svg class="w-full h-full flex-shrink-0 block m-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"></path><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"></path> </svg> </span> <span class="sidebar-text transition-all duration-300">Leaderboard</span> <span class="sidebar-text ml-auto text-[9px] font-bold uppercase tracking-wider bg-fuchsia-500/15 text-fuchsia-400 px-1.5 py-0.5 rounded-md shadow-sm transition-all duration-300">New</span> </a> <a href="https://docs.aitmpl.com/" target="_blank" rel="noopener noreferrer" data-tooltip="Docs" class="flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] hover:shadow-sm transition-all duration-150 group"> <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-transform duration-150 group-hover:scale-105"> <svg class="w-full h-full flex-shrink-0 block m-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline> </svg> </span> <span class="sidebar-text transition-all duration-300">Docs</span> <svg class="sidebar-text w-3 h-3 ml-auto opacity-0 group-hover:opacity-50 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg> </a> <a href="https://github.com/mostafaabodee6-dev/code-to-motion" target="_blank" rel="noopener noreferrer" data-tooltip="GitHub" class="flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] hover:shadow-sm transition-all duration-200 group overflow-hidden"> <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-all duration-200 group-hover:scale-105"> <svg class="w-full h-full flex-shrink-0 block m-auto" viewBox="0 0 24 24" fill="currentColor"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path> </svg> </span> <span class="sidebar-text transition-all duration-300">GitHub</span> <svg class="sidebar-text w-3 h-3 ml-auto opacity-0 group-hover:opacity-50 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg> </a> </nav> <!-- Bottom --> <div class="px-3 py-3 border-t border-[var(--color-border)] space-y-2.5 bg-[var(--color-surface-0)] overflow-hidden"> <script>(()=>{var l=(n,t)=>{let i=async()=>{await(await n())()},e=typeof t.value=="object"?t.value:void 0,s={timeout:e==null?void 0:e.timeout};"requestIdleCallback"in window?window.requestIdleCallback(i,s):setTimeout(i,s.timeout||200)};(self.Astro||(self.Astro={})).idle=l;window.dispatchEvent(new Event("astro:idle"));})();</script><astro-island uid="Zk4vhm" prefix="r8" component-url="/_astro/AuthButton.B3Z2zh8Y.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;AuthButton&quot;,&quot;value&quot;:true}" await-children><div class="flex items-center gap-2.5 px-2.5 py-[6px]"><div class="w-6 h-6 rounded-full bg-[var(--color-surface-3)] animate-pulse"></div><div class="h-3 w-16 bg-[var(--color-surface-3)] rounded animate-pulse"></div></div><!--astro:end--></astro-island> </div> </div> <script type="module" src="/_astro/Sidebar.astro_astro_type_script_index_0_lang.DnsXmCwr.js"></script> </aside> <!-- Main content --> <main id="main-content" class="flex-1 min-w-0 md:ml-[220px] overflow-y-auto bg-[var(--color-surface-0)] transition-all duration-300 ease-in-out"> <nav class="skilo-nav" aria-label="Skilo"> <a href="/" class="skilo-nav-brand" aria-label="Skilo"> <span class="agentry-logo-tile w-8 h-8 rounded-lg grid place-items-center"><img src="/agentry-mascot.svg" alt="" width="22" height="18"></span> <span class="agentry-wordmark text-[17px] font-bold">Skilo</span> </a> <div class="skilo-nav-links"> <a href="/explore/" class="skilo-nav-link"> <span class="ctm-en">Explore</span><span class="ctm-ar">استكشف</span> </a><a href="/categories/" class="skilo-nav-link"> <span class="ctm-en">Categories</span><span class="ctm-ar">التصنيفات</span> </a><a href="/collections/" class="skilo-nav-link"> <span class="ctm-en">Collections</span><span class="ctm-ar">المجموعات</span> </a><a href="/my-library/" class="skilo-nav-link"> <span class="ctm-en">My Library</span><span class="ctm-ar">مكتبتي</span> </a> </div> <details class="skilo-more"> <summary class="skilo-nav-link"><span class="ctm-en">More</span><span class="ctm-ar">المزيد</span> <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></summary> <div class="skilo-more-panel"> <div> <p class="skilo-more-h"><span class="ctm-en">Browse</span><span class="ctm-ar">تصفح</span></p> <a href="/originals/"><span class="ctm-en">Skilo Originals</span><span class="ctm-ar">من Skilo</span></a><a href="/prompts/"><span class="ctm-en">Prompts</span><span class="ctm-ar">البرومبتات</span></a><a href="/prompt-builder/"><span class="ctm-en">Prompt Builder</span><span class="ctm-ar">منشئ البرومبت</span></a><a href="/workflows/"><span class="ctm-en">Workflows</span><span class="ctm-ar">سير العمل</span></a><a href="/skills"><span class="ctm-en">Claude Code catalog</span><span class="ctm-ar">كتالوج Claude Code</span></a><a href="/plugins"><span class="ctm-en">Plugins</span><span class="ctm-ar">البلقنز</span></a> </div><div> <p class="skilo-more-h"><span class="ctm-en">Learn</span><span class="ctm-ar">تعلّم</span></p> <a href="/start/"><span class="ctm-en">Getting started</span><span class="ctm-ar">ابدأ هنا</span></a><a href="/docs/"><span class="ctm-en">Documentation</span><span class="ctm-ar">التوثيق</span></a><a href="/faq/"><span class="ctm-en">FAQ</span><span class="ctm-ar">الأسئلة الشائعة</span></a><a href="/changelog/"><span class="ctm-en">Changelog</span><span class="ctm-ar">سجل التغييرات</span></a><a href="/library.html"><span class="ctm-en">CODE TO MOTION workshop</span><span class="ctm-ar">ورشة CODE TO MOTION</span></a> </div><div> <p class="skilo-more-h"><span class="ctm-en">Skilo</span><span class="ctm-ar">Skilo</span></p> <a href="/sources/"><span class="ctm-en">Sources</span><span class="ctm-ar">المصادر</span></a><a href="/about"><span class="ctm-en">About</span><span class="ctm-ar">عن Skilo</span></a><a href="/suggest/"><span class="ctm-en">Suggest</span><span class="ctm-ar">اقترح</span></a><a href="/report/"><span class="ctm-en">Report an issue</span><span class="ctm-ar">بلّغ عن مشكلة</span></a><a href="/licenses/"><span class="ctm-en">Licenses</span><span class="ctm-ar">التراخيص</span></a><a href="/privacy/"><span class="ctm-en">Privacy</span><span class="ctm-ar">الخصوصية</span></a><a href="/terms/"><span class="ctm-en">Terms</span><span class="ctm-ar">الشروط</span></a> </div> </div> </details> </nav> <script type="module" src="/_astro/SkiloNav.astro_astro_type_script_index_0_lang.Bw1pTLFR.js"></script>  <header class="sticky top-0 z-20 bg-[var(--color-surface-0)] border-b border-[var(--color-border)] transition-all duration-200"> <div class="flex items-center gap-2 sm:gap-3 justify-between px-4 sm:px-6 h-14"> <!-- Mobile menu button --> <button class="md:hidden shrink-0 p-2 rounded border border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)] transition-all duration-150 flex items-center justify-center" onclick="toggleSidebar()" aria-label="Toggle menu"> <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path> </svg> </button> <!-- Search trigger — terminal style --> <button id="hubSearchTrigger" data-hub-search aria-label="Search / بحث" class="flex items-center gap-2 px-3 sm:px-4 py-2 border border-[var(--color-border)] rounded text-[13px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150 flex-1 min-w-0 max-w-md whitespace-nowrap group font-ui-mono"> <span class="terminal-prompt text-[13px]">&gt;</span> <span class="truncate text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-secondary)]"><span class="ctm-en">Search Skilo…</span><span class="ctm-ar">ابحث في Skilo…</span></span> <kbd class="hidden sm:inline-flex ml-auto items-center gap-1 px-2 py-0.5 text-[10px] font-mono font-bold border border-[var(--color-border)] rounded bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] group-hover:border-[var(--color-accent)] transition-all">
+Ctrl K
+</kbd> </button> <!-- Right actions --> <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 sm:ml-4"> <a href="https://github.com/mostafaabodee6-dev/code-to-motion" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded border border-[var(--color-border)] text-[13px] font-ui-mono font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150 group" aria-label="View on GitHub"> <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path> </svg> <span class="hidden sm:inline">GitHub</span> <span class="flex items-center gap-1 pl-2 border-l border-[var(--color-border)] text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-secondary)] group-hover:border-[var(--color-accent)] transition-all duration-150" title="Stars on GitHub"> <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.31l-5.8 3.05 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"></path> </svg> <span id="github-star-count" data-stars="0">0</span> </span> </a> <button id="ctm-lang-toggle" type="button" data-no-i18n class="px-2.5 sm:px-3 py-2 rounded border border-[var(--color-border)] text-[13px] font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150"> <span class="ctm-lang-en">English</span><span class="ctm-lang-ar">العربية</span> </button> <astro-island uid="2hcuRR" prefix="r9" component-url="/_astro/ThemeToggle.yjcl-PKF.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ThemeToggle&quot;,&quot;value&quot;:true}"></astro-island> <div id="cart-button-mount"></div> </div> </div> </header> <script type="module" src="/_astro/TopBar.astro_astro_type_script_index_0_lang.C53Tv67T.js"></script> <div class="hub-page px-4 sm:px-6 pt-6 pb-16 mx-auto max-w-7xl">     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Visual Studio Extension Development with Community.VisualStudio.Toolkit","description":"Guidelines for Visual Studio extension (VSIX) development using Community.VisualStudio.Toolkit","inLanguage":"en","url":"https://skilo.site/i/05-instruction-instructions-vsixtoolkit-instructions-md/","isBasedOn":"https://github.com/github/awesome-copilot/blob/HEAD/instructions/vsixtoolkit.instructions.md","license":"MIT","publisher":{"@type":"Person","name":"Abdulrahman Mostafa"}}</script> <astro-island uid="CaStG" prefix="r5" component-url="/_astro/HubItem.qvylO1tT.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{&quot;initialItem&quot;:[0,{&quot;id&quot;:[0,&quot;05-instruction-instructions-vsixtoolkit-instructions-md&quot;],&quot;type&quot;:[0,&quot;instruction&quot;],&quot;name&quot;:[0,&quot;vsixtoolkit&quot;],&quot;title&quot;:[0,&quot;Visual Studio Extension Development with Community.VisualStudio.Toolkit&quot;],&quot;description&quot;:[0,&quot;Guidelines for Visual Studio extension (VSIX) development using Community.VisualStudio.Toolkit&quot;],&quot;category&quot;:[0,&quot;development&quot;],&quot;subcategories&quot;:[1,[[0,&quot;productivity&quot;],[0,&quot;ai&quot;]]],&quot;tags&quot;:[1,[]],&quot;source&quot;:[0,{&quot;id&quot;:[0,&quot;05&quot;],&quot;name&quot;:[0,&quot;GitHub Awesome Copilot&quot;],&quot;repo&quot;:[0,&quot;github/awesome-copilot&quot;],&quot;path&quot;:[0,&quot;instructions/vsixtoolkit.instructions.md&quot;],&quot;url&quot;:[0,&quot;https://github.com/github/awesome-copilot/blob/HEAD/instructions/vsixtoolkit.instructions.md&quot;]}],&quot;license&quot;:[0,{&quot;spdx&quot;:[0,&quot;MIT&quot;],&quot;redistributable&quot;:[0,true],&quot;file&quot;:[0,&quot;LICENSE&quot;]}],&quot;review&quot;:[0,&quot;official&quot;],&quot;caution&quot;:[1,[]],&quot;compat&quot;:[0,{&quot;claude-code&quot;:[0,&quot;adapt&quot;],&quot;claude&quot;:[0,&quot;adapt&quot;],&quot;codex&quot;:[0,&quot;adapt&quot;],&quot;chatgpt&quot;:[0,&quot;adapt&quot;],&quot;gemini-cli&quot;:[0,&quot;adapt&quot;],&quot;cursor&quot;:[0,&quot;adapt&quot;],&quot;copilot&quot;:[0,&quot;native&quot;],&quot;opencode&quot;:[0,&quot;adapt&quot;],&quot;amp&quot;:[0,&quot;adapt&quot;],&quot;roo&quot;:[0,&quot;adapt&quot;],&quot;kiro&quot;:[0,&quot;adapt&quot;],&quot;goose&quot;:[0,&quot;adapt&quot;],&quot;junie&quot;:[0,&quot;adapt&quot;],&quot;trae&quot;:[0,&quot;adapt&quot;],&quot;cline&quot;:[0,&quot;adapt&quot;],&quot;continue&quot;:[0,&quot;adapt&quot;],&quot;antigravity&quot;:[0,&quot;adapt&quot;],&quot;windsurf&quot;:[0,&quot;adapt&quot;],&quot;flowise&quot;:[0,&quot;adapt&quot;],&quot;crewai&quot;:[0,&quot;adapt&quot;]}],&quot;install&quot;:[0,{&quot;copilot_file&quot;:[0,&quot;vsixtoolkit.instructions.md&quot;]}],&quot;content&quot;:[0,&quot;---\ndescription: &#39;Guidelines for Visual Studio extension (VSIX) development using Community.VisualStudio.Toolkit&#39;\napplyTo: &#39;**/*.cs, **/*.vsct, **/*.xaml, **/source.extension.vsixmanifest&#39;\n---\n\n# Visual Studio Extension Development with Community.VisualStudio.Toolkit\n\n## Scope\n\n**These instructions apply ONLY to Visual Studio extensions using `Community.VisualStudio.Toolkit`.**\n\nVerify the project uses the toolkit by checking for:\n- `Community.VisualStudio.Toolkit.*` NuGet package reference\n- `ToolkitPackage` base class (not raw `AsyncPackage`)\n- `BaseCommand&lt;T&gt;` pattern for commands\n\n**If the project uses raw VSSDK (`AsyncPackage` directly) or the new `VisualStudio.Extensibility` model, do not apply these instructions.**\n\n## Goals\n\n- Generate async-first, thread-safe extension code\n- Use toolkit abstractions (`VS.*` helpers, `BaseCommand&lt;T&gt;`, `BaseOptionModel&lt;T&gt;`)\n- Ensure all UI respects Visual Studio themes\n- Follow VSSDK and VSTHRD analyzer rules\n- Produce testable, maintainable extension code\n- **Adhere to `.editorconfig` settings** when present in the repository\n\n## Code Style (.editorconfig)\n\n**If an `.editorconfig` file exists in the repository, all generated and modified code MUST follow its rules.**\n\nThis includes but is not limited to:\n- Indentation style (tabs vs spaces) and size\n- Line endings and final newline requirements\n- Naming conventions (fields, properties, methods, etc.)\n- Code style preferences (`var` usage, expression bodies, braces, etc.)\n- Analyzer severity levels and suppressions\n\nBefore generating code, check for `.editorconfig` in the repository root and apply its settings. When in doubt, match the style of surrounding code in the file being edited.\n\n## .NET Framework and C# Language Constraints\n\n**Visual Studio extensions target .NET Framework 4.8** but can use modern C# syntax (up to C# 14) with constraints imposed by the .NET Framework runtime.\n\n### ✅ Supported Modern C# Features\n- Primary constructors\n- File-scoped namespaces\n- Global usings\n- Pattern matching (all forms)\n- Records (with limitations)\n- `init` accessors\n- Target-typed `new`\n- Nullable reference types (annotations only)\n- Raw string literals\n- Collection expressions\n\n### ❌ Not Supported (.NET Framework Limitations)\n- `Span&lt;T&gt;`, `ReadOnlySpan&lt;T&gt;`, `Memory&lt;T&gt;` (no runtime support)\n- `IAsyncEnumerable&lt;T&gt;` (without polyfill packages)\n- Default interface implementations\n- `Index` and `Range` types (no runtime support for `^` and `..` operators)\n- `init`-only setters on structs (runtime limitation)\n- Some `System.Text.Json` features\n\n### Best Practice\nWhen writing code, prefer APIs available in .NET Framework 4.8. If a modern API is needed, check if a polyfill NuGet package exists (e.g., `Microsoft.Bcl.AsyncInterfaces` for `IAsyncEnumerable&lt;T&gt;`).\n\n## Example Prompt Behaviors\n\n### ✅ Good Suggestions\n- \&quot;Create a command that opens the current file&#39;s containing folder using `BaseCommand&lt;T&gt;`\&quot;\n- \&quot;Add an options page with a boolean setting using `BaseOptionModel&lt;T&gt;`\&quot;\n- \&quot;Write a tagger provider for C# files that highlights TODO comments\&quot;\n- \&quot;Show a status bar progress indicator while processing files\&quot;\n\n### ❌ Avoid\n- Suggesting raw `AsyncPackage` instead of `ToolkitPackage`\n- Using `OleMenuCommandService` directly instead of `BaseCommand&lt;T&gt;`\n- Creating WPF elements without switching to UI thread first\n- Using `.Result`, `.Wait()`, or `Task.Run` for UI work\n- Hardcoding colors instead of using VS theme colors\n\n## Project Structure\n\n```\nsrc/\n├── Commands/           # Command handlers (menu items, toolbar buttons)\n├── Options/            # Settings/options pages\n├── Services/           # Business logic and services\n├── Tagging/            # ITagger implementations (syntax highlighting, outlining)\n├── Adornments/         # Editor adornments (IntraTextAdornment, margins)\n├── QuickInfo/          # QuickInfo/tooltip providers\n├── SuggestedActions/   # Light bulb actions\n├── Handlers/           # Event handlers (format document, paste, etc.)\n├── Resources/          # Images, icons, license files\n├── source.extension.vsixmanifest  # Extension manifest\n├── VSCommandTable.vsct            # Command definitions (menus, buttons)\n├── VSCommandTable.cs              # Auto-generated command IDs\n└── *Package.cs                    # Main package class\n```\n\n## Community.VisualStudio.Toolkit Patterns\n\n### Global Usings\n\nExtensions using the toolkit should have these global usings in the Package file:\n\n```csharp\nglobal using System;\nglobal using Community.VisualStudio.Toolkit;\nglobal using Microsoft.VisualStudio.Shell;\nglobal using Task = System.Threading.Tasks.Task;\n```\n\n### Package Class\n\n```csharp\n[PackageRegistration(UseManagedResourcesOnly = true, AllowsBackgroundLoading = true)]\n[InstalledProductRegistration(Vsix.Name, Vsix.Description, Vsix.Version)]\n[ProvideMenuResource(\&quot;Menus.ctmenu\&quot;, 1)]\n[Guid(PackageGuids.YourExtensionString)]\n[ProvideOptionPage(typeof(OptionsProvider.GeneralOptions), Vsix.Name, \&quot;General\&quot;, 0, 0, true, SupportsProfiles = true)]\npublic sealed class YourPackage : ToolkitPackage\n{\n    protected override async Task InitializeAsync(CancellationToken cancellationToken, IProgress&lt;ServiceProgressData&gt; progress)\n    {\n        await this.RegisterCommandsAsync();\n    }\n}\n```\n\n### Commands\n\nCommands use the `[Command]` attribute and inherit from `BaseCommand&lt;T&gt;`:\n\n```csharp\n[Command(PackageIds.YourCommandId)]\ninternal sealed class YourCommand : BaseCommand&lt;YourCommand&gt;\n{\n    protected override async Task ExecuteAsync(OleMenuCmdEventArgs e)\n    {\n        // Command implementation\n    }\n\n    // Optional: Control command state (enabled, checked, visible)\n    protected override void BeforeQueryStatus(EventArgs e)\n    {\n        Command.Checked = someCondition;\n        Command.Enabled = anotherCondition;\n    }\n}\n```\n\n### Options Pages\n\n```csharp\ninternal partial class OptionsProvider\n{\n    [ComVisible(true)]\n    public class GeneralOptions : BaseOptionPage&lt;General&gt; { }\n}\n\npublic class General : BaseOptionModel&lt;General&gt;\n{\n    [Category(\&quot;Category Name\&quot;)]\n    [DisplayName(\&quot;Setting Name\&quot;)]\n    [Description(\&quot;Description of the setting.\&quot;)]\n    [DefaultValue(true)]\n    public bool MySetting { get; set; } = true;\n}\n```\n\n## MEF Components\n\n### Tagger Providers\n\nUse `[Export]` and appropriate `[ContentType]` attributes:\n\n```csharp\n[Export(typeof(IViewTaggerProvider))]\n[ContentType(\&quot;CSharp\&quot;)]\n[ContentType(\&quot;Basic\&quot;)]\n[TagType(typeof(IntraTextAdornmentTag))]\n[TextViewRole(PredefinedTextViewRoles.Document)]\ninternal sealed class YourTaggerProvider : IViewTaggerProvider\n{\n    [Import]\n    internal IOutliningManagerService OutliningManagerService { get; set; }\n\n    public ITagger&lt;T&gt; CreateTagger&lt;T&gt;(ITextView textView, ITextBuffer buffer) where T : ITag\n    {\n        if (textView == null || !(textView is IWpfTextView wpfTextView))\n            return null;\n\n        if (textView.TextBuffer != buffer)\n            return null;\n\n        return wpfTextView.Properties.GetOrCreateSingletonProperty(\n            () =&gt; new YourTagger(wpfTextView)) as ITagger&lt;T&gt;;\n    }\n}\n```\n\n### QuickInfo Sources\n\n```csharp\n[Export(typeof(IAsyncQuickInfoSourceProvider))]\n[Name(\&quot;YourQuickInfo\&quot;)]\n[ContentType(\&quot;code\&quot;)]\n[Order(Before = \&quot;Default Quick Info Presenter\&quot;)]\ninternal sealed class YourQuickInfoSourceProvider : IAsyncQuickInfoSourceProvider\n{\n    public IAsyncQuickInfoSource TryCreateQuickInfoSource(ITextBuffer textBuffer)\n    {\n        return textBuffer.Properties.GetOrCreateSingletonProperty(\n            () =&gt; new YourQuickInfoSource(textBuffer));\n    }\n}\n```\n\n### Suggested Actions (Light Bulb)\n\n```csharp\n[Export(typeof(ISuggestedActionsSourceProvider))]\n[Name(\&quot;Your Suggested Actions\&quot;)]\n[ContentType(\&quot;text\&quot;)]\ninternal sealed class YourSuggestedActionsSourceProvider : ISuggestedActionsSourceProvider\n{\n    public ISuggestedActionsSource CreateSuggestedActionsSource(ITextView textView, ITextBuffer textBuffer)\n    {\n        return new YourSuggestedActionsSource(textView, textBuffer);\n    }\n}\n```\n\n## Threading Guidelines\n\n### Always switch to UI thread for WPF operations\n\n```csharp\nawait ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(cancellationToken);\n// Now safe to create/modify WPF elements\n```\n\n### Background work\n\n```csharp\nThreadHelper.JoinableTaskFactory.RunAsync(async () =&gt;\n{\n    await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();\n    await VS.Commands.ExecuteAsync(\&quot;View.TaskList\&quot;);\n});\n```\n\n## VSSDK &amp; Threading Analyzer Rules\n\nExtensions should enforce these analyzer rules. Add to `.editorconfig`:\n\n```ini\ndotnet_diagnostic.VSSDK*.severity = error\ndotnet_diagnostic.VSTHRD*.severity = error\n```\n\n### Performance Rules\n| ID | Rule | Fix |\n|----|------|-----|\n| **VSSDK001** | Derive from `AsyncPackage` | Use `ToolkitPackage` (derives from AsyncPackage) |\n| **VSSDK002** | `AllowsBackgroundLoading = true` | Add to `[PackageRegistration]` |\n\n### Threading Rules (VSTHRD)\n| ID | Rule | Fix |\n|----|------|-----|\n| **VSTHRD001** | Avoid `.Wait()` | Use `await` |\n| **VSTHRD002** | Avoid `JoinableTaskFactory.Run` | Use `RunAsync` or `await` |\n| **VSTHRD010** | COM calls require UI thread | `await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync()` |\n| **VSTHRD100** | No `async void` | Use `async Task` |\n| **VSTHRD110** | Observe async results | `await task;` or suppress with pragma |\n\n## Visual Studio Theming\n\n**All UI must respect VS themes (Light, Dark, Blue, High Contrast)**\n\n### WPF Theming with Environment Colors\n\n```xml\n&lt;!-- MyControl.xaml --&gt;\n&lt;UserControl x:Class=\&quot;MyExt.MyControl\&quot;\n             xmlns:vsui=\&quot;clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Shell.15.0\&quot;&gt;\n    &lt;Grid Background=\&quot;{DynamicResource {x:Static vsui:EnvironmentColors.ToolWindowBackgroundBrushKey}}\&quot;&gt;\n        &lt;TextBlock Foreground=\&quot;{DynamicResource {x:Static vsui:EnvironmentColors.ToolWindowTextBrushKey}}\&quot;\n                   Text=\&quot;Hello, themed world!\&quot; /&gt;\n    &lt;/Grid&gt;\n&lt;/UserControl&gt;\n```\n\n### Toolkit Auto-Theming (Recommended)\n\nThe toolkit provides automatic theming for WPF UserControls:\n\n```xml\n&lt;UserControl x:Class=\&quot;MyExt.MyUserControl\&quot;\n             xmlns=\&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation\&quot;\n             xmlns:x=\&quot;http://schemas.microsoft.com/winfx/2006/xaml\&quot;\n             xmlns:toolkit=\&quot;clr-namespace:Community.VisualStudio.Toolkit;assembly=Community.VisualStudio.Toolkit\&quot;\n             toolkit:Themes.UseVsTheme=\&quot;True\&quot;&gt;\n    &lt;!-- Controls automatically get VS styling --&gt;\n&lt;/UserControl&gt;\n```\n\nFor dialog windows, use `DialogWindow`:\n\n```xml\n&lt;platform:DialogWindow\n    x:Class=\&quot;MyExt.MyDialog\&quot;\n    xmlns:platform=\&quot;clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Shell.15.0\&quot;\n    xmlns:toolkit=\&quot;clr-namespace:Community.VisualStudio.Toolkit;assembly=Community.VisualStudio.Toolkit\&quot;\n    toolkit:Themes.UseVsTheme=\&quot;True\&quot;&gt;\n&lt;/platform:DialogWindow&gt;\n```\n\n### Common Theme Color Tokens\n\n| Category | Token | Usage |\n|----------|-------|-------|\n| **Background** | `EnvironmentColors.ToolWindowBackgroundBrushKey` | Window/panel background |\n| **Foreground** | `EnvironmentColors.ToolWindowTextBrushKey` | Text |\n| **Command Bar** | `EnvironmentColors.CommandBarTextActiveBrushKey` | Menu items |\n| **Links** | `EnvironmentColors.ControlLinkTextBrushKey` | Hyperlinks |\n\n### Theme-Aware Icons\n\nUse `KnownMonikers` from the VS Image Catalog for theme-aware icons:\n\n```csharp\npublic ImageMoniker IconMoniker =&gt; KnownMonikers.Settings;\n```\n\nIn VSCT:\n```xml\n&lt;Icon guid=\&quot;ImageCatalogGuid\&quot; id=\&quot;Settings\&quot;/&gt;\n&lt;CommandFlag&gt;IconIsMoniker&lt;/CommandFlag&gt;\n```\n\n## Common VS SDK APIs\n\n### VS Helper Methods (Community.VisualStudio.Toolkit)\n\n```csharp\n// Status bar\nawait VS.StatusBar.ShowMessageAsync(\&quot;Message\&quot;);\nawait VS.StatusBar.ShowProgressAsync(\&quot;Working...\&quot;, currentStep, totalSteps);\n\n// Solution/Projects\nSolution solution = await VS.Solutions.GetCurrentSolutionAsync();\nIEnumerable&lt;SolutionItem&gt; items = await VS.Solutions.GetActiveItemsAsync();\nbool isOpen = await VS.Solutions.IsOpenAsync();\n\n// Documents\nDocumentView docView = await VS.Documents.GetActiveDocumentViewAsync();\nstring text = docView?.TextBuffer?.CurrentSnapshot.GetText();\nawait VS.Documents.OpenAsync(fileName);\nawait VS.Documents.OpenInPreviewTabAsync(fileName);\n\n// Commands\nawait VS.Commands.ExecuteAsync(\&quot;View.TaskList\&quot;);\n\n// Settings\nawait VS.Settings.OpenAsync&lt;OptionsProvider.GeneralOptions&gt;();\n\n// Messages\nawait VS.MessageBox.ShowAsync(\&quot;Title\&quot;, \&quot;Message\&quot;);\nawait VS.MessageBox.ShowErrorAsync(\&quot;Extension Name\&quot;, ex.ToString());\n\n// Events\nVS.Events.SolutionEvents.OnAfterOpenProject += OnAfterOpenProject;\nVS.Events.DocumentEvents.Saved += OnDocumentSaved;\n```\n\n### Working with Settings\n\n```csharp\n// Read settings synchronously\nvar value = General.Instance.MyOption;\n\n// Read settings asynchronously\nvar general = await General.GetLiveInstanceAsync();\nvar value = general.MyOption;\n\n// Write settings\nGeneral.Instance.MyOption = newValue;\nGeneral.Instance.Save();\n\n// Or async\ngeneral.MyOption = newValue;\nawait general.SaveAsync();\n\n// Listen for settings changes\nGeneral.Saved += OnSettingsSaved;\n```\n\n### Text Buffer Operations\n\n```csharp\n// Get snapshot\nITextSnapshot snapshot = textBuffer.CurrentSnapshot;\n\n// Get line\nITextSnapshotLine line = snapshot.GetLineFromLineNumber(lineNumber);\nstring lineText = line.GetText();\n\n// Create tracking span\nITrackingSpan trackingSpan = snapshot.CreateTrackingSpan(span, SpanTrackingMode.EdgeInclusive);\n\n// Edit buffer\nusing (ITextEdit edit = textBuffer.CreateEdit())\n{\n    edit.Replace(span, newText);\n    edit.Apply();\n}\n\n// Insert at caret position\nDocumentView docView = await VS.Documents.GetActiveDocumentViewAsync();\nif (docView?.TextView != null)\n{\n    SnapshotPoint position = docView.TextView.Caret.Position.BufferPosition;\n    docView.TextBuffer?.Insert(position, \&quot;text to insert\&quot;);\n}\n```\n\n## VSCT Command Table\n\n### Menu/Command Structure\n\n```xml\n&lt;Commands package=\&quot;YourPackage\&quot;&gt;\n  &lt;Menus&gt;\n    &lt;Menu guid=\&quot;YourPackage\&quot; id=\&quot;SubMenu\&quot; type=\&quot;Menu\&quot;&gt;\n      &lt;Parent guid=\&quot;YourPackage\&quot; id=\&quot;MenuGroup\&quot;/&gt;\n      &lt;Strings&gt;\n        &lt;ButtonText&gt;Menu Name&lt;/ButtonText&gt;\n        &lt;CommandName&gt;Menu Name&lt;/CommandName&gt;\n        &lt;CanonicalName&gt;.YourExtension.MenuName&lt;/CanonicalName&gt;\n      &lt;/Strings&gt;\n    &lt;/Menu&gt;\n  &lt;/Menus&gt;\n\n  &lt;Groups&gt;\n    &lt;Group guid=\&quot;YourPackage\&quot; id=\&quot;MenuGroup\&quot; priority=\&quot;0x0600\&quot;&gt;\n      &lt;Parent guid=\&quot;guidSHLMainMenu\&quot; id=\&quot;IDM_VS_CTXT_CODEWIN\&quot;/&gt;\n    &lt;/Group&gt;\n  &lt;/Groups&gt;\n\n  &lt;Buttons&gt;\n    &lt;Button guid=\&quot;YourPackage\&quot; id=\&quot;CommandId\&quot; type=\&quot;Button\&quot;&gt;\n      &lt;Parent guid=\&quot;YourPackage\&quot; id=\&quot;MenuGroup\&quot;/&gt;\n      &lt;Icon guid=\&quot;ImageCatalogGuid\&quot; id=\&quot;Settings\&quot;/&gt;\n      &lt;CommandFlag&gt;IconIsMoniker&lt;/CommandFlag&gt;\n      &lt;CommandFlag&gt;DynamicVisibility&lt;/CommandFlag&gt;\n      &lt;Strings&gt;\n        &lt;ButtonText&gt;Command Name&lt;/ButtonText&gt;\n        &lt;CanonicalName&gt;.YourExtension.CommandName&lt;/CanonicalName&gt;\n      &lt;/Strings&gt;\n    &lt;/Button&gt;\n  &lt;/Buttons&gt;\n&lt;/Commands&gt;\n\n&lt;Symbols&gt;\n  &lt;GuidSymbol name=\&quot;YourPackage\&quot; value=\&quot;{guid-here}\&quot;&gt;\n    &lt;IDSymbol name=\&quot;MenuGroup\&quot; value=\&quot;0x0001\&quot;/&gt;\n    &lt;IDSymbol name=\&quot;CommandId\&quot; value=\&quot;0x0100\&quot;/&gt;\n  &lt;/GuidSymbol&gt;\n&lt;/Symbols&gt;\n```\n\n## Best Practices\n\n### 1. Performance\n\n- Check file/buffer size before processing large documents\n- Use `NormalizedSnapshotSpanCollection` for efficient span operations\n- Cache parsed results when possible\n- Use `ConfigureAwait(false)` in library code\n\n```csharp\n// Skip large files\nif (buffer.CurrentSnapshot.Length &gt; 150000)\n    return null;\n```\n\n### 2. Error Handling\n\n- Wrap external operations in try-catch\n- Log errors appropriately\n- Never let exceptions crash VS\n\n```csharp\ntry\n{\n    // Operation\n}\ncatch (Exception ex)\n{\n    await ex.LogAsync();\n}\n```\n\n### 3. Disposable Resources\n\n- Implement `IDisposable` on taggers and other long-lived objects\n- Unsubscribe from events in Dispose\n\n```csharp\npublic void Dispose()\n{\n    if (!_isDisposed)\n    {\n        _buffer.Changed -= OnBufferChanged;\n        _isDisposed = true;\n    }\n}\n```\n\n### 4. Content Types\n\nCommon content types for `[ContentType]` attribute:\n- `\&quot;text\&quot;` - All text files\n- `\&quot;code\&quot;` - All code files\n- `\&quot;CSharp\&quot;` - C# files\n- `\&quot;Basic\&quot;` - VB.NET files\n- `\&quot;CSS\&quot;`, `\&quot;LESS\&quot;`, `\&quot;SCSS\&quot;` - Style files\n- `\&quot;TypeScript\&quot;`, `\&quot;JavaScript\&quot;` - Script files\n- `\&quot;HTML\&quot;`, `\&quot;HTMLX\&quot;` - HTML files\n- `\&quot;XML\&quot;` - XML files\n- `\&quot;JSON\&quot;` - JSON files\n\n### 5. Images and Icons\n\nUse `KnownMonikers` from the VS Image Catalog:\n\n```csharp\npublic ImageMoniker IconMoniker =&gt; KnownMonikers.Settings;\n```\n\nIn VSCT:\n```xml\n&lt;Icon guid=\&quot;ImageCatalogGuid\&quot; id=\&quot;Settings\&quot;/&gt;\n&lt;CommandFlag&gt;IconIsMoniker&lt;/CommandFlag&gt;\n```\n\n## Testing\n\n- Use `[VsTestMethod]` for tests requiring VS context\n- Mock VS services when possible\n- Test business logic separately from VS integration\n\n## Common Pitfalls\n\n| Pitfall | Solution |\n|---------|----------|\n| Blocking UI thread | Always use `async`/`await` |\n| Creating WPF on background thread | Call `SwitchToMainThreadAsync()` first |\n| Ignoring cancellation tokens | Pass them through async chains |\n| VSCommandTable.cs mismatch | Regenerate after VSCT changes |\n| Hardcoded GUIDs | Use `PackageGuids` and `PackageIds` constants |\n| Swallowing exceptions | Log with `await ex.LogAsync()` |\n| Missing DynamicVisibility | Required for `BeforeQueryStatus` to work |\n| Using `.Result`, `.Wait()` | Causes deadlocks; always `await` |\n| Hardcoded colors | Use VS theme colors (`EnvironmentColors`) |\n| `async void` methods | Use `async Task` instead |\n\n## Validation\n\nBuild and verify the extension:\n\n```bash\nmsbuild /t:rebuild\n```\n\nEnsure analyzers are enabled in `.editorconfig`:\n\n```ini\ndotnet_diagnostic.VSSDK*.severity = error\ndotnet_diagnostic.VSTHRD*.severity = error\n```\n\nTest in VS Experimental Instance before release.\n\n## NuGet Packages\n\n| Package | Purpose |\n|---------|---------|\n| `Community.VisualStudio.Toolkit.17` | Simplifies VS extension development |\n| `Microsoft.VisualStudio.SDK` | Core VS SDK |\n| `Microsoft.VSSDK.BuildTools` | Build tools for VSIX |\n| `Microsoft.VisualStudio.Threading.Analyzers` | Threading analyzers |\n| `Microsoft.VisualStudio.SDK.Analyzers` | VSSDK analyzers |\n\n## Resources\n\n- [Community.VisualStudio.Toolkit](https://github.com/VsixCommunity/Community.VisualStudio.Toolkit)\n- [VS Extensibility Docs](https://learn.microsoft.com/en-us/visualstudio/extensibility/)\n- [VSIX Community Samples](https://github.com/VsixCommunity/Samples)\n\n## README and Marketplace Presentation\n\nA good README works on both GitHub and the VS Marketplace. The Marketplace uses the README.md as the extension&#39;s description page.\n\n### README Structure\n\n```markdown\n[marketplace]: https://marketplace.visualstudio.com/items?itemName=Publisher.ExtensionName\n[repo]: https://github.com/user/repo\n\n# Extension Name\n\n[![Build](https://github.com/user/repo/actions/workflows/build.yaml/badge.svg)](...)\n[![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/Publisher.ExtensionName)][marketplace]\n[![Visual Studio Marketplace Downloads](https://img.shields.io/visual-studio-marketplace/d/Publisher.ExtensionName)][marketplace]\n\nDownload this extension from the [Visual Studio Marketplace][marketplace]\nor get the [CI build](http://vsixgallery.com/extension/ExtensionId/).\n\n--------------------------------------\n\n**Hook line that sells the extension in one sentence.**\n\n![Screenshot](art/screenshot.png)\n\n## Features\n\n### Feature 1\nDescription with screenshot...\n\n## How to Use\n...\n\n## License\n[Apache 2.0](LICENSE)\n```\n\n### README Best Practices\n\n| Element | Guideline |\n|---------|-----------|\n| **Title** | Use the same name as `DisplayName` in vsixmanifest |\n| **Hook line** | Bold, one-sentence value proposition immediately after badges |\n| **Screenshots** | Place in `/art` folder, use relative paths (`art/image.png`) |\n| **Image sizes** | Keep under 1MB, 800-1200px wide for clarity |\n| **Badges** | Version, downloads, rating, build status |\n| **Feature sections** | Use H3 (`###`) with screenshots for each major feature |\n| **Keyboard shortcuts** | Format as **Ctrl+M, Ctrl+C** (bold) |\n| **Tables** | Great for comparing options or listing features |\n| **Links** | Use reference-style links at top for cleaner markdown |\n\n### VSIX Manifest (source.extension.vsixmanifest)\n\n```xml\n&lt;Metadata&gt;\n  &lt;Identity Id=\&quot;ExtensionName.guid-here\&quot; Version=\&quot;1.0.0\&quot; Language=\&quot;en-US\&quot; Publisher=\&quot;Your Name\&quot; /&gt;\n  &lt;DisplayName&gt;Extension Name&lt;/DisplayName&gt;\n  &lt;Description xml:space=\&quot;preserve\&quot;&gt;Short, compelling description under 200 chars. This appears in search results and the extension tile.&lt;/Description&gt;\n  &lt;MoreInfo&gt;https://github.com/user/repo&lt;/MoreInfo&gt;\n  &lt;License&gt;Resources\\LICENSE.txt&lt;/License&gt;\n  &lt;Icon&gt;Resources\\Icon.png&lt;/Icon&gt;\n  &lt;PreviewImage&gt;Resources\\Preview.png&lt;/PreviewImage&gt;\n  &lt;Tags&gt;keyword1, keyword2, keyword3&lt;/Tags&gt;\n&lt;/Metadata&gt;\n```\n\n### Manifest Best Practices\n\n| Element | Guideline |\n|---------|-----------|\n| **DisplayName** | 3-5 words, no \&quot;for Visual Studio\&quot; (implied) |\n| **Description** | Under 200 chars, focus on value not features. Appears in search tiles |\n| **Tags** | 5-10 relevant keywords, comma-separated, helps discoverability |\n| **Icon** | 128x128 or 256x256 PNG, simple design visible at small sizes |\n| **PreviewImage** | 200x200 PNG, can be same as Icon or a feature screenshot |\n| **MoreInfo** | Link to GitHub repo for documentation and issues |\n\n### Writing Tips\n\n1. **Lead with benefits, not features** - \&quot;Stop wrestling with XML comments\&quot; beats \&quot;XML comment formatter\&quot;\n2. **Show, don&#39;t tell** - Screenshots are more convincing than descriptions\n3. **Use consistent terminology** - Match terms between README, manifest, and UI\n4. **Keep the description scannable** - Short paragraphs, bullet points, tables\n5. **Include keyboard shortcuts** - Users love productivity tips\n6. **Add a \&quot;Why\&quot; section** - Explain the problem before the solution\n&quot;],&quot;truncated&quot;:[0,false],&quot;hash&quot;:[0,&quot;bbb5a3d925dcaf4daa7e618008815154cfcdeca57199a519eebd7ae123af3f4a&quot;],&quot;static&quot;:[0,true],&quot;shard&quot;:[0,26]}],&quot;initialMeta&quot;:[0,{&quot;generated&quot;:[0,1796145507],&quot;total&quot;:[0,16787],&quot;raw&quot;:[0,21284],&quot;by_type&quot;:[0,{&quot;agent&quot;:[0,986],&quot;command&quot;:[0,712],&quot;hook&quot;:[0,65],&quot;instruction&quot;:[0,197],&quot;loop&quot;:[0,18],&quot;mcp&quot;:[0,5202],&quot;mod&quot;:[0,51],&quot;plugin&quot;:[0,65],&quot;prompt&quot;:[0,3544],&quot;setting&quot;:[0,88],&quot;skill&quot;:[0,5772],&quot;template&quot;:[0,1],&quot;tool&quot;:[0,13],&quot;workflow&quot;:[0,73]}],&quot;by_category&quot;:[0,{&quot;video-motion&quot;:[0,537],&quot;design&quot;:[0,1055],&quot;ai&quot;:[0,5569],&quot;data&quot;:[0,1013],&quot;security&quot;:[0,1449],&quot;automation&quot;:[0,1445],&quot;business&quot;:[0,1026],&quot;productivity&quot;:[0,1371],&quot;education&quot;:[0,555],&quot;development&quot;:[0,2705]}],&quot;categories&quot;:[1,[[0,{&quot;id&quot;:[0,&quot;video-motion&quot;],&quot;en&quot;:[0,&quot;Video &amp; Motion&quot;],&quot;ar&quot;:[0,&quot;الفيديو والموشن&quot;],&quot;count&quot;:[0,537]}],[0,{&quot;id&quot;:[0,&quot;design&quot;],&quot;en&quot;:[0,&quot;Design &amp; Creativity&quot;],&quot;ar&quot;:[0,&quot;التصميم والإبداع&quot;],&quot;count&quot;:[0,1055]}],[0,{&quot;id&quot;:[0,&quot;ai&quot;],&quot;en&quot;:[0,&quot;Artificial Intelligence&quot;],&quot;ar&quot;:[0,&quot;الذكاء الاصطناعي&quot;],&quot;count&quot;:[0,5569]}],[0,{&quot;id&quot;:[0,&quot;data&quot;],&quot;en&quot;:[0,&quot;Data &amp; Analytics&quot;],&quot;ar&quot;:[0,&quot;البيانات والتحليل&quot;],&quot;count&quot;:[0,1013]}],[0,{&quot;id&quot;:[0,&quot;security&quot;],&quot;en&quot;:[0,&quot;Security &amp; Quality&quot;],&quot;ar&quot;:[0,&quot;الأمان والجودة&quot;],&quot;count&quot;:[0,1449]}],[0,{&quot;id&quot;:[0,&quot;automation&quot;],&quot;en&quot;:[0,&quot;Automation &amp; Deployment&quot;],&quot;ar&quot;:[0,&quot;الأتمتة والنشر&quot;],&quot;count&quot;:[0,1445]}],[0,{&quot;id&quot;:[0,&quot;business&quot;],&quot;en&quot;:[0,&quot;Business &amp; Marketing&quot;],&quot;ar&quot;:[0,&quot;الأعمال والتسويق&quot;],&quot;count&quot;:[0,1026]}],[0,{&quot;id&quot;:[0,&quot;productivity&quot;],&quot;en&quot;:[0,&quot;Productivity &amp; Documents&quot;],&quot;ar&quot;:[0,&quot;الإنتاجية والمستندات&quot;],&quot;count&quot;:[0,1371]}],[0,{&quot;id&quot;:[0,&quot;education&quot;],&quot;en&quot;:[0,&quot;Education &amp; Research&quot;],&quot;ar&quot;:[0,&quot;التعليم والأبحاث&quot;],&quot;count&quot;:[0,555]}],[0,{&quot;id&quot;:[0,&quot;development&quot;],&quot;en&quot;:[0,&quot;Development&quot;],&quot;ar&quot;:[0,&quot;البرمجة والتطوير&quot;],&quot;count&quot;:[0,2705]}]]],&quot;tools&quot;:[1,[[0,{&quot;id&quot;:[0,&quot;claude-code&quot;],&quot;name&quot;:[0,&quot;Claude Code&quot;],&quot;agent&quot;:[0,&quot;claude-code&quot;],&quot;skills_dir&quot;:[0,&quot;.claude/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.claude.com/en/docs/claude-code/skills&quot;]}],[0,{&quot;id&quot;:[0,&quot;claude&quot;],&quot;name&quot;:[0,&quot;Claude (app)&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://support.claude.com/en/articles/12512180-using-skills-in-claude&quot;],&quot;manual&quot;:[0,&quot;Settings → Capabilities → Skills → upload a ZIP of the skill folder&quot;]}],[0,{&quot;id&quot;:[0,&quot;codex&quot;],&quot;name&quot;:[0,&quot;OpenAI Codex&quot;],&quot;agent&quot;:[0,&quot;codex&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://developers.openai.com/codex/skills&quot;]}],[0,{&quot;id&quot;:[0,&quot;chatgpt&quot;],&quot;name&quot;:[0,&quot;ChatGPT&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://help.openai.com/&quot;]}],[0,{&quot;id&quot;:[0,&quot;gemini-cli&quot;],&quot;name&quot;:[0,&quot;Gemini CLI&quot;],&quot;agent&quot;:[0,&quot;gemini-cli&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://geminicli.com/docs/&quot;]}],[0,{&quot;id&quot;:[0,&quot;cursor&quot;],&quot;name&quot;:[0,&quot;Cursor&quot;],&quot;agent&quot;:[0,&quot;cursor&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://cursor.com/docs&quot;]}],[0,{&quot;id&quot;:[0,&quot;copilot&quot;],&quot;name&quot;:[0,&quot;GitHub Copilot / VS Code&quot;],&quot;agent&quot;:[0,&quot;github-copilot&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://code.visualstudio.com/docs/copilot/customization/agent-skills&quot;]}],[0,{&quot;id&quot;:[0,&quot;opencode&quot;],&quot;name&quot;:[0,&quot;OpenCode&quot;],&quot;agent&quot;:[0,&quot;opencode&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://opencode.ai/docs/skills&quot;]}],[0,{&quot;id&quot;:[0,&quot;amp&quot;],&quot;name&quot;:[0,&quot;Amp&quot;],&quot;agent&quot;:[0,&quot;amp&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://ampcode.com/manual&quot;]}],[0,{&quot;id&quot;:[0,&quot;roo&quot;],&quot;name&quot;:[0,&quot;Roo Code&quot;],&quot;agent&quot;:[0,&quot;roo&quot;],&quot;skills_dir&quot;:[0,&quot;.roo/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.roocode.com/&quot;]}],[0,{&quot;id&quot;:[0,&quot;kiro&quot;],&quot;name&quot;:[0,&quot;Kiro&quot;],&quot;agent&quot;:[0,&quot;kiro-cli&quot;],&quot;skills_dir&quot;:[0,&quot;.kiro/skills&quot;],&quot;docs&quot;:[0,&quot;https://kiro.dev/docs/&quot;]}],[0,{&quot;id&quot;:[0,&quot;goose&quot;],&quot;name&quot;:[0,&quot;Goose&quot;],&quot;agent&quot;:[0,&quot;goose&quot;],&quot;skills_dir&quot;:[0,&quot;.goose/skills&quot;],&quot;docs&quot;:[0,&quot;https://block.github.io/goose/&quot;]}],[0,{&quot;id&quot;:[0,&quot;junie&quot;],&quot;name&quot;:[0,&quot;Junie&quot;],&quot;agent&quot;:[0,&quot;junie&quot;],&quot;skills_dir&quot;:[0,&quot;.junie/skills&quot;],&quot;docs&quot;:[0,&quot;https://www.jetbrains.com/help/junie/&quot;]}],[0,{&quot;id&quot;:[0,&quot;trae&quot;],&quot;name&quot;:[0,&quot;TRAE&quot;],&quot;agent&quot;:[0,&quot;trae&quot;],&quot;skills_dir&quot;:[0,&quot;.trae/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.trae.ai/&quot;]}],[0,{&quot;id&quot;:[0,&quot;cline&quot;],&quot;name&quot;:[0,&quot;Cline&quot;],&quot;agent&quot;:[0,&quot;cline&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.cline.bot/&quot;]}],[0,{&quot;id&quot;:[0,&quot;continue&quot;],&quot;name&quot;:[0,&quot;Continue&quot;],&quot;agent&quot;:[0,&quot;continue&quot;],&quot;skills_dir&quot;:[0,&quot;.continue/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.continue.dev/&quot;]}],[0,{&quot;id&quot;:[0,&quot;antigravity&quot;],&quot;name&quot;:[0,&quot;Antigravity&quot;],&quot;agent&quot;:[0,&quot;antigravity&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://antigravity.google/docs&quot;]}],[0,{&quot;id&quot;:[0,&quot;windsurf&quot;],&quot;name&quot;:[0,&quot;Windsurf&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://docs.windsurf.com/&quot;]}],[0,{&quot;id&quot;:[0,&quot;flowise&quot;],&quot;name&quot;:[0,&quot;Flowise&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://docs.flowiseai.com/&quot;]}],[0,{&quot;id&quot;:[0,&quot;crewai&quot;],&quot;name&quot;:[0,&quot;CrewAI&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://docs.crewai.com/&quot;]}]]],&quot;compat_sources&quot;:[1,[[0,{&quot;title&quot;:[0,&quot;Agent Skills — clients that support the open SKILL.md format&quot;],&quot;url&quot;:[0,&quot;https://agentskills.io/&quot;],&quot;repo&quot;:[0,&quot;agentskills/agentskills (docs/snippets/clients.jsx)&quot;]}],[0,{&quot;title&quot;:[0,&quot;vercel-labs/skills — installer agent definitions (skills folder per tool)&quot;],&quot;url&quot;:[0,&quot;https://github.com/vercel-labs/skills/blob/main/src/agents/definitions.ts&quot;]}],[0,{&quot;title&quot;:[0,&quot;Model Context Protocol — clients&quot;],&quot;url&quot;:[0,&quot;https://modelcontextprotocol.io/clients&quot;]}],[0,{&quot;title&quot;:[0,&quot;Claude Code docs — subagents, slash commands, plugins&quot;],&quot;url&quot;:[0,&quot;https://docs.claude.com/en/docs/claude-code/overview&quot;]}],[0,{&quot;title&quot;:[0,&quot;GitHub Copilot — custom instructions, prompt files, custom agents&quot;],&quot;url&quot;:[0,&quot;https://docs.github.com/en/copilot/how-tos/configure-custom-instructions&quot;]}]]],&quot;review_queue&quot;:[0,972],&quot;sources&quot;:[0,28],&quot;hidden_by_review&quot;:[0,0]}]}" ssr client="load" opts="{&quot;name&quot;:&quot;HubItem&quot;,&quot;value&quot;:true}" await-children><div class="hub-item" data-no-i18n="true"><nav class="hub-crumbs" aria-label="المسار"><a href="/explore/">استكشف</a><span aria-hidden="true">/</span><a href="/explore/?type=instruction">التعليمات</a><span aria-hidden="true">/</span><a href="/categories/development/">البرمجة والتطوير</a></nav><header class="hub-item-head"><span class="hub-mark hub-mark-instruction" aria-hidden="true">IN</span><div><h1 dir="auto">Visual Studio Extension Development with Community.VisualStudio.Toolkit</h1><p class="hub-item-desc" dir="auto">Guidelines for Visual Studio extension (VSIX) development using Community.VisualStudio.Toolkit</p><div class="hub-tags"><span class="hub-badge hub-badge-off">مصدر رسمي</span></div></div><button type="button" class="hub-btn hub-btn-soft" aria-pressed="false">احفظ في مكتبتي</button></header><section class="hub-panel" aria-labelledby="use-h"><h2 id="use-h">استخدمه مع</h2><div class="hub-tools" role="radiogroup" aria-label="الأداة"><button type="button" role="radio" aria-checked="true" class="hub-tool st-adapt is-on"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="currentColor"></path></svg>Claude Code</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="currentColor"></path></svg>Claude (app)</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">OC</span>OpenAI Codex</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">C</span>ChatGPT</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="currentColor"></path></svg>Gemini CLI</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23" fill="currentColor"></path></svg>Cursor</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z" fill="currentColor"></path></svg>GitHub Copilot / VS Code</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M22 24H2V0h20zM17 4.8H7v14.4h10z" fill="currentColor"></path></svg>OpenCode</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 0c6.628 0 12 5.373 12 12s-5.372 12-12 12C5.373 24 0 18.627 0 12S5.373 0 12 0zm-.92 19.278l5.034-8.377a.444.444 0 00.097-.268.455.455 0 00-.455-.455l-2.851.004.924-5.468-.927-.003-5.018 8.367s-.1.183-.1.291c0 .251.204.455.455.455l2.831-.004-.901 5.458z" fill="currentColor"></path></svg>Amp</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">RC</span>Roo Code</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">K</span>Kiro</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">G</span>Goose</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M2.345 23.997A2.347 2.347 0 0 1 0 21.652V10.988C0 9.665.535 8.37 1.473 7.433l5.965-5.961A5.01 5.01 0 0 1 10.989 0h10.666A2.347 2.347 0 0 1 24 2.345v10.664a5.056 5.056 0 0 1-1.473 3.554l-5.965 5.965A5.017 5.017 0 0 1 13.007 24v-.003H2.345Zm8.969-6.854H5.486v1.371h5.828v-1.371ZM3.963 6.514h13.523v13.519l4.257-4.257a3.936 3.936 0 0 0 1.146-2.767V2.345c0-.678-.552-1.234-1.234-1.234H10.989a3.897 3.897 0 0 0-2.767 1.145L3.963 6.514Zm-.192.192L2.256 8.22a3.944 3.944 0 0 0-1.145 2.768v10.664c0 .678.552 1.234 1.234 1.234h10.666a3.9 3.9 0 0 0 2.767-1.146l1.512-1.511H3.771V6.706Z" fill="currentColor"></path></svg>Junie</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 20.5H3.5V17H0V3.5h24ZM3.5 17h17V7h-17Zm8.5-5-2.5 2.5L7 12l2.5-2.5Zm7 0-2.5 2.5L14 12l2.5-2.5z" fill="currentColor"></path></svg>TRAE</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m23.365 13.556-1.442-2.895V8.994c0-2.764-2.218-5.002-4.954-5.002h-2.464c.178-.367.276-.779.276-1.213A2.77 2.77 0 0 0 12.018 0a2.77 2.77 0 0 0-2.763 2.779c0 .434.098.846.276 1.213H7.067c-2.736 0-4.954 2.238-4.954 5.002v1.667L.64 13.549c-.149.29-.149.636 0 .927l1.472 2.855v1.667C2.113 21.762 4.33 24 7.067 24h9.902c2.736 0 4.954-2.238 4.954-5.002V17.33l1.44-2.865c.143-.286.143-.622.002-.91m-12.854 2.36a2.27 2.27 0 0 1-2.261 2.273 2.27 2.27 0 0 1-2.261-2.273v-4.042A2.27 2.27 0 0 1 8.249 9.6a2.267 2.267 0 0 1 2.262 2.274zm7.285 0a2.27 2.27 0 0 1-2.26 2.273 2.27 2.27 0 0 1-2.262-2.273v-4.042A2.267 2.267 0 0 1 15.535 9.6a2.267 2.267 0 0 1 2.261 2.274z" fill="currentColor"></path></svg>Cline</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">C</span>Continue</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" fill="currentColor"></path></svg>Antigravity</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M23.55 5.067c-1.2038-.002-2.1806.973-2.1806 2.1765v4.8676c0 .972-.8035 1.7594-1.7597 1.7594-.568 0-1.1352-.286-1.4718-.7659l-4.9713-7.1003c-.4125-.5896-1.0837-.941-1.8103-.941-1.1334 0-2.1533.9635-2.1533 2.153v4.8957c0 .972-.7969 1.7594-1.7596 1.7594-.57 0-1.1363-.286-1.4728-.7658L.4076 5.1598C.2822 4.9798 0 5.0688 0 5.2882v4.2452c0 .2147.0656.4228.1884.599l5.4748 7.8183c.3234.462.8006.8052 1.3509.9298 1.3771.313 2.6446-.747 2.6446-2.0977v-4.893c0-.972.7875-1.7593 1.7596-1.7593h.003a1.798 1.798 0 0 1 1.4718.7658l4.9723 7.0994c.4135.5905 1.05.941 1.8093.941 1.1587 0 2.1515-.9645 2.1515-2.153v-4.8948c0-.972.7875-1.7594 1.7596-1.7594h.194a.22.22 0 0 0 .2204-.2202v-4.622a.22.22 0 0 0-.2203-.2203Z" fill="currentColor"></path></svg>Windsurf</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">F</span>Flowise</span><small>يحتاج تعديل</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-adapt"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12.482.18C7.161 1.319 1.478 9.069 1.426 15.372c-.051 5.527 3.1 8.68 8.68 8.627 6.716-.05 14.259-6.87 12.09-10.9-.672-1.292-1.396-1.344-2.687-.207-1.602 1.395-1.654.31-.207-2.893 1.757-3.98 1.705-5.322-.31-7.544C17.03.388 14.962-.388 12.482.181Zm5.322 2.068c2.273 2.015 2.376 4.236.465 8.42-1.395 3.1-2.17 3.515-3.824 1.86-1.24-1.24-1.343-3.46-.258-6.044 1.137-2.635.982-3.1-.568-1.653-3.72 3.358-6.458 9.765-5.424 12.503.464 1.189.825 1.395 2.737 1.395 2.79 0 6.303-1.705 7.957-3.926 1.756-2.274 2.79-2.274 2.79-.052 0 3.875-6.459 8.627-11.625 8.627-6.251 0-9.351-4.752-7.491-11.47.878-2.995 4.443-7.904 7.077-9.66 3.255-2.17 5.684-2.17 8.164 0z" fill="currentColor"></path></svg>CrewAI</span><small>يحتاج تعديل</small></button></div><div class="hub-status st-adapt"><strong>Claude Code<!-- -->: <!-- -->يحتاج تعديل</strong><a href="https://docs.claude.com/en/docs/claude-code/skills" target="_blank" rel="noopener noreferrer">الوثائق الرسمية</a></div><ol class="hub-steps"><li><p>يحتاج تعديل: هذا الشكل مصمم لأداة أخرى. انقل التعليمات إلى ملف القواعد أو البرومبت في هذه الأداة.</p></li></ol><p class="hub-small">الأوامر تُنسخ فقط ولا تُنفذ من الموقع. راجعها قبل تشغيلها في جهازك.</p></section><section class="hub-panel" aria-labelledby="content-h"><div class="hub-panel-head"><h2 id="content-h">المحتوى</h2><div class="hub-actions"><button type="button" class="hub-btn hub-btn-soft">النص الخام</button><button type="button" class="hub-btn hub-btn-soft">نسخ المحتوى</button><button type="button" class="hub-btn hub-btn-soft">تنزيل vsixtoolkit.md</button></div></div><div class="markdown-body hub-md" dir="auto"><h2>Visual Studio Extension Development with Community.VisualStudio.Toolkit</h2>
+<h3>Scope</h3>
+<p><strong>These instructions apply ONLY to Visual Studio extensions using <code>Community.VisualStudio.Toolkit</code>.</strong></p>
+<p>Verify the project uses the toolkit by checking for:</p>
+<ul>
+<li><code>Community.VisualStudio.Toolkit.*</code> NuGet package reference</li>
+<li><code>ToolkitPackage</code> base class (not raw <code>AsyncPackage</code>)</li>
+<li><code>BaseCommand&lt;T&gt;</code> pattern for commands</li>
+</ul>
+<p><strong>If the project uses raw VSSDK (<code>AsyncPackage</code> directly) or the new <code>VisualStudio.Extensibility</code> model, do not apply these instructions.</strong></p>
+<h3>Goals</h3>
+<ul>
+<li>Generate async-first, thread-safe extension code</li>
+<li>Use toolkit abstractions (<code>VS.*</code> helpers, <code>BaseCommand&lt;T&gt;</code>, <code>BaseOptionModel&lt;T&gt;</code>)</li>
+<li>Ensure all UI respects Visual Studio themes</li>
+<li>Follow VSSDK and VSTHRD analyzer rules</li>
+<li>Produce testable, maintainable extension code</li>
+<li><strong>Adhere to <code>.editorconfig</code> settings</strong> when present in the repository</li>
+</ul>
+<h3>Code Style (.editorconfig)</h3>
+<p><strong>If an <code>.editorconfig</code> file exists in the repository, all generated and modified code MUST follow its rules.</strong></p>
+<p>This includes but is not limited to:</p>
+<ul>
+<li>Indentation style (tabs vs spaces) and size</li>
+<li>Line endings and final newline requirements</li>
+<li>Naming conventions (fields, properties, methods, etc.)</li>
+<li>Code style preferences (<code>var</code> usage, expression bodies, braces, etc.)</li>
+<li>Analyzer severity levels and suppressions</li>
+</ul>
+<p>Before generating code, check for <code>.editorconfig</code> in the repository root and apply its settings. When in doubt, match the style of surrounding code in the file being edited.</p>
+<h3>.NET Framework and C# Language Constraints</h3>
+<p><strong>Visual Studio extensions target .NET Framework 4.8</strong> but can use modern C# syntax (up to C# 14) with constraints imposed by the .NET Framework runtime.</p>
+<h4>✅ Supported Modern C# Features</h4>
+<ul>
+<li>Primary constructors</li>
+<li>File-scoped namespaces</li>
+<li>Global usings</li>
+<li>Pattern matching (all forms)</li>
+<li>Records (with limitations)</li>
+<li><code>init</code> accessors</li>
+<li>Target-typed <code>new</code></li>
+<li>Nullable reference types (annotations only)</li>
+<li>Raw string literals</li>
+<li>Collection expressions</li>
+</ul>
+<h4>❌ Not Supported (.NET Framework Limitations)</h4>
+<ul>
+<li><code>Span&lt;T&gt;</code>, <code>ReadOnlySpan&lt;T&gt;</code>, <code>Memory&lt;T&gt;</code> (no runtime support)</li>
+<li><code>IAsyncEnumerable&lt;T&gt;</code> (without polyfill packages)</li>
+<li>Default interface implementations</li>
+<li><code>Index</code> and <code>Range</code> types (no runtime support for <code>^</code> and <code>..</code> operators)</li>
+<li><code>init</code>-only setters on structs (runtime limitation)</li>
+<li>Some <code>System.Text.Json</code> features</li>
+</ul>
+<h4>Best Practice</h4>
+<p>When writing code, prefer APIs available in .NET Framework 4.8. If a modern API is needed, check if a polyfill NuGet package exists (e.g., <code>Microsoft.Bcl.AsyncInterfaces</code> for <code>IAsyncEnumerable&lt;T&gt;</code>).</p>
+<h3>Example Prompt Behaviors</h3>
+<h4>✅ Good Suggestions</h4>
+<ul>
+<li>&quot;Create a command that opens the current file&#39;s containing folder using <code>BaseCommand&lt;T&gt;</code>&quot;</li>
+<li>&quot;Add an options page with a boolean setting using <code>BaseOptionModel&lt;T&gt;</code>&quot;</li>
+<li>&quot;Write a tagger provider for C# files that highlights TODO comments&quot;</li>
+<li>&quot;Show a status bar progress indicator while processing files&quot;</li>
+</ul>
+<h4>❌ Avoid</h4>
+<ul>
+<li>Suggesting raw <code>AsyncPackage</code> instead of <code>ToolkitPackage</code></li>
+<li>Using <code>OleMenuCommandService</code> directly instead of <code>BaseCommand&lt;T&gt;</code></li>
+<li>Creating WPF elements without switching to UI thread first</li>
+<li>Using <code>.Result</code>, <code>.Wait()</code>, or <code>Task.Run</code> for UI work</li>
+<li>Hardcoding colors instead of using VS theme colors</li>
+</ul>
+<h3>Project Structure</h3>
+<pre><code>src/
+├── Commands/           # Command handlers (menu items, toolbar buttons)
+├── Options/            # Settings/options pages
+├── Services/           # Business logic and services
+├── Tagging/            # ITagger implementations (syntax highlighting, outlining)
+├── Adornments/         # Editor adornments (IntraTextAdornment, margins)
+├── QuickInfo/          # QuickInfo/tooltip providers
+├── SuggestedActions/   # Light bulb actions
+├── Handlers/           # Event handlers (format document, paste, etc.)
+├── Resources/          # Images, icons, license files
+├── source.extension.vsixmanifest  # Extension manifest
+├── VSCommandTable.vsct            # Command definitions (menus, buttons)
+├── VSCommandTable.cs              # Auto-generated command IDs
+└── *Package.cs                    # Main package class
+</code></pre>
+<h3>Community.VisualStudio.Toolkit Patterns</h3>
+<h4>Global Usings</h4>
+<p>Extensions using the toolkit should have these global usings in the Package file:</p>
+<pre><code class="language-csharp">global using System;
+global using Community.VisualStudio.Toolkit;
+global using Microsoft.VisualStudio.Shell;
+global using Task = System.Threading.Tasks.Task;
+</code></pre>
+<h4>Package Class</h4>
+<pre><code class="language-csharp">[PackageRegistration(UseManagedResourcesOnly = true, AllowsBackgroundLoading = true)]
+[InstalledProductRegistration(Vsix.Name, Vsix.Description, Vsix.Version)]
+[ProvideMenuResource(&quot;Menus.ctmenu&quot;, 1)]
+[Guid(PackageGuids.YourExtensionString)]
+[ProvideOptionPage(typeof(OptionsProvider.GeneralOptions), Vsix.Name, &quot;General&quot;, 0, 0, true, SupportsProfiles = true)]
+public sealed class YourPackage : ToolkitPackage
+{
+    protected override async Task InitializeAsync(CancellationToken cancellationToken, IProgress&lt;ServiceProgressData&gt; progress)
+    {
+        await this.RegisterCommandsAsync();
+    }
+}
+</code></pre>
+<h4>Commands</h4>
+<p>Commands use the <code>[Command]</code> attribute and inherit from <code>BaseCommand&lt;T&gt;</code>:</p>
+<pre><code class="language-csharp">[Command(PackageIds.YourCommandId)]
+internal sealed class YourCommand : BaseCommand&lt;YourCommand&gt;
+{
+    protected override async Task ExecuteAsync(OleMenuCmdEventArgs e)
+    {
+        // Command implementation
+    }
+
+    // Optional: Control command state (enabled, checked, visible)
+    protected override void BeforeQueryStatus(EventArgs e)
+    {
+        Command.Checked = someCondition;
+        Command.Enabled = anotherCondition;
+    }
+}
+</code></pre>
+<h4>Options Pages</h4>
+<pre><code class="language-csharp">internal partial class OptionsProvider
+{
+    [ComVisible(true)]
+    public class GeneralOptions : BaseOptionPage&lt;General&gt; { }
+}
+
+public class General : BaseOptionModel&lt;General&gt;
+{
+    [Category(&quot;Category Name&quot;)]
+    [DisplayName(&quot;Setting Name&quot;)]
+    [Description(&quot;Description of the setting.&quot;)]
+    [DefaultValue(true)]
+    public bool MySetting { get; set; } = true;
+}
+</code></pre>
+<h3>MEF Components</h3>
+<h4>Tagger Providers</h4>
+<p>Use <code>[Export]</code> and appropriate <code>[ContentType]</code> attributes:</p>
+<pre><code class="language-csharp">[Export(typeof(IViewTaggerProvider))]
+[ContentType(&quot;CSharp&quot;)]
+[ContentType(&quot;Basic&quot;)]
+[TagType(typeof(IntraTextAdornmentTag))]
+[TextViewRole(PredefinedTextViewRoles.Document)]
+internal sealed class YourTaggerProvider : IViewTaggerProvider
+{
+    [Import]
+    internal IOutliningManagerService OutliningManagerService { get; set; }
+
+    public ITagger&lt;T&gt; CreateTagger&lt;T&gt;(ITextView textView, ITextBuffer buffer) where T : ITag
+    {
+        if (textView == null || !(textView is IWpfTextView wpfTextView))
+            return null;
+
+        if (textView.TextBuffer != buffer)
+            return null;
+
+        return wpfTextView.Properties.GetOrCreateSingletonProperty(
+            () =&gt; new YourTagger(wpfTextView)) as ITagger&lt;T&gt;;
+    }
+}
+</code></pre>
+<h4>QuickInfo Sources</h4>
+<pre><code class="language-csharp">[Export(typeof(IAsyncQuickInfoSourceProvider))]
+[Name(&quot;YourQuickInfo&quot;)]
+[ContentType(&quot;code&quot;)]
+[Order(Before = &quot;Default Quick Info Presenter&quot;)]
+internal sealed class YourQuickInfoSourceProvider : IAsyncQuickInfoSourceProvider
+{
+    public IAsyncQuickInfoSource TryCreateQuickInfoSource(ITextBuffer textBuffer)
+    {
+        return textBuffer.Properties.GetOrCreateSingletonProperty(
+            () =&gt; new YourQuickInfoSource(textBuffer));
+    }
+}
+</code></pre>
+<h4>Suggested Actions (Light Bulb)</h4>
+<pre><code class="language-csharp">[Export(typeof(ISuggestedActionsSourceProvider))]
+[Name(&quot;Your Suggested Actions&quot;)]
+[ContentType(&quot;text&quot;)]
+internal sealed class YourSuggestedActionsSourceProvider : ISuggestedActionsSourceProvider
+{
+    public ISuggestedActionsSource CreateSuggestedActionsSource(ITextView textView, ITextBuffer textBuffer)
+    {
+        return new YourSuggestedActionsSource(textView, textBuffer);
+    }
+}
+</code></pre>
+<h3>Threading Guidelines</h3>
+<h4>Always switch to UI thread for WPF operations</h4>
+<pre><code class="language-csharp">await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(cancellationToken);
+// Now safe to create/modify WPF elements
+</code></pre>
+<h4>Background work</h4>
+<pre><code class="language-csharp">ThreadHelper.JoinableTaskFactory.RunAsync(async () =&gt;
+{
+    await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync();
+    await VS.Commands.ExecuteAsync(&quot;View.TaskList&quot;);
+});
+</code></pre>
+<h3>VSSDK &amp; Threading Analyzer Rules</h3>
+<p>Extensions should enforce these analyzer rules. Add to <code>.editorconfig</code>:</p>
+<pre><code class="language-ini">dotnet_diagnostic.VSSDK*.severity = error
+dotnet_diagnostic.VSTHRD*.severity = error
+</code></pre>
+<h4>Performance Rules</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>VSSDK001</strong></td>
+<td>Derive from <code>AsyncPackage</code></td>
+<td>Use <code>ToolkitPackage</code> (derives from AsyncPackage)</td>
+</tr>
+<tr>
+<td><strong>VSSDK002</strong></td>
+<td><code>AllowsBackgroundLoading = true</code></td>
+<td>Add to <code>[PackageRegistration]</code></td>
+</tr>
+</tbody></table>
+<h4>Threading Rules (VSTHRD)</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Rule</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>VSTHRD001</strong></td>
+<td>Avoid <code>.Wait()</code></td>
+<td>Use <code>await</code></td>
+</tr>
+<tr>
+<td><strong>VSTHRD002</strong></td>
+<td>Avoid <code>JoinableTaskFactory.Run</code></td>
+<td>Use <code>RunAsync</code> or <code>await</code></td>
+</tr>
+<tr>
+<td><strong>VSTHRD010</strong></td>
+<td>COM calls require UI thread</td>
+<td><code>await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync()</code></td>
+</tr>
+<tr>
+<td><strong>VSTHRD100</strong></td>
+<td>No <code>async void</code></td>
+<td>Use <code>async Task</code></td>
+</tr>
+<tr>
+<td><strong>VSTHRD110</strong></td>
+<td>Observe async results</td>
+<td><code>await task;</code> or suppress with pragma</td>
+</tr>
+</tbody></table>
+<h3>Visual Studio Theming</h3>
+<p><strong>All UI must respect VS themes (Light, Dark, Blue, High Contrast)</strong></p>
+<h4>WPF Theming with Environment Colors</h4>
+<pre><code class="language-xml">&lt;!-- MyControl.xaml --&gt;
+&lt;UserControl x:Class=&quot;MyExt.MyControl&quot;
+             xmlns:vsui=&quot;clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Shell.15.0&quot;&gt;
+    &lt;Grid Background=&quot;{DynamicResource {x:Static vsui:EnvironmentColors.ToolWindowBackgroundBrushKey}}&quot;&gt;
+        &lt;TextBlock Foreground=&quot;{DynamicResource {x:Static vsui:EnvironmentColors.ToolWindowTextBrushKey}}&quot;
+                   Text=&quot;Hello, themed world!&quot; /&gt;
+    &lt;/Grid&gt;
+&lt;/UserControl&gt;
+</code></pre>
+<h4>Toolkit Auto-Theming (Recommended)</h4>
+<p>The toolkit provides automatic theming for WPF UserControls:</p>
+<pre><code class="language-xml">&lt;UserControl x:Class=&quot;MyExt.MyUserControl&quot;
+             xmlns=&quot;http://schemas.microsoft.com/winfx/2006/xaml/presentation&quot;
+             xmlns:x=&quot;http://schemas.microsoft.com/winfx/2006/xaml&quot;
+             xmlns:toolkit=&quot;clr-namespace:Community.VisualStudio.Toolkit;assembly=Community.VisualStudio.Toolkit&quot;
+             toolkit:Themes.UseVsTheme=&quot;True&quot;&gt;
+    &lt;!-- Controls automatically get VS styling --&gt;
+&lt;/UserControl&gt;
+</code></pre>
+<p>For dialog windows, use <code>DialogWindow</code>:</p>
+<pre><code class="language-xml">&lt;platform:DialogWindow
+    x:Class=&quot;MyExt.MyDialog&quot;
+    xmlns:platform=&quot;clr-namespace:Microsoft.VisualStudio.PlatformUI;assembly=Microsoft.VisualStudio.Shell.15.0&quot;
+    xmlns:toolkit=&quot;clr-namespace:Community.VisualStudio.Toolkit;assembly=Community.VisualStudio.Toolkit&quot;
+    toolkit:Themes.UseVsTheme=&quot;True&quot;&gt;
+&lt;/platform:DialogWindow&gt;
+</code></pre>
+<h4>Common Theme Color Tokens</h4>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Token</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Background</strong></td>
+<td><code>EnvironmentColors.ToolWindowBackgroundBrushKey</code></td>
+<td>Window/panel background</td>
+</tr>
+<tr>
+<td><strong>Foreground</strong></td>
+<td><code>EnvironmentColors.ToolWindowTextBrushKey</code></td>
+<td>Text</td>
+</tr>
+<tr>
+<td><strong>Command Bar</strong></td>
+<td><code>EnvironmentColors.CommandBarTextActiveBrushKey</code></td>
+<td>Menu items</td>
+</tr>
+<tr>
+<td><strong>Links</strong></td>
+<td><code>EnvironmentColors.ControlLinkTextBrushKey</code></td>
+<td>Hyperlinks</td>
+</tr>
+</tbody></table>
+<h4>Theme-Aware Icons</h4>
+<p>Use <code>KnownMonikers</code> from the VS Image Catalog for theme-aware icons:</p>
+<pre><code class="language-csharp">public ImageMoniker IconMoniker =&gt; KnownMonikers.Settings;
+</code></pre>
+<p>In VSCT:</p>
+<pre><code class="language-xml">&lt;Icon guid=&quot;ImageCatalogGuid&quot; id=&quot;Settings&quot;/&gt;
+&lt;CommandFlag&gt;IconIsMoniker&lt;/CommandFlag&gt;
+</code></pre>
+<h3>Common VS SDK APIs</h3>
+<h4>VS Helper Methods (Community.VisualStudio.Toolkit)</h4>
+<pre><code class="language-csharp">// Status bar
+await VS.StatusBar.ShowMessageAsync(&quot;Message&quot;);
+await VS.StatusBar.ShowProgressAsync(&quot;Working...&quot;, currentStep, totalSteps);
+
+// Solution/Projects
+Solution solution = await VS.Solutions.GetCurrentSolutionAsync();
+IEnumerable&lt;SolutionItem&gt; items = await VS.Solutions.GetActiveItemsAsync();
+bool isOpen = await VS.Solutions.IsOpenAsync();
+
+// Documents
+DocumentView docView = await VS.Documents.GetActiveDocumentViewAsync();
+string text = docView?.TextBuffer?.CurrentSnapshot.GetText();
+await VS.Documents.OpenAsync(fileName);
+await VS.Documents.OpenInPreviewTabAsync(fileName);
+
+// Commands
+await VS.Commands.ExecuteAsync(&quot;View.TaskList&quot;);
+
+// Settings
+await VS.Settings.OpenAsync&lt;OptionsProvider.GeneralOptions&gt;();
+
+// Messages
+await VS.MessageBox.ShowAsync(&quot;Title&quot;, &quot;Message&quot;);
+await VS.MessageBox.ShowErrorAsync(&quot;Extension Name&quot;, ex.ToString());
+
+// Events
+VS.Events.SolutionEvents.OnAfterOpenProject += OnAfterOpenProject;
+VS.Events.DocumentEvents.Saved += OnDocumentSaved;
+</code></pre>
+<h4>Working with Settings</h4>
+<pre><code class="language-csharp">// Read settings synchronously
+var value = General.Instance.MyOption;
+
+// Read settings asynchronously
+var general = await General.GetLiveInstanceAsync();
+var value = general.MyOption;
+
+// Write settings
+General.Instance.MyOption = newValue;
+General.Instance.Save();
+
+// Or async
+general.MyOption = newValue;
+await general.SaveAsync();
+
+// Listen for settings changes
+General.Saved += OnSettingsSaved;
+</code></pre>
+<h4>Text Buffer Operations</h4>
+<pre><code class="language-csharp">// Get snapshot
+ITextSnapshot snapshot = textBuffer.CurrentSnapshot;
+
+// Get line
+ITextSnapshotLine line = snapshot.GetLineFromLineNumber(lineNumber);
+string lineText = line.GetText();
+
+// Create tracking span
+ITrackingSpan trackingSpan = snapshot.CreateTrackingSpan(span, SpanTrackingMode.EdgeInclusive);
+
+// Edit buffer
+using (ITextEdit edit = textBuffer.CreateEdit())
+{
+    edit.Replace(span, newText);
+    edit.Apply();
+}
+
+// Insert at caret position
+DocumentView docView = await VS.Documents.GetActiveDocumentViewAsync();
+if (docView?.TextView != null)
+{
+    SnapshotPoint position = docView.TextView.Caret.Position.BufferPosition;
+    docView.TextBuffer?.Insert(position, &quot;text to insert&quot;);
+}
+</code></pre>
+<h3>VSCT Command Table</h3>
+<h4>Menu/Command Structure</h4>
+<pre><code class="language-xml">&lt;Commands package=&quot;YourPackage&quot;&gt;
+  &lt;Menus&gt;
+    &lt;Menu guid=&quot;YourPackage&quot; id=&quot;SubMenu&quot; type=&quot;Menu&quot;&gt;
+      &lt;Parent guid=&quot;YourPackage&quot; id=&quot;MenuGroup&quot;/&gt;
+      &lt;Strings&gt;
+        &lt;ButtonText&gt;Menu Name&lt;/ButtonText&gt;
+        &lt;CommandName&gt;Menu Name&lt;/CommandName&gt;
+        &lt;CanonicalName&gt;.YourExtension.MenuName&lt;/CanonicalName&gt;
+      &lt;/Strings&gt;
+    &lt;/Menu&gt;
+  &lt;/Menus&gt;
+
+  &lt;Groups&gt;
+    &lt;Group guid=&quot;YourPackage&quot; id=&quot;MenuGroup&quot; priority=&quot;0x0600&quot;&gt;
+      &lt;Parent guid=&quot;guidSHLMainMenu&quot; id=&quot;IDM_VS_CTXT_CODEWIN&quot;/&gt;
+    &lt;/Group&gt;
+  &lt;/Groups&gt;
+
+  &lt;Buttons&gt;
+    &lt;Button guid=&quot;YourPackage&quot; id=&quot;CommandId&quot; type=&quot;Button&quot;&gt;
+      &lt;Parent guid=&quot;YourPackage&quot; id=&quot;MenuGroup&quot;/&gt;
+      &lt;Icon guid=&quot;ImageCatalogGuid&quot; id=&quot;Settings&quot;/&gt;
+      &lt;CommandFlag&gt;IconIsMoniker&lt;/CommandFlag&gt;
+      &lt;CommandFlag&gt;DynamicVisibility&lt;/CommandFlag&gt;
+      &lt;Strings&gt;
+        &lt;ButtonText&gt;Command Name&lt;/ButtonText&gt;
+        &lt;CanonicalName&gt;.YourExtension.CommandName&lt;/CanonicalName&gt;
+      &lt;/Strings&gt;
+    &lt;/Button&gt;
+  &lt;/Buttons&gt;
+&lt;/Commands&gt;
+
+&lt;Symbols&gt;
+  &lt;GuidSymbol name=&quot;YourPackage&quot; value=&quot;{guid-here}&quot;&gt;
+    &lt;IDSymbol name=&quot;MenuGroup&quot; value=&quot;0x0001&quot;/&gt;
+    &lt;IDSymbol name=&quot;CommandId&quot; value=&quot;0x0100&quot;/&gt;
+  &lt;/GuidSymbol&gt;
+&lt;/Symbols&gt;
+</code></pre>
+<h3>Best Practices</h3>
+<h4>1. Performance</h4>
+<ul>
+<li>Check file/buffer size before processing large documents</li>
+<li>Use <code>NormalizedSnapshotSpanCollection</code> for efficient span operations</li>
+<li>Cache parsed results when possible</li>
+<li>Use <code>ConfigureAwait(false)</code> in library code</li>
+</ul>
+<pre><code class="language-csharp">// Skip large files
+if (buffer.CurrentSnapshot.Length &gt; 150000)
+    return null;
+</code></pre>
+<h4>2. Error Handling</h4>
+<ul>
+<li>Wrap external operations in try-catch</li>
+<li>Log errors appropriately</li>
+<li>Never let exceptions crash VS</li>
+</ul>
+<pre><code class="language-csharp">try
+{
+    // Operation
+}
+catch (Exception ex)
+{
+    await ex.LogAsync();
+}
+</code></pre>
+<h4>3. Disposable Resources</h4>
+<ul>
+<li>Implement <code>IDisposable</code> on taggers and other long-lived objects</li>
+<li>Unsubscribe from events in Dispose</li>
+</ul>
+<pre><code class="language-csharp">public void Dispose()
+{
+    if (!_isDisposed)
+    {
+        _buffer.Changed -= OnBufferChanged;
+        _isDisposed = true;
+    }
+}
+</code></pre>
+<h4>4. Content Types</h4>
+<p>Common content types for <code>[ContentType]</code> attribute:</p>
+<ul>
+<li><code>&quot;text&quot;</code> - All text files</li>
+<li><code>&quot;code&quot;</code> - All code files</li>
+<li><code>&quot;CSharp&quot;</code> - C# files</li>
+<li><code>&quot;Basic&quot;</code> - VB.NET files</li>
+<li><code>&quot;CSS&quot;</code>, <code>&quot;LESS&quot;</code>, <code>&quot;SCSS&quot;</code> - Style files</li>
+<li><code>&quot;TypeScript&quot;</code>, <code>&quot;JavaScript&quot;</code> - Script files</li>
+<li><code>&quot;HTML&quot;</code>, <code>&quot;HTMLX&quot;</code> - HTML files</li>
+<li><code>&quot;XML&quot;</code> - XML files</li>
+<li><code>&quot;JSON&quot;</code> - JSON files</li>
+</ul>
+<h4>5. Images and Icons</h4>
+<p>Use <code>KnownMonikers</code> from the VS Image Catalog:</p>
+<pre><code class="language-csharp">public ImageMoniker IconMoniker =&gt; KnownMonikers.Settings;
+</code></pre>
+<p>In VSCT:</p>
+<pre><code class="language-xml">&lt;Icon guid=&quot;ImageCatalogGuid&quot; id=&quot;Settings&quot;/&gt;
+&lt;CommandFlag&gt;IconIsMoniker&lt;/CommandFlag&gt;
+</code></pre>
+<h3>Testing</h3>
+<ul>
+<li>Use <code>[VsTestMethod]</code> for tests requiring VS context</li>
+<li>Mock VS services when possible</li>
+<li>Test business logic separately from VS integration</li>
+</ul>
+<h3>Common Pitfalls</h3>
+<table>
+<thead>
+<tr>
+<th>Pitfall</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Blocking UI thread</td>
+<td>Always use <code>async</code>/<code>await</code></td>
+</tr>
+<tr>
+<td>Creating WPF on background thread</td>
+<td>Call <code>SwitchToMainThreadAsync()</code> first</td>
+</tr>
+<tr>
+<td>Ignoring cancellation tokens</td>
+<td>Pass them through async chains</td>
+</tr>
+<tr>
+<td>VSCommandTable.cs mismatch</td>
+<td>Regenerate after VSCT changes</td>
+</tr>
+<tr>
+<td>Hardcoded GUIDs</td>
+<td>Use <code>PackageGuids</code> and <code>PackageIds</code> constants</td>
+</tr>
+<tr>
+<td>Swallowing exceptions</td>
+<td>Log with <code>await ex.LogAsync()</code></td>
+</tr>
+<tr>
+<td>Missing DynamicVisibility</td>
+<td>Required for <code>BeforeQueryStatus</code> to work</td>
+</tr>
+<tr>
+<td>Using <code>.Result</code>, <code>.Wait()</code></td>
+<td>Causes deadlocks; always <code>await</code></td>
+</tr>
+<tr>
+<td>Hardcoded colors</td>
+<td>Use VS theme colors (<code>EnvironmentColors</code>)</td>
+</tr>
+<tr>
+<td><code>async void</code> methods</td>
+<td>Use <code>async Task</code> instead</td>
+</tr>
+</tbody></table>
+<h3>Validation</h3>
+<p>Build and verify the extension:</p>
+<pre><code class="language-bash">msbuild /t:rebuild
+</code></pre>
+<p>Ensure analyzers are enabled in <code>.editorconfig</code>:</p>
+<pre><code class="language-ini">dotnet_diagnostic.VSSDK*.severity = error
+dotnet_diagnostic.VSTHRD*.severity = error
+</code></pre>
+<p>Test in VS Experimental Instance before release.</p>
+<h3>NuGet Packages</h3>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Community.VisualStudio.Toolkit.17</code></td>
+<td>Simplifies VS extension development</td>
+</tr>
+<tr>
+<td><code>Microsoft.VisualStudio.SDK</code></td>
+<td>Core VS SDK</td>
+</tr>
+<tr>
+<td><code>Microsoft.VSSDK.BuildTools</code></td>
+<td>Build tools for VSIX</td>
+</tr>
+<tr>
+<td><code>Microsoft.VisualStudio.Threading.Analyzers</code></td>
+<td>Threading analyzers</td>
+</tr>
+<tr>
+<td><code>Microsoft.VisualStudio.SDK.Analyzers</code></td>
+<td>VSSDK analyzers</td>
+</tr>
+</tbody></table>
+<h3>Resources</h3>
+<ul>
+<li><a href="https://github.com/VsixCommunity/Community.VisualStudio.Toolkit" rel="nofollow noopener noreferrer" target="_blank">Community.VisualStudio.Toolkit</a></li>
+<li><a href="https://learn.microsoft.com/en-us/visualstudio/extensibility/" rel="nofollow noopener noreferrer" target="_blank">VS Extensibility Docs</a></li>
+<li><a href="https://github.com/VsixCommunity/Samples" rel="nofollow noopener noreferrer" target="_blank">VSIX Community Samples</a></li>
+</ul>
+<h3>README and Marketplace Presentation</h3>
+<p>A good README works on both GitHub and the VS Marketplace. The Marketplace uses the README.md as the extension&#39;s description page.</p>
+<h4>README Structure</h4>
+<pre><code class="language-markdown">[marketplace]: https://marketplace.visualstudio.com/items?itemName=Publisher.ExtensionName
+[repo]: https://github.com/user/repo
+
+# Extension Name
+
+[![Build](https://github.com/user/repo/actions/workflows/build.yaml/badge.svg)](...)
+[![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/Publisher.ExtensionName)][marketplace]
+[![Visual Studio Marketplace Downloads](https://img.shields.io/visual-studio-marketplace/d/Publisher.ExtensionName)][marketplace]
+
+Download this extension from the [Visual Studio Marketplace][marketplace]
+or get the [CI build](http://vsixgallery.com/extension/ExtensionId/).
+
+--------------------------------------
+
+**Hook line that sells the extension in one sentence.**
+
+![Screenshot](art/screenshot.png)
+
+## Features
+
+### Feature 1
+Description with screenshot...
+
+## How to Use
+...
+
+## License
+[Apache 2.0](LICENSE)
+</code></pre>
+<h4>README Best Practices</h4>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Guideline</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Title</strong></td>
+<td>Use the same name as <code>DisplayName</code> in vsixmanifest</td>
+</tr>
+<tr>
+<td><strong>Hook line</strong></td>
+<td>Bold, one-sentence value proposition immediately after badges</td>
+</tr>
+<tr>
+<td><strong>Screenshots</strong></td>
+<td>Place in <code>/art</code> folder, use relative paths (<code>art/image.png</code>)</td>
+</tr>
+<tr>
+<td><strong>Image sizes</strong></td>
+<td>Keep under 1MB, 800-1200px wide for clarity</td>
+</tr>
+<tr>
+<td><strong>Badges</strong></td>
+<td>Version, downloads, rating, build status</td>
+</tr>
+<tr>
+<td><strong>Feature sections</strong></td>
+<td>Use H3 (<code>###</code>) with screenshots for each major feature</td>
+</tr>
+<tr>
+<td><strong>Keyboard shortcuts</strong></td>
+<td>Format as <strong>Ctrl+M, Ctrl+C</strong> (bold)</td>
+</tr>
+<tr>
+<td><strong>Tables</strong></td>
+<td>Great for comparing options or listing features</td>
+</tr>
+<tr>
+<td><strong>Links</strong></td>
+<td>Use reference-style links at top for cleaner markdown</td>
+</tr>
+</tbody></table>
+<h4>VSIX Manifest (source.extension.vsixmanifest)</h4>
+<pre><code class="language-xml">&lt;Metadata&gt;
+  &lt;Identity Id=&quot;ExtensionName.guid-here&quot; Version=&quot;1.0.0&quot; Language=&quot;en-US&quot; Publisher=&quot;Your Name&quot; /&gt;
+  &lt;DisplayName&gt;Extension Name&lt;/DisplayName&gt;
+  &lt;Description xml:space=&quot;preserve&quot;&gt;Short, compelling description under 200 chars. This appears in search results and the extension tile.&lt;/Description&gt;
+  &lt;MoreInfo&gt;https://github.com/user/repo&lt;/MoreInfo&gt;
+  &lt;License&gt;Resources\LICENSE.txt&lt;/License&gt;
+  &lt;Icon&gt;Resources\Icon.png&lt;/Icon&gt;
+  &lt;PreviewImage&gt;Resources\Preview.png&lt;/PreviewImage&gt;
+  &lt;Tags&gt;keyword1, keyword2, keyword3&lt;/Tags&gt;
+&lt;/Metadata&gt;
+</code></pre>
+<h4>Manifest Best Practices</h4>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Guideline</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>DisplayName</strong></td>
+<td>3-5 words, no &quot;for Visual Studio&quot; (implied)</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>Under 200 chars, focus on value not features. Appears in search tiles</td>
+</tr>
+<tr>
+<td><strong>Tags</strong></td>
+<td>5-10 relevant keywords, comma-separated, helps discoverability</td>
+</tr>
+<tr>
+<td><strong>Icon</strong></td>
+<td>128x128 or 256x256 PNG, simple design visible at small sizes</td>
+</tr>
+<tr>
+<td><strong>PreviewImage</strong></td>
+<td>200x200 PNG, can be same as Icon or a feature screenshot</td>
+</tr>
+<tr>
+<td><strong>MoreInfo</strong></td>
+<td>Link to GitHub repo for documentation and issues</td>
+</tr>
+</tbody></table>
+<h4>Writing Tips</h4>
+<ol>
+<li><strong>Lead with benefits, not features</strong> - &quot;Stop wrestling with XML comments&quot; beats &quot;XML comment formatter&quot;</li>
+<li><strong>Show, don&#39;t tell</strong> - Screenshots are more convincing than descriptions</li>
+<li><strong>Use consistent terminology</strong> - Match terms between README, manifest, and UI</li>
+<li><strong>Keep the description scannable</strong> - Short paragraphs, bullet points, tables</li>
+<li><strong>Include keyboard shortcuts</strong> - Users love productivity tips</li>
+<li><strong>Add a &quot;Why&quot; section</strong> - Explain the problem before the solution</li>
+</ol>
+</div></section><section class="hub-panel hub-facts" aria-labelledby="src-h"><h2 id="src-h">المصدر والترخيص</h2><dl><dt>المصدر</dt><dd><a href="/sources/#s05">GitHub Awesome Copilot</a></dd><dt>الملف</dt><dd><a href="https://github.com/github/awesome-copilot/blob/HEAD/instructions/vsixtoolkit.instructions.md" target="_blank" rel="noopener noreferrer" dir="ltr">github/awesome-copilot/instructions/vsixtoolkit.instructions.md</a></dd><dt>الترخيص</dt><dd>MIT<!-- --> (LICENSE)</dd></dl><p class="hub-small">لم يراجع Skilo هذا العنصر يدويًا. «مصدر رسمي» يعني أن الناشر هو صاحب الأداة، وليس ضمانًا للأمان.<!-- --> <a href="/report/?item=05-instruction-instructions-vsixtoolkit-instructions-md">بلّغ عن مشكلة</a></p></section><p class="hub-small"><a href="/item/?id=05-instruction-instructions-vsixtoolkit-instructions-md" dir="ltr">رابط دائم</a></p></div><!--astro:end--></astro-island>  </div>  <astro-island uid="Z1cacKU" prefix="r6" component-url="/_astro/HubSearch.B9o8YYtc.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;HubSearch&quot;,&quot;value&quot;:true}"></astro-island> <footer class="border-t border-[var(--color-border)] mt-12 py-6 px-6 text-center text-sm text-[var(--color-text-secondary)]"> <nav aria-label="Site" class="flex items-center justify-center gap-4 flex-wrap mb-4 text-[12px]"> <a href="/about" class="hover:text-[var(--color-text-primary)] transition-colors">About</a> <a href="/library.html" class="hover:text-[var(--color-text-primary)] transition-colors">CODE TO MOTION</a> <a href="https://docs.aitmpl.com" class="hover:text-[var(--color-text-primary)] transition-colors">Docs</a> </nav> <form id="skiloNews" class="skilo-news" novalidate> <label for="skiloNewsEmail"><span class="ctm-en">New skills by email</span><span class="ctm-ar">وصلني جديد السكلز على الإيميل</span></label> <div class="skilo-news-row"> <input id="skiloNewsEmail" type="email" required placeholder="name@example.com" dir="ltr" class="skilo-input"> <button type="submit" class="skilo-btn skilo-btn-main"><span class="ctm-en">Subscribe</span><span class="ctm-ar">اشترك</span></button> </div> <p class="skilo-news-msg" role="status"></p> </form> <p class="text-[12px]" dir="rtl">© 2026 عبدالرحمن مصطفى · مبني على <a href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--color-text-primary)]">Claude Code Templates</a> (MIT)</p> </footer> </main> </div> <script type="module" src="/_astro/DashboardLayout.astro_astro_type_script_index_0_lang.BohqTEUB.js"></script> <script type="module" src="/_astro/DashboardLayout.astro_astro_type_script_index_1_lang.l0sNRNKZ.js"></script> <script type="module" src="/_astro/DashboardLayout.astro_astro_type_script_index_2_lang.Dq0aQLl-.js"></script> </body> </html>

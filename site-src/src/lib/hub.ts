@@ -6,7 +6,7 @@ import { FilterXSS } from 'xss';
 
 export type Entry = {
   id: string; n: string; k: string; d: string; c: string | null; g: string[]; s: string; l: string; r: string;
-  x: string[]; h: number; u: string | null; o: 0 | 1; f: 0 | 1; t?: string;
+  x: string[]; h: number; u: string | null; o: 0 | 1; f: 0 | 1; t?: string; p?: 0 | 1; a?: string;
 };
 export type Tool = { id: string; name: string; agent: string | null; skills_dir: string | null; docs: string; manual?: string };
 export type Meta = {
@@ -19,10 +19,9 @@ export type Item = {
   tags: string[]; source: { id: string; name: string; repo: string | null; path: string; url: string };
   license: { spdx: string; redistributable: boolean; file: string | null }; review: string; caution: string[];
   compat: Record<string, string>; install: any; content: string | null; truncated: boolean; also_in?: { source: string; name: string; url: string }[];
-  upstream?: string; platform?: string; original?: boolean; local_page?: boolean; meta?: any;
+  upstream?: string; platform?: string; original?: boolean; local_page?: boolean; meta?: any; ar?: string; static?: boolean; shard?: number;
 };
 
-// '/hub/' is rewritten to '/code-to-motion/hub/' for GitHub Pages at build time; Cloudflare strips it back.
 export const HUB = '/hub/';
 
 const cache = new Map<string, Promise<any>>();
@@ -32,9 +31,18 @@ export function getJSON<T>(file: string): Promise<T> {
 }
 export const getMeta = () => getJSON<Meta>('meta.json');
 export const TYPES = ['skill', 'prompt', 'agent', 'mcp', 'command', 'plugin', 'hook', 'setting', 'instruction', 'workflow', 'tool', 'mod', 'loop', 'template'];
+type SearchFile = { t: string[]; c: string[]; s: string[]; l: string[]; r: string[]; x: string[]; rows: any[][] };
+function decode(f: SearchFile): Entry[] {
+  return f.rows.map((r) => {
+    const x: string[] = [];
+    f.x.forEach((tool, i) => { if (r[9] & (1 << i)) x.push(tool); });
+    return { id: r[0], n: r[1], k: r[2] || r[1], d: r[3], t: f.t[r[4]], c: r[5] >= 0 ? f.c[r[5]] : null, g: [], s: f.s[r[6]], l: f.l[r[7]],
+      r: f.r[r[8]], x, h: r[10], o: (r[11] & 1) as 0 | 1, f: ((r[11] >> 1) & 1) as 0 | 1, p: ((r[11] >> 2) & 1) as 0 | 1, u: r[12] || null, a: r[13] || undefined };
+  });
+}
 export async function getIndex(types: string[] = TYPES): Promise<Entry[]> {
   const meta = await getMeta();
-  const lists = await Promise.all(types.filter((t) => meta.by_type[t]).map((t) => getJSON<Entry[]>(`index-${t}.json`).then((l) => l.map((e) => ((e.t = t), e)))));
+  const lists = await Promise.all(types.filter((t) => meta.by_type[t]).map((t) => getJSON<SearchFile>(`search-${t}.json`).then(decode)));
   return lists.flat();
 }
 export async function getItem(id: string, shard?: number): Promise<Item | null> {
@@ -107,7 +115,7 @@ function hay(e: Entry) {
   let h = hayCache.get(e);
   if (!h) {
     const name = norm(e.n + ' ' + e.k);
-    const all = name + ' ' + norm(e.d) + ' ' + e.g.join(' ') + ' ' + (e.c || '');
+    const all = name + ' ' + norm(e.d) + ' ' + norm(e.a || '') + ' ' + (e.c || '');
     h = { name, all, words: all.split(/\s+/) };
     hayCache.set(e, h);
   }
@@ -171,7 +179,9 @@ const filter = new FilterXSS({
 });
 export function renderMarkdown(md: string): string {
   const body = md.replace(/^﻿?---\s*\n[\s\S]*?\n---\s*\n?/, '');
-  return filter.process(marked.parse(body, { async: false, gfm: true }) as string);
+  // the page already has its h1: shift the content's headings down one level
+  const html = (marked.parse(body, { async: false, gfm: true }) as string).replace(/<(\/?)h([1-5])(?=[\s>])/g, (_m, c, n) => `<${c}h${Number(n) + 1}`);
+  return filter.process(html);
 }
 export function frontmatter(md: string): Record<string, string> {
   const m = md.match(/^﻿?---\s*\n([\s\S]*?)\n---/);
@@ -250,5 +260,7 @@ export function pushHistory(e: { id: string; n: string; t: string; h: number }) 
 export function preferredTool(): string { return lib().tool || 'claude-code'; }
 export function setPreferredTool(id: string) { const l = lib(); l.tool = id; saveLib(l); }
 
+export const entryUrl = (e: { id: string; h: number; u?: string | null; p?: number }) =>
+  e.u && e.u.startsWith('/') ? e.u : e.p ? `/i/${e.id}/` : itemUrl(e.id, e.h);
 export const itemUrl = (id: string, h?: number) => `/item/?id=${encodeURIComponent(id)}${h !== undefined && h >= 0 ? `&h=${h}` : ''}`;
 export async function copy(text: string): Promise<boolean> { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } }

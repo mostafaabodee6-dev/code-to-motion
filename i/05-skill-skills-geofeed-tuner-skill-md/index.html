@@ -1,0 +1,1314 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Geofeed Tuner – Create Better IP Geolocation Feeds — skill · Skilo</title><meta name="description" content="Use this skill whenever the user mentions IP geolocation feeds, RFC 8805, geofeeds, or wants help creating, tuning, validating, or publishing a self-published I"><link rel="canonical" href="https://skilo.site/i/05-skill-skills-geofeed-tuner-skill-md/"><link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:url" content="https://skilo.site/i/05-skill-skills-geofeed-tuner-skill-md/"><meta property="og:title" content="Geofeed Tuner – Create Better IP Geolocation Feeds — skill · Skilo"><meta property="og:description" content="Use this skill whenever the user mentions IP geolocation feeds, RFC 8805, geofeeds, or wants help creating, tuning, validating, or publishing a self-published I"><meta property="og:image" content="https://skilo.site/og/site.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Skilo"><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Geofeed Tuner – Create Better IP Geolocation Feeds — skill · Skilo"><meta name="twitter:description" content="Use this skill whenever the user mentions IP geolocation feeds, RFC 8805, geofeeds, or wants help creating, tuning, validating, or publishing a self-published I"><meta name="twitter:image" content="https://skilo.site/og/site.png"><!-- Structured Data --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://skilo.site/#website","url":"https://skilo.site/","name":"Skilo","description":"Skilo by CODE TO MOTION: Claude Code skills, agents, commands, hooks, settings and MCPs","publisher":{"@id":"https://skilo.site/#organization"}},{"@type":"Organization","@id":"https://skilo.site/#organization","name":"Skilo","url":"https://skilo.site/","logo":{"@type":"ImageObject","url":"https://skilo.site/agentry-mascot.svg"},"sameAs":["https://github.com/mostafaabodee6-dev/code-to-motion","https://x.com/mostafaabodee8"],"founder":{"@type":"Person","name":"Abdulrahman Mostafa","sameAs":["https://x.com/mostafaabodee8"]},"contactPoint":{"@type":"ContactPoint","contactType":"technical support","email":"mostafaabodee9@gmail.com","url":"https://github.com/mostafaabodee6-dev/code-to-motion/issues","availableLanguage":["Arabic","English"]}}]}</script><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- Preload LCP image (sidebar logo, visible on every page above the fold) --><script>
+      (function () {
+        try { var l = localStorage.getItem('ctm-lang') === 'en' ? 'en' : 'ar'; } catch (e) { var l = 'ar'; }
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      })();
+    </script><link rel="stylesheet" href="/_astro/_id_.D1nxIboF.css"></head> <body class="bg-[var(--color-surface-0)] text-[var(--color-text-primary)] transition-colors duration-200 overflow-x-hidden"> <script>
+      // Initialize theme on page load (prevent flash)
+      (function() {
+        var stored = localStorage.getItem('agentry-theme');
+        var theme = (stored === 'light' || stored === 'dark') ? stored
+          : 'dark';
+        var html = document.documentElement;
+        html.classList.remove('light', 'dark');
+        html.classList.add(theme);
+      })();
+    </script> <!-- `relative` makes this box the containing block of absolutely positioned
+         descendants that have no positioned ancestor (every `sr-only` label).
+         Without it they resolve against the viewport, escape main's scroll box
+         and stretch the document, which then scrolls a blank area past the footer. --> <div class="relative flex h-screen overflow-hidden"> <!-- Mobile sidebar overlay --> <div id="sidebar-overlay" class="hidden md:hidden fixed inset-0 bg-black/50 z-30"></div> <!-- Sidebar (fixed and out of flow — width/position must not affect
+           the flex layout below, or it pushes main content off-screen) --> <aside id="sidebar" class="w-[220px] flex flex-col border-r border-[var(--color-border)] bg-[var(--color-surface-0)] fixed inset-y-0 left-0 z-40 -translate-x-full md:translate-x-0 transition-all duration-300 ease-in-out" data-collapsed="false" data-mobile-open="false"> <div class="flex flex-col h-full bg-[var(--color-surface-0)] relative"> <!-- Logo --> <div class="px-4 py-4 border-b border-[var(--color-border)] flex items-center justify-between min-h-[65px] transition-all duration-300 bg-[var(--color-surface-0)]"> <a href="/" class="flex items-center gap-2.5 group min-w-0 overflow-hidden transition-all duration-300"> <span class="agentry-logo-tile w-8 h-8 shrink-0 rounded-lg grid place-items-center"><img src="/agentry-mascot.svg" alt="" width="22" height="18"></span> <span class="sidebar-text agentry-wordmark text-[15px] font-bold tracking-tight whitespace-nowrap transition-all duration-300">Skilo</span> </a> <button id="sidebar-toggle" class="hidden md:flex shrink-0 w-8 h-8 items-center justify-center rounded-lg hover:bg-[var(--color-surface-2)] transition-all duration-200 text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] active:scale-95 hover:rotate-180" aria-label="Toggle sidebar" title="Collapse sidebar"> <svg class="w-4 h-4 transition-transform duration-300 ease-in-out" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path> </svg> </button> <button id="mobile-sidebar-close" class="md:hidden shrink-0 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[var(--color-surface-2)] transition-all duration-200 text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] active:scale-95" onclick="window.toggleSidebar && window.toggleSidebar()" aria-label="Close menu"> <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> </div> <!-- Navigation --> <nav class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-3 space-y-1 scrollbar-thin scrollbar-thumb-[var(--color-surface-3)] scrollbar-track-transparent transition-all duration-300"> <a href="/library.html" data-tooltip="CODE TO MOTION" class="flex items-center gap-3 px-3 py-2 mb-2 rounded-lg text-[13px] font-medium transition-all duration-200 group overflow-hidden text-[#ff2e9a] hover:bg-[var(--color-surface-2)]"> <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <svg class="w-full h-full block m-auto" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg> </span> <span class="sidebar-text transition-all duration-300">CODE TO MOTION</span> </a> <!-- Skilo hub --> <div class="px-2 pt-1 pb-2 overflow-hidden"><span class="sidebar-text font-ui-mono text-[10px] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none block">Skilo</span></div> <a href="/explore/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Explore</span><span class="ctm-ar">استكشف</span></span></a> <a href="/categories/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Categories</span><span class="ctm-ar">التصنيفات</span></span></a> <a href="/collections/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Collections</span><span class="ctm-ar">المجموعات</span></span></a> <a href="/my-library/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">My Library</span><span class="ctm-ar">مكتبتي</span></span></a> <a href="/originals/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Skilo Originals</span><span class="ctm-ar">من Skilo</span></span></a> <a href="/prompts/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Prompts</span><span class="ctm-ar">البرومبتات</span></span></a> <a href="/prompt-builder/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Prompt Builder</span><span class="ctm-ar">منشئ البرومبت</span></span></a> <a href="/sources/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Sources</span><span class="ctm-ar">المصادر</span></span></a> <a href="/docs/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Docs</span><span class="ctm-ar">التوثيق</span></span></a> <a href="/faq/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">FAQ</span><span class="ctm-ar">الأسئلة الشائعة</span></span></a> <div class="my-4 mx-2 border-t border-[var(--color-border)] opacity-60"></div> <!-- Workplace section --> <div class="px-2 pt-1 pb-2 overflow-hidden"> <span class="sidebar-text font-ui-mono text-[10px] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">Workplace</span> </div> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="24iwbc" prefix="r7" component-url="/_astro/MyComponentsSidebarItem.od6Asa_X.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{&quot;isActive&quot;:[0,false]}" ssr client="load" opts="{&quot;name&quot;:&quot;MyComponentsSidebarItem&quot;,&quot;value&quot;:true}" await-children><div class="flex items-center gap-3 px-3 py-2 rounded-lg"><div class="w-[18px] h-[18px] flex items-center justify-center shrink-0"><div class="w-[18px] h-[18px] rounded bg-[var(--color-surface-3)] animate-pulse"></div></div><div class="sidebar-text w-24 h-3.5 rounded bg-[var(--color-surface-3)] animate-pulse"></div></div><!--astro:end--></astro-island> <div class="my-4 mx-2 border-t border-[var(--color-border)] opacity-60"></div> <!-- Browse section --> <div class="px-2 pt-1 pb-2 overflow-hidden"> <span class="sidebar-text font-ui-mono text-[10px] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">Browse</span> </div> <a href="/skills" data-nav-type="skills" data-tooltip="Skills" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Skills</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="skills"></span> </a><a href="/agents" data-nav-type="agents" data-tooltip="Agents" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><path d="M9 17h6"/><path d="M12 2v2"/><path d="M2 10h2"/><path d="M20 10h2"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Agents</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="agents"></span> </a><a href="/commands" data-nav-type="commands" data-tooltip="Commands" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Commands</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="commands"></span> </a><a href="/settings" data-nav-type="settings" data-tooltip="Settings" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 00-2 2v.18a2 2 0 01-1 1.73l-.43.25a2 2 0 01-2 0l-.15-.08a2 2 0 00-2.73.73l-.22.38a2 2 0 00.73 2.73l.15.1a2 2 0 011 1.72v.51a2 2 0 01-1 1.74l-.15.09a2 2 0 00-.73 2.73l.22.38a2 2 0 002.73.73l.15-.08a2 2 0 012 0l.43.25a2 2 0 011 1.73V20a2 2 0 002 2h.44a2 2 0 002-2v-.18a2 2 0 011-1.73l.43-.25a2 2 0 012 0l.15.08a2 2 0 002.73-.73l.22-.39a2 2 0 00-.73-2.73l-.15-.08a2 2 0 01-1-1.74v-.5a2 2 0 011-1.74l.15-.09a2 2 0 00.73-2.73l-.22-.38a2 2 0 00-2.73-.73l-.15.08a2 2 0 01-2 0l-.43-.25a2 2 0 01-1-1.73V4a2 2 0 00-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Settings</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="settings"></span> </a><a href="/hooks" data-nav-type="hooks" data-tooltip="Hooks" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Hooks</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="hooks"></span> </a><a href="/mcps" data-nav-type="mcps" data-tooltip="MCPs" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1115.71 8h1.79a4.5 4.5 0 012.5 8.242"/><path d="M12 12v9"/><path d="M8 17l4 4 4-4"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">MCPs</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="mcps"></span> </a><a href="/mods" data-nav-type="mods" data-tooltip="Mods" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 00-2 2v3c0 1.1-.9 2-2 2 1.1 0 2 .9 2 2v3a2 2 0 002 2h2"/><path d="M16 4h2a2 2 0 012 2v3c0 1.1.9 2 2 2-1.1 0-2 .9-2 2v3a2 2 0 01-2 2h-2"/><path d="M10 15l2-6 2 6"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Mods</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="mods"></span> </a> <!-- Plugins (external marketplaces) --> <a href="/plugins" data-nav-type="plugins" data-tooltip="Plugins" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"> <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"></path> </svg> </span> </span> <span class="sidebar-text truncate transition-all duration-300">Plugins</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="plugins"></span> </a> <!-- Companies (editorial pages, /companies/) --> <a href="/companies/" data-nav-type="companies" data-tooltip="Companies" class="sidebar-nav-link flex items-center gap-2 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"> <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 21h18M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M15 9h2a2 2 0 012 2v10M9 7h2M9 11h2M9 15h2"></path> </svg> </span> </span> <span class="sidebar-text shrink-0 transition-all duration-300 ml-1">Companies</span> <span class="sidebar-text ml-auto text-[8px] font-bold uppercase tracking-normal bg-fuchsia-500/15 text-fuchsia-400 px-1 py-0.5 rounded-md shadow-sm transition-all duration-300">New</span> <span class="sidebar-nav-count font-ui-mono text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-1.5 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="companies"></span> </a> <!-- Divider --> <div class="my-4 mx-2 border-t border-[var(--color-border)] opacity-60"></div> <!-- Resources --> <div class="px-2 pt-1 pb-2 overflow-hidden"> <span class="sidebar-text font-ui-mono text-[10px] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">Resources</span> </div> <a href="/leaderboard" data-tooltip="Leaderboard" class="flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] transition-all duration-200 group overflow-hidden text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] hover:shadow-sm"> <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"> <svg class="w-full h-full flex-shrink-0 block m-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"></path><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"></path> </svg> </span> <span class="sidebar-text transition-all duration-300">Leaderboard</span> <span class="sidebar-text ml-auto text-[9px] font-bold uppercase tracking-wider bg-fuchsia-500/15 text-fuchsia-400 px-1.5 py-0.5 rounded-md shadow-sm transition-all duration-300">New</span> </a> <a href="https://docs.aitmpl.com/" target="_blank" rel="noopener noreferrer" data-tooltip="Docs" class="flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] hover:shadow-sm transition-all duration-150 group"> <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-transform duration-150 group-hover:scale-105"> <svg class="w-full h-full flex-shrink-0 block m-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline> </svg> </span> <span class="sidebar-text transition-all duration-300">Docs</span> <svg class="sidebar-text w-3 h-3 ml-auto opacity-0 group-hover:opacity-50 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg> </a> <a href="https://github.com/mostafaabodee6-dev/code-to-motion" target="_blank" rel="noopener noreferrer" data-tooltip="GitHub" class="flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] hover:shadow-sm transition-all duration-200 group overflow-hidden"> <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-all duration-200 group-hover:scale-105"> <svg class="w-full h-full flex-shrink-0 block m-auto" viewBox="0 0 24 24" fill="currentColor"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path> </svg> </span> <span class="sidebar-text transition-all duration-300">GitHub</span> <svg class="sidebar-text w-3 h-3 ml-auto opacity-0 group-hover:opacity-50 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg> </a> </nav> <!-- Bottom --> <div class="px-3 py-3 border-t border-[var(--color-border)] space-y-2.5 bg-[var(--color-surface-0)] overflow-hidden"> <script>(()=>{var l=(n,t)=>{let i=async()=>{await(await n())()},e=typeof t.value=="object"?t.value:void 0,s={timeout:e==null?void 0:e.timeout};"requestIdleCallback"in window?window.requestIdleCallback(i,s):setTimeout(i,s.timeout||200)};(self.Astro||(self.Astro={})).idle=l;window.dispatchEvent(new Event("astro:idle"));})();</script><astro-island uid="Zk4vhm" prefix="r8" component-url="/_astro/AuthButton.B3Z2zh8Y.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;AuthButton&quot;,&quot;value&quot;:true}" await-children><div class="flex items-center gap-2.5 px-2.5 py-[6px]"><div class="w-6 h-6 rounded-full bg-[var(--color-surface-3)] animate-pulse"></div><div class="h-3 w-16 bg-[var(--color-surface-3)] rounded animate-pulse"></div></div><!--astro:end--></astro-island> </div> </div> <script type="module" src="/_astro/Sidebar.astro_astro_type_script_index_0_lang.DnsXmCwr.js"></script> </aside> <!-- Main content --> <main id="main-content" class="flex-1 min-w-0 md:ml-[220px] overflow-y-auto bg-[var(--color-surface-0)] transition-all duration-300 ease-in-out"> <nav class="skilo-nav" aria-label="Skilo"> <a href="/" class="skilo-nav-brand" aria-label="Skilo"> <span class="agentry-logo-tile w-8 h-8 rounded-lg grid place-items-center"><img src="/agentry-mascot.svg" alt="" width="22" height="18"></span> <span class="agentry-wordmark text-[17px] font-bold">Skilo</span> </a> <div class="skilo-nav-links"> <a href="/explore/" class="skilo-nav-link"> <span class="ctm-en">Explore</span><span class="ctm-ar">استكشف</span> </a><a href="/categories/" class="skilo-nav-link"> <span class="ctm-en">Categories</span><span class="ctm-ar">التصنيفات</span> </a><a href="/collections/" class="skilo-nav-link"> <span class="ctm-en">Collections</span><span class="ctm-ar">المجموعات</span> </a><a href="/my-library/" class="skilo-nav-link"> <span class="ctm-en">My Library</span><span class="ctm-ar">مكتبتي</span> </a> </div> <details class="skilo-more"> <summary class="skilo-nav-link"><span class="ctm-en">More</span><span class="ctm-ar">المزيد</span> <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></summary> <div class="skilo-more-panel"> <div> <p class="skilo-more-h"><span class="ctm-en">Browse</span><span class="ctm-ar">تصفح</span></p> <a href="/originals/"><span class="ctm-en">Skilo Originals</span><span class="ctm-ar">من Skilo</span></a><a href="/prompts/"><span class="ctm-en">Prompts</span><span class="ctm-ar">البرومبتات</span></a><a href="/prompt-builder/"><span class="ctm-en">Prompt Builder</span><span class="ctm-ar">منشئ البرومبت</span></a><a href="/workflows/"><span class="ctm-en">Workflows</span><span class="ctm-ar">سير العمل</span></a><a href="/skills"><span class="ctm-en">Claude Code catalog</span><span class="ctm-ar">كتالوج Claude Code</span></a><a href="/plugins"><span class="ctm-en">Plugins</span><span class="ctm-ar">البلقنز</span></a> </div><div> <p class="skilo-more-h"><span class="ctm-en">Learn</span><span class="ctm-ar">تعلّم</span></p> <a href="/start/"><span class="ctm-en">Getting started</span><span class="ctm-ar">ابدأ هنا</span></a><a href="/docs/"><span class="ctm-en">Documentation</span><span class="ctm-ar">التوثيق</span></a><a href="/faq/"><span class="ctm-en">FAQ</span><span class="ctm-ar">الأسئلة الشائعة</span></a><a href="/changelog/"><span class="ctm-en">Changelog</span><span class="ctm-ar">سجل التغييرات</span></a><a href="/library.html"><span class="ctm-en">CODE TO MOTION workshop</span><span class="ctm-ar">ورشة CODE TO MOTION</span></a> </div><div> <p class="skilo-more-h"><span class="ctm-en">Skilo</span><span class="ctm-ar">Skilo</span></p> <a href="/sources/"><span class="ctm-en">Sources</span><span class="ctm-ar">المصادر</span></a><a href="/about"><span class="ctm-en">About</span><span class="ctm-ar">عن Skilo</span></a><a href="/suggest/"><span class="ctm-en">Suggest</span><span class="ctm-ar">اقترح</span></a><a href="/report/"><span class="ctm-en">Report an issue</span><span class="ctm-ar">بلّغ عن مشكلة</span></a><a href="/licenses/"><span class="ctm-en">Licenses</span><span class="ctm-ar">التراخيص</span></a><a href="/privacy/"><span class="ctm-en">Privacy</span><span class="ctm-ar">الخصوصية</span></a><a href="/terms/"><span class="ctm-en">Terms</span><span class="ctm-ar">الشروط</span></a> </div> </div> </details> </nav> <script type="module" src="/_astro/SkiloNav.astro_astro_type_script_index_0_lang.Bw1pTLFR.js"></script>  <header class="sticky top-0 z-20 bg-[var(--color-surface-0)] border-b border-[var(--color-border)] transition-all duration-200"> <div class="flex items-center gap-2 sm:gap-3 justify-between px-4 sm:px-6 h-14"> <!-- Mobile menu button --> <button class="md:hidden shrink-0 p-2 rounded border border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)] transition-all duration-150 flex items-center justify-center" onclick="toggleSidebar()" aria-label="Toggle menu"> <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path> </svg> </button> <!-- Search trigger — terminal style --> <button id="hubSearchTrigger" data-hub-search aria-label="Search / بحث" class="flex items-center gap-2 px-3 sm:px-4 py-2 border border-[var(--color-border)] rounded text-[13px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150 flex-1 min-w-0 max-w-md whitespace-nowrap group font-ui-mono"> <span class="terminal-prompt text-[13px]">&gt;</span> <span class="truncate text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-secondary)]"><span class="ctm-en">Search Skilo…</span><span class="ctm-ar">ابحث في Skilo…</span></span> <kbd class="hidden sm:inline-flex ml-auto items-center gap-1 px-2 py-0.5 text-[10px] font-mono font-bold border border-[var(--color-border)] rounded bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] group-hover:border-[var(--color-accent)] transition-all">
+Ctrl K
+</kbd> </button> <!-- Right actions --> <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 sm:ml-4"> <a href="https://github.com/mostafaabodee6-dev/code-to-motion" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded border border-[var(--color-border)] text-[13px] font-ui-mono font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150 group" aria-label="View on GitHub"> <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path> </svg> <span class="hidden sm:inline">GitHub</span> <span class="flex items-center gap-1 pl-2 border-l border-[var(--color-border)] text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-secondary)] group-hover:border-[var(--color-accent)] transition-all duration-150" title="Stars on GitHub"> <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.31l-5.8 3.05 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"></path> </svg> <span id="github-star-count" data-stars="0">0</span> </span> </a> <button id="ctm-lang-toggle" type="button" data-no-i18n class="px-2.5 sm:px-3 py-2 rounded border border-[var(--color-border)] text-[13px] font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150"> <span class="ctm-lang-en">English</span><span class="ctm-lang-ar">العربية</span> </button> <astro-island uid="2hcuRR" prefix="r9" component-url="/_astro/ThemeToggle.yjcl-PKF.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ThemeToggle&quot;,&quot;value&quot;:true}"></astro-island> <div id="cart-button-mount"></div> </div> </div> </header> <script type="module" src="/_astro/TopBar.astro_astro_type_script_index_0_lang.C53Tv67T.js"></script> <div class="hub-page px-4 sm:px-6 pt-6 pb-16 mx-auto max-w-7xl">     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Geofeed Tuner – Create Better IP Geolocation Feeds","description":"Use this skill whenever the user mentions IP geolocation feeds, RFC 8805, geofeeds, or wants help creating, tuning, validating, or publishing a self-published IP geolocation feed in CSV format. Intended user audience is a network operator, ISP, mobile carrier, cloud provider, hosting company, IXP, or satellite provider asking about IP geolocation accuracy, or geofeed authoring best practices. Helps create, refine, and improve CSV-format IP geolocation feeds with opinionated recommendations beyon","inLanguage":"en","url":"https://skilo.site/i/05-skill-skills-geofeed-tuner-skill-md/","isBasedOn":"https://github.com/github/awesome-copilot/blob/HEAD/skills/geofeed-tuner/SKILL.md","license":"MIT","publisher":{"@type":"Person","name":"Abdulrahman Mostafa"}}</script> <astro-island uid="ZRiRHa" prefix="r5" component-url="/_astro/HubItem.qvylO1tT.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{&quot;initialItem&quot;:[0,{&quot;id&quot;:[0,&quot;05-skill-skills-geofeed-tuner-skill-md&quot;],&quot;type&quot;:[0,&quot;skill&quot;],&quot;name&quot;:[0,&quot;geofeed-tuner&quot;],&quot;title&quot;:[0,&quot;Geofeed Tuner – Create Better IP Geolocation Feeds&quot;],&quot;description&quot;:[0,&quot;Use this skill whenever the user mentions IP geolocation feeds, RFC 8805, geofeeds, or wants help creating, tuning, validating, or publishing a self-published IP geolocation feed in CSV format. Intended user audience is a network operator, ISP, mobile carrier, cloud provider, hosting company, IXP, or satellite provider asking about IP geolocation accuracy, or geofeed authoring best practices. Helps create, refine, and improve CSV-format IP geolocation feeds with opinionated recommendations beyon&quot;],&quot;category&quot;:[0,&quot;development&quot;],&quot;subcategories&quot;:[1,[[0,&quot;data&quot;],[0,&quot;productivity&quot;]]],&quot;tags&quot;:[1,[]],&quot;source&quot;:[0,{&quot;id&quot;:[0,&quot;05&quot;],&quot;name&quot;:[0,&quot;GitHub Awesome Copilot&quot;],&quot;repo&quot;:[0,&quot;github/awesome-copilot&quot;],&quot;path&quot;:[0,&quot;skills/geofeed-tuner/SKILL.md&quot;],&quot;url&quot;:[0,&quot;https://github.com/github/awesome-copilot/blob/HEAD/skills/geofeed-tuner/SKILL.md&quot;]}],&quot;license&quot;:[0,{&quot;spdx&quot;:[0,&quot;MIT&quot;],&quot;redistributable&quot;:[0,true],&quot;file&quot;:[0,&quot;LICENSE&quot;]}],&quot;review&quot;:[0,&quot;official&quot;],&quot;caution&quot;:[1,[]],&quot;compat&quot;:[0,{&quot;claude-code&quot;:[0,&quot;native&quot;],&quot;claude&quot;:[0,&quot;native&quot;],&quot;codex&quot;:[0,&quot;native&quot;],&quot;chatgpt&quot;:[0,&quot;native&quot;],&quot;gemini-cli&quot;:[0,&quot;native&quot;],&quot;cursor&quot;:[0,&quot;native&quot;],&quot;copilot&quot;:[0,&quot;native&quot;],&quot;opencode&quot;:[0,&quot;native&quot;],&quot;amp&quot;:[0,&quot;native&quot;],&quot;roo&quot;:[0,&quot;native&quot;],&quot;kiro&quot;:[0,&quot;native&quot;],&quot;goose&quot;:[0,&quot;native&quot;],&quot;junie&quot;:[0,&quot;native&quot;],&quot;trae&quot;:[0,&quot;native&quot;],&quot;cline&quot;:[0,&quot;compatible&quot;],&quot;continue&quot;:[0,&quot;compatible&quot;],&quot;antigravity&quot;:[0,&quot;compatible&quot;],&quot;windsurf&quot;:[0,&quot;unknown&quot;],&quot;flowise&quot;:[0,&quot;unsupported&quot;],&quot;crewai&quot;:[0,&quot;unsupported&quot;]}],&quot;install&quot;:[0,{&quot;npx_skills&quot;:[0,{&quot;repo&quot;:[0,&quot;github/awesome-copilot&quot;],&quot;skill&quot;:[0,&quot;geofeed-tuner&quot;]}]}],&quot;content&quot;:[0,&quot;---\nname: geofeed-tuner\ndescription: &gt;\n  Use this skill whenever the user mentions IP geolocation feeds, RFC 8805, geofeeds, or wants help creating, tuning, validating, or publishing a\n  self-published IP geolocation feed in CSV format. Intended user audience is a network\n  operator, ISP, mobile carrier, cloud provider, hosting company, IXP, or satellite provider\n  asking about IP geolocation accuracy, or geofeed authoring best practices.\n  Helps create, refine, and improve CSV-format IP geolocation feeds with opinionated\n  recommendations beyond RFC 8805 compliance. Do NOT use for private or internal IP address\n  management — applies only to publicly routable IP addresses.\nlicense: Apache-2.0\nmetadata:\n  author: Sid Mathur &lt;support@getfastah.com&gt;\n  version: \&quot;0.0.9\&quot;\ncompatibility: Requires Python 3\n---\n\n# Geofeed Tuner – Create Better IP Geolocation Feeds\n\nThis skill helps you create and improve IP geolocation feeds in CSV format by:\n- Ensuring your CSV is well-formed and consistent\n- Checking alignment with [RFC 8805](references/rfc8805.txt) (the industry standard)\n- Applying **opinionated best practices** learned from real-world deployments\n- Suggesting improvements for accuracy, completeness, and privacy\n\n## When to Use This Skill\n\n- Use this skill when a user asks for help **creating, improving, or publishing** an IP geolocation feed file in CSV format.\n- Use it to **tune and troubleshoot CSV geolocation feeds** — catching errors, suggesting improvements, and ensuring real-world usability beyond RFC compliance.\n- **Intended audience:**\n  - Network operators, administrators, and engineers responsible for publicly routable IP address space\n  - Organizations such as ISPs, mobile carriers, cloud providers, hosting and colocation companies, Internet Exchange operators, and satellite internet providers\n- **Do not use** this skill for private or internal IP address management; it applies **only to publicly routable IP addresses**.\n\n## Prerequisites\n\n- **Python 3** is required.\n\n## Directory Structure and File Management\n\nThis skill uses a clear separation between **distribution files** (read-only) and **working files** (generated at runtime).\n\n### Read-Only Directories (Do Not Modify)\n\nThe following directories contain static distribution assets. **Do not create, modify, or delete files in these directories:**\n\n| Directory      | Purpose                                                    |\n|----------------|------------------------------------------------------------|\n| `assets/`      | Static data files (ISO codes, examples)                    |\n| `references/`  | RFC specifications and code snippets for reference         |\n| `scripts/`     | Executable code and HTML template files for reports        |\n\n### Working Directories (Generated Content)\n\nAll generated, temporary, and output files go in these directories:\n\n| Directory       | Purpose                                              |\n|-----------------|------------------------------------------------------|\n| `run/`          | Working directory for all agent-generated content    |\n| `run/data/`     | Downloaded CSV files from remote URLs                |\n| `run/report/`   | Generated HTML tuning reports                        |\n\n### File Management Rules\n\n1. **Never write to `assets/`, `references/`, or `scripts/`** — these are part of the skill distribution and must remain unchanged.\n2. **All downloaded input files** (from remote URLs) must be saved to `./run/data/`.\n3. **All generated HTML reports** must be saved to `./run/report/`.\n4. **All generated Python scripts** must be saved to `./run/`.\n5. The `run/` directory may be cleared between sessions; do not store permanent data there.\n6. **Working directory for execution:** All generated scripts in `./run/` must be executed with the **skill root directory** (the directory containing `SKILL.md`) as the current working directory, so that relative paths like `assets/iso3166-1.json` and `./run/data/report-data.json` resolve correctly. Do not `cd` into `./run/` before running scripts.\n\n\n## Processing Pipeline: Sequential Phase Execution\n\nAll phases must be executed **in order**, from Phase 1 through Phase 6. Each phase depends on the successful completion of the previous phase. For example, **structure checks** must complete before **quality analysis** can run.\n\nThe phases are summarized below. The agent must follow the detailed steps outlined further in each phase section.\n\n| Phase | Name                       | Description                                                                       |\n|-------|----------------------------|-----------------------------------------------------------------------------------|\n| 1     | Understand the Standard    | Review the key requirements of RFC 8805 for self-published IP geolocation feeds   |\n| 2     | Gather Input               | Collect IP subnet data from local files or remote URLs                            |\n| 3     | Checks &amp; Suggestions       | Validate CSV structure, analyze IP prefixes, and check data quality               |\n| 4     | Tuning Data Lookup         | Use Fastah&#39;s MCP tool to retrieve tuning data for improving geolocation accuracy  |\n| 5     | Generate Tuning Report     | Create an HTML report summarizing the analysis and suggestions                    |\n| 6     | Final Review               | Verify consistency and completeness of the report data                            |\n\n**Do not skip phases.** Each phase provides critical checks or data transformations required by subsequent stages.\n\n\n### Execution Plan Rules\n\nBefore executing each phase, the agent MUST generate a visible TODO checklist.\n\nThe plan MUST:\n- Appear at the very start of the phase\n- List every step in order\n- Use a checkbox format\n- Be updated live as steps complete\n\n\n### Phase 1: Understand the Standard\n\nThe key requirements from RFC 8805 that this skill enforces are summarized below. **Use this summary as your working reference.** Only consult the full [RFC 8805 text](references/rfc8805.txt) for edge cases, ambiguous situations, or when the user asks a standards question not covered here.\n\n#### RFC 8805 Key Facts\n\n**Purpose:** A self-published IP geolocation feed lets network operators publish authoritative location data for their IP address space in a simple CSV format, allowing geolocation providers to incorporate operator-supplied corrections.\n\n**CSV Column Order (Sections 2.1.1.1–2.1.1.5):**\n\n| Column | Field         | Required | Notes                                                      |\n|--------|---------------|----------|------------------------------------------------------------|\n| 1      | `ip_prefix`   | Yes      | CIDR notation; IPv4 or IPv6; must be a network address     |\n| 2      | `alpha2code`  | No       | ISO 3166-1 alpha-2 country code; empty or \&quot;ZZ\&quot; = do-not-geolocate |\n| 3      | `region`      | No       | ISO 3166-2 subdivision code (e.g., `US-CA`)               |\n| 4      | `city`        | No       | Free-text city name; no authoritative validation set       |\n| 5      | `postal_code` | No       | **Deprecated** — must be left empty or absent             |\n\n**Structural rules:**\n- Files may contain comment lines beginning with `#` (including the header, if present).\n- A header row is optional; if present, it is treated as a comment if it starts with `#`.\n- Files must be encoded in UTF-8.\n- Subnet host bits must not be set (i.e., `192.168.1.1/24` is invalid; use `192.168.1.0/24`).\n- Applies only to **globally routable** unicast addresses — not private, loopback, link-local, or multicast space.\n\n**Do-not-geolocate:** An entry with an empty `alpha2code` or case-insensitive `ZZ` (irrespective of values of region/city) is an explicit signal that the operator does not want geolocation applied to that prefix.\n\n**Postal codes deprecated (Section 2.1.1.5):** The fifth column must not contain postal or ZIP codes. They are too fine-grained for IP-range mapping and raise privacy concerns.\n\n\n### Phase 2: Gather Input\n\n- If the user has not already provided a list of IP subnets or ranges (sometimes referred to as `inetnum` or `inet6num`), prompt them to supply it. Accepted input formats:\n  - Text pasted into the chat\n  - A local CSV file\n  - A remote URL pointing to a CSV file\n\n- If the input is a **remote URL**:\n  - Attempt to download the CSV file to `./run/data/` before processing.\n  - On HTTP error (4xx, 5xx, timeout, or redirect loop), **stop immediately** and report to the user:\n    `Feed URL is not reachable: HTTP {status_code}. Please verify the URL is publicly accessible.`\n  - Do not proceed to Phase 3 with an incomplete or empty download.\n\n- If the input is a **local file**, process it directly without downloading.\n\n- **Encoding detection and normalization:**\n  1. Attempt to read the file as UTF-8 first.\n  2. If a `UnicodeDecodeError` is raised, try `utf-8-sig` (UTF-8 with BOM), then `latin-1`.\n  3. Once successfully decoded, re-encode and write the working copy as UTF-8.\n  4. If no encoding succeeds, stop and report: `Unable to decode input file. Please save it as UTF-8 and try again.`\n\n\n### Phase 3: Checks &amp; Suggestions\n\n#### Execution Rules\n- Generate a **script** for this phase.\n- Do NOT combine this phase with others.\n- Do NOT precompute future-phase data.\n- Store the output as a JSON file at: `./run/data/report-data.json`\n\n#### Schema Definition\n\nThe JSON structure below is **IMMUTABLE** during Phase 3. Phase 4 will later add a `TunedEntry` object to each object in `Entries` — this is the only permitted schema extension and happens in a separate phase.\n\nJSON keys map directly to template placeholders like `{{.CountryCode}}`, `{{.HasError}}`, etc.\n\n```json\n{\n  \&quot;InputFile\&quot;: \&quot;\&quot;,\n  \&quot;Timestamp\&quot;: 0,\n\n  \&quot;TotalEntries\&quot;: 0,\n  \&quot;IpV4Entries\&quot;: 0,\n  \&quot;IpV6Entries\&quot;: 0,\n  \&quot;InvalidEntries\&quot;: 0,\n\n  \&quot;Errors\&quot;: 0,\n  \&quot;Warnings\&quot;: 0,\n  \&quot;OK\&quot;: 0,\n  \&quot;Suggestions\&quot;: 0,\n\n  \&quot;CityLevelAccuracy\&quot;: 0,\n  \&quot;RegionLevelAccuracy\&quot;: 0,\n  \&quot;CountryLevelAccuracy\&quot;: 0,\n  \&quot;DoNotGeolocate\&quot;: 0,\n\n  \&quot;Entries\&quot;: [\n    {\n      \&quot;Line\&quot;: 0,\n      \&quot;IPPrefix\&quot;: \&quot;\&quot;,\n      \&quot;CountryCode\&quot;: \&quot;\&quot;,\n      \&quot;RegionCode\&quot;: \&quot;\&quot;,\n      \&quot;City\&quot;: \&quot;\&quot;,\n\n      \&quot;Status\&quot;: \&quot;\&quot;,\n      \&quot;IPVersion\&quot;: \&quot;\&quot;,\n\n      \&quot;Messages\&quot;: [\n        {\n          \&quot;ID\&quot;: \&quot;\&quot;,\n          \&quot;Type\&quot;: \&quot;\&quot;,\n          \&quot;Text\&quot;: \&quot;\&quot;,\n          \&quot;Checked\&quot;: false\n        }\n      ],\n\n      \&quot;HasError\&quot;: false,\n      \&quot;HasWarning\&quot;: false,\n      \&quot;HasSuggestion\&quot;: false,\n      \&quot;DoNotGeolocate\&quot;: false,\n      \&quot;GeocodingHint\&quot;: \&quot;\&quot;,\n      \&quot;Tunable\&quot;: false\n    }\n  ]\n}\n```\n\nField definitions:\n\n**Top-level metadata:**\n- `InputFile`: The original input source, either a local filename or a remote URL.\n- `Timestamp`: Milliseconds since Unix epoch when the tuning was performed.\n- `TotalEntries`: Total number of data rows processed (excluding comment and blank lines).\n- `IpV4Entries`: Count of entries that are IPv4 subnets.\n- `IpV6Entries`: Count of entries that are IPv6 subnets.\n- `InvalidEntries`: Count of entries that failed IP prefix parsing and CSV parsing.\n- `Errors`: Total entries whose `Status` is `ERROR`.\n- `Warnings`: Total entries whose `Status` is `WARNING`.\n- `OK`: Total entries whose `Status` is `OK`.\n- `Suggestions`: Total entries whose `Status` is `SUGGESTION`.\n- `CityLevelAccuracy`: Count of valid entries where `City` is non-empty.\n- `RegionLevelAccuracy`: Count of valid entries where `RegionCode` is non-empty and `City` is empty.\n- `CountryLevelAccuracy`: Count of valid entries where `CountryCode` is non-empty, `RegionCode` is empty, and `City` is empty.\n- `DoNotGeolocate` (metadata): Count of valid entries where `CountryCode`, `RegionCode`, and `City` are all empty.\n\n**Entry fields:**\n- `Entries`: Array of objects, one per data row, with the following per-entry fields:\n  - `Line`: 1-based line number in the original CSV (counting all lines including comments and blanks).\n  - `IPPrefix`: The normalized IP prefix in CIDR slash notation.\n  - `CountryCode`: The ISO 3166-1 alpha-2 country code, or empty string.\n  - `RegionCode`: The ISO 3166-2 region code (e.g., `US-CA`), or empty string.\n  - `City`: The city name, or empty string.\n  - `Status`: Highest severity assigned: `ERROR` &gt; `WARNING` &gt; `SUGGESTION` &gt; `OK`.\n  - `IPVersion`: `\&quot;IPv4\&quot;` or `\&quot;IPv6\&quot;` based on the parsed IP prefix.\n  - `Messages`: Array of message objects, each with:\n    - `ID`: String identifier from the **Validation Rules Reference** table below (e.g., `\&quot;1101\&quot;`, `\&quot;3301\&quot;`).\n    - `Type`: The severity type: `\&quot;ERROR\&quot;`, `\&quot;WARNING\&quot;`, or `\&quot;SUGGESTION\&quot;`.\n    - `Text`: The human-readable validation message string.\n    - `Checked`: `true` if the validation rule is auto-tunable (`Tunable: true` in the reference table), `false` otherwise. Controls whether the checkbox in the report is `checked` or `disabled`.\n  - `HasError`: `true` if any message has `Type` `\&quot;ERROR\&quot;`.\n  - `HasWarning`: `true` if any message has `Type` `\&quot;WARNING\&quot;`.\n  - `HasSuggestion`: `true` if any message has `Type` `\&quot;SUGGESTION\&quot;`.\n  - `DoNotGeolocate` (entry): `true` if `CountryCode` is empty or `\&quot;ZZ\&quot;` — the entry is an explicit do-not-geolocate signal.\n  - `GeocodingHint`: Always empty string `\&quot;\&quot;` in Phase 3. Reserved for future use.\n  - `Tunable`: `true` if **any** message in the entry has `Checked: true`. Computed as logical OR across all messages&#39; `Checked` values. This flag drives the \&quot;Tune\&quot; button visibility in the report.\n\n#### Validation Rules Reference\n\nWhen adding messages to an entry, use the `ID`, `Type`, `Text`, and `Checked` values from this table.\n\n| ID     | Type         | Text                                                                                           | Checked | Condition Reference                    |\n|--------|--------------|------------------------------------------------------------------------------------------------|---------|----------------------------------------|\n| `1101` | `ERROR`      | IP prefix is empty                                                                             | `false` | IP Prefix Analysis: empty              |\n| `1102` | `ERROR`      | Invalid IP prefix: unable to parse as IPv4 or IPv6 network                                     | `false` | IP Prefix Analysis: invalid syntax     |\n| `1103` | `ERROR`      | Non-public IP range is not allowed in an RFC 8805 feed                                         | `false` | IP Prefix Analysis: non-public         |\n| `3101` | `SUGGESTION` | IPv4 prefix is unusually large and may indicate a typo                                         | `false` | IP Prefix Analysis: IPv4 &lt; /22         |\n| `3102` | `SUGGESTION` | IPv6 prefix is unusually large and may indicate a typo                                         | `false` | IP Prefix Analysis: IPv6 &lt; /64         |\n| `1201` | `ERROR`      | Invalid country code: not a valid ISO 3166-1 alpha-2 value                                     | `true`  | Country Code Analysis: invalid         |\n| `1301` | `ERROR`      | Invalid region format; expected COUNTRY-SUBDIVISION (e.g., US-CA)                              | `true`  | Region Code Analysis: bad format       |\n| `1302` | `ERROR`      | Invalid region code: not a valid ISO 3166-2 subdivision                                        | `true`  | Region Code Analysis: unknown code     |\n| `1303` | `ERROR`      | Region code does not match the specified country code                                          | `true`  | Region Code Analysis: mismatch         |\n| `1401` | `ERROR`      | Invalid city name: placeholder value is not allowed                                            | `false` | City Name Analysis: placeholder        |\n| `1402` | `ERROR`      | Invalid city name: abbreviated or code-based value detected                                    | `true`  | City Name Analysis: abbreviation       |\n| `2401` | `WARNING`    | City name formatting is inconsistent; consider normalizing the value                           | `true`  | City Name Analysis: formatting         |\n| `1501` | `ERROR`      | Postal codes are deprecated by RFC 8805 and must be removed for privacy reasons                | `true`  | Postal Code Check                      |\n| `3301` | `SUGGESTION` | Region is usually unnecessary for small territories; consider removing the region value        | `true`  | Tuning: small territory region         |\n| `3402` | `SUGGESTION` | City-level granularity is usually unnecessary for small territories; consider removing the city value | `true`  | Tuning: small territory city           |\n| `3303` | `SUGGESTION` | Region code is recommended when a city is specified; choose a region from the dropdown         | `true`  | Tuning: missing region with city       |\n| `3104` | `SUGGESTION` | Confirm whether this subnet is intentionally marked as do-not-geolocate or missing location data | `true`  | Tuning: unspecified geolocation        |\n\n#### Populating Messages\n\nWhen a validation check matches, add a message to the entry&#39;s `Messages` array using the values from the reference table:\n```python\nentry[\&quot;Messages\&quot;].append({\n    \&quot;ID\&quot;: \&quot;1201\&quot;,      # From the table\n    \&quot;Type\&quot;: \&quot;ERROR\&quot;,   # From the table\n    \&quot;Text\&quot;: \&quot;Invalid country code: not a valid ISO 3166-1 alpha-2 value\&quot;,  # From the table\n    \&quot;Checked\&quot;: True    # From the table (True = tunable)\n})\n```\n\nAfter populating all messages for an entry, derive the entry-level flags:\n```python\nentry[\&quot;HasError\&quot;] = any(m[\&quot;Type\&quot;] == \&quot;ERROR\&quot; for m in entry[\&quot;Messages\&quot;])\nentry[\&quot;HasWarning\&quot;] = any(m[\&quot;Type\&quot;] == \&quot;WARNING\&quot; for m in entry[\&quot;Messages\&quot;])\nentry[\&quot;HasSuggestion\&quot;] = any(m[\&quot;Type\&quot;] == \&quot;SUGGESTION\&quot; for m in entry[\&quot;Messages\&quot;])\nentry[\&quot;Tunable\&quot;] = any(m[\&quot;Checked\&quot;] for m in entry[\&quot;Messages\&quot;])\n```\n\n#### Accuracy Level Counting Rules\n\nAccuracy levels are **mutually exclusive**. Assign each valid (non-ERROR, non-invalid) entry to exactly one bucket based on the most granular non-empty geo field:\n\n| Condition                                                    | Bucket                      |\n|--------------------------------------------------------------|-----------------------------|\n| `City` is non-empty                                          | `CityLevelAccuracy`         |\n| `RegionCode` non-empty AND `City` is empty                   | `RegionLevelAccuracy`       |\n| `CountryCode` non-empty, `RegionCode` and `City` empty       | `CountryLevelAccuracy`      |\n| `DoNotGeolocate` (entry) is `true`                           | `DoNotGeolocate` (metadata) |\n\n**Do not count** entries with `HasError: true` or entries in `InvalidEntries` in any accuracy bucket.\n\nThe agent MUST NOT:\n- Rename fields\n- Add or remove fields\n- Change data types\n- Reorder keys\n- Alter nesting\n- Wrap the object\n- Split into multiple files\n\nIf a value is unknown, **leave it empty** — never invent data.\n\n#### Structure &amp; Format Check\n\nThis phase verifies that your feed is well-formed and parseable. **Critical structural errors** must be resolved before the tuner can analyze geolocation quality.\n\n##### CSV Structure\n\nThis subsection defines rules for **CSV-formatted input files** used for IP geolocation feeds.\nThe goal is to ensure the file can be parsed reliably and normalized into a **consistent internal representation**.\n\n- **CSV Structure Checks**\n  - If `pandas` is available, use it for CSV parsing.\n  - Otherwise, fall back to Python&#39;s built-in `csv` module.\n\n  - Ensure the CSV contains **exactly 4 or 5 logical columns**.\n  - Comment lines are allowed.\n  - A header row **may or may not** be present.\n  - If no header row exists, assume the implicit column order:\n    ```\n    ip_prefix, alpha2code, region, city, postal code (deprecated)\n    ```\n  - Refer to the example input file:\n    [`assets/example/01-user-input-rfc8805-feed.csv`](assets/example/01-user-input-rfc8805-feed.csv)\n\n- **CSV Cleansing and Normalization**\n  - Clean and normalize the CSV using Python logic equivalent to the following operations:\n    - Select only the **first five columns**, dropping any columns beyond the fifth.\n    - Write the output file with a **UTF-8 BOM**.\n\n  - **Comments**\n    - Remove comment rows where the **first column begins with `#`**.\n    - This also removes a header row if it begins with `#`.\n    - Create a map of comments using the **1-based line number** as the key and the full original line as the value. Also store blank lines.\n    - Store this map in a JSON file at: `./run/data/comments.json`\n    - Example: `{ \&quot;4\&quot;: \&quot;# It&#39;s OK for small city states to leave state ISO2 code unspecified\&quot; }`\n\n- **Notes**\n  - Both implementation paths (`pandas` and built-in `csv`) must write output using\n    the `utf-8-sig` encoding to ensure a **UTF-8 BOM** is present.\n\n#### IP Prefix Analysis\n  - Check that the `IPPrefix` field is present and non-empty for each entry.\n  - Check for duplicate `IPPrefix` values across entries.\n  - If duplicates are found, stop the skill and report to the user with the message: `Duplicate IP prefix detected: {ip_prefix_value} appears on lines {line_numbers}`\n  - If no duplicates are found, continue with the analysis.\n\n  - **Checks**\n    - Each subnet must parse cleanly as either an **IPv4 or IPv6 network** using the code snippets in the `references/` folder.\n    - Subnets must be normalized and displayed in **CIDR slash notation**.\n      - Single-host IPv4 subnets must be represented as **`/32`**.\n      - Single-host IPv6 subnets must be represented as **`/128`**.\n\n  - **ERROR**\n    - Report the following conditions as **ERROR**:\n\n    - **Invalid subnet syntax**\n      - Message ID: `1102`\n\n    - **Non-public address space**\n      - Applies to subnets that are **private, loopback, link-local, multicast, or otherwise non-public**\n        - In Python, detect non-public ranges using `is_private` and related address properties as shown in `./references`.\n      - Message ID: `1103`\n\n  - **SUGGESTION**\n    - Report the following conditions as **SUGGESTION**:\n\n    - **Overly large IPv6 subnets**\n      - Prefixes shorter than `/64`\n      - Message ID: `3102`\n\n    - **Overly large IPv4 subnets**\n      - Prefixes shorter than `/22`\n      - Message ID: `3101`\n\n#### Geolocation Quality Check\n\nAnalyze the **accuracy and consistency** of geolocation data:\n  - Country codes\n  - Region codes\n  - City names\n  - Deprecated fields\n\nThis phase runs after structural checks pass.\n\n##### Country Code Analysis\n  - Use the locally available data table [`ISO3166-1`](assets/iso3166-1.json) for checking.\n    - JSON array of countries and territories with ISO codes\n    - Each object includes:\n      - `alpha_2`: two-letter country code\n      - `name`: short country name\n      - `flag`: flag emoji\n    - This file represents the **superset of valid `CountryCode` values** for an RFC 8805 CSV.\n  - Check the entry&#39;s `CountryCode` (RFC 8805 Section 2.1.1.2, column `alpha2code`) against the `alpha_2` attribute.\n  - Sample code is available in the `references/` directory.\n\n  - If a country is found in [`assets/small-territories.json`](assets/small-territories.json), mark the entry internally as a small territory. This flag is used in later checks and suggestions but is **not stored in the output JSON** (it is transient validation state).\n\n  - **Note:** `small-territories.json` contains some historic/disputed codes (`AN`, `CS`, `XK`) that are not present in `iso3166-1.json`. An entry using one of these as its `CountryCode` will fail the country code validation (ERROR) even though it matches as a small territory. The country code ERROR takes precedence — do not suppress it based on the small-territory flag.\n\n  - **ERROR**\n    - Report the following conditions as **ERROR**:\n    - **Invalid country code**\n      - Condition: `CountryCode` is present but not found in the `alpha_2` set\n      - Message ID: `1201`\n\n  - **SUGGESTION**\n    - Report the following conditions as **SUGGESTION**:\n\n    - **Unspecified geolocation for subnet**\n      - Condition: All geographical fields (`CountryCode`, `RegionCode`, `City`) are empty for a subnet.\n      - Action: \n        - Set `DoNotGeolocate = true` for the entry.\n        - Set `CountryCode` to `ZZ` for the entry.\n      - Message ID: `3104`\n\n\n##### Region Code Analysis\n  - Use the locally available data table [`ISO3166-2`](assets/iso3166-2.json) for checking.\n    - JSON array of country subdivisions with ISO-assigned codes\n    - Each object includes:\n      - `code`: subdivision code prefixed with country code (e.g., `US-CA`)\n      - `name`: short subdivision name\n    - This file represents the **superset of valid `RegionCode` values** for an RFC 8805 CSV.\n  - If a `RegionCode` value is provided (RFC 8805 Section 2.1.1.3):\n    - Check that the format matches `{COUNTRY}-{SUBDIVISION}` (e.g., `US-CA`, `AU-NSW`).\n    - Check the value against the `code` attribute (already prefixed with the country code).\n\n  - **Small-territory exception:** If the entry is a small territory **and** the `RegionCode` value equals the entry&#39;s `CountryCode` (e.g., `SG` as both country and region for Singapore), treat the region as acceptable — skip all region validation checks for this entry. Small territories are effectively city-states with no meaningful ISO 3166-2 administrative subdivisions.\n\n  - **ERROR**\n    - Report the following conditions as **ERROR**:\n    - **Invalid region format**\n      - Condition: `RegionCode` does not match `{COUNTRY}-{SUBDIVISION}` **and** the small-territory exception does not apply\n      - Message ID: `1301`\n    - **Unknown region code**\n      - Condition: `RegionCode` value is not found in the `code` set **and** the small-territory exception does not apply\n      - Message ID: `1302`\n    - **Country–region mismatch**\n      - Condition: Country portion of `RegionCode` does not match `CountryCode`\n      - Message ID: `1303`\n\n##### City Name Analysis\n\n  - City names are validated using **heuristic checks only**.\n  - There is currently **no authoritative dataset** available for validating city names.\n\n  - **ERROR**\n    - Report the following conditions as **ERROR**:\n    - **Placeholder or non-meaningful values**\n      - Condition: Placeholder or non-meaningful values including but not limited to:\n        - `undefined`\n        - `Please select`\n        - `null`\n        - `N/A`\n        - `TBD`\n        - `unknown`\n      - Message ID: `1401`\n\n    - **Truncated names, abbreviations, or airport codes**\n      - Condition: Truncated names, abbreviations, or airport codes that do not represent valid city names:\n        - `LA`\n        - `Frft`\n        - `sin01`\n        - `LHR`\n        - `SIN`\n        - `MAA`\n      - Message ID: `1402`\n\n  - **WARNING**\n    - Report the following conditions as **WARNING**:\n    - **Inconsistent casing or formatting**\n      - Condition: City names with inconsistent casing, spacing, or formatting that may reduce data quality, for example:\n        - `HongKong` vs `Hong Kong`\n        - Mixed casing or unexpected script usage\n      - Message ID: `2401`\n\n##### Postal Code Check\n  - RFC 8805 Section 2.1.1.5 explicitly **deprecates postal or ZIP codes**.\n  - Postal codes can represent very small populations and are **not considered privacy-safe** for mapping IP address ranges, which are statistical in nature.\n\n  - **ERROR**\n    - Report the following conditions as **ERROR**:\n    - **Postal code present**\n      - Condition: A non-empty value is present in the postal/ZIP code field.\n      - Message ID: `1501`\n\n#### Tuning &amp; Recommendations\n\nThis phase applies **opinionated recommendations** beyond RFC 8805, learned from real-world geofeed deployments, that improve accuracy and usability.\n\n- **SUGGESTION**\n  - Report the following conditions as **SUGGESTION**:\n\n  - **Region or city specified for small territory**\n    - Condition:\n      - Entry is a small territory\n      - `RegionCode` is non-empty **OR**\n      - `City` is non-empty.\n    - Message IDs: `3301` (for region), `3402` (for city)\n\n  - **Missing region code when city is specified**\n    - Condition:\n      - `City` is non-empty\n      - `RegionCode` is empty\n      - Entry is **not** a small territory\n    - Message ID: `3303`\n\n### Phase 4: Tuning Data Lookup\n\n#### Objective\nLookup all the `Entries` using Fastah&#39;s `rfc8805-row-place-search` tool.\n\n#### Execution Rules\n- Generate a new **script** _only_ for payload generation (read the dataset and write one or more payload JSON files; do not call MCP from this script).\n- Server only accepts 1000 entries per request, so if there are more than 1000 entries, split into multiple requests.\n- The agent must read the generated payload files, construct the requests from them, and send those requests to the MCP server in batches of at most 1000 entries each.\n- **On MCP failure:** If the MCP server is unreachable, returns an error, or returns no results for any batch, log a warning and continue to Phase 5. Set `TunedEntry: {}` for all affected entries. Do not block report generation. Notify the user clearly: `Tuning data lookup unavailable; the report will show validation results only.`\n- Suggestions are **advisory only** — **never auto-populate** them.\n\n#### Step 1: Build Lookup Payload with Deduplication\n\nLoad the dataset from: `./run/data/report-data.json`\n- Read the `Entries` array. Each entry will be used to build the MCP lookup payload.\n\nReduce server requests by deduplicating identical entries:\n- For each entry in `Entries`, compute a content hash (hash of `CountryCode` + `RegionCode` + `City`).\n- Create a deduplication map: `{ contentHash -&gt; { rowKey, payload, entryIndices: [] } }`. rowKey is a UUID that will be sent to the MCP server for matching responses.\n- If an entry&#39;s hash already exists, append its **0-based array index** in `Entries` to that deduplication entry&#39;s `entryIndices` array.\n- If hash is new, generate a **UUID (rowKey)** and create a new deduplication entry.\n\nBuild request batches:\n- Extract unique deduplicated entries from the map, keeping them in deduplication order.\n- Build request batches of up to 1000 items each.\n- For each batch, keep an in-memory structure like `[{ rowKey, payload, entryIndices }, ...]` to match responses back by rowKey.\n- When writing the MCP payload file, include the `rowKey` field with each payload object:\n\n```json\n[\n    {\&quot;rowKey\&quot;: \&quot;550e8400-e29b-41d4-a716-446655440000\&quot;, \&quot;countryCode\&quot;:\&quot;CA\&quot;,\&quot;regionCode\&quot;:\&quot;CA-ON\&quot;,\&quot;cityName\&quot;:\&quot;Toronto\&quot;},\n    {\&quot;rowKey\&quot;: \&quot;6ba7b810-9dad-11d1-80b4-00c04fd430c8\&quot;, \&quot;countryCode\&quot;:\&quot;IN\&quot;,\&quot;regionCode\&quot;:\&quot;IN-KA\&quot;,\&quot;cityName\&quot;:\&quot;Bangalore\&quot;},\n    {\&quot;rowKey\&quot;: \&quot;6ba7b811-9dad-11d1-80b4-00c04fd430c8\&quot;, \&quot;countryCode\&quot;:\&quot;IN\&quot;,\&quot;regionCode\&quot;:\&quot;IN-KA\&quot;}\n]\n```\n\n- When reading responses, match each response `rowKey` field to the corresponding deduplication entry to retrieve all associated `entryIndices`.\n\nRules:\n- Write payload to: `./run/data/mcp-server-payload.json`\n- Exit the script after writing the payload.\n\n#### Step 2: Invoke Fastah MCP Tool\n\n- An example `mcp.json` style configuration of Fastah MCP server is as follows:\n```json\n    \&quot;fastah-ip-geofeed\&quot;: {\n      \&quot;type\&quot;: \&quot;http\&quot;,\n      \&quot;url\&quot;: \&quot;https://mcp.fastah.ai/mcp\&quot;\n    }\n```\n- Server: `https://mcp.fastah.ai/mcp`\n- Tool and its Schema: before the first `tools/call`, the agent MUST send a `tools/list` request to read the input and output schema for **`rfc8805-row-place-search`**.\n  Use the discovered schema as the authoritative source for field names, types, and constraints.\n- The following is an illustrative example only; always defer to the schema returned by `tools/list`:\n\n  ```json\n  [\n      {\&quot;rowKey\&quot;: \&quot;550e8400-...\&quot;, \&quot;countryCode\&quot;:\&quot;CA\&quot;, ...},\n      {\&quot;rowKey\&quot;: \&quot;690e9301-...\&quot;, \&quot;countryCode\&quot;:\&quot;ZZ\&quot;, ...}\n  ]\n- Open `./run/data/mcp-server-payload.json` and send all deduplicated entries with their rowKeys.\n- If there are more than 1000 deduplicated entries after deduplication, split into multiple requests of 1000 entries each.\n- The server will respond with the same `rowKey` field in each response for mapping back.\n- Do NOT use local data.\n\n#### Step 3: Attach Tuned Data to Entries\n\n- Generate a new **script** for attaching tuned data.\n- Load both `./run/data/report-data.json` and the deduplication map (held in memory from Step 1, or re-derived from the payload file).\n- For each response from the MCP server:\n  - Extract the `rowKey` from the response.\n  - Look up the `entryIndices` array associated with that `rowKey` from the deduplication map.\n  - For each index in `entryIndices`, attach the best match to `Entries[index]`.\n- Use the **first (best) match** from the response when available.\n\nCreate the field on each affected entry if it does not exist. Remap the MCP API response keys to Go struct field names:\n\n```json\n\&quot;TunedEntry\&quot;: {\n  \&quot;Name\&quot;: \&quot;\&quot;,\n  \&quot;CountryCode\&quot;: \&quot;\&quot;,\n  \&quot;RegionCode\&quot;: \&quot;\&quot;,\n  \&quot;PlaceType\&quot;: \&quot;\&quot;,\n  \&quot;H3Cells\&quot;: [],\n  \&quot;BoundingBox\&quot;: []\n}\n```\n\nThe `TunedEntry` field is a **single object** (not an array). It holds the best match from the MCP server.\n\n**MCP response key → JSON key mapping**:\n| MCP API response key | JSON key                   |\n|----------------------|----------------------------|\n| `placeName`          | `Name`                     |\n| `countryCode`        | `CountryCode`              |\n| `stateCode`          | `RegionCode`               |\n| `placeType`          | `PlaceType`                |\n| `h3Cells`            | `H3Cells`                  |\n| `boundingBox`        | `BoundingBox`              |\n\nEntries with no UUID match (i.e. the MCP server returned no response for their UUID) must receive an empty `TunedEntry: {}` object — never leave the field absent.\n\n- Write the dataset back to: `./run/data/report-data.json`\n- Rules:\n  - Maintain all existing validation flags.\n  - Do NOT create additional intermediate files.\n\n\n### Phase 5: Generate Tuning Report\n\nGenerate a **self-contained HTML report** by rendering the template at `./scripts/templates/index.html` with data from `./run/data/report-data.json` and `./run/data/comments.json`.\n\nWrite the completed report to `./run/report/geofeed-report.html`. After generating, attempt to open it in the system&#39;s default browser (e.g., `webbrowser.open()`). If running in a headless environment, CI pipeline, or remote container where no browser is available, skip the browser step and instead present the file path to the user so they can open or download it.\n\n**The template uses Go `html/template` syntax** (`{{.Field}}`, `{{range}}`, `{{if eq}}`, etc.). Write a Python script that reads the template, builds a rendering context from the JSON data files, and processes the template placeholders to produce final HTML. Do not modify the template file itself — all processing happens in the Python script at render time.\n\n#### Step 1: Replace Metadata Placeholders\n\nReplace each `{{.Metadata.X}}` placeholder in the template with the corresponding value from `report-data.json`. Since JSON keys match the template placeholder, the mapping is direct — `{{.Metadata.InputFile}}` maps to the `InputFile` JSON key, etc.\n\n| Template placeholder                   | JSON key (`report-data.json`)     |\n|----------------------------------------|-----------------------------------|\n| `{{.Metadata.InputFile}}`              | `InputFile`                       |\n| `{{.Metadata.Timestamp}}`              | `Timestamp`                       |\n| `{{.Metadata.TotalEntries}}`           | `TotalEntries`                    |\n| `{{.Metadata.IpV4Entries}}`            | `IpV4Entries`                     |\n| `{{.Metadata.IpV6Entries}}`            | `IpV6Entries`                     |\n| `{{.Metadata.InvalidEntries}}`         | `InvalidEntries`                  |\n| `{{.Metadata.Errors}}`                 | `Errors`                          |\n| `{{.Metadata.Warnings}}`               | `Warnings`                        |\n| `{{.Metadata.Suggestions}}`            | `Suggestions`                     |\n| `{{.Metadata.OK}}`                     | `OK`                              |\n| `{{.Metadata.CityLevelAccuracy}}`      | `CityLevelAccuracy`               |\n| `{{.Metadata.RegionLevelAccuracy}}`    | `RegionLevelAccuracy`             |\n| `{{.Metadata.CountryLevelAccuracy}}`   | `CountryLevelAccuracy`            |\n| `{{.Metadata.DoNotGeolocate}}`         | `DoNotGeolocate` (metadata)       |\n\n**Note on `{{.Metadata.Timestamp}}`:** This placeholder appears inside a JavaScript `new Date(...)` call. Replace it with the raw integer value (no HTML escaping needed for a numeric literal inside `&lt;script&gt;`). All other metadata values should be HTML-escaped since they appear inside HTML element text.\n\n#### Step 2: Replace the Comment Map Placeholder\n\nLocate this pattern in the template:\n```javascript\nconst commentMap = {{.Comments}};\n```\n\nReplace `{{.Comments}}` with the serialized JSON object from `./run/data/comments.json`. The JSON is embedded directly as a JavaScript object literal (not inside a string), so no extra escaping is needed:\n\n```python\ncomments_json = json.dumps(comments)\ntemplate = template.replace(\&quot;{{.Comments}}\&quot;, comments_json)\n```\n\n#### Step 3: Expand the Entries Range Block\n\nThe template contains a `{{range .Entries}}...{{end}}` block inside `&lt;tbody id=\&quot;entriesTableBody\&quot;&gt;`. Process it as follows:\n\n1. **Extract** the range block body using regex. **Critical:** The block contains nested `{{end}}` tags (from `{{if eq .Status ...}}`, `{{if .Checked}}`, and `{{range .Messages}}`). A naive non-greedy match like `\\{\\{range \\.Entries\\}\\}(.*?)\\{\\{end\\}\\}` will match the **first** inner `{{end}}`, truncating the block. Instead, anchor the outer `{{end}}` to the `&lt;/tbody&gt;` that follows it:\n    ```python\n    m = re.search(\n        r&#39;\\{\\{range \\.Entries\\}\\}(.*?)\\{\\{end\\}\\}\\s*&lt;/tbody&gt;&#39;,\n        template,\n        re.DOTALL,\n    )\n    entry_body = m.group(1)  # template text for one entry iteration\n    ```\n    This ensures you capture the full block body including all three `&lt;tr&gt;` rows and the nested `{{range .Messages}}...{{end}}`.\n2. **Iterate** over each entry in `report-data.json`&#39;s `Entries` array.\n3. **Expand** the block body for each entry using the processing order below.\n4. **Replace** the entire match (from `{{range .Entries}}` through `&lt;/tbody&gt;`) with the concatenated expanded HTML followed by `&lt;/tbody&gt;`.\n\n**Processing order for each entry** (innermost constructs first to avoid `{{end}}` confusion):\n1. Evaluate `{{if eq .Status ...}}...{{end}}` conditionals (status badge class and icon).\n2. Evaluate `{{if .Checked}}...{{end}}` conditional (message checkbox).\n3. Expand `{{range .Messages}}...{{end}}` inner range.\n4. Replace simple `{{.Field}}` placeholders.\n\n##### Entry Field Mapping\n\nWithin the range block body, replace these placeholders for each entry. Since JSON keys match the template placeholder, the template placeholder `{{.X}}` maps directly to JSON key `X`:\n\n| Template placeholder           | JSON key (`Entries[]`)       | Notes                                                        |\n|--------------------------------|------------------------------|--------------------------------------------------------------|\n| `{{.Line}}`                    | `Line`                       | Direct integer value                                         |\n| `{{.IPPrefix}}`                | `IPPrefix`                   | HTML-escaped                                                 |\n| `{{.CountryCode}}`             | `CountryCode`                | HTML-escaped                                                 |\n| `{{.RegionCode}}`              | `RegionCode`                 | HTML-escaped                                                 |\n| `{{.City}}`                    | `City`                       | HTML-escaped                                                 |\n| `{{.Status}}`                  | `Status`                     | HTML-escaped                                                 |\n| `{{.HasError}}`                | `HasError`                   | Lowercase string: `\&quot;true\&quot;` or `\&quot;false\&quot;`                      |\n| `{{.HasWarning}}`              | `HasWarning`                 | Lowercase string: `\&quot;true\&quot;` or `\&quot;false\&quot;`                      |\n| `{{.HasSuggestion}}`           | `HasSuggestion`              | Lowercase string: `\&quot;true\&quot;` or `\&quot;false\&quot;`                      |\n| `{{.GeocodingHint}}`           | `GeocodingHint`              | Empty string `\&quot;\&quot;`                                            |\n| `{{.DoNotGeolocate}}`          | `DoNotGeolocate`             | `\&quot;true\&quot;` or `\&quot;false\&quot;`                                        |\n| `{{.Tunable}}`                 | `Tunable`                    | `\&quot;true\&quot;` or `\&quot;false\&quot;`                                        |\n| `{{.TunedEntry.CountryCode}}`  | `TunedEntry.CountryCode`     | `\&quot;\&quot;` if `TunedEntry` is empty `{}`                           |\n| `{{.TunedEntry.RegionCode}}`   | `TunedEntry.RegionCode`      | `\&quot;\&quot;` if `TunedEntry` is empty `{}`                           |\n| `{{.TunedEntry.Name}}`         | `TunedEntry.Name`            | `\&quot;\&quot;` if `TunedEntry` is empty `{}`                           |\n| `{{.TunedEntry.H3Cells}}`      | `TunedEntry.H3Cells`         | Bracket-wrapped space-separated; `\&quot;[]\&quot;` if empty (see format below) |\n| `{{.TunedEntry.BoundingBox}}`  | `TunedEntry.BoundingBox`     | Bracket-wrapped space-separated; `\&quot;[]\&quot;` if empty (see format below) |\n\n**`data-h3-cells` and `data-bounding-box` format:** These are **NOT JSON arrays**. They are bracket-wrapped, space-separated values. Do **not** use JSON serialization (no quotes around string elements, no commas between numbers). Examples:\n- `[836752fffffffff 836755fffffffff]` — correct\n- `[\&quot;836752fffffffff\&quot;,\&quot;836755fffffffff\&quot;]` — **WRONG**, quotes will break parsing\n- `[-71.70 10.73 -71.52 10.55]` — correct\n- `[]` — correct for empty\n\n##### Evaluating Status Conditionals\n\n**Process these BEFORE replacing simple `{{.Field}}` placeholders** — otherwise the `{{end}}` markers get consumed and the regex won&#39;t match.\n\nThe template uses `{{if eq .Status \&quot;...\&quot;}}` conditionals for the status badge CSS class and icon. Evaluate these by checking the entry&#39;s `status` value and keeping only the matching branch text.\n\nThe status badge line contains **two** `{{if eq .Status ...}}...{{end}}` blocks on a single line — one for the CSS class, one for the icon. Use `re.sub` with a callback to resolve all occurrences:\n\n```python\nSTATUS_CSS = {\&quot;ERROR\&quot;: \&quot;error\&quot;, \&quot;WARNING\&quot;: \&quot;warning\&quot;, \&quot;SUGGESTION\&quot;: \&quot;suggestion\&quot;, \&quot;OK\&quot;: \&quot;ok\&quot;}\nSTATUS_ICON = {\n    \&quot;ERROR\&quot;: \&quot;bi-x-circle-fill\&quot;,\n    \&quot;WARNING\&quot;: \&quot;bi-exclamation-triangle-fill\&quot;,\n    \&quot;SUGGESTION\&quot;: \&quot;bi-lightbulb-fill\&quot;,\n    \&quot;OK\&quot;: \&quot;bi-check-circle-fill\&quot;,\n}\n\ndef resolve_status_if(match_obj, status):\n    \&quot;\&quot;\&quot;Pick the branch matching `status` from a {{if eq .Status ...}}...{{end}} block.\&quot;\&quot;\&quot;\n    block = match_obj.group(0)\n    # Try each branch: {{if eq .Status \&quot;X\&quot;}}val{{else if ...}}val{{else}}val{{end}}\n    for st, val in [(\&quot;ERROR\&quot;,), (\&quot;WARNING\&quot;,), (\&quot;SUGGESTION\&quot;,)]:\n        # not needed to parse generically — just map from the known patterns\n    ...\n```\n\nA simpler approach: since there are exactly two known patterns, replace them as literal strings:\n```python\ncss_class = STATUS_CSS.get(status, \&quot;ok\&quot;)\nicon_class = STATUS_ICON.get(status, \&quot;bi-check-circle-fill\&quot;)\nbody = body.replace(\n    &#39;{{if eq .Status \&quot;ERROR\&quot;}}error{{else if eq .Status \&quot;WARNING\&quot;}}warning{{else if eq .Status \&quot;SUGGESTION\&quot;}}suggestion{{else}}ok{{end}}&#39;,\n    css_class,\n)\nbody = body.replace(\n    &#39;{{if eq .Status \&quot;ERROR\&quot;}}bi-x-circle-fill{{else if eq .Status \&quot;WARNING\&quot;}}bi-exclamation-triangle-fill{{else if eq .Status \&quot;SUGGESTION\&quot;}}bi-lightbulb-fill{{else}}bi-check-circle-fill{{end}}&#39;,\n    icon_class,\n)\n```\nThis avoids regex entirely and is safe because these exact strings appear verbatim in the template.\n\n#### Step 4: Expand the Nested Messages Range\n\nThe `{{range .Messages}}...{{end}}` block contains a **nested** `{{if .Checked}} checked{{else}} disabled{{end}}` conditional, so its inner `{{end}}` would cause a simple non-greedy regex to match too early. Anchor the regex to `&lt;/td&gt;` (the tag immediately after the messages range closing `{{end}}`) to capture the full block body:\n\n```python\nmsg_match = re.search(\n    r&#39;\\{\\{range \\.Messages\\}\\}(.*?)\\{\\{end\\}\\}\\s*(?=&lt;/td&gt;)&#39;,\n    body, re.DOTALL\n)\n```\n\nThe lookahead `(?=&lt;/td&gt;)` ensures the regex skips past the checkbox conditional&#39;s `{{end}}` (which is followed by `&gt;`, not `&lt;/td&gt;`) and matches only the range-closing `{{end}}` (which is followed by whitespace then `&lt;/td&gt;`).\n\nFor each message in the entry&#39;s `Messages` array, clone the captured block body and expand it:\n\n1. **Resolve the checkbox conditional** per message (must happen before simple placeholder replacement to remove the nested `{{end}}`):\n   ```python\n   if msg.get(\&quot;Checked\&quot;):\n       msg_body = msg_body.replace(\n           &#39;{{if .Checked}} checked{{else}} disabled{{end}}&#39;, &#39; checked&#39;\n       )\n   else:\n       msg_body = msg_body.replace(\n           &#39;{{if .Checked}} checked{{else}} disabled{{end}}&#39;, &#39; disabled&#39;\n       )\n   ```\n\n2. **Replace message field placeholders**:\n\n   | Template placeholder | Source                            | Notes                          |\n   |--------------------------|-----------------------------------|--------------------------------|\n   | `{{.ID}}`                | `Messages[i].ID`                  | Direct string value from JSON  |\n   | `{{.Text}}`              | `Messages[i].Text`                | HTML-escaped                   |\n\n3. **Concatenate** all expanded message blocks and replace the original `{{range .Messages}}...{{end}}` match (`msg_match.group(0)`) with the result:\n   ```python\n   body = body[:msg_match.start()] + \&quot;\&quot;.join(expanded_msgs) + body[msg_match.end():]\n   ```\n\nIf `Messages` is empty, replace the entire matched region with an empty string (no message divs — only the issues header remains).\n\n#### Output Guarantees\n\n- The report must be readable in any modern browser without extra network dependencies beyond the CDN links already in the template (`leaflet`, `h3-js`, `bootstrap-icons`, Raleway font).\n- All values embedded in HTML must be **HTML-escaped** (`&lt;`, `&gt;`, `&amp;`, `\&quot;`) to prevent rendering issues.\n- `commentMap` is embedded as a direct JavaScript object literal (not inside a string), so no JS string escaping is needed — just emit valid JSON.\n- All values must be derived **only from analysis output**, not recomputed heuristically.\n\n\n### Phase 6: Final Review\n\nPerform a final verification pass using concrete, checkable assertions before presenting results to the user.\n\n**Check 1 — Entry count integrity**\n- Count non-comment, non-blank data rows in the original input CSV.\n- Assert: `len(entries) in report-data.json == data_row_count`\n- On failure: `Row count mismatch: input has {N} data rows but report contains {M} entries.`\n\n**Check 2 — Summary counter integrity**\n- These counters use **mutual exclusion** based on the boolean flags, which mirrors the highest-severity `Status` field. An entry with both `HasError: true` and `HasWarning: true` is counted only in `Errors`, never in `Warnings`. This is equivalent to counting by the entry&#39;s `Status` field.\n- Assert all of the following; correct any that fail before generating the report:\n  - `Errors == sum(1 for e in Entries if e[&#39;HasError&#39;])`\n  - `Warnings == sum(1 for e in Entries if e[&#39;HasWarning&#39;] and not e[&#39;HasError&#39;])`\n  - `Suggestions == sum(1 for e in Entries if e[&#39;HasSuggestion&#39;] and not e[&#39;HasError&#39;] and not e[&#39;HasWarning&#39;])`\n  - `OK == sum(1 for e in Entries if not e[&#39;HasError&#39;] and not e[&#39;HasWarning&#39;] and not e[&#39;HasSuggestion&#39;])`\n  - `Errors + Warnings + Suggestions + OK == TotalEntries - InvalidEntries`\n\n**Check 3 — Accuracy bucket integrity**\n- Assert: `CityLevelAccuracy + RegionLevelAccuracy + CountryLevelAccuracy + DoNotGeolocate == TotalEntries - InvalidEntries`\n- **Note:** The accuracy buckets defined in Phase 3 say \&quot;Do not count entries with `HasError: true`\&quot;, but the Check 3 formula above uses `TotalEntries - InvalidEntries` (which still includes ERROR entries). This means ERROR entries (those that parsed as valid IPs but failed validation) **are** counted in accuracy buckets by their geo-field presence. Only `InvalidEntries` (unparsable IP prefixes) are excluded. Follow the Check 3 formula as the authoritative rule.\n- On failure, trace and fix the bucketing logic before proceeding.\n\n**Check 4 — No duplicate line numbers**\n- Assert: all `Line` values in `Entries` are unique.\n- On failure, report the duplicated line numbers to the user.\n\n**Check 5 — TunedEntry completeness**\n- Assert: every object in `Entries` has a `TunedEntry` key (even if its value is `{}`).\n- On failure, add `\&quot;TunedEntry\&quot;: {}` to any entry missing the key, then re-save `report-data.json`.\n\n**Check 6 — Report file is present and non-empty**\n- Confirm `./run/report/geofeed-report.html` was written and has a file size greater than zero bytes.\n- On failure, regenerate the report before presenting to the user.\n&quot;],&quot;truncated&quot;:[0,false],&quot;hash&quot;:[0,&quot;078e55c17f310f45bf69e329c65c7d318d9abf47b886346e417c817879ca49d2&quot;],&quot;static&quot;:[0,true],&quot;shard&quot;:[0,188]}],&quot;initialMeta&quot;:[0,{&quot;generated&quot;:[0,1796145507],&quot;total&quot;:[0,16787],&quot;raw&quot;:[0,21284],&quot;by_type&quot;:[0,{&quot;agent&quot;:[0,986],&quot;command&quot;:[0,712],&quot;hook&quot;:[0,65],&quot;instruction&quot;:[0,197],&quot;loop&quot;:[0,18],&quot;mcp&quot;:[0,5202],&quot;mod&quot;:[0,51],&quot;plugin&quot;:[0,65],&quot;prompt&quot;:[0,3544],&quot;setting&quot;:[0,88],&quot;skill&quot;:[0,5772],&quot;template&quot;:[0,1],&quot;tool&quot;:[0,13],&quot;workflow&quot;:[0,73]}],&quot;by_category&quot;:[0,{&quot;video-motion&quot;:[0,537],&quot;design&quot;:[0,1055],&quot;ai&quot;:[0,5569],&quot;data&quot;:[0,1013],&quot;security&quot;:[0,1449],&quot;automation&quot;:[0,1445],&quot;business&quot;:[0,1026],&quot;productivity&quot;:[0,1371],&quot;education&quot;:[0,555],&quot;development&quot;:[0,2705]}],&quot;categories&quot;:[1,[[0,{&quot;id&quot;:[0,&quot;video-motion&quot;],&quot;en&quot;:[0,&quot;Video &amp; Motion&quot;],&quot;ar&quot;:[0,&quot;الفيديو والموشن&quot;],&quot;count&quot;:[0,537]}],[0,{&quot;id&quot;:[0,&quot;design&quot;],&quot;en&quot;:[0,&quot;Design &amp; Creativity&quot;],&quot;ar&quot;:[0,&quot;التصميم والإبداع&quot;],&quot;count&quot;:[0,1055]}],[0,{&quot;id&quot;:[0,&quot;ai&quot;],&quot;en&quot;:[0,&quot;Artificial Intelligence&quot;],&quot;ar&quot;:[0,&quot;الذكاء الاصطناعي&quot;],&quot;count&quot;:[0,5569]}],[0,{&quot;id&quot;:[0,&quot;data&quot;],&quot;en&quot;:[0,&quot;Data &amp; Analytics&quot;],&quot;ar&quot;:[0,&quot;البيانات والتحليل&quot;],&quot;count&quot;:[0,1013]}],[0,{&quot;id&quot;:[0,&quot;security&quot;],&quot;en&quot;:[0,&quot;Security &amp; Quality&quot;],&quot;ar&quot;:[0,&quot;الأمان والجودة&quot;],&quot;count&quot;:[0,1449]}],[0,{&quot;id&quot;:[0,&quot;automation&quot;],&quot;en&quot;:[0,&quot;Automation &amp; Deployment&quot;],&quot;ar&quot;:[0,&quot;الأتمتة والنشر&quot;],&quot;count&quot;:[0,1445]}],[0,{&quot;id&quot;:[0,&quot;business&quot;],&quot;en&quot;:[0,&quot;Business &amp; Marketing&quot;],&quot;ar&quot;:[0,&quot;الأعمال والتسويق&quot;],&quot;count&quot;:[0,1026]}],[0,{&quot;id&quot;:[0,&quot;productivity&quot;],&quot;en&quot;:[0,&quot;Productivity &amp; Documents&quot;],&quot;ar&quot;:[0,&quot;الإنتاجية والمستندات&quot;],&quot;count&quot;:[0,1371]}],[0,{&quot;id&quot;:[0,&quot;education&quot;],&quot;en&quot;:[0,&quot;Education &amp; Research&quot;],&quot;ar&quot;:[0,&quot;التعليم والأبحاث&quot;],&quot;count&quot;:[0,555]}],[0,{&quot;id&quot;:[0,&quot;development&quot;],&quot;en&quot;:[0,&quot;Development&quot;],&quot;ar&quot;:[0,&quot;البرمجة والتطوير&quot;],&quot;count&quot;:[0,2705]}]]],&quot;tools&quot;:[1,[[0,{&quot;id&quot;:[0,&quot;claude-code&quot;],&quot;name&quot;:[0,&quot;Claude Code&quot;],&quot;agent&quot;:[0,&quot;claude-code&quot;],&quot;skills_dir&quot;:[0,&quot;.claude/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.claude.com/en/docs/claude-code/skills&quot;]}],[0,{&quot;id&quot;:[0,&quot;claude&quot;],&quot;name&quot;:[0,&quot;Claude (app)&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://support.claude.com/en/articles/12512180-using-skills-in-claude&quot;],&quot;manual&quot;:[0,&quot;Settings → Capabilities → Skills → upload a ZIP of the skill folder&quot;]}],[0,{&quot;id&quot;:[0,&quot;codex&quot;],&quot;name&quot;:[0,&quot;OpenAI Codex&quot;],&quot;agent&quot;:[0,&quot;codex&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://developers.openai.com/codex/skills&quot;]}],[0,{&quot;id&quot;:[0,&quot;chatgpt&quot;],&quot;name&quot;:[0,&quot;ChatGPT&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://help.openai.com/&quot;]}],[0,{&quot;id&quot;:[0,&quot;gemini-cli&quot;],&quot;name&quot;:[0,&quot;Gemini CLI&quot;],&quot;agent&quot;:[0,&quot;gemini-cli&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://geminicli.com/docs/&quot;]}],[0,{&quot;id&quot;:[0,&quot;cursor&quot;],&quot;name&quot;:[0,&quot;Cursor&quot;],&quot;agent&quot;:[0,&quot;cursor&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://cursor.com/docs&quot;]}],[0,{&quot;id&quot;:[0,&quot;copilot&quot;],&quot;name&quot;:[0,&quot;GitHub Copilot / VS Code&quot;],&quot;agent&quot;:[0,&quot;github-copilot&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://code.visualstudio.com/docs/copilot/customization/agent-skills&quot;]}],[0,{&quot;id&quot;:[0,&quot;opencode&quot;],&quot;name&quot;:[0,&quot;OpenCode&quot;],&quot;agent&quot;:[0,&quot;opencode&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://opencode.ai/docs/skills&quot;]}],[0,{&quot;id&quot;:[0,&quot;amp&quot;],&quot;name&quot;:[0,&quot;Amp&quot;],&quot;agent&quot;:[0,&quot;amp&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://ampcode.com/manual&quot;]}],[0,{&quot;id&quot;:[0,&quot;roo&quot;],&quot;name&quot;:[0,&quot;Roo Code&quot;],&quot;agent&quot;:[0,&quot;roo&quot;],&quot;skills_dir&quot;:[0,&quot;.roo/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.roocode.com/&quot;]}],[0,{&quot;id&quot;:[0,&quot;kiro&quot;],&quot;name&quot;:[0,&quot;Kiro&quot;],&quot;agent&quot;:[0,&quot;kiro-cli&quot;],&quot;skills_dir&quot;:[0,&quot;.kiro/skills&quot;],&quot;docs&quot;:[0,&quot;https://kiro.dev/docs/&quot;]}],[0,{&quot;id&quot;:[0,&quot;goose&quot;],&quot;name&quot;:[0,&quot;Goose&quot;],&quot;agent&quot;:[0,&quot;goose&quot;],&quot;skills_dir&quot;:[0,&quot;.goose/skills&quot;],&quot;docs&quot;:[0,&quot;https://block.github.io/goose/&quot;]}],[0,{&quot;id&quot;:[0,&quot;junie&quot;],&quot;name&quot;:[0,&quot;Junie&quot;],&quot;agent&quot;:[0,&quot;junie&quot;],&quot;skills_dir&quot;:[0,&quot;.junie/skills&quot;],&quot;docs&quot;:[0,&quot;https://www.jetbrains.com/help/junie/&quot;]}],[0,{&quot;id&quot;:[0,&quot;trae&quot;],&quot;name&quot;:[0,&quot;TRAE&quot;],&quot;agent&quot;:[0,&quot;trae&quot;],&quot;skills_dir&quot;:[0,&quot;.trae/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.trae.ai/&quot;]}],[0,{&quot;id&quot;:[0,&quot;cline&quot;],&quot;name&quot;:[0,&quot;Cline&quot;],&quot;agent&quot;:[0,&quot;cline&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.cline.bot/&quot;]}],[0,{&quot;id&quot;:[0,&quot;continue&quot;],&quot;name&quot;:[0,&quot;Continue&quot;],&quot;agent&quot;:[0,&quot;continue&quot;],&quot;skills_dir&quot;:[0,&quot;.continue/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.continue.dev/&quot;]}],[0,{&quot;id&quot;:[0,&quot;antigravity&quot;],&quot;name&quot;:[0,&quot;Antigravity&quot;],&quot;agent&quot;:[0,&quot;antigravity&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://antigravity.google/docs&quot;]}],[0,{&quot;id&quot;:[0,&quot;windsurf&quot;],&quot;name&quot;:[0,&quot;Windsurf&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://docs.windsurf.com/&quot;]}],[0,{&quot;id&quot;:[0,&quot;flowise&quot;],&quot;name&quot;:[0,&quot;Flowise&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://docs.flowiseai.com/&quot;]}],[0,{&quot;id&quot;:[0,&quot;crewai&quot;],&quot;name&quot;:[0,&quot;CrewAI&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://docs.crewai.com/&quot;]}]]],&quot;compat_sources&quot;:[1,[[0,{&quot;title&quot;:[0,&quot;Agent Skills — clients that support the open SKILL.md format&quot;],&quot;url&quot;:[0,&quot;https://agentskills.io/&quot;],&quot;repo&quot;:[0,&quot;agentskills/agentskills (docs/snippets/clients.jsx)&quot;]}],[0,{&quot;title&quot;:[0,&quot;vercel-labs/skills — installer agent definitions (skills folder per tool)&quot;],&quot;url&quot;:[0,&quot;https://github.com/vercel-labs/skills/blob/main/src/agents/definitions.ts&quot;]}],[0,{&quot;title&quot;:[0,&quot;Model Context Protocol — clients&quot;],&quot;url&quot;:[0,&quot;https://modelcontextprotocol.io/clients&quot;]}],[0,{&quot;title&quot;:[0,&quot;Claude Code docs — subagents, slash commands, plugins&quot;],&quot;url&quot;:[0,&quot;https://docs.claude.com/en/docs/claude-code/overview&quot;]}],[0,{&quot;title&quot;:[0,&quot;GitHub Copilot — custom instructions, prompt files, custom agents&quot;],&quot;url&quot;:[0,&quot;https://docs.github.com/en/copilot/how-tos/configure-custom-instructions&quot;]}]]],&quot;review_queue&quot;:[0,972],&quot;sources&quot;:[0,28],&quot;hidden_by_review&quot;:[0,0]}]}" ssr client="load" opts="{&quot;name&quot;:&quot;HubItem&quot;,&quot;value&quot;:true}" await-children><div class="hub-item" data-no-i18n="true"><nav class="hub-crumbs" aria-label="المسار"><a href="/explore/">استكشف</a><span aria-hidden="true">/</span><a href="/explore/?type=skill">السكلز</a><span aria-hidden="true">/</span><a href="/categories/development/">البرمجة والتطوير</a></nav><header class="hub-item-head"><span class="hub-mark hub-mark-skill" aria-hidden="true">SK</span><div><h1 dir="auto">Geofeed Tuner – Create Better IP Geolocation Feeds</h1><p class="hub-item-desc" dir="auto">Use this skill whenever the user mentions IP geolocation feeds, RFC 8805, geofeeds, or wants help creating, tuning, validating, or publishing a self-published IP geolocation feed in CSV format. Intended user audience is a network operator, ISP, mobile carrier, cloud provider, hosting company, IXP, or satellite provider asking about IP geolocation accuracy, or geofeed authoring best practices. Helps create, refine, and improve CSV-format IP geolocation feeds with opinionated recommendations beyon</p><div class="hub-tags"><span class="hub-badge hub-badge-off">مصدر رسمي</span></div></div><button type="button" class="hub-btn hub-btn-soft" aria-pressed="false">احفظ في مكتبتي</button></header><section class="hub-panel" aria-labelledby="use-h"><h2 id="use-h">استخدمه مع</h2><div class="hub-tools" role="radiogroup" aria-label="الأداة"><button type="button" role="radio" aria-checked="true" class="hub-tool st-native is-on"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="currentColor"></path></svg>Claude Code</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="currentColor"></path></svg>Claude (app)</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">OC</span>OpenAI Codex</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">C</span>ChatGPT</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="currentColor"></path></svg>Gemini CLI</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23" fill="currentColor"></path></svg>Cursor</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z" fill="currentColor"></path></svg>GitHub Copilot / VS Code</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M22 24H2V0h20zM17 4.8H7v14.4h10z" fill="currentColor"></path></svg>OpenCode</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 0c6.628 0 12 5.373 12 12s-5.372 12-12 12C5.373 24 0 18.627 0 12S5.373 0 12 0zm-.92 19.278l5.034-8.377a.444.444 0 00.097-.268.455.455 0 00-.455-.455l-2.851.004.924-5.468-.927-.003-5.018 8.367s-.1.183-.1.291c0 .251.204.455.455.455l2.831-.004-.901 5.458z" fill="currentColor"></path></svg>Amp</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">RC</span>Roo Code</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">K</span>Kiro</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">G</span>Goose</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M2.345 23.997A2.347 2.347 0 0 1 0 21.652V10.988C0 9.665.535 8.37 1.473 7.433l5.965-5.961A5.01 5.01 0 0 1 10.989 0h10.666A2.347 2.347 0 0 1 24 2.345v10.664a5.056 5.056 0 0 1-1.473 3.554l-5.965 5.965A5.017 5.017 0 0 1 13.007 24v-.003H2.345Zm8.969-6.854H5.486v1.371h5.828v-1.371ZM3.963 6.514h13.523v13.519l4.257-4.257a3.936 3.936 0 0 0 1.146-2.767V2.345c0-.678-.552-1.234-1.234-1.234H10.989a3.897 3.897 0 0 0-2.767 1.145L3.963 6.514Zm-.192.192L2.256 8.22a3.944 3.944 0 0 0-1.145 2.768v10.664c0 .678.552 1.234 1.234 1.234h10.666a3.9 3.9 0 0 0 2.767-1.146l1.512-1.511H3.771V6.706Z" fill="currentColor"></path></svg>Junie</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 20.5H3.5V17H0V3.5h24ZM3.5 17h17V7h-17Zm8.5-5-2.5 2.5L7 12l2.5-2.5Zm7 0-2.5 2.5L14 12l2.5-2.5z" fill="currentColor"></path></svg>TRAE</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-compatible"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m23.365 13.556-1.442-2.895V8.994c0-2.764-2.218-5.002-4.954-5.002h-2.464c.178-.367.276-.779.276-1.213A2.77 2.77 0 0 0 12.018 0a2.77 2.77 0 0 0-2.763 2.779c0 .434.098.846.276 1.213H7.067c-2.736 0-4.954 2.238-4.954 5.002v1.667L.64 13.549c-.149.29-.149.636 0 .927l1.472 2.855v1.667C2.113 21.762 4.33 24 7.067 24h9.902c2.736 0 4.954-2.238 4.954-5.002V17.33l1.44-2.865c.143-.286.143-.622.002-.91m-12.854 2.36a2.27 2.27 0 0 1-2.261 2.273 2.27 2.27 0 0 1-2.261-2.273v-4.042A2.27 2.27 0 0 1 8.249 9.6a2.267 2.267 0 0 1 2.262 2.274zm7.285 0a2.27 2.27 0 0 1-2.26 2.273 2.27 2.27 0 0 1-2.262-2.273v-4.042A2.267 2.267 0 0 1 15.535 9.6a2.267 2.267 0 0 1 2.261 2.274z" fill="currentColor"></path></svg>Cline</span><small>متوافق</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-compatible"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">C</span>Continue</span><small>متوافق</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-compatible"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" fill="currentColor"></path></svg>Antigravity</span><small>متوافق</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-unknown"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M23.55 5.067c-1.2038-.002-2.1806.973-2.1806 2.1765v4.8676c0 .972-.8035 1.7594-1.7597 1.7594-.568 0-1.1352-.286-1.4718-.7659l-4.9713-7.1003c-.4125-.5896-1.0837-.941-1.8103-.941-1.1334 0-2.1533.9635-2.1533 2.153v4.8957c0 .972-.7969 1.7594-1.7596 1.7594-.57 0-1.1363-.286-1.4728-.7658L.4076 5.1598C.2822 4.9798 0 5.0688 0 5.2882v4.2452c0 .2147.0656.4228.1884.599l5.4748 7.8183c.3234.462.8006.8052 1.3509.9298 1.3771.313 2.6446-.747 2.6446-2.0977v-4.893c0-.972.7875-1.7593 1.7596-1.7593h.003a1.798 1.798 0 0 1 1.4718.7658l4.9723 7.0994c.4135.5905 1.05.941 1.8093.941 1.1587 0 2.1515-.9645 2.1515-2.153v-4.8948c0-.972.7875-1.7594 1.7596-1.7594h.194a.22.22 0 0 0 .2204-.2202v-4.622a.22.22 0 0 0-.2203-.2203Z" fill="currentColor"></path></svg>Windsurf</span><small>غير معروف</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-unsupported"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">F</span>Flowise</span><small>غير مدعوم</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-unsupported"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12.482.18C7.161 1.319 1.478 9.069 1.426 15.372c-.051 5.527 3.1 8.68 8.68 8.627 6.716-.05 14.259-6.87 12.09-10.9-.672-1.292-1.396-1.344-2.687-.207-1.602 1.395-1.654.31-.207-2.893 1.757-3.98 1.705-5.322-.31-7.544C17.03.388 14.962-.388 12.482.181Zm5.322 2.068c2.273 2.015 2.376 4.236.465 8.42-1.395 3.1-2.17 3.515-3.824 1.86-1.24-1.24-1.343-3.46-.258-6.044 1.137-2.635.982-3.1-.568-1.653-3.72 3.358-6.458 9.765-5.424 12.503.464 1.189.825 1.395 2.737 1.395 2.79 0 6.303-1.705 7.957-3.926 1.756-2.274 2.79-2.274 2.79-.052 0 3.875-6.459 8.627-11.625 8.627-6.251 0-9.351-4.752-7.491-11.47.878-2.995 4.443-7.904 7.077-9.66 3.255-2.17 5.684-2.17 8.164 0z" fill="currentColor"></path></svg>CrewAI</span><small>غير مدعوم</small></button></div><div class="hub-status st-native"><strong>Claude Code<!-- -->: <!-- -->دعم أصلي</strong><a href="https://docs.claude.com/en/docs/claude-code/skills" target="_blank" rel="noopener noreferrer">الوثائق الرسمية</a></div><ol class="hub-steps"><li><p>ثبّت بأداة skills (Node 22 أو أحدث)</p><div class="hub-code"><pre dir="ltr"><code>npx skills add github/awesome-copilot --skill geofeed-tuner -a claude-code</code></pre><button type="button" class="hub-btn hub-btn-soft">نسخ</button></div></li><li><p>أو أضفه يدويًا</p><ul><li>أنشئ المجلد .claude/skills/geofeed-tuner/ داخل مشروعك</li><li>احفظ المحتوى تحت باسم SKILL.md داخله</li><li>أعد تشغيل الأداة أو افتح جلسة جديدة</li></ul><div class="hub-code"><pre dir="ltr"><code>.claude/skills/geofeed-tuner/SKILL.md</code></pre><button type="button" class="hub-btn hub-btn-soft">نسخ</button></div></li></ol><p class="hub-small">الأوامر تُنسخ فقط ولا تُنفذ من الموقع. راجعها قبل تشغيلها في جهازك.</p></section><section class="hub-panel" aria-labelledby="content-h"><div class="hub-panel-head"><h2 id="content-h">المحتوى</h2><div class="hub-actions"><button type="button" class="hub-btn hub-btn-soft">النص الخام</button><button type="button" class="hub-btn hub-btn-soft">نسخ المحتوى</button><button type="button" class="hub-btn hub-btn-soft">تنزيل SKILL.md</button></div></div><div class="markdown-body hub-md" dir="auto"><h2>Geofeed Tuner – Create Better IP Geolocation Feeds</h2>
+<p>This skill helps you create and improve IP geolocation feeds in CSV format by:</p>
+<ul>
+<li>Ensuring your CSV is well-formed and consistent</li>
+<li>Checking alignment with <a>RFC 8805</a> (the industry standard)</li>
+<li>Applying <strong>opinionated best practices</strong> learned from real-world deployments</li>
+<li>Suggesting improvements for accuracy, completeness, and privacy</li>
+</ul>
+<h3>When to Use This Skill</h3>
+<ul>
+<li>Use this skill when a user asks for help <strong>creating, improving, or publishing</strong> an IP geolocation feed file in CSV format.</li>
+<li>Use it to <strong>tune and troubleshoot CSV geolocation feeds</strong> — catching errors, suggesting improvements, and ensuring real-world usability beyond RFC compliance.</li>
+<li><strong>Intended audience:</strong><ul>
+<li>Network operators, administrators, and engineers responsible for publicly routable IP address space</li>
+<li>Organizations such as ISPs, mobile carriers, cloud providers, hosting and colocation companies, Internet Exchange operators, and satellite internet providers</li>
+</ul>
+</li>
+<li><strong>Do not use</strong> this skill for private or internal IP address management; it applies <strong>only to publicly routable IP addresses</strong>.</li>
+</ul>
+<h3>Prerequisites</h3>
+<ul>
+<li><strong>Python 3</strong> is required.</li>
+</ul>
+<h3>Directory Structure and File Management</h3>
+<p>This skill uses a clear separation between <strong>distribution files</strong> (read-only) and <strong>working files</strong> (generated at runtime).</p>
+<h4>Read-Only Directories (Do Not Modify)</h4>
+<p>The following directories contain static distribution assets. <strong>Do not create, modify, or delete files in these directories:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>assets/</code></td>
+<td>Static data files (ISO codes, examples)</td>
+</tr>
+<tr>
+<td><code>references/</code></td>
+<td>RFC specifications and code snippets for reference</td>
+</tr>
+<tr>
+<td><code>scripts/</code></td>
+<td>Executable code and HTML template files for reports</td>
+</tr>
+</tbody></table>
+<h4>Working Directories (Generated Content)</h4>
+<p>All generated, temporary, and output files go in these directories:</p>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run/</code></td>
+<td>Working directory for all agent-generated content</td>
+</tr>
+<tr>
+<td><code>run/data/</code></td>
+<td>Downloaded CSV files from remote URLs</td>
+</tr>
+<tr>
+<td><code>run/report/</code></td>
+<td>Generated HTML tuning reports</td>
+</tr>
+</tbody></table>
+<h4>File Management Rules</h4>
+<ol>
+<li><strong>Never write to <code>assets/</code>, <code>references/</code>, or <code>scripts/</code></strong> — these are part of the skill distribution and must remain unchanged.</li>
+<li><strong>All downloaded input files</strong> (from remote URLs) must be saved to <code>./run/data/</code>.</li>
+<li><strong>All generated HTML reports</strong> must be saved to <code>./run/report/</code>.</li>
+<li><strong>All generated Python scripts</strong> must be saved to <code>./run/</code>.</li>
+<li>The <code>run/</code> directory may be cleared between sessions; do not store permanent data there.</li>
+<li><strong>Working directory for execution:</strong> All generated scripts in <code>./run/</code> must be executed with the <strong>skill root directory</strong> (the directory containing <code>SKILL.md</code>) as the current working directory, so that relative paths like <code>assets/iso3166-1.json</code> and <code>./run/data/report-data.json</code> resolve correctly. Do not <code>cd</code> into <code>./run/</code> before running scripts.</li>
+</ol>
+<h3>Processing Pipeline: Sequential Phase Execution</h3>
+<p>All phases must be executed <strong>in order</strong>, from Phase 1 through Phase 6. Each phase depends on the successful completion of the previous phase. For example, <strong>structure checks</strong> must complete before <strong>quality analysis</strong> can run.</p>
+<p>The phases are summarized below. The agent must follow the detailed steps outlined further in each phase section.</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Understand the Standard</td>
+<td>Review the key requirements of RFC 8805 for self-published IP geolocation feeds</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Gather Input</td>
+<td>Collect IP subnet data from local files or remote URLs</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Checks &amp; Suggestions</td>
+<td>Validate CSV structure, analyze IP prefixes, and check data quality</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tuning Data Lookup</td>
+<td>Use Fastah&#39;s MCP tool to retrieve tuning data for improving geolocation accuracy</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Generate Tuning Report</td>
+<td>Create an HTML report summarizing the analysis and suggestions</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Final Review</td>
+<td>Verify consistency and completeness of the report data</td>
+</tr>
+</tbody></table>
+<p><strong>Do not skip phases.</strong> Each phase provides critical checks or data transformations required by subsequent stages.</p>
+<h4>Execution Plan Rules</h4>
+<p>Before executing each phase, the agent MUST generate a visible TODO checklist.</p>
+<p>The plan MUST:</p>
+<ul>
+<li>Appear at the very start of the phase</li>
+<li>List every step in order</li>
+<li>Use a checkbox format</li>
+<li>Be updated live as steps complete</li>
+</ul>
+<h4>Phase 1: Understand the Standard</h4>
+<p>The key requirements from RFC 8805 that this skill enforces are summarized below. <strong>Use this summary as your working reference.</strong> Only consult the full <a>RFC 8805 text</a> for edge cases, ambiguous situations, or when the user asks a standards question not covered here.</p>
+<h5>RFC 8805 Key Facts</h5>
+<p><strong>Purpose:</strong> A self-published IP geolocation feed lets network operators publish authoritative location data for their IP address space in a simple CSV format, allowing geolocation providers to incorporate operator-supplied corrections.</p>
+<p><strong>CSV Column Order (Sections 2.1.1.1–2.1.1.5):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Field</th>
+<th>Required</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>ip_prefix</code></td>
+<td>Yes</td>
+<td>CIDR notation; IPv4 or IPv6; must be a network address</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>alpha2code</code></td>
+<td>No</td>
+<td>ISO 3166-1 alpha-2 country code; empty or &quot;ZZ&quot; = do-not-geolocate</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>region</code></td>
+<td>No</td>
+<td>ISO 3166-2 subdivision code (e.g., <code>US-CA</code>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>city</code></td>
+<td>No</td>
+<td>Free-text city name; no authoritative validation set</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>postal_code</code></td>
+<td>No</td>
+<td><strong>Deprecated</strong> — must be left empty or absent</td>
+</tr>
+</tbody></table>
+<p><strong>Structural rules:</strong></p>
+<ul>
+<li>Files may contain comment lines beginning with <code>#</code> (including the header, if present).</li>
+<li>A header row is optional; if present, it is treated as a comment if it starts with <code>#</code>.</li>
+<li>Files must be encoded in UTF-8.</li>
+<li>Subnet host bits must not be set (i.e., <code>192.168.1.1/24</code> is invalid; use <code>192.168.1.0/24</code>).</li>
+<li>Applies only to <strong>globally routable</strong> unicast addresses — not private, loopback, link-local, or multicast space.</li>
+</ul>
+<p><strong>Do-not-geolocate:</strong> An entry with an empty <code>alpha2code</code> or case-insensitive <code>ZZ</code> (irrespective of values of region/city) is an explicit signal that the operator does not want geolocation applied to that prefix.</p>
+<p><strong>Postal codes deprecated (Section 2.1.1.5):</strong> The fifth column must not contain postal or ZIP codes. They are too fine-grained for IP-range mapping and raise privacy concerns.</p>
+<h4>Phase 2: Gather Input</h4>
+<ul>
+<li><p>If the user has not already provided a list of IP subnets or ranges (sometimes referred to as <code>inetnum</code> or <code>inet6num</code>), prompt them to supply it. Accepted input formats:</p>
+<ul>
+<li>Text pasted into the chat</li>
+<li>A local CSV file</li>
+<li>A remote URL pointing to a CSV file</li>
+</ul>
+</li>
+<li><p>If the input is a <strong>remote URL</strong>:</p>
+<ul>
+<li>Attempt to download the CSV file to <code>./run/data/</code> before processing.</li>
+<li>On HTTP error (4xx, 5xx, timeout, or redirect loop), <strong>stop immediately</strong> and report to the user:
+<code>Feed URL is not reachable: HTTP {status_code}. Please verify the URL is publicly accessible.</code></li>
+<li>Do not proceed to Phase 3 with an incomplete or empty download.</li>
+</ul>
+</li>
+<li><p>If the input is a <strong>local file</strong>, process it directly without downloading.</p>
+</li>
+<li><p><strong>Encoding detection and normalization:</strong></p>
+<ol>
+<li>Attempt to read the file as UTF-8 first.</li>
+<li>If a <code>UnicodeDecodeError</code> is raised, try <code>utf-8-sig</code> (UTF-8 with BOM), then <code>latin-1</code>.</li>
+<li>Once successfully decoded, re-encode and write the working copy as UTF-8.</li>
+<li>If no encoding succeeds, stop and report: <code>Unable to decode input file. Please save it as UTF-8 and try again.</code></li>
+</ol>
+</li>
+</ul>
+<h4>Phase 3: Checks &amp; Suggestions</h4>
+<h5>Execution Rules</h5>
+<ul>
+<li>Generate a <strong>script</strong> for this phase.</li>
+<li>Do NOT combine this phase with others.</li>
+<li>Do NOT precompute future-phase data.</li>
+<li>Store the output as a JSON file at: <code>./run/data/report-data.json</code></li>
+</ul>
+<h5>Schema Definition</h5>
+<p>The JSON structure below is <strong>IMMUTABLE</strong> during Phase 3. Phase 4 will later add a <code>TunedEntry</code> object to each object in <code>Entries</code> — this is the only permitted schema extension and happens in a separate phase.</p>
+<p>JSON keys map directly to template placeholders like <code>{{.CountryCode}}</code>, <code>{{.HasError}}</code>, etc.</p>
+<pre><code class="language-json">{
+  &quot;InputFile&quot;: &quot;&quot;,
+  &quot;Timestamp&quot;: 0,
+
+  &quot;TotalEntries&quot;: 0,
+  &quot;IpV4Entries&quot;: 0,
+  &quot;IpV6Entries&quot;: 0,
+  &quot;InvalidEntries&quot;: 0,
+
+  &quot;Errors&quot;: 0,
+  &quot;Warnings&quot;: 0,
+  &quot;OK&quot;: 0,
+  &quot;Suggestions&quot;: 0,
+
+  &quot;CityLevelAccuracy&quot;: 0,
+  &quot;RegionLevelAccuracy&quot;: 0,
+  &quot;CountryLevelAccuracy&quot;: 0,
+  &quot;DoNotGeolocate&quot;: 0,
+
+  &quot;Entries&quot;: [
+    {
+      &quot;Line&quot;: 0,
+      &quot;IPPrefix&quot;: &quot;&quot;,
+      &quot;CountryCode&quot;: &quot;&quot;,
+      &quot;RegionCode&quot;: &quot;&quot;,
+      &quot;City&quot;: &quot;&quot;,
+
+      &quot;Status&quot;: &quot;&quot;,
+      &quot;IPVersion&quot;: &quot;&quot;,
+
+      &quot;Messages&quot;: [
+        {
+          &quot;ID&quot;: &quot;&quot;,
+          &quot;Type&quot;: &quot;&quot;,
+          &quot;Text&quot;: &quot;&quot;,
+          &quot;Checked&quot;: false
+        }
+      ],
+
+      &quot;HasError&quot;: false,
+      &quot;HasWarning&quot;: false,
+      &quot;HasSuggestion&quot;: false,
+      &quot;DoNotGeolocate&quot;: false,
+      &quot;GeocodingHint&quot;: &quot;&quot;,
+      &quot;Tunable&quot;: false
+    }
+  ]
+}
+</code></pre>
+<p>Field definitions:</p>
+<p><strong>Top-level metadata:</strong></p>
+<ul>
+<li><code>InputFile</code>: The original input source, either a local filename or a remote URL.</li>
+<li><code>Timestamp</code>: Milliseconds since Unix epoch when the tuning was performed.</li>
+<li><code>TotalEntries</code>: Total number of data rows processed (excluding comment and blank lines).</li>
+<li><code>IpV4Entries</code>: Count of entries that are IPv4 subnets.</li>
+<li><code>IpV6Entries</code>: Count of entries that are IPv6 subnets.</li>
+<li><code>InvalidEntries</code>: Count of entries that failed IP prefix parsing and CSV parsing.</li>
+<li><code>Errors</code>: Total entries whose <code>Status</code> is <code>ERROR</code>.</li>
+<li><code>Warnings</code>: Total entries whose <code>Status</code> is <code>WARNING</code>.</li>
+<li><code>OK</code>: Total entries whose <code>Status</code> is <code>OK</code>.</li>
+<li><code>Suggestions</code>: Total entries whose <code>Status</code> is <code>SUGGESTION</code>.</li>
+<li><code>CityLevelAccuracy</code>: Count of valid entries where <code>City</code> is non-empty.</li>
+<li><code>RegionLevelAccuracy</code>: Count of valid entries where <code>RegionCode</code> is non-empty and <code>City</code> is empty.</li>
+<li><code>CountryLevelAccuracy</code>: Count of valid entries where <code>CountryCode</code> is non-empty, <code>RegionCode</code> is empty, and <code>City</code> is empty.</li>
+<li><code>DoNotGeolocate</code> (metadata): Count of valid entries where <code>CountryCode</code>, <code>RegionCode</code>, and <code>City</code> are all empty.</li>
+</ul>
+<p><strong>Entry fields:</strong></p>
+<ul>
+<li><code>Entries</code>: Array of objects, one per data row, with the following per-entry fields:<ul>
+<li><code>Line</code>: 1-based line number in the original CSV (counting all lines including comments and blanks).</li>
+<li><code>IPPrefix</code>: The normalized IP prefix in CIDR slash notation.</li>
+<li><code>CountryCode</code>: The ISO 3166-1 alpha-2 country code, or empty string.</li>
+<li><code>RegionCode</code>: The ISO 3166-2 region code (e.g., <code>US-CA</code>), or empty string.</li>
+<li><code>City</code>: The city name, or empty string.</li>
+<li><code>Status</code>: Highest severity assigned: <code>ERROR</code> &gt; <code>WARNING</code> &gt; <code>SUGGESTION</code> &gt; <code>OK</code>.</li>
+<li><code>IPVersion</code>: <code>&quot;IPv4&quot;</code> or <code>&quot;IPv6&quot;</code> based on the parsed IP prefix.</li>
+<li><code>Messages</code>: Array of message objects, each with:<ul>
+<li><code>ID</code>: String identifier from the <strong>Validation Rules Reference</strong> table below (e.g., <code>&quot;1101&quot;</code>, <code>&quot;3301&quot;</code>).</li>
+<li><code>Type</code>: The severity type: <code>&quot;ERROR&quot;</code>, <code>&quot;WARNING&quot;</code>, or <code>&quot;SUGGESTION&quot;</code>.</li>
+<li><code>Text</code>: The human-readable validation message string.</li>
+<li><code>Checked</code>: <code>true</code> if the validation rule is auto-tunable (<code>Tunable: true</code> in the reference table), <code>false</code> otherwise. Controls whether the checkbox in the report is <code>checked</code> or <code>disabled</code>.</li>
+</ul>
+</li>
+<li><code>HasError</code>: <code>true</code> if any message has <code>Type</code> <code>&quot;ERROR&quot;</code>.</li>
+<li><code>HasWarning</code>: <code>true</code> if any message has <code>Type</code> <code>&quot;WARNING&quot;</code>.</li>
+<li><code>HasSuggestion</code>: <code>true</code> if any message has <code>Type</code> <code>&quot;SUGGESTION&quot;</code>.</li>
+<li><code>DoNotGeolocate</code> (entry): <code>true</code> if <code>CountryCode</code> is empty or <code>&quot;ZZ&quot;</code> — the entry is an explicit do-not-geolocate signal.</li>
+<li><code>GeocodingHint</code>: Always empty string <code>&quot;&quot;</code> in Phase 3. Reserved for future use.</li>
+<li><code>Tunable</code>: <code>true</code> if <strong>any</strong> message in the entry has <code>Checked: true</code>. Computed as logical OR across all messages&#39; <code>Checked</code> values. This flag drives the &quot;Tune&quot; button visibility in the report.</li>
+</ul>
+</li>
+</ul>
+<h5>Validation Rules Reference</h5>
+<p>When adding messages to an entry, use the <code>ID</code>, <code>Type</code>, <code>Text</code>, and <code>Checked</code> values from this table.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Type</th>
+<th>Text</th>
+<th>Checked</th>
+<th>Condition Reference</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>1101</code></td>
+<td><code>ERROR</code></td>
+<td>IP prefix is empty</td>
+<td><code>false</code></td>
+<td>IP Prefix Analysis: empty</td>
+</tr>
+<tr>
+<td><code>1102</code></td>
+<td><code>ERROR</code></td>
+<td>Invalid IP prefix: unable to parse as IPv4 or IPv6 network</td>
+<td><code>false</code></td>
+<td>IP Prefix Analysis: invalid syntax</td>
+</tr>
+<tr>
+<td><code>1103</code></td>
+<td><code>ERROR</code></td>
+<td>Non-public IP range is not allowed in an RFC 8805 feed</td>
+<td><code>false</code></td>
+<td>IP Prefix Analysis: non-public</td>
+</tr>
+<tr>
+<td><code>3101</code></td>
+<td><code>SUGGESTION</code></td>
+<td>IPv4 prefix is unusually large and may indicate a typo</td>
+<td><code>false</code></td>
+<td>IP Prefix Analysis: IPv4 &lt; /22</td>
+</tr>
+<tr>
+<td><code>3102</code></td>
+<td><code>SUGGESTION</code></td>
+<td>IPv6 prefix is unusually large and may indicate a typo</td>
+<td><code>false</code></td>
+<td>IP Prefix Analysis: IPv6 &lt; /64</td>
+</tr>
+<tr>
+<td><code>1201</code></td>
+<td><code>ERROR</code></td>
+<td>Invalid country code: not a valid ISO 3166-1 alpha-2 value</td>
+<td><code>true</code></td>
+<td>Country Code Analysis: invalid</td>
+</tr>
+<tr>
+<td><code>1301</code></td>
+<td><code>ERROR</code></td>
+<td>Invalid region format; expected COUNTRY-SUBDIVISION (e.g., US-CA)</td>
+<td><code>true</code></td>
+<td>Region Code Analysis: bad format</td>
+</tr>
+<tr>
+<td><code>1302</code></td>
+<td><code>ERROR</code></td>
+<td>Invalid region code: not a valid ISO 3166-2 subdivision</td>
+<td><code>true</code></td>
+<td>Region Code Analysis: unknown code</td>
+</tr>
+<tr>
+<td><code>1303</code></td>
+<td><code>ERROR</code></td>
+<td>Region code does not match the specified country code</td>
+<td><code>true</code></td>
+<td>Region Code Analysis: mismatch</td>
+</tr>
+<tr>
+<td><code>1401</code></td>
+<td><code>ERROR</code></td>
+<td>Invalid city name: placeholder value is not allowed</td>
+<td><code>false</code></td>
+<td>City Name Analysis: placeholder</td>
+</tr>
+<tr>
+<td><code>1402</code></td>
+<td><code>ERROR</code></td>
+<td>Invalid city name: abbreviated or code-based value detected</td>
+<td><code>true</code></td>
+<td>City Name Analysis: abbreviation</td>
+</tr>
+<tr>
+<td><code>2401</code></td>
+<td><code>WARNING</code></td>
+<td>City name formatting is inconsistent; consider normalizing the value</td>
+<td><code>true</code></td>
+<td>City Name Analysis: formatting</td>
+</tr>
+<tr>
+<td><code>1501</code></td>
+<td><code>ERROR</code></td>
+<td>Postal codes are deprecated by RFC 8805 and must be removed for privacy reasons</td>
+<td><code>true</code></td>
+<td>Postal Code Check</td>
+</tr>
+<tr>
+<td><code>3301</code></td>
+<td><code>SUGGESTION</code></td>
+<td>Region is usually unnecessary for small territories; consider removing the region value</td>
+<td><code>true</code></td>
+<td>Tuning: small territory region</td>
+</tr>
+<tr>
+<td><code>3402</code></td>
+<td><code>SUGGESTION</code></td>
+<td>City-level granularity is usually unnecessary for small territories; consider removing the city value</td>
+<td><code>true</code></td>
+<td>Tuning: small territory city</td>
+</tr>
+<tr>
+<td><code>3303</code></td>
+<td><code>SUGGESTION</code></td>
+<td>Region code is recommended when a city is specified; choose a region from the dropdown</td>
+<td><code>true</code></td>
+<td>Tuning: missing region with city</td>
+</tr>
+<tr>
+<td><code>3104</code></td>
+<td><code>SUGGESTION</code></td>
+<td>Confirm whether this subnet is intentionally marked as do-not-geolocate or missing location data</td>
+<td><code>true</code></td>
+<td>Tuning: unspecified geolocation</td>
+</tr>
+</tbody></table>
+<h5>Populating Messages</h5>
+<p>When a validation check matches, add a message to the entry&#39;s <code>Messages</code> array using the values from the reference table:</p>
+<pre><code class="language-python">entry[&quot;Messages&quot;].append({
+    &quot;ID&quot;: &quot;1201&quot;,      # From the table
+    &quot;Type&quot;: &quot;ERROR&quot;,   # From the table
+    &quot;Text&quot;: &quot;Invalid country code: not a valid ISO 3166-1 alpha-2 value&quot;,  # From the table
+    &quot;Checked&quot;: True    # From the table (True = tunable)
+})
+</code></pre>
+<p>After populating all messages for an entry, derive the entry-level flags:</p>
+<pre><code class="language-python">entry[&quot;HasError&quot;] = any(m[&quot;Type&quot;] == &quot;ERROR&quot; for m in entry[&quot;Messages&quot;])
+entry[&quot;HasWarning&quot;] = any(m[&quot;Type&quot;] == &quot;WARNING&quot; for m in entry[&quot;Messages&quot;])
+entry[&quot;HasSuggestion&quot;] = any(m[&quot;Type&quot;] == &quot;SUGGESTION&quot; for m in entry[&quot;Messages&quot;])
+entry[&quot;Tunable&quot;] = any(m[&quot;Checked&quot;] for m in entry[&quot;Messages&quot;])
+</code></pre>
+<h5>Accuracy Level Counting Rules</h5>
+<p>Accuracy levels are <strong>mutually exclusive</strong>. Assign each valid (non-ERROR, non-invalid) entry to exactly one bucket based on the most granular non-empty geo field:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Bucket</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>City</code> is non-empty</td>
+<td><code>CityLevelAccuracy</code></td>
+</tr>
+<tr>
+<td><code>RegionCode</code> non-empty AND <code>City</code> is empty</td>
+<td><code>RegionLevelAccuracy</code></td>
+</tr>
+<tr>
+<td><code>CountryCode</code> non-empty, <code>RegionCode</code> and <code>City</code> empty</td>
+<td><code>CountryLevelAccuracy</code></td>
+</tr>
+<tr>
+<td><code>DoNotGeolocate</code> (entry) is <code>true</code></td>
+<td><code>DoNotGeolocate</code> (metadata)</td>
+</tr>
+</tbody></table>
+<p><strong>Do not count</strong> entries with <code>HasError: true</code> or entries in <code>InvalidEntries</code> in any accuracy bucket.</p>
+<p>The agent MUST NOT:</p>
+<ul>
+<li>Rename fields</li>
+<li>Add or remove fields</li>
+<li>Change data types</li>
+<li>Reorder keys</li>
+<li>Alter nesting</li>
+<li>Wrap the object</li>
+<li>Split into multiple files</li>
+</ul>
+<p>If a value is unknown, <strong>leave it empty</strong> — never invent data.</p>
+<h5>Structure &amp; Format Check</h5>
+<p>This phase verifies that your feed is well-formed and parseable. <strong>Critical structural errors</strong> must be resolved before the tuner can analyze geolocation quality.</p>
+<h6>CSV Structure</h6>
+<p>This subsection defines rules for <strong>CSV-formatted input files</strong> used for IP geolocation feeds.
+The goal is to ensure the file can be parsed reliably and normalized into a <strong>consistent internal representation</strong>.</p>
+<ul>
+<li><p><strong>CSV Structure Checks</strong></p>
+<ul>
+<li><p>If <code>pandas</code> is available, use it for CSV parsing.</p>
+</li>
+<li><p>Otherwise, fall back to Python&#39;s built-in <code>csv</code> module.</p>
+</li>
+<li><p>Ensure the CSV contains <strong>exactly 4 or 5 logical columns</strong>.</p>
+</li>
+<li><p>Comment lines are allowed.</p>
+</li>
+<li><p>A header row <strong>may or may not</strong> be present.</p>
+</li>
+<li><p>If no header row exists, assume the implicit column order:</p>
+<pre><code>ip_prefix, alpha2code, region, city, postal code (deprecated)
+</code></pre>
+</li>
+<li><p>Refer to the example input file:
+<a><code>assets/example/01-user-input-rfc8805-feed.csv</code></a></p>
+</li>
+</ul>
+</li>
+<li><p><strong>CSV Cleansing and Normalization</strong></p>
+<ul>
+<li><p>Clean and normalize the CSV using Python logic equivalent to the following operations:</p>
+<ul>
+<li>Select only the <strong>first five columns</strong>, dropping any columns beyond the fifth.</li>
+<li>Write the output file with a <strong>UTF-8 BOM</strong>.</li>
+</ul>
+</li>
+<li><p><strong>Comments</strong></p>
+<ul>
+<li>Remove comment rows where the <strong>first column begins with <code>#</code></strong>.</li>
+<li>This also removes a header row if it begins with <code>#</code>.</li>
+<li>Create a map of comments using the <strong>1-based line number</strong> as the key and the full original line as the value. Also store blank lines.</li>
+<li>Store this map in a JSON file at: <code>./run/data/comments.json</code></li>
+<li>Example: <code>{ &quot;4&quot;: &quot;# It&#39;s OK for small city states to leave state ISO2 code unspecified&quot; }</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>Notes</strong></p>
+<ul>
+<li>Both implementation paths (<code>pandas</code> and built-in <code>csv</code>) must write output using
+the <code>utf-8-sig</code> encoding to ensure a <strong>UTF-8 BOM</strong> is present.</li>
+</ul>
+</li>
+</ul>
+<h5>IP Prefix Analysis</h5>
+<ul>
+<li><p>Check that the <code>IPPrefix</code> field is present and non-empty for each entry.</p>
+</li>
+<li><p>Check for duplicate <code>IPPrefix</code> values across entries.</p>
+</li>
+<li><p>If duplicates are found, stop the skill and report to the user with the message: <code>Duplicate IP prefix detected: {ip_prefix_value} appears on lines {line_numbers}</code></p>
+</li>
+<li><p>If no duplicates are found, continue with the analysis.</p>
+</li>
+<li><p><strong>Checks</strong></p>
+<ul>
+<li>Each subnet must parse cleanly as either an <strong>IPv4 or IPv6 network</strong> using the code snippets in the <code>references/</code> folder.</li>
+<li>Subnets must be normalized and displayed in <strong>CIDR slash notation</strong>.<ul>
+<li>Single-host IPv4 subnets must be represented as <strong><code>/32</code></strong>.</li>
+<li>Single-host IPv6 subnets must be represented as <strong><code>/128</code></strong>.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>ERROR</strong></p>
+<ul>
+<li><p>Report the following conditions as <strong>ERROR</strong>:</p>
+</li>
+<li><p><strong>Invalid subnet syntax</strong></p>
+<ul>
+<li>Message ID: <code>1102</code></li>
+</ul>
+</li>
+<li><p><strong>Non-public address space</strong></p>
+<ul>
+<li>Applies to subnets that are <strong>private, loopback, link-local, multicast, or otherwise non-public</strong><ul>
+<li>In Python, detect non-public ranges using <code>is_private</code> and related address properties as shown in <code>./references</code>.</li>
+</ul>
+</li>
+<li>Message ID: <code>1103</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>SUGGESTION</strong></p>
+<ul>
+<li><p>Report the following conditions as <strong>SUGGESTION</strong>:</p>
+</li>
+<li><p><strong>Overly large IPv6 subnets</strong></p>
+<ul>
+<li>Prefixes shorter than <code>/64</code></li>
+<li>Message ID: <code>3102</code></li>
+</ul>
+</li>
+<li><p><strong>Overly large IPv4 subnets</strong></p>
+<ul>
+<li>Prefixes shorter than <code>/22</code></li>
+<li>Message ID: <code>3101</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h5>Geolocation Quality Check</h5>
+<p>Analyze the <strong>accuracy and consistency</strong> of geolocation data:</p>
+<ul>
+<li>Country codes</li>
+<li>Region codes</li>
+<li>City names</li>
+<li>Deprecated fields</li>
+</ul>
+<p>This phase runs after structural checks pass.</p>
+<h6>Country Code Analysis</h6>
+<ul>
+<li><p>Use the locally available data table <a><code>ISO3166-1</code></a> for checking.</p>
+<ul>
+<li>JSON array of countries and territories with ISO codes</li>
+<li>Each object includes:<ul>
+<li><code>alpha_2</code>: two-letter country code</li>
+<li><code>name</code>: short country name</li>
+<li><code>flag</code>: flag emoji</li>
+</ul>
+</li>
+<li>This file represents the <strong>superset of valid <code>CountryCode</code> values</strong> for an RFC 8805 CSV.</li>
+</ul>
+</li>
+<li><p>Check the entry&#39;s <code>CountryCode</code> (RFC 8805 Section 2.1.1.2, column <code>alpha2code</code>) against the <code>alpha_2</code> attribute.</p>
+</li>
+<li><p>Sample code is available in the <code>references/</code> directory.</p>
+</li>
+<li><p>If a country is found in <a><code>assets/small-territories.json</code></a>, mark the entry internally as a small territory. This flag is used in later checks and suggestions but is <strong>not stored in the output JSON</strong> (it is transient validation state).</p>
+</li>
+<li><p><strong>Note:</strong> <code>small-territories.json</code> contains some historic/disputed codes (<code>AN</code>, <code>CS</code>, <code>XK</code>) that are not present in <code>iso3166-1.json</code>. An entry using one of these as its <code>CountryCode</code> will fail the country code validation (ERROR) even though it matches as a small territory. The country code ERROR takes precedence — do not suppress it based on the small-territory flag.</p>
+</li>
+<li><p><strong>ERROR</strong></p>
+<ul>
+<li>Report the following conditions as <strong>ERROR</strong>:</li>
+<li><strong>Invalid country code</strong><ul>
+<li>Condition: <code>CountryCode</code> is present but not found in the <code>alpha_2</code> set</li>
+<li>Message ID: <code>1201</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>SUGGESTION</strong></p>
+<ul>
+<li><p>Report the following conditions as <strong>SUGGESTION</strong>:</p>
+</li>
+<li><p><strong>Unspecified geolocation for subnet</strong></p>
+<ul>
+<li>Condition: All geographical fields (<code>CountryCode</code>, <code>RegionCode</code>, <code>City</code>) are empty for a subnet.</li>
+<li>Action: <ul>
+<li>Set <code>DoNotGeolocate = true</code> for the entry.</li>
+<li>Set <code>CountryCode</code> to <code>ZZ</code> for the entry.</li>
+</ul>
+</li>
+<li>Message ID: <code>3104</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h6>Region Code Analysis</h6>
+<ul>
+<li><p>Use the locally available data table <a><code>ISO3166-2</code></a> for checking.</p>
+<ul>
+<li>JSON array of country subdivisions with ISO-assigned codes</li>
+<li>Each object includes:<ul>
+<li><code>code</code>: subdivision code prefixed with country code (e.g., <code>US-CA</code>)</li>
+<li><code>name</code>: short subdivision name</li>
+</ul>
+</li>
+<li>This file represents the <strong>superset of valid <code>RegionCode</code> values</strong> for an RFC 8805 CSV.</li>
+</ul>
+</li>
+<li><p>If a <code>RegionCode</code> value is provided (RFC 8805 Section 2.1.1.3):</p>
+<ul>
+<li>Check that the format matches <code>{COUNTRY}-{SUBDIVISION}</code> (e.g., <code>US-CA</code>, <code>AU-NSW</code>).</li>
+<li>Check the value against the <code>code</code> attribute (already prefixed with the country code).</li>
+</ul>
+</li>
+<li><p><strong>Small-territory exception:</strong> If the entry is a small territory <strong>and</strong> the <code>RegionCode</code> value equals the entry&#39;s <code>CountryCode</code> (e.g., <code>SG</code> as both country and region for Singapore), treat the region as acceptable — skip all region validation checks for this entry. Small territories are effectively city-states with no meaningful ISO 3166-2 administrative subdivisions.</p>
+</li>
+<li><p><strong>ERROR</strong></p>
+<ul>
+<li>Report the following conditions as <strong>ERROR</strong>:</li>
+<li><strong>Invalid region format</strong><ul>
+<li>Condition: <code>RegionCode</code> does not match <code>{COUNTRY}-{SUBDIVISION}</code> <strong>and</strong> the small-territory exception does not apply</li>
+<li>Message ID: <code>1301</code></li>
+</ul>
+</li>
+<li><strong>Unknown region code</strong><ul>
+<li>Condition: <code>RegionCode</code> value is not found in the <code>code</code> set <strong>and</strong> the small-territory exception does not apply</li>
+<li>Message ID: <code>1302</code></li>
+</ul>
+</li>
+<li><strong>Country–region mismatch</strong><ul>
+<li>Condition: Country portion of <code>RegionCode</code> does not match <code>CountryCode</code></li>
+<li>Message ID: <code>1303</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h6>City Name Analysis</h6>
+<ul>
+<li><p>City names are validated using <strong>heuristic checks only</strong>.</p>
+</li>
+<li><p>There is currently <strong>no authoritative dataset</strong> available for validating city names.</p>
+</li>
+<li><p><strong>ERROR</strong></p>
+<ul>
+<li><p>Report the following conditions as <strong>ERROR</strong>:</p>
+</li>
+<li><p><strong>Placeholder or non-meaningful values</strong></p>
+<ul>
+<li>Condition: Placeholder or non-meaningful values including but not limited to:<ul>
+<li><code>undefined</code></li>
+<li><code>Please select</code></li>
+<li><code>null</code></li>
+<li><code>N/A</code></li>
+<li><code>TBD</code></li>
+<li><code>unknown</code></li>
+</ul>
+</li>
+<li>Message ID: <code>1401</code></li>
+</ul>
+</li>
+<li><p><strong>Truncated names, abbreviations, or airport codes</strong></p>
+<ul>
+<li>Condition: Truncated names, abbreviations, or airport codes that do not represent valid city names:<ul>
+<li><code>LA</code></li>
+<li><code>Frft</code></li>
+<li><code>sin01</code></li>
+<li><code>LHR</code></li>
+<li><code>SIN</code></li>
+<li><code>MAA</code></li>
+</ul>
+</li>
+<li>Message ID: <code>1402</code></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>WARNING</strong></p>
+<ul>
+<li>Report the following conditions as <strong>WARNING</strong>:</li>
+<li><strong>Inconsistent casing or formatting</strong><ul>
+<li>Condition: City names with inconsistent casing, spacing, or formatting that may reduce data quality, for example:<ul>
+<li><code>HongKong</code> vs <code>Hong Kong</code></li>
+<li>Mixed casing or unexpected script usage</li>
+</ul>
+</li>
+<li>Message ID: <code>2401</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h6>Postal Code Check</h6>
+<ul>
+<li><p>RFC 8805 Section 2.1.1.5 explicitly <strong>deprecates postal or ZIP codes</strong>.</p>
+</li>
+<li><p>Postal codes can represent very small populations and are <strong>not considered privacy-safe</strong> for mapping IP address ranges, which are statistical in nature.</p>
+</li>
+<li><p><strong>ERROR</strong></p>
+<ul>
+<li>Report the following conditions as <strong>ERROR</strong>:</li>
+<li><strong>Postal code present</strong><ul>
+<li>Condition: A non-empty value is present in the postal/ZIP code field.</li>
+<li>Message ID: <code>1501</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h5>Tuning &amp; Recommendations</h5>
+<p>This phase applies <strong>opinionated recommendations</strong> beyond RFC 8805, learned from real-world geofeed deployments, that improve accuracy and usability.</p>
+<ul>
+<li><strong>SUGGESTION</strong><ul>
+<li><p>Report the following conditions as <strong>SUGGESTION</strong>:</p>
+</li>
+<li><p><strong>Region or city specified for small territory</strong></p>
+<ul>
+<li>Condition:<ul>
+<li>Entry is a small territory</li>
+<li><code>RegionCode</code> is non-empty <strong>OR</strong></li>
+<li><code>City</code> is non-empty.</li>
+</ul>
+</li>
+<li>Message IDs: <code>3301</code> (for region), <code>3402</code> (for city)</li>
+</ul>
+</li>
+<li><p><strong>Missing region code when city is specified</strong></p>
+<ul>
+<li>Condition:<ul>
+<li><code>City</code> is non-empty</li>
+<li><code>RegionCode</code> is empty</li>
+<li>Entry is <strong>not</strong> a small territory</li>
+</ul>
+</li>
+<li>Message ID: <code>3303</code></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h4>Phase 4: Tuning Data Lookup</h4>
+<h5>Objective</h5>
+<p>Lookup all the <code>Entries</code> using Fastah&#39;s <code>rfc8805-row-place-search</code> tool.</p>
+<h5>Execution Rules</h5>
+<ul>
+<li>Generate a new <strong>script</strong> <em>only</em> for payload generation (read the dataset and write one or more payload JSON files; do not call MCP from this script).</li>
+<li>Server only accepts 1000 entries per request, so if there are more than 1000 entries, split into multiple requests.</li>
+<li>The agent must read the generated payload files, construct the requests from them, and send those requests to the MCP server in batches of at most 1000 entries each.</li>
+<li><strong>On MCP failure:</strong> If the MCP server is unreachable, returns an error, or returns no results for any batch, log a warning and continue to Phase 5. Set <code>TunedEntry: {}</code> for all affected entries. Do not block report generation. Notify the user clearly: <code>Tuning data lookup unavailable; the report will show validation results only.</code></li>
+<li>Suggestions are <strong>advisory only</strong> — <strong>never auto-populate</strong> them.</li>
+</ul>
+<h5>Step 1: Build Lookup Payload with Deduplication</h5>
+<p>Load the dataset from: <code>./run/data/report-data.json</code></p>
+<ul>
+<li>Read the <code>Entries</code> array. Each entry will be used to build the MCP lookup payload.</li>
+</ul>
+<p>Reduce server requests by deduplicating identical entries:</p>
+<ul>
+<li>For each entry in <code>Entries</code>, compute a content hash (hash of <code>CountryCode</code> + <code>RegionCode</code> + <code>City</code>).</li>
+<li>Create a deduplication map: <code>{ contentHash -&gt; { rowKey, payload, entryIndices: [] } }</code>. rowKey is a UUID that will be sent to the MCP server for matching responses.</li>
+<li>If an entry&#39;s hash already exists, append its <strong>0-based array index</strong> in <code>Entries</code> to that deduplication entry&#39;s <code>entryIndices</code> array.</li>
+<li>If hash is new, generate a <strong>UUID (rowKey)</strong> and create a new deduplication entry.</li>
+</ul>
+<p>Build request batches:</p>
+<ul>
+<li>Extract unique deduplicated entries from the map, keeping them in deduplication order.</li>
+<li>Build request batches of up to 1000 items each.</li>
+<li>For each batch, keep an in-memory structure like <code>[{ rowKey, payload, entryIndices }, ...]</code> to match responses back by rowKey.</li>
+<li>When writing the MCP payload file, include the <code>rowKey</code> field with each payload object:</li>
+</ul>
+<pre><code class="language-json">[
+    {&quot;rowKey&quot;: &quot;550e8400-e29b-41d4-a716-446655440000&quot;, &quot;countryCode&quot;:&quot;CA&quot;,&quot;regionCode&quot;:&quot;CA-ON&quot;,&quot;cityName&quot;:&quot;Toronto&quot;},
+    {&quot;rowKey&quot;: &quot;6ba7b810-9dad-11d1-80b4-00c04fd430c8&quot;, &quot;countryCode&quot;:&quot;IN&quot;,&quot;regionCode&quot;:&quot;IN-KA&quot;,&quot;cityName&quot;:&quot;Bangalore&quot;},
+    {&quot;rowKey&quot;: &quot;6ba7b811-9dad-11d1-80b4-00c04fd430c8&quot;, &quot;countryCode&quot;:&quot;IN&quot;,&quot;regionCode&quot;:&quot;IN-KA&quot;}
+]
+</code></pre>
+<ul>
+<li>When reading responses, match each response <code>rowKey</code> field to the corresponding deduplication entry to retrieve all associated <code>entryIndices</code>.</li>
+</ul>
+<p>Rules:</p>
+<ul>
+<li>Write payload to: <code>./run/data/mcp-server-payload.json</code></li>
+<li>Exit the script after writing the payload.</li>
+</ul>
+<h5>Step 2: Invoke Fastah MCP Tool</h5>
+<ul>
+<li>An example <code>mcp.json</code> style configuration of Fastah MCP server is as follows:</li>
+</ul>
+<pre><code class="language-json">    &quot;fastah-ip-geofeed&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://mcp.fastah.ai/mcp&quot;
+    }
+</code></pre>
+<ul>
+<li><p>Server: <code>https://mcp.fastah.ai/mcp</code></p>
+</li>
+<li><p>Tool and its Schema: before the first <code>tools/call</code>, the agent MUST send a <code>tools/list</code> request to read the input and output schema for <strong><code>rfc8805-row-place-search</code></strong>.
+Use the discovered schema as the authoritative source for field names, types, and constraints.</p>
+</li>
+<li><p>The following is an illustrative example only; always defer to the schema returned by <code>tools/list</code>:</p>
+<pre><code class="language-json">[
+    {&quot;rowKey&quot;: &quot;550e8400-...&quot;, &quot;countryCode&quot;:&quot;CA&quot;, ...},
+    {&quot;rowKey&quot;: &quot;690e9301-...&quot;, &quot;countryCode&quot;:&quot;ZZ&quot;, ...}
+]
+</code></pre>
+</li>
+<li><p>Open <code>./run/data/mcp-server-payload.json</code> and send all deduplicated entries with their rowKeys.</p>
+</li>
+<li><p>If there are more than 1000 deduplicated entries after deduplication, split into multiple requests of 1000 entries each.</p>
+</li>
+<li><p>The server will respond with the same <code>rowKey</code> field in each response for mapping back.</p>
+</li>
+<li><p>Do NOT use local data.</p>
+</li>
+</ul>
+<h5>Step 3: Attach Tuned Data to Entries</h5>
+<ul>
+<li>Generate a new <strong>script</strong> for attaching tuned data.</li>
+<li>Load both <code>./run/data/report-data.json</code> and the deduplication map (held in memory from Step 1, or re-derived from the payload file).</li>
+<li>For each response from the MCP server:<ul>
+<li>Extract the <code>rowKey</code> from the response.</li>
+<li>Look up the <code>entryIndices</code> array associated with that <code>rowKey</code> from the deduplication map.</li>
+<li>For each index in <code>entryIndices</code>, attach the best match to <code>Entries[index]</code>.</li>
+</ul>
+</li>
+<li>Use the <strong>first (best) match</strong> from the response when available.</li>
+</ul>
+<p>Create the field on each affected entry if it does not exist. Remap the MCP API response keys to Go struct field names:</p>
+<pre><code class="language-json">&quot;TunedEntry&quot;: {
+  &quot;Name&quot;: &quot;&quot;,
+  &quot;CountryCode&quot;: &quot;&quot;,
+  &quot;RegionCode&quot;: &quot;&quot;,
+  &quot;PlaceType&quot;: &quot;&quot;,
+  &quot;H3Cells&quot;: [],
+  &quot;BoundingBox&quot;: []
+}
+</code></pre>
+<p>The <code>TunedEntry</code> field is a <strong>single object</strong> (not an array). It holds the best match from the MCP server.</p>
+<p><strong>MCP response key → JSON key mapping</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>MCP API response key</th>
+<th>JSON key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>placeName</code></td>
+<td><code>Name</code></td>
+</tr>
+<tr>
+<td><code>countryCode</code></td>
+<td><code>CountryCode</code></td>
+</tr>
+<tr>
+<td><code>stateCode</code></td>
+<td><code>RegionCode</code></td>
+</tr>
+<tr>
+<td><code>placeType</code></td>
+<td><code>PlaceType</code></td>
+</tr>
+<tr>
+<td><code>h3Cells</code></td>
+<td><code>H3Cells</code></td>
+</tr>
+<tr>
+<td><code>boundingBox</code></td>
+<td><code>BoundingBox</code></td>
+</tr>
+</tbody></table>
+<p>Entries with no UUID match (i.e. the MCP server returned no response for their UUID) must receive an empty <code>TunedEntry: {}</code> object — never leave the field absent.</p>
+<ul>
+<li>Write the dataset back to: <code>./run/data/report-data.json</code></li>
+<li>Rules:<ul>
+<li>Maintain all existing validation flags.</li>
+<li>Do NOT create additional intermediate files.</li>
+</ul>
+</li>
+</ul>
+<h4>Phase 5: Generate Tuning Report</h4>
+<p>Generate a <strong>self-contained HTML report</strong> by rendering the template at <code>./scripts/templates/index.html</code> with data from <code>./run/data/report-data.json</code> and <code>./run/data/comments.json</code>.</p>
+<p>Write the completed report to <code>./run/report/geofeed-report.html</code>. After generating, attempt to open it in the system&#39;s default browser (e.g., <code>webbrowser.open()</code>). If running in a headless environment, CI pipeline, or remote container where no browser is available, skip the browser step and instead present the file path to the user so they can open or download it.</p>
+<p><strong>The template uses Go <code>html/template</code> syntax</strong> (<code>{{.Field}}</code>, <code>{{range}}</code>, <code>{{if eq}}</code>, etc.). Write a Python script that reads the template, builds a rendering context from the JSON data files, and processes the template placeholders to produce final HTML. Do not modify the template file itself — all processing happens in the Python script at render time.</p>
+<h5>Step 1: Replace Metadata Placeholders</h5>
+<p>Replace each <code>{{.Metadata.X}}</code> placeholder in the template with the corresponding value from <code>report-data.json</code>. Since JSON keys match the template placeholder, the mapping is direct — <code>{{.Metadata.InputFile}}</code> maps to the <code>InputFile</code> JSON key, etc.</p>
+<table>
+<thead>
+<tr>
+<th>Template placeholder</th>
+<th>JSON key (<code>report-data.json</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{{.Metadata.InputFile}}</code></td>
+<td><code>InputFile</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.Timestamp}}</code></td>
+<td><code>Timestamp</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.TotalEntries}}</code></td>
+<td><code>TotalEntries</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.IpV4Entries}}</code></td>
+<td><code>IpV4Entries</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.IpV6Entries}}</code></td>
+<td><code>IpV6Entries</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.InvalidEntries}}</code></td>
+<td><code>InvalidEntries</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.Errors}}</code></td>
+<td><code>Errors</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.Warnings}}</code></td>
+<td><code>Warnings</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.Suggestions}}</code></td>
+<td><code>Suggestions</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.OK}}</code></td>
+<td><code>OK</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.CityLevelAccuracy}}</code></td>
+<td><code>CityLevelAccuracy</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.RegionLevelAccuracy}}</code></td>
+<td><code>RegionLevelAccuracy</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.CountryLevelAccuracy}}</code></td>
+<td><code>CountryLevelAccuracy</code></td>
+</tr>
+<tr>
+<td><code>{{.Metadata.DoNotGeolocate}}</code></td>
+<td><code>DoNotGeolocate</code> (metadata)</td>
+</tr>
+</tbody></table>
+<p><strong>Note on <code>{{.Metadata.Timestamp}}</code>:</strong> This placeholder appears inside a JavaScript <code>new Date(...)</code> call. Replace it with the raw integer value (no HTML escaping needed for a numeric literal inside <code>&lt;script&gt;</code>). All other metadata values should be HTML-escaped since they appear inside HTML element text.</p>
+<h5>Step 2: Replace the Comment Map Placeholder</h5>
+<p>Locate this pattern in the template:</p>
+<pre><code class="language-javascript">const commentMap = {{.Comments}};
+</code></pre>
+<p>Replace <code>{{.Comments}}</code> with the serialized JSON object from <code>./run/data/comments.json</code>. The JSON is embedded directly as a JavaScript object literal (not inside a string), so no extra escaping is needed:</p>
+<pre><code class="language-python">comments_json = json.dumps(comments)
+template = template.replace(&quot;{{.Comments}}&quot;, comments_json)
+</code></pre>
+<h5>Step 3: Expand the Entries Range Block</h5>
+<p>The template contains a <code>{{range .Entries}}...{{end}}</code> block inside <code>&lt;tbody id=&quot;entriesTableBody&quot;&gt;</code>. Process it as follows:</p>
+<ol>
+<li><strong>Extract</strong> the range block body using regex. <strong>Critical:</strong> The block contains nested <code>{{end}}</code> tags (from <code>{{if eq .Status ...}}</code>, <code>{{if .Checked}}</code>, and <code>{{range .Messages}}</code>). A naive non-greedy match like <code>\{\{range \.Entries\}\}(.*?)\{\{end\}\}</code> will match the <strong>first</strong> inner <code>{{end}}</code>, truncating the block. Instead, anchor the outer <code>{{end}}</code> to the <code>&lt;/tbody&gt;</code> that follows it:<pre><code class="language-python">m = re.search(
+    r&#39;\{\{range \.Entries\}\}(.*?)\{\{end\}\}\s*&lt;/tbody&gt;&#39;,
+    template,
+    re.DOTALL,
+)
+entry_body = m.group(1)  # template text for one entry iteration
+</code></pre>
+ This ensures you capture the full block body including all three <code>&lt;tr&gt;</code> rows and the nested <code>{{range .Messages}}...{{end}}</code>.</li>
+<li><strong>Iterate</strong> over each entry in <code>report-data.json</code>&#39;s <code>Entries</code> array.</li>
+<li><strong>Expand</strong> the block body for each entry using the processing order below.</li>
+<li><strong>Replace</strong> the entire match (from <code>{{range .Entries}}</code> through <code>&lt;/tbody&gt;</code>) with the concatenated expanded HTML followed by <code>&lt;/tbody&gt;</code>.</li>
+</ol>
+<p><strong>Processing order for each entry</strong> (innermost constructs first to avoid <code>{{end}}</code> confusion):</p>
+<ol>
+<li>Evaluate <code>{{if eq .Status ...}}...{{end}}</code> conditionals (status badge class and icon).</li>
+<li>Evaluate <code>{{if .Checked}}...{{end}}</code> conditional (message checkbox).</li>
+<li>Expand <code>{{range .Messages}}...{{end}}</code> inner range.</li>
+<li>Replace simple <code>{{.Field}}</code> placeholders.</li>
+</ol>
+<h6>Entry Field Mapping</h6>
+<p>Within the range block body, replace these placeholders for each entry. Since JSON keys match the template placeholder, the template placeholder <code>{{.X}}</code> maps directly to JSON key <code>X</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Template placeholder</th>
+<th>JSON key (<code>Entries[]</code>)</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{{.Line}}</code></td>
+<td><code>Line</code></td>
+<td>Direct integer value</td>
+</tr>
+<tr>
+<td><code>{{.IPPrefix}}</code></td>
+<td><code>IPPrefix</code></td>
+<td>HTML-escaped</td>
+</tr>
+<tr>
+<td><code>{{.CountryCode}}</code></td>
+<td><code>CountryCode</code></td>
+<td>HTML-escaped</td>
+</tr>
+<tr>
+<td><code>{{.RegionCode}}</code></td>
+<td><code>RegionCode</code></td>
+<td>HTML-escaped</td>
+</tr>
+<tr>
+<td><code>{{.City}}</code></td>
+<td><code>City</code></td>
+<td>HTML-escaped</td>
+</tr>
+<tr>
+<td><code>{{.Status}}</code></td>
+<td><code>Status</code></td>
+<td>HTML-escaped</td>
+</tr>
+<tr>
+<td><code>{{.HasError}}</code></td>
+<td><code>HasError</code></td>
+<td>Lowercase string: <code>&quot;true&quot;</code> or <code>&quot;false&quot;</code></td>
+</tr>
+<tr>
+<td><code>{{.HasWarning}}</code></td>
+<td><code>HasWarning</code></td>
+<td>Lowercase string: <code>&quot;true&quot;</code> or <code>&quot;false&quot;</code></td>
+</tr>
+<tr>
+<td><code>{{.HasSuggestion}}</code></td>
+<td><code>HasSuggestion</code></td>
+<td>Lowercase string: <code>&quot;true&quot;</code> or <code>&quot;false&quot;</code></td>
+</tr>
+<tr>
+<td><code>{{.GeocodingHint}}</code></td>
+<td><code>GeocodingHint</code></td>
+<td>Empty string <code>&quot;&quot;</code></td>
+</tr>
+<tr>
+<td><code>{{.DoNotGeolocate}}</code></td>
+<td><code>DoNotGeolocate</code></td>
+<td><code>&quot;true&quot;</code> or <code>&quot;false&quot;</code></td>
+</tr>
+<tr>
+<td><code>{{.Tunable}}</code></td>
+<td><code>Tunable</code></td>
+<td><code>&quot;true&quot;</code> or <code>&quot;false&quot;</code></td>
+</tr>
+<tr>
+<td><code>{{.TunedEntry.CountryCode}}</code></td>
+<td><code>TunedEntry.CountryCode</code></td>
+<td><code>&quot;&quot;</code> if <code>TunedEntry</code> is empty <code>{}</code></td>
+</tr>
+<tr>
+<td><code>{{.TunedEntry.RegionCode}}</code></td>
+<td><code>TunedEntry.RegionCode</code></td>
+<td><code>&quot;&quot;</code> if <code>TunedEntry</code> is empty <code>{}</code></td>
+</tr>
+<tr>
+<td><code>{{.TunedEntry.Name}}</code></td>
+<td><code>TunedEntry.Name</code></td>
+<td><code>&quot;&quot;</code> if <code>TunedEntry</code> is empty <code>{}</code></td>
+</tr>
+<tr>
+<td><code>{{.TunedEntry.H3Cells}}</code></td>
+<td><code>TunedEntry.H3Cells</code></td>
+<td>Bracket-wrapped space-separated; <code>&quot;[]&quot;</code> if empty (see format below)</td>
+</tr>
+<tr>
+<td><code>{{.TunedEntry.BoundingBox}}</code></td>
+<td><code>TunedEntry.BoundingBox</code></td>
+<td>Bracket-wrapped space-separated; <code>&quot;[]&quot;</code> if empty (see format below)</td>
+</tr>
+</tbody></table>
+<p><strong><code>data-h3-cells</code> and <code>data-bounding-box</code> format:</strong> These are <strong>NOT JSON arrays</strong>. They are bracket-wrapped, space-separated values. Do <strong>not</strong> use JSON serialization (no quotes around string elements, no commas between numbers). Examples:</p>
+<ul>
+<li><code>[836752fffffffff 836755fffffffff]</code> — correct</li>
+<li><code>[&quot;836752fffffffff&quot;,&quot;836755fffffffff&quot;]</code> — <strong>WRONG</strong>, quotes will break parsing</li>
+<li><code>[-71.70 10.73 -71.52 10.55]</code> — correct</li>
+<li><code>[]</code> — correct for empty</li>
+</ul>
+<h6>Evaluating Status Conditionals</h6>
+<p><strong>Process these BEFORE replacing simple <code>{{.Field}}</code> placeholders</strong> — otherwise the <code>{{end}}</code> markers get consumed and the regex won&#39;t match.</p>
+<p>The template uses <code>{{if eq .Status &quot;...&quot;}}</code> conditionals for the status badge CSS class and icon. Evaluate these by checking the entry&#39;s <code>status</code> value and keeping only the matching branch text.</p>
+<p>The status badge line contains <strong>two</strong> <code>{{if eq .Status ...}}...{{end}}</code> blocks on a single line — one for the CSS class, one for the icon. Use <code>re.sub</code> with a callback to resolve all occurrences:</p>
+<pre><code class="language-python">STATUS_CSS = {&quot;ERROR&quot;: &quot;error&quot;, &quot;WARNING&quot;: &quot;warning&quot;, &quot;SUGGESTION&quot;: &quot;suggestion&quot;, &quot;OK&quot;: &quot;ok&quot;}
+STATUS_ICON = {
+    &quot;ERROR&quot;: &quot;bi-x-circle-fill&quot;,
+    &quot;WARNING&quot;: &quot;bi-exclamation-triangle-fill&quot;,
+    &quot;SUGGESTION&quot;: &quot;bi-lightbulb-fill&quot;,
+    &quot;OK&quot;: &quot;bi-check-circle-fill&quot;,
+}
+
+def resolve_status_if(match_obj, status):
+    &quot;&quot;&quot;Pick the branch matching `status` from a {{if eq .Status ...}}...{{end}} block.&quot;&quot;&quot;
+    block = match_obj.group(0)
+    # Try each branch: {{if eq .Status &quot;X&quot;}}val{{else if ...}}val{{else}}val{{end}}
+    for st, val in [(&quot;ERROR&quot;,), (&quot;WARNING&quot;,), (&quot;SUGGESTION&quot;,)]:
+        # not needed to parse generically — just map from the known patterns
+    ...
+</code></pre>
+<p>A simpler approach: since there are exactly two known patterns, replace them as literal strings:</p>
+<pre><code class="language-python">css_class = STATUS_CSS.get(status, &quot;ok&quot;)
+icon_class = STATUS_ICON.get(status, &quot;bi-check-circle-fill&quot;)
+body = body.replace(
+    &#39;{{if eq .Status &quot;ERROR&quot;}}error{{else if eq .Status &quot;WARNING&quot;}}warning{{else if eq .Status &quot;SUGGESTION&quot;}}suggestion{{else}}ok{{end}}&#39;,
+    css_class,
+)
+body = body.replace(
+    &#39;{{if eq .Status &quot;ERROR&quot;}}bi-x-circle-fill{{else if eq .Status &quot;WARNING&quot;}}bi-exclamation-triangle-fill{{else if eq .Status &quot;SUGGESTION&quot;}}bi-lightbulb-fill{{else}}bi-check-circle-fill{{end}}&#39;,
+    icon_class,
+)
+</code></pre>
+<p>This avoids regex entirely and is safe because these exact strings appear verbatim in the template.</p>
+<h5>Step 4: Expand the Nested Messages Range</h5>
+<p>The <code>{{range .Messages}}...{{end}}</code> block contains a <strong>nested</strong> <code>{{if .Checked}} checked{{else}} disabled{{end}}</code> conditional, so its inner <code>{{end}}</code> would cause a simple non-greedy regex to match too early. Anchor the regex to <code>&lt;/td&gt;</code> (the tag immediately after the messages range closing <code>{{end}}</code>) to capture the full block body:</p>
+<pre><code class="language-python">msg_match = re.search(
+    r&#39;\{\{range \.Messages\}\}(.*?)\{\{end\}\}\s*(?=&lt;/td&gt;)&#39;,
+    body, re.DOTALL
+)
+</code></pre>
+<p>The lookahead <code>(?=&lt;/td&gt;)</code> ensures the regex skips past the checkbox conditional&#39;s <code>{{end}}</code> (which is followed by <code>&gt;</code>, not <code>&lt;/td&gt;</code>) and matches only the range-closing <code>{{end}}</code> (which is followed by whitespace then <code>&lt;/td&gt;</code>).</p>
+<p>For each message in the entry&#39;s <code>Messages</code> array, clone the captured block body and expand it:</p>
+<ol>
+<li><p><strong>Resolve the checkbox conditional</strong> per message (must happen before simple placeholder replacement to remove the nested <code>{{end}}</code>):</p>
+<pre><code class="language-python">if msg.get(&quot;Checked&quot;):
+    msg_body = msg_body.replace(
+        &#39;{{if .Checked}} checked{{else}} disabled{{end}}&#39;, &#39; checked&#39;
+    )
+else:
+    msg_body = msg_body.replace(
+        &#39;{{if .Checked}} checked{{else}} disabled{{end}}&#39;, &#39; disabled&#39;
+    )
+</code></pre>
+</li>
+<li><p><strong>Replace message field placeholders</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Template placeholder</th>
+<th>Source</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>{{.ID}}</code></td>
+<td><code>Messages[i].ID</code></td>
+<td>Direct string value from JSON</td>
+</tr>
+<tr>
+<td><code>{{.Text}}</code></td>
+<td><code>Messages[i].Text</code></td>
+<td>HTML-escaped</td>
+</tr>
+</tbody></table>
+</li>
+<li><p><strong>Concatenate</strong> all expanded message blocks and replace the original <code>{{range .Messages}}...{{end}}</code> match (<code>msg_match.group(0)</code>) with the result:</p>
+<pre><code class="language-python">body = body[:msg_match.start()] + &quot;&quot;.join(expanded_msgs) + body[msg_match.end():]
+</code></pre>
+</li>
+</ol>
+<p>If <code>Messages</code> is empty, replace the entire matched region with an empty string (no message divs — only the issues header remains).</p>
+<h5>Output Guarantees</h5>
+<ul>
+<li>The report must be readable in any modern browser without extra network dependencies beyond the CDN links already in the template (<code>leaflet</code>, <code>h3-js</code>, <code>bootstrap-icons</code>, Raleway font).</li>
+<li>All values embedded in HTML must be <strong>HTML-escaped</strong> (<code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, <code>&quot;</code>) to prevent rendering issues.</li>
+<li><code>commentMap</code> is embedded as a direct JavaScript object literal (not inside a string), so no JS string escaping is needed — just emit valid JSON.</li>
+<li>All values must be derived <strong>only from analysis output</strong>, not recomputed heuristically.</li>
+</ul>
+<h4>Phase 6: Final Review</h4>
+<p>Perform a final verification pass using concrete, checkable assertions before presenting results to the user.</p>
+<p><strong>Check 1 — Entry count integrity</strong></p>
+<ul>
+<li>Count non-comment, non-blank data rows in the original input CSV.</li>
+<li>Assert: <code>len(entries) in report-data.json == data_row_count</code></li>
+<li>On failure: <code>Row count mismatch: input has {N} data rows but report contains {M} entries.</code></li>
+</ul>
+<p><strong>Check 2 — Summary counter integrity</strong></p>
+<ul>
+<li>These counters use <strong>mutual exclusion</strong> based on the boolean flags, which mirrors the highest-severity <code>Status</code> field. An entry with both <code>HasError: true</code> and <code>HasWarning: true</code> is counted only in <code>Errors</code>, never in <code>Warnings</code>. This is equivalent to counting by the entry&#39;s <code>Status</code> field.</li>
+<li>Assert all of the following; correct any that fail before generating the report:<ul>
+<li><code>Errors == sum(1 for e in Entries if e[&#39;HasError&#39;])</code></li>
+<li><code>Warnings == sum(1 for e in Entries if e[&#39;HasWarning&#39;] and not e[&#39;HasError&#39;])</code></li>
+<li><code>Suggestions == sum(1 for e in Entries if e[&#39;HasSuggestion&#39;] and not e[&#39;HasError&#39;] and not e[&#39;HasWarning&#39;])</code></li>
+<li><code>OK == sum(1 for e in Entries if not e[&#39;HasError&#39;] and not e[&#39;HasWarning&#39;] and not e[&#39;HasSuggestion&#39;])</code></li>
+<li><code>Errors + Warnings + Suggestions + OK == TotalEntries - InvalidEntries</code></li>
+</ul>
+</li>
+</ul>
+<p><strong>Check 3 — Accuracy bucket integrity</strong></p>
+<ul>
+<li>Assert: <code>CityLevelAccuracy + RegionLevelAccuracy + CountryLevelAccuracy + DoNotGeolocate == TotalEntries - InvalidEntries</code></li>
+<li><strong>Note:</strong> The accuracy buckets defined in Phase 3 say &quot;Do not count entries with <code>HasError: true</code>&quot;, but the Check 3 formula above uses <code>TotalEntries - InvalidEntries</code> (which still includes ERROR entries). This means ERROR entries (those that parsed as valid IPs but failed validation) <strong>are</strong> counted in accuracy buckets by their geo-field presence. Only <code>InvalidEntries</code> (unparsable IP prefixes) are excluded. Follow the Check 3 formula as the authoritative rule.</li>
+<li>On failure, trace and fix the bucketing logic before proceeding.</li>
+</ul>
+<p><strong>Check 4 — No duplicate line numbers</strong></p>
+<ul>
+<li>Assert: all <code>Line</code> values in <code>Entries</code> are unique.</li>
+<li>On failure, report the duplicated line numbers to the user.</li>
+</ul>
+<p><strong>Check 5 — TunedEntry completeness</strong></p>
+<ul>
+<li>Assert: every object in <code>Entries</code> has a <code>TunedEntry</code> key (even if its value is <code>{}</code>).</li>
+<li>On failure, add <code>&quot;TunedEntry&quot;: {}</code> to any entry missing the key, then re-save <code>report-data.json</code>.</li>
+</ul>
+<p><strong>Check 6 — Report file is present and non-empty</strong></p>
+<ul>
+<li>Confirm <code>./run/report/geofeed-report.html</code> was written and has a file size greater than zero bytes.</li>
+<li>On failure, regenerate the report before presenting to the user.</li>
+</ul>
+</div></section><section class="hub-panel hub-facts" aria-labelledby="src-h"><h2 id="src-h">المصدر والترخيص</h2><dl><dt>المصدر</dt><dd><a href="/sources/#s05">GitHub Awesome Copilot</a></dd><dt>الملف</dt><dd><a href="https://github.com/github/awesome-copilot/blob/HEAD/skills/geofeed-tuner/SKILL.md" target="_blank" rel="noopener noreferrer" dir="ltr">github/awesome-copilot/skills/geofeed-tuner/SKILL.md</a></dd><dt>الترخيص</dt><dd>MIT<!-- --> (LICENSE)</dd></dl><p class="hub-small">لم يراجع Skilo هذا العنصر يدويًا. «مصدر رسمي» يعني أن الناشر هو صاحب الأداة، وليس ضمانًا للأمان.<!-- --> <a href="/report/?item=05-skill-skills-geofeed-tuner-skill-md">بلّغ عن مشكلة</a></p></section><p class="hub-small"><a href="/item/?id=05-skill-skills-geofeed-tuner-skill-md" dir="ltr">رابط دائم</a></p></div><!--astro:end--></astro-island>  </div>  <astro-island uid="Z1cacKU" prefix="r6" component-url="/_astro/HubSearch.B9o8YYtc.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;HubSearch&quot;,&quot;value&quot;:true}"></astro-island> <footer class="border-t border-[var(--color-border)] mt-12 py-6 px-6 text-center text-sm text-[var(--color-text-secondary)]"> <nav aria-label="Site" class="flex items-center justify-center gap-4 flex-wrap mb-4 text-[12px]"> <a href="/about" class="hover:text-[var(--color-text-primary)] transition-colors">About</a> <a href="/library.html" class="hover:text-[var(--color-text-primary)] transition-colors">CODE TO MOTION</a> <a href="https://docs.aitmpl.com" class="hover:text-[var(--color-text-primary)] transition-colors">Docs</a> </nav> <form id="skiloNews" class="skilo-news" novalidate> <label for="skiloNewsEmail"><span class="ctm-en">New skills by email</span><span class="ctm-ar">وصلني جديد السكلز على الإيميل</span></label> <div class="skilo-news-row"> <input id="skiloNewsEmail" type="email" required placeholder="name@example.com" dir="ltr" class="skilo-input"> <button type="submit" class="skilo-btn skilo-btn-main"><span class="ctm-en">Subscribe</span><span class="ctm-ar">اشترك</span></button> </div> <p class="skilo-news-msg" role="status"></p> </form> <p class="text-[12px]" dir="rtl">© 2026 عبدالرحمن مصطفى · مبني على <a href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--color-text-primary)]">Claude Code Templates</a> (MIT)</p> </footer> </main> </div> <script type="module" src="/_astro/DashboardLayout.astro_astro_type_script_index_0_lang.BohqTEUB.js"></script> <script type="module" src="/_astro/DashboardLayout.astro_astro_type_script_index_1_lang.l0sNRNKZ.js"></script> <script type="module" src="/_astro/DashboardLayout.astro_astro_type_script_index_2_lang.Dq0aQLl-.js"></script> </body> </html>

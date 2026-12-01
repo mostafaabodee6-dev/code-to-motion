@@ -1,0 +1,619 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Python PyPI Package Builder Skill — skill · Skilo</title><meta name="description" content="End-to-end skill for building, testing, linting, versioning, and publishing a production-grade Python library to PyPI. Covers all four build backends (setuptool"><link rel="canonical" href="https://skilo.site/i/05-skill-skills-python-pypi-package-builder-skill-md/"><link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json"><!-- Open Graph --><meta property="og:type" content="website"><meta property="og:url" content="https://skilo.site/i/05-skill-skills-python-pypi-package-builder-skill-md/"><meta property="og:title" content="Python PyPI Package Builder Skill — skill · Skilo"><meta property="og:description" content="End-to-end skill for building, testing, linting, versioning, and publishing a production-grade Python library to PyPI. Covers all four build backends (setuptool"><meta property="og:image" content="https://skilo.site/og/site.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:site_name" content="Skilo"><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Python PyPI Package Builder Skill — skill · Skilo"><meta name="twitter:description" content="End-to-end skill for building, testing, linting, versioning, and publishing a production-grade Python library to PyPI. Covers all four build backends (setuptool"><meta name="twitter:image" content="https://skilo.site/og/site.png"><!-- Structured Data --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://skilo.site/#website","url":"https://skilo.site/","name":"Skilo","description":"Skilo by CODE TO MOTION: Claude Code skills, agents, commands, hooks, settings and MCPs","publisher":{"@id":"https://skilo.site/#organization"}},{"@type":"Organization","@id":"https://skilo.site/#organization","name":"Skilo","url":"https://skilo.site/","logo":{"@type":"ImageObject","url":"https://skilo.site/agentry-mascot.svg"},"sameAs":["https://github.com/mostafaabodee6-dev/code-to-motion","https://x.com/mostafaabodee8"],"founder":{"@type":"Person","name":"Abdulrahman Mostafa","sameAs":["https://x.com/mostafaabodee8"]},"contactPoint":{"@type":"ContactPoint","contactType":"technical support","email":"mostafaabodee9@gmail.com","url":"https://github.com/mostafaabodee6-dev/code-to-motion/issues","availableLanguage":["Arabic","English"]}}]}</script><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><!-- Preload LCP image (sidebar logo, visible on every page above the fold) --><script>
+      (function () {
+        try { var l = localStorage.getItem('ctm-lang') === 'en' ? 'en' : 'ar'; } catch (e) { var l = 'ar'; }
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+      })();
+    </script><link rel="stylesheet" href="/_astro/_id_.D1nxIboF.css"></head> <body class="bg-[var(--color-surface-0)] text-[var(--color-text-primary)] transition-colors duration-200 overflow-x-hidden"> <script>
+      // Initialize theme on page load (prevent flash)
+      (function() {
+        var stored = localStorage.getItem('agentry-theme');
+        var theme = (stored === 'light' || stored === 'dark') ? stored
+          : 'dark';
+        var html = document.documentElement;
+        html.classList.remove('light', 'dark');
+        html.classList.add(theme);
+      })();
+    </script> <!-- `relative` makes this box the containing block of absolutely positioned
+         descendants that have no positioned ancestor (every `sr-only` label).
+         Without it they resolve against the viewport, escape main's scroll box
+         and stretch the document, which then scrolls a blank area past the footer. --> <div class="relative flex h-screen overflow-hidden"> <!-- Mobile sidebar overlay --> <div id="sidebar-overlay" class="hidden md:hidden fixed inset-0 bg-black/50 z-30"></div> <!-- Sidebar (fixed and out of flow — width/position must not affect
+           the flex layout below, or it pushes main content off-screen) --> <aside id="sidebar" class="w-[220px] flex flex-col border-r border-[var(--color-border)] bg-[var(--color-surface-0)] fixed inset-y-0 left-0 z-40 -translate-x-full md:translate-x-0 transition-all duration-300 ease-in-out" data-collapsed="false" data-mobile-open="false"> <div class="flex flex-col h-full bg-[var(--color-surface-0)] relative"> <!-- Logo --> <div class="px-4 py-4 border-b border-[var(--color-border)] flex items-center justify-between min-h-[65px] transition-all duration-300 bg-[var(--color-surface-0)]"> <a href="/" class="flex items-center gap-2.5 group min-w-0 overflow-hidden transition-all duration-300"> <span class="agentry-logo-tile w-8 h-8 shrink-0 rounded-lg grid place-items-center"><img src="/agentry-mascot.svg" alt="" width="22" height="18"></span> <span class="sidebar-text agentry-wordmark text-[15px] font-bold tracking-tight whitespace-nowrap transition-all duration-300">Skilo</span> </a> <button id="sidebar-toggle" class="hidden md:flex shrink-0 w-8 h-8 items-center justify-center rounded-lg hover:bg-[var(--color-surface-2)] transition-all duration-200 text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] active:scale-95 hover:rotate-180" aria-label="Toggle sidebar" title="Collapse sidebar"> <svg class="w-4 h-4 transition-transform duration-300 ease-in-out" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"></path> </svg> </button> <button id="mobile-sidebar-close" class="md:hidden shrink-0 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[var(--color-surface-2)] transition-all duration-200 text-[var(--color-text-tertiary)] hover:text-[var(--color-text-primary)] active:scale-95" onclick="window.toggleSidebar && window.toggleSidebar()" aria-label="Close menu"> <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path> </svg> </button> </div> <!-- Navigation --> <nav class="flex-1 overflow-y-auto overflow-x-hidden px-3 py-3 space-y-1 scrollbar-thin scrollbar-thumb-[var(--color-surface-3)] scrollbar-track-transparent transition-all duration-300"> <a href="/library.html" data-tooltip="CODE TO MOTION" class="flex items-center gap-3 px-3 py-2 mb-2 rounded-lg text-[13px] font-medium transition-all duration-200 group overflow-hidden text-[#ff2e9a] hover:bg-[var(--color-surface-2)]"> <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <svg class="w-full h-full block m-auto" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg> </span> <span class="sidebar-text transition-all duration-300">CODE TO MOTION</span> </a> <!-- Skilo hub --> <div class="px-2 pt-1 pb-2 overflow-hidden"><span class="sidebar-text font-ui-mono text-[10px] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none block">Skilo</span></div> <a href="/explore/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Explore</span><span class="ctm-ar">استكشف</span></span></a> <a href="/categories/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Categories</span><span class="ctm-ar">التصنيفات</span></span></a> <a href="/collections/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Collections</span><span class="ctm-ar">المجموعات</span></span></a> <a href="/my-library/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">My Library</span><span class="ctm-ar">مكتبتي</span></span></a> <a href="/originals/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Skilo Originals</span><span class="ctm-ar">من Skilo</span></span></a> <a href="/prompts/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Prompts</span><span class="ctm-ar">البرومبتات</span></span></a> <a href="/prompt-builder/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Prompt Builder</span><span class="ctm-ar">منشئ البرومبت</span></span></a> <a href="/sources/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Sources</span><span class="ctm-ar">المصادر</span></span></a> <a href="/docs/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">Docs</span><span class="ctm-ar">التوثيق</span></span></a> <a href="/faq/" class="flex items-center gap-3 px-3 py-1.5 rounded-lg text-[13px] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-primary)]"><span class="sidebar-text"><span class="ctm-en">FAQ</span><span class="ctm-ar">الأسئلة الشائعة</span></span></a> <div class="my-4 mx-2 border-t border-[var(--color-border)] opacity-60"></div> <!-- Workplace section --> <div class="px-2 pt-1 pb-2 overflow-hidden"> <span class="sidebar-text font-ui-mono text-[10px] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">Workplace</span> </div> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid="24iwbc" prefix="r7" component-url="/_astro/MyComponentsSidebarItem.od6Asa_X.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{&quot;isActive&quot;:[0,false]}" ssr client="load" opts="{&quot;name&quot;:&quot;MyComponentsSidebarItem&quot;,&quot;value&quot;:true}" await-children><div class="flex items-center gap-3 px-3 py-2 rounded-lg"><div class="w-[18px] h-[18px] flex items-center justify-center shrink-0"><div class="w-[18px] h-[18px] rounded bg-[var(--color-surface-3)] animate-pulse"></div></div><div class="sidebar-text w-24 h-3.5 rounded bg-[var(--color-surface-3)] animate-pulse"></div></div><!--astro:end--></astro-island> <div class="my-4 mx-2 border-t border-[var(--color-border)] opacity-60"></div> <!-- Browse section --> <div class="px-2 pt-1 pb-2 overflow-hidden"> <span class="sidebar-text font-ui-mono text-[10px] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">Browse</span> </div> <a href="/skills" data-nav-type="skills" data-tooltip="Skills" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Skills</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="skills"></span> </a><a href="/agents" data-nav-type="agents" data-tooltip="Agents" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><path d="M9 17h6"/><path d="M12 2v2"/><path d="M2 10h2"/><path d="M20 10h2"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Agents</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="agents"></span> </a><a href="/commands" data-nav-type="commands" data-tooltip="Commands" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Commands</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="commands"></span> </a><a href="/settings" data-nav-type="settings" data-tooltip="Settings" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 00-2 2v.18a2 2 0 01-1 1.73l-.43.25a2 2 0 01-2 0l-.15-.08a2 2 0 00-2.73.73l-.22.38a2 2 0 00.73 2.73l.15.1a2 2 0 011 1.72v.51a2 2 0 01-1 1.74l-.15.09a2 2 0 00-.73 2.73l.22.38a2 2 0 002.73.73l.15-.08a2 2 0 012 0l.43.25a2 2 0 011 1.73V20a2 2 0 002 2h.44a2 2 0 002-2v-.18a2 2 0 011-1.73l.43-.25a2 2 0 012 0l.15.08a2 2 0 002.73-.73l.22-.39a2 2 0 00-.73-2.73l-.15-.08a2 2 0 01-1-1.74v-.5a2 2 0 011-1.74l.15-.09a2 2 0 00.73-2.73l-.22-.38a2 2 0 00-2.73-.73l-.15.08a2 2 0 01-2 0l-.43-.25a2 2 0 01-1-1.73V4a2 2 0 00-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Settings</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="settings"></span> </a><a href="/hooks" data-nav-type="hooks" data-tooltip="Hooks" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Hooks</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="hooks"></span> </a><a href="/mcps" data-nav-type="mcps" data-tooltip="MCPs" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1115.71 8h1.79a4.5 4.5 0 012.5 8.242"/><path d="M12 12v9"/><path d="M8 17l4 4 4-4"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">MCPs</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="mcps"></span> </a><a href="/mods" data-nav-type="mods" data-tooltip="Mods" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 00-2 2v3c0 1.1-.9 2-2 2 1.1 0 2 .9 2 2v3a2 2 0 002 2h2"/><path d="M16 4h2a2 2 0 012 2v3c0 1.1.9 2 2 2-1.1 0-2 .9-2 2v3a2 2 0 01-2 2h-2"/><path d="M10 15l2-6 2 6"/></svg></span> </span> <span class="sidebar-text truncate transition-all duration-300">Mods</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="mods"></span> </a> <!-- Plugins (external marketplaces) --> <a href="/plugins" data-nav-type="plugins" data-tooltip="Plugins" class="sidebar-nav-link flex items-center gap-3 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"> <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"></path> </svg> </span> </span> <span class="sidebar-text truncate transition-all duration-300">Plugins</span> <span class="sidebar-nav-count font-ui-mono ml-auto text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-2 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="plugins"></span> </a> <!-- Companies (editorial pages, /companies/) --> <a href="/companies/" data-nav-type="companies" data-tooltip="Companies" class="sidebar-nav-link flex items-center gap-2 px-3 py-2 rounded text-[13px] transition-all duration-150 group relative overflow-hidden font-ui-mono text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] border border-transparent hover:border-[var(--color-border)]">  <span class="sidebar-nav-icon w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center"> <span class="w-full h-full inline-flex items-center justify-center [&#38;>svg]:w-full [&#38;>svg]:h-full [&#38;>svg]:flex-shrink-0 [&#38;>svg]:block [&#38;>svg]:m-auto transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"> <svg class="w-full h-full" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M3 21h18M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M15 9h2a2 2 0 012 2v10M9 7h2M9 11h2M9 15h2"></path> </svg> </span> </span> <span class="sidebar-text shrink-0 transition-all duration-300 ml-1">Companies</span> <span class="sidebar-text ml-auto text-[8px] font-bold uppercase tracking-normal bg-fuchsia-500/15 text-fuchsia-400 px-1 py-0.5 rounded-md shadow-sm transition-all duration-300">New</span> <span class="sidebar-nav-count font-ui-mono text-[11px] font-semibold tabular-nums text-[var(--color-text-secondary)] bg-[var(--color-surface-2)] border border-[var(--color-border)] px-1.5 py-0.5 rounded min-w-[24px] text-center transition-all duration-300 group-hover:bg-[var(--color-surface-3)]" data-count-type="companies"></span> </a> <!-- Divider --> <div class="my-4 mx-2 border-t border-[var(--color-border)] opacity-60"></div> <!-- Resources --> <div class="px-2 pt-1 pb-2 overflow-hidden"> <span class="sidebar-text font-ui-mono text-[10px] font-semibold text-[var(--color-text-tertiary)] uppercase tracking-[0.1em] select-none transition-all duration-300 block">Resources</span> </div> <a href="/leaderboard" data-tooltip="Leaderboard" class="flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] transition-all duration-200 group overflow-hidden text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] hover:shadow-sm"> <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center transition-all duration-200 text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] group-hover:scale-105"> <svg class="w-full h-full flex-shrink-0 block m-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"></path><path d="M17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3"></path> </svg> </span> <span class="sidebar-text transition-all duration-300">Leaderboard</span> <span class="sidebar-text ml-auto text-[9px] font-bold uppercase tracking-wider bg-fuchsia-500/15 text-fuchsia-400 px-1.5 py-0.5 rounded-md shadow-sm transition-all duration-300">New</span> </a> <a href="https://docs.aitmpl.com/" target="_blank" rel="noopener noreferrer" data-tooltip="Docs" class="flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] hover:shadow-sm transition-all duration-150 group"> <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-transform duration-150 group-hover:scale-105"> <svg class="w-full h-full flex-shrink-0 block m-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline> </svg> </span> <span class="sidebar-text transition-all duration-300">Docs</span> <svg class="sidebar-text w-3 h-3 ml-auto opacity-0 group-hover:opacity-50 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg> </a> <a href="https://github.com/mostafaabodee6-dev/code-to-motion" target="_blank" rel="noopener noreferrer" data-tooltip="GitHub" class="flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] text-[var(--color-text-primary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-2)] hover:shadow-sm transition-all duration-200 group overflow-hidden"> <span class="w-[18px] h-[18px] shrink-0 inline-flex items-center justify-center text-[var(--color-text-secondary)] group-hover:text-[var(--color-text-primary)] transition-all duration-200 group-hover:scale-105"> <svg class="w-full h-full flex-shrink-0 block m-auto" viewBox="0 0 24 24" fill="currentColor"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path> </svg> </span> <span class="sidebar-text transition-all duration-300">GitHub</span> <svg class="sidebar-text w-3 h-3 ml-auto opacity-0 group-hover:opacity-50 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg> </a> </nav> <!-- Bottom --> <div class="px-3 py-3 border-t border-[var(--color-border)] space-y-2.5 bg-[var(--color-surface-0)] overflow-hidden"> <script>(()=>{var l=(n,t)=>{let i=async()=>{await(await n())()},e=typeof t.value=="object"?t.value:void 0,s={timeout:e==null?void 0:e.timeout};"requestIdleCallback"in window?window.requestIdleCallback(i,s):setTimeout(i,s.timeout||200)};(self.Astro||(self.Astro={})).idle=l;window.dispatchEvent(new Event("astro:idle"));})();</script><astro-island uid="Zk4vhm" prefix="r8" component-url="/_astro/AuthButton.B3Z2zh8Y.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;AuthButton&quot;,&quot;value&quot;:true}" await-children><div class="flex items-center gap-2.5 px-2.5 py-[6px]"><div class="w-6 h-6 rounded-full bg-[var(--color-surface-3)] animate-pulse"></div><div class="h-3 w-16 bg-[var(--color-surface-3)] rounded animate-pulse"></div></div><!--astro:end--></astro-island> </div> </div> <script type="module" src="/_astro/Sidebar.astro_astro_type_script_index_0_lang.DnsXmCwr.js"></script> </aside> <!-- Main content --> <main id="main-content" class="flex-1 min-w-0 md:ml-[220px] overflow-y-auto bg-[var(--color-surface-0)] transition-all duration-300 ease-in-out"> <nav class="skilo-nav" aria-label="Skilo"> <a href="/" class="skilo-nav-brand" aria-label="Skilo"> <span class="agentry-logo-tile w-8 h-8 rounded-lg grid place-items-center"><img src="/agentry-mascot.svg" alt="" width="22" height="18"></span> <span class="agentry-wordmark text-[17px] font-bold">Skilo</span> </a> <div class="skilo-nav-links"> <a href="/explore/" class="skilo-nav-link"> <span class="ctm-en">Explore</span><span class="ctm-ar">استكشف</span> </a><a href="/categories/" class="skilo-nav-link"> <span class="ctm-en">Categories</span><span class="ctm-ar">التصنيفات</span> </a><a href="/collections/" class="skilo-nav-link"> <span class="ctm-en">Collections</span><span class="ctm-ar">المجموعات</span> </a><a href="/my-library/" class="skilo-nav-link"> <span class="ctm-en">My Library</span><span class="ctm-ar">مكتبتي</span> </a> </div> <details class="skilo-more"> <summary class="skilo-nav-link"><span class="ctm-en">More</span><span class="ctm-ar">المزيد</span> <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"></path></svg></summary> <div class="skilo-more-panel"> <div> <p class="skilo-more-h"><span class="ctm-en">Browse</span><span class="ctm-ar">تصفح</span></p> <a href="/originals/"><span class="ctm-en">Skilo Originals</span><span class="ctm-ar">من Skilo</span></a><a href="/prompts/"><span class="ctm-en">Prompts</span><span class="ctm-ar">البرومبتات</span></a><a href="/prompt-builder/"><span class="ctm-en">Prompt Builder</span><span class="ctm-ar">منشئ البرومبت</span></a><a href="/workflows/"><span class="ctm-en">Workflows</span><span class="ctm-ar">سير العمل</span></a><a href="/skills"><span class="ctm-en">Claude Code catalog</span><span class="ctm-ar">كتالوج Claude Code</span></a><a href="/plugins"><span class="ctm-en">Plugins</span><span class="ctm-ar">البلقنز</span></a> </div><div> <p class="skilo-more-h"><span class="ctm-en">Learn</span><span class="ctm-ar">تعلّم</span></p> <a href="/start/"><span class="ctm-en">Getting started</span><span class="ctm-ar">ابدأ هنا</span></a><a href="/docs/"><span class="ctm-en">Documentation</span><span class="ctm-ar">التوثيق</span></a><a href="/faq/"><span class="ctm-en">FAQ</span><span class="ctm-ar">الأسئلة الشائعة</span></a><a href="/changelog/"><span class="ctm-en">Changelog</span><span class="ctm-ar">سجل التغييرات</span></a><a href="/library.html"><span class="ctm-en">CODE TO MOTION workshop</span><span class="ctm-ar">ورشة CODE TO MOTION</span></a> </div><div> <p class="skilo-more-h"><span class="ctm-en">Skilo</span><span class="ctm-ar">Skilo</span></p> <a href="/sources/"><span class="ctm-en">Sources</span><span class="ctm-ar">المصادر</span></a><a href="/about"><span class="ctm-en">About</span><span class="ctm-ar">عن Skilo</span></a><a href="/suggest/"><span class="ctm-en">Suggest</span><span class="ctm-ar">اقترح</span></a><a href="/report/"><span class="ctm-en">Report an issue</span><span class="ctm-ar">بلّغ عن مشكلة</span></a><a href="/licenses/"><span class="ctm-en">Licenses</span><span class="ctm-ar">التراخيص</span></a><a href="/privacy/"><span class="ctm-en">Privacy</span><span class="ctm-ar">الخصوصية</span></a><a href="/terms/"><span class="ctm-en">Terms</span><span class="ctm-ar">الشروط</span></a> </div> </div> </details> </nav> <script type="module" src="/_astro/SkiloNav.astro_astro_type_script_index_0_lang.Bw1pTLFR.js"></script>  <header class="sticky top-0 z-20 bg-[var(--color-surface-0)] border-b border-[var(--color-border)] transition-all duration-200"> <div class="flex items-center gap-2 sm:gap-3 justify-between px-4 sm:px-6 h-14"> <!-- Mobile menu button --> <button class="md:hidden shrink-0 p-2 rounded border border-[var(--color-border)] hover:bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] hover:text-[var(--color-text-secondary)] transition-all duration-150 flex items-center justify-center" onclick="toggleSidebar()" aria-label="Toggle menu"> <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"> <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path> </svg> </button> <!-- Search trigger — terminal style --> <button id="hubSearchTrigger" data-hub-search aria-label="Search / بحث" class="flex items-center gap-2 px-3 sm:px-4 py-2 border border-[var(--color-border)] rounded text-[13px] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150 flex-1 min-w-0 max-w-md whitespace-nowrap group font-ui-mono"> <span class="terminal-prompt text-[13px]">&gt;</span> <span class="truncate text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-secondary)]"><span class="ctm-en">Search Skilo…</span><span class="ctm-ar">ابحث في Skilo…</span></span> <kbd class="hidden sm:inline-flex ml-auto items-center gap-1 px-2 py-0.5 text-[10px] font-mono font-bold border border-[var(--color-border)] rounded bg-[var(--color-surface-2)] text-[var(--color-text-tertiary)] group-hover:border-[var(--color-accent)] transition-all">
+Ctrl K
+</kbd> </button> <!-- Right actions --> <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 sm:ml-4"> <a href="https://github.com/mostafaabodee6-dev/code-to-motion" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded border border-[var(--color-border)] text-[13px] font-ui-mono font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150 group" aria-label="View on GitHub"> <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path> </svg> <span class="hidden sm:inline">GitHub</span> <span class="flex items-center gap-1 pl-2 border-l border-[var(--color-border)] text-[var(--color-text-tertiary)] group-hover:text-[var(--color-text-secondary)] group-hover:border-[var(--color-accent)] transition-all duration-150" title="Stars on GitHub"> <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.31l-5.8 3.05 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"></path> </svg> <span id="github-star-count" data-stars="0">0</span> </span> </a> <button id="ctm-lang-toggle" type="button" data-no-i18n class="px-2.5 sm:px-3 py-2 rounded border border-[var(--color-border)] text-[13px] font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150"> <span class="ctm-lang-en">English</span><span class="ctm-lang-ar">العربية</span> </button> <astro-island uid="2hcuRR" prefix="r9" component-url="/_astro/ThemeToggle.yjcl-PKF.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ThemeToggle&quot;,&quot;value&quot;:true}"></astro-island> <div id="cart-button-mount"></div> </div> </div> </header> <script type="module" src="/_astro/TopBar.astro_astro_type_script_index_0_lang.C53Tv67T.js"></script> <div class="hub-page px-4 sm:px-6 pt-6 pb-16 mx-auto max-w-7xl">     <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Python PyPI Package Builder Skill","description":"End-to-end skill for building, testing, linting, versioning, and publishing a production-grade Python library to PyPI. Covers all four build backends (setuptools+setuptools_scm, hatchling, flit, poetry), PEP 440 versioning, semantic versioning, dynamic git-tag versioning, OOP/SOLID design, type hints (PEP 484/526/544/561), Trusted Publishing (OIDC), and the full PyPA packaging flow. Use for: creating Python packages, pip-installable SDKs, CLI tools, framework plugins, pyproject.toml setup, py.ty","inLanguage":"en","url":"https://skilo.site/i/05-skill-skills-python-pypi-package-builder-skill-md/","isBasedOn":"https://github.com/github/awesome-copilot/blob/HEAD/skills/python-pypi-package-builder/SKILL.md","license":"MIT","publisher":{"@type":"Person","name":"Abdulrahman Mostafa"}}</script> <astro-island uid="14T2vY" prefix="r5" component-url="/_astro/HubItem.qvylO1tT.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{&quot;initialItem&quot;:[0,{&quot;id&quot;:[0,&quot;05-skill-skills-python-pypi-package-builder-skill-md&quot;],&quot;type&quot;:[0,&quot;skill&quot;],&quot;name&quot;:[0,&quot;python-pypi-package-builder&quot;],&quot;title&quot;:[0,&quot;Python PyPI Package Builder Skill&quot;],&quot;description&quot;:[0,&quot;End-to-end skill for building, testing, linting, versioning, and publishing a production-grade Python library to PyPI. Covers all four build backends (setuptools+setuptools_scm, hatchling, flit, poetry), PEP 440 versioning, semantic versioning, dynamic git-tag versioning, OOP/SOLID design, type hints (PEP 484/526/544/561), Trusted Publishing (OIDC), and the full PyPA packaging flow. Use for: creating Python packages, pip-installable SDKs, CLI tools, framework plugins, pyproject.toml setup, py.ty&quot;],&quot;category&quot;:[0,&quot;development&quot;],&quot;subcategories&quot;:[1,[[0,&quot;security&quot;],[0,&quot;automation&quot;]]],&quot;tags&quot;:[1,[[0,&quot;python&quot;]]],&quot;source&quot;:[0,{&quot;id&quot;:[0,&quot;05&quot;],&quot;name&quot;:[0,&quot;GitHub Awesome Copilot&quot;],&quot;repo&quot;:[0,&quot;github/awesome-copilot&quot;],&quot;path&quot;:[0,&quot;skills/python-pypi-package-builder/SKILL.md&quot;],&quot;url&quot;:[0,&quot;https://github.com/github/awesome-copilot/blob/HEAD/skills/python-pypi-package-builder/SKILL.md&quot;]}],&quot;license&quot;:[0,{&quot;spdx&quot;:[0,&quot;MIT&quot;],&quot;redistributable&quot;:[0,true],&quot;file&quot;:[0,&quot;LICENSE&quot;]}],&quot;review&quot;:[0,&quot;official&quot;],&quot;caution&quot;:[1,[]],&quot;compat&quot;:[0,{&quot;claude-code&quot;:[0,&quot;native&quot;],&quot;claude&quot;:[0,&quot;native&quot;],&quot;codex&quot;:[0,&quot;native&quot;],&quot;chatgpt&quot;:[0,&quot;native&quot;],&quot;gemini-cli&quot;:[0,&quot;native&quot;],&quot;cursor&quot;:[0,&quot;native&quot;],&quot;copilot&quot;:[0,&quot;native&quot;],&quot;opencode&quot;:[0,&quot;native&quot;],&quot;amp&quot;:[0,&quot;native&quot;],&quot;roo&quot;:[0,&quot;native&quot;],&quot;kiro&quot;:[0,&quot;native&quot;],&quot;goose&quot;:[0,&quot;native&quot;],&quot;junie&quot;:[0,&quot;native&quot;],&quot;trae&quot;:[0,&quot;native&quot;],&quot;cline&quot;:[0,&quot;compatible&quot;],&quot;continue&quot;:[0,&quot;compatible&quot;],&quot;antigravity&quot;:[0,&quot;compatible&quot;],&quot;windsurf&quot;:[0,&quot;unknown&quot;],&quot;flowise&quot;:[0,&quot;unsupported&quot;],&quot;crewai&quot;:[0,&quot;unsupported&quot;]}],&quot;install&quot;:[0,{&quot;npx_skills&quot;:[0,{&quot;repo&quot;:[0,&quot;github/awesome-copilot&quot;],&quot;skill&quot;:[0,&quot;python-pypi-package-builder&quot;]}]}],&quot;content&quot;:[0,&quot;---\nname: python-pypi-package-builder\ndescription: &#39;End-to-end skill for building, testing, linting, versioning, and publishing a production-grade Python library to PyPI. Covers all four build backends (setuptools+setuptools_scm, hatchling, flit, poetry), PEP 440 versioning, semantic versioning, dynamic git-tag versioning, OOP/SOLID design, type hints (PEP 484/526/544/561), Trusted Publishing (OIDC), and the full PyPA packaging flow. Use for: creating Python packages, pip-installable SDKs, CLI tools, framework plugins, pyproject.toml setup, py.typed, setuptools_scm, semver, mypy, pre-commit, GitHub Actions CI/CD, or PyPI publishing.&#39;\n---\n\n# Python PyPI Package Builder Skill\n\nA complete, battle-tested guide for building, testing, linting, versioning, typing, and\npublishing a production-grade Python library to PyPI — from first commit to community-ready\nrelease.\n\n&gt; **AI Agent Instruction:** Read this entire file before writing a single line of code or\n&gt; creating any file. Every decision — layout, backend, versioning strategy, patterns, CI —\n&gt; has a decision rule here. Follow the decision trees in order. This skill applies to any\n&gt; Python package type (utility, SDK, CLI, plugin, data library). Do not skip sections.\n\n---\n\n## Quick Navigation\n\n| Section in this file | What it covers |\n|---|---|\n| [1. Skill Trigger](#1-skill-trigger) | When to load this skill |\n| [2. Package Type Decision](#2-package-type-decision) | Identify what you are building |\n| [3. Folder Structure Decision](#3-folder-structure-decision) | src/ vs flat vs monorepo |\n| [4. Build Backend Decision](#4-build-backend-decision) | setuptools / hatchling / flit / poetry |\n| [5. PyPA Packaging Flow](#5-pypa-packaging-flow) | The canonical publish pipeline |\n| [6. Project Structure Templates](#6-project-structure-templates) | Full layouts for every option |\n| [7. Versioning Strategy](#7-versioning-strategy) | PEP 440, semver, dynamic vs static |\n\n| Reference file | What it covers |\n|---|---|\n| `references/pyproject-toml.md` | All four backend templates, `setuptools_scm`, `py.typed`, tool configs |\n| `references/library-patterns.md` | OOP/SOLID, type hints, core class design, factory, protocols, CLI |\n| `references/testing-quality.md` | `conftest.py`, unit/backend/async tests, ruff/mypy/pre-commit |\n| `references/ci-publishing.md` | `ci.yml`, `publish.yml`, Trusted Publishing, TestPyPI, CHANGELOG, release checklist |\n| `references/community-docs.md` | README, docstrings, CONTRIBUTING, SECURITY, anti-patterns, master checklist |\n| `references/architecture-patterns.md` | Backend system (plugin/strategy), config layer, transport layer, CLI, backend injection |\n| `references/versioning-strategy.md` | PEP 440, SemVer, pre-release, setuptools_scm deep-dive, flit static, decision engine |\n| `references/release-governance.md` | Branch strategy, branch protection, OIDC, tag author validation, prevent invalid tags |\n| `references/tooling-ruff.md` | Ruff-only setup (replaces black/isort), mypy config, pre-commit, asyncio_mode=auto |\n\n**Scaffold script:** run `python skills/python-pypi-package-builder/scripts/scaffold.py --name your-package-name`\nto generate the entire directory layout, stub files, and `pyproject.toml` in one command.\n\n---\n\n## 1. Skill Trigger\n\nLoad this skill whenever the user wants to:\n\n- Create, scaffold, or publish a Python package or library to PyPI\n- Build a pip-installable SDK, utility, CLI tool, or framework extension\n- Set up `pyproject.toml`, linting, mypy, pre-commit, or GitHub Actions for a Python project\n- Understand versioning (`setuptools_scm`, PEP 440, semver, static versioning)\n- Understand PyPA specs: `py.typed`, `MANIFEST.in`, `RECORD`, classifiers\n- Publish to PyPI using Trusted Publishing (OIDC) or API tokens\n- Refactor an existing package to follow modern Python packaging standards\n- Add type hints, protocols, ABCs, or dataclasses to a Python library\n- Apply OOP/SOLID design patterns to a Python package\n- Choose between build backends (setuptools, hatchling, flit, poetry)\n\n**Also trigger for phrases like:** \&quot;build a Python SDK\&quot;, \&quot;publish my library\&quot;, \&quot;set up PyPI CI\&quot;,\n\&quot;create a pip package\&quot;, \&quot;how do I publish to PyPI\&quot;, \&quot;pyproject.toml help\&quot;, \&quot;PEP 561 typed\&quot;,\n\&quot;setuptools_scm version\&quot;, \&quot;semver Python\&quot;, \&quot;PEP 440\&quot;, \&quot;git tag release\&quot;, \&quot;Trusted Publishing\&quot;.\n\n---\n\n## 2. Package Type Decision\n\nIdentify what the user is building **before** writing any code. Each type has distinct patterns.\n\n### Decision Table\n\n| Type | Core Pattern | Entry Point | Key Deps | Example Packages |\n|---|---|---|---|---|\n| **Utility library** | Module of pure functions + helpers | Import API only | Minimal | `arrow`, `humanize`, `boltons`, `more-itertools` |\n| **API client / SDK** | Class with methods, auth, retry logic | Import API only | `httpx` or `requests` | `boto3`, `stripe-python`, `openai` |\n| **CLI tool** | Command functions + argument parser | `[project.scripts]` or `[project.entry-points]` | `click` or `typer` | `black`, `ruff`, `httpie`, `rich` |\n| **Framework plugin** | Plugin class, hook registration | `[project.entry-points.\&quot;framework.plugin\&quot;]` | Framework dep | `pytest-*`, `django-*`, `flask-*` |\n| **Data processing library** | Classes + functional pipeline | Import API only | Optional: `numpy`, `pandas` | `pydantic`, `marshmallow`, `cerberus` |\n| **Mixed / generic** | Combination of above | Varies | Varies | Many real-world packages |\n\n**Decision Rule:** Ask the user if unclear. A package can combine types (e.g., SDK with a CLI\nentry point) — use the primary type for structural decisions and add secondary type patterns on top.\n\nFor implementation patterns of each type, see `references/library-patterns.md`.\n\n### Package Naming Rules\n\n- PyPI name: all lowercase, hyphens — `my-python-library`\n- Python import name: underscores — `my_python_library`\n- Check availability: https://pypi.org/search/ before starting\n- Avoid shadowing popular packages (verify `pip install &lt;name&gt;` fails first)\n\n---\n\n## 3. Folder Structure Decision\n\n### Decision Tree\n\n```\nDoes the package have 5+ internal modules OR multiple contributors OR complex sub-packages?\n├── YES → Use src/ layout\n│         Reason: prevents accidental import of uninstalled code during development;\n│         separates source from project root files; PyPA-recommended for large projects.\n│\n├── NO → Is it a single-module, focused package (e.g., one file + helpers)?\n│         ├── YES → Use flat layout\n│         └── NO (medium complexity) → Use flat layout, migrate to src/ if it grows\n│\n└── Is it multiple related packages under one namespace (e.g., myorg.http, myorg.db)?\n          └── YES → Use namespace/monorepo layout\n```\n\n### Quick Rule Summary\n\n| Situation | Use |\n|---|---|\n| New project, unknown future size | `src/` layout (safest default) |\n| Single-purpose, 1–4 modules | Flat layout |\n| Large library, many contributors | `src/` layout |\n| Multiple packages in one repo | Namespace / monorepo |\n| Migrating old flat project | Keep flat; migrate to `src/` at next major version |\n\n---\n\n## 4. Build Backend Decision\n\n### Decision Tree\n\n```\nDoes the user need version derived automatically from git tags?\n├── YES → Use setuptools + setuptools_scm\n│         (git tag v1.0.0 → that IS your release workflow)\n│\n└── NO → Does the user want an all-in-one tool (deps + build + publish)?\n          ├── YES → Use poetry (v2+ supports standard [project] table)\n          │\n          └── NO → Is the package pure Python with no C extensions?\n                    ├── YES, minimal config preferred → Use flit\n                    │   (zero config, auto-discovers version from __version__)\n                    │\n                    └── YES, modern &amp; fast preferred → Use hatchling\n                        (zero-config, plugin system, no setup.py needed)\n\nDoes the package have C/Cython/Fortran extensions?\n└── YES → MUST use setuptools (only backend with full native extension support)\n```\n\n### Backend Comparison\n\n| Backend | Version source | Config | C extensions | Best for |\n|---|---|---|---|---|\n| `setuptools` + `setuptools_scm` | git tags (automatic) | `pyproject.toml` + optional `setup.py` shim | Yes | Projects with git-tag releases; any complexity |\n| `hatchling` | manual or plugin | `pyproject.toml` only | No | New pure-Python projects; fast, modern |\n| `flit` | `__version__` in `__init__.py` | `pyproject.toml` only | No | Very simple, single-module packages |\n| `poetry` | `pyproject.toml` field | `pyproject.toml` only | No | Teams wanting integrated dep management |\n\nFor all four complete `pyproject.toml` templates, see `references/pyproject-toml.md`.\n\n---\n\n## 5. PyPA Packaging Flow\n\nThis is the canonical end-to-end flow from source code to user install.\n**Every step must be understood before publishing.**\n\n```\n1. SOURCE TREE\n   Your code in version control (git)\n   └── pyproject.toml describes metadata + build system\n\n2. BUILD\n   python -m build\n   └── Produces two artifacts in dist/:\n       ├── *.tar.gz   → source distribution (sdist)\n       └── *.whl      → built distribution (wheel) — preferred by pip\n\n3. VALIDATE\n   twine check dist/*\n   └── Checks metadata, README rendering, and PyPI compatibility\n\n4. TEST PUBLISH (first release only)\n   twine upload --repository testpypi dist/*\n   └── Verify: pip install --index-url https://test.pypi.org/simple/ your-package\n\n5. PUBLISH\n   twine upload dist/*          ← manual fallback\n   OR GitHub Actions publish.yml  ← recommended (Trusted Publishing / OIDC)\n\n6. USER INSTALL\n   pip install your-package\n   pip install \&quot;your-package[extra]\&quot;\n```\n\n### Key PyPA Concepts\n\n| Concept | What it means |\n|---|---|\n| **sdist** | Source distribution — your source + metadata; used when no wheel is available |\n| **wheel (.whl)** | Pre-built binary — pip extracts directly into site-packages; no build step |\n| **PEP 517/518** | Standard build system interface via `pyproject.toml [build-system]` table |\n| **PEP 621** | Standard `[project]` table in `pyproject.toml`; all modern backends support it |\n| **PEP 639** | `license` key as SPDX string (e.g., `\&quot;MIT\&quot;`, `\&quot;Apache-2.0\&quot;`) — not `{text = \&quot;MIT\&quot;}` |\n| **PEP 561** | `py.typed` empty marker file — tells mypy/IDEs this package ships type information |\n\nFor complete CI workflow and publishing setup, see `references/ci-publishing.md`.\n\n---\n\n## 6. Project Structure Templates\n\n### A. src/ Layout (Recommended default for new projects)\n\n```\nyour-package/\n├── src/\n│   └── your_package/\n│       ├── __init__.py           # Public API: __all__, __version__\n│       ├── py.typed              # PEP 561 marker — EMPTY FILE\n│       ├── core.py               # Primary implementation\n│       ├── client.py             # (API client type) or remove\n│       ├── cli.py                # (CLI type) click/typer commands, or remove\n│       ├── config.py             # Settings / configuration dataclass\n│       ├── exceptions.py         # Custom exception hierarchy\n│       ├── models.py             # Data classes, Pydantic models, TypedDicts\n│       ├── utils.py              # Internal helpers (prefix _utils if private)\n│       ├── types.py              # Shared type aliases and TypeVars\n│       └── backends/             # (Plugin pattern) — remove if not needed\n│           ├── __init__.py       # Protocol / ABC interface definition\n│           ├── memory.py         # Default zero-dep implementation\n│           └── redis.py          # Optional heavy implementation\n├── tests/\n│   ├── __init__.py\n│   ├── conftest.py               # Shared fixtures\n│   ├── unit/\n│   │   ├── __init__.py\n│   │   ├── test_core.py\n│   │   ├── test_config.py\n│   │   └── test_models.py\n│   ├── integration/\n│   │   ├── __init__.py\n│   │   └── test_backends.py\n│   └── e2e/                      # Optional: end-to-end tests\n│       └── __init__.py\n├── docs/                         # Optional: mkdocs or sphinx\n├── scripts/\n│   └── scaffold.py\n├── .github/\n│   ├── workflows/\n│   │   ├── ci.yml\n│   │   └── publish.yml\n│   └── ISSUE_TEMPLATE/\n│       ├── bug_report.md\n│       └── feature_request.md\n├── .pre-commit-config.yaml\n├── pyproject.toml\n├── CHANGELOG.md\n├── CONTRIBUTING.md\n├── SECURITY.md\n├── LICENSE\n├── README.md\n└── .gitignore\n```\n\n### B. Flat Layout (Small / focused packages)\n\n```\nyour-package/\n├── your_package/         # ← at root, not inside src/\n│   ├── __init__.py\n│   ├── py.typed\n│   └── ... (same internal structure)\n├── tests/\n└── ... (same top-level files)\n```\n\n### C. Namespace / Monorepo Layout (Multiple related packages)\n\n```\nyour-org/\n├── packages/\n│   ├── your-org-core/\n│   │   ├── src/your_org/core/\n│   │   └── pyproject.toml\n│   ├── your-org-http/\n│   │   ├── src/your_org/http/\n│   │   └── pyproject.toml\n│   └── your-org-cli/\n│       ├── src/your_org/cli/\n│       └── pyproject.toml\n├── .github/workflows/\n└── README.md\n```\n\nEach sub-package has its own `pyproject.toml`. They share the `your_org` namespace via PEP 420\nimplicit namespace packages (no `__init__.py` in the namespace root).\n\n### Internal Module Guidelines\n\n| File | Purpose | When to include |\n|---|---|---|\n| `__init__.py` | Public API surface; re-exports; `__version__` | Always |\n| `py.typed` | PEP 561 typed-package marker (empty) | Always |\n| `core.py` | Primary class / main logic | Always |\n| `config.py` | Settings dataclass or Pydantic model | When configurable |\n| `exceptions.py` | Exception hierarchy (`YourBaseError` → specifics) | Always |\n| `models.py` | Data models / DTOs / TypedDicts | When data-heavy |\n| `utils.py` | Internal helpers (not part of public API) | As needed |\n| `types.py` | Shared `TypeVar`, `TypeAlias`, `Protocol` definitions | When complex typing |\n| `cli.py` | CLI entry points (click/typer) | CLI type only |\n| `backends/` | Plugin/strategy pattern | When swappable implementations |\n| `_compat.py` | Python version compatibility shims | When 3.9–3.13 compat needed |\n\n---\n\n## 7. Versioning Strategy\n\n### PEP 440 — The Standard\n\n```\nCanonical form:  N[.N]+[{a|b|rc}N][.postN][.devN]\n\nExamples:\n  1.0.0          Stable release\n  1.0.0a1        Alpha (pre-release)\n  1.0.0b2        Beta\n  1.0.0rc1       Release candidate\n  1.0.0.post1    Post-release (e.g., packaging fix only)\n  1.0.0.dev1     Development snapshot (not for PyPI)\n```\n\n### Semantic Versioning (recommended)\n\n```\nMAJOR.MINOR.PATCH\n\nMAJOR: Breaking API change (remove/rename public function/class/arg)\nMINOR: New feature, fully backward-compatible\nPATCH: Bug fix, no API change\n```\n\n### Dynamic versioning with setuptools_scm (recommended for git-tag workflows)\n\n```bash\n# How it works:\ngit tag v1.0.0          →  installed version = 1.0.0\ngit tag v1.1.0          →  installed version = 1.1.0\n(commits after tag)     →  version = 1.1.0.post1  (suffix stripped for PyPI)\n\n# In code — NEVER hardcode when using setuptools_scm:\nfrom importlib.metadata import version, PackageNotFoundError\ntry:\n    __version__ = version(\&quot;your-package\&quot;)\nexcept PackageNotFoundError:\n    __version__ = \&quot;0.0.0-dev\&quot;    # Fallback for uninstalled dev checkouts\n```\n\nRequired `pyproject.toml` config:\n```toml\n[tool.setuptools_scm]\nversion_scheme = \&quot;post-release\&quot;\nlocal_scheme   = \&quot;no-local-version\&quot;   # Prevents +g&lt;hash&gt; from breaking PyPI uploads\n```\n\n**Critical:** always set `fetch-depth: 0` in every CI checkout step. Without full git history,\n`setuptools_scm` cannot find tags and the build version silently falls back to `0.0.0+dev`.\n\n### Static versioning (flit, hatchling manual, poetry)\n\n```python\n# your_package/__init__.py\n__version__ = \&quot;1.0.0\&quot;    # Update this before every release\n```\n\n### Version specifier best practices for dependencies\n\n```toml\n# In [project] dependencies:\n\&quot;httpx&gt;=0.24\&quot;            # Minimum version — PREFERRED for libraries\n\&quot;httpx&gt;=0.24,&lt;1.0\&quot;       # Upper bound only when a known breaking change exists\n\&quot;httpx==0.27.0\&quot;          # Pin exactly ONLY in applications, NOT libraries\n\n# NEVER do this in a library — it breaks dependency resolution for users:\n# \&quot;httpx~=0.24.0\&quot;        # Too tight\n# \&quot;httpx==0.27.*\&quot;        # Fragile\n```\n\n### Version bump → release flow\n\n```bash\n# 1. Update CHANGELOG.md — move [Unreleased] entries to [x.y.z] - YYYY-MM-DD\n# 2. Commit the changelog\ngit add CHANGELOG.md\ngit commit -m \&quot;chore: prepare release vX.Y.Z\&quot;\n# 3. Tag and push — this triggers publish.yml automatically\ngit tag vX.Y.Z\ngit push origin main --tags\n# 4. Monitor GitHub Actions → verify on https://pypi.org/project/your-package/\n```\n\nFor complete pyproject.toml templates for all four backends, see `references/pyproject-toml.md`.\n\n---\n\n## Where to Go Next\n\nAfter understanding decisions and structure:\n\n1. **Set up `pyproject.toml`** → `references/pyproject-toml.md`\n   All four backend templates (setuptools+scm, hatchling, flit, poetry), full tool configs,\n   `py.typed` setup, versioning config.\n\n2. **Write your library code** → `references/library-patterns.md`\n   OOP/SOLID principles, type hints (PEP 484/526/544/561), core class design, factory functions,\n   `__init__.py`, plugin/backend pattern, CLI entry point.\n\n3. **Add tests and code quality** → `references/testing-quality.md`\n   `conftest.py`, unit/backend/async tests, parametrize, ruff/mypy/pre-commit setup.\n\n4. **Set up CI/CD and publish** → `references/ci-publishing.md`\n   `ci.yml`, `publish.yml` with Trusted Publishing (OIDC, no API tokens), CHANGELOG format,\n   release checklist.\n\n5. **Polish for community/OSS** → `references/community-docs.md`\n   README sections, docstring format, CONTRIBUTING, SECURITY, issue templates, anti-patterns\n   table, and master release checklist.\n\n6. **Design backends, config, transport, CLI** → `references/architecture-patterns.md`\n   Backend system (plugin/strategy pattern), Settings dataclass, HTTP transport layer,\n   CLI with click/typer, backend injection rules.\n\n7. **Choose and implement a versioning strategy** → `references/versioning-strategy.md`\n   PEP 440 canonical forms, SemVer rules, pre-release identifiers, setuptools_scm deep-dive,\n   flit static versioning, decision engine (DEFAULT/BEGINNER/MINIMAL).\n\n8. **Govern releases and secure the publish pipeline** → `references/release-governance.md`\n   Branch strategy, branch protection rules, OIDC Trusted Publishing setup, tag author\n   validation in CI, tag format enforcement, full governed `publish.yml`.\n\n9. **Simplify tooling with Ruff** → `references/tooling-ruff.md`\n   Ruff-only setup replacing black/isort/flake8, mypy config, pre-commit hooks,\n   asyncio_mode=auto (remove @pytest.mark.asyncio), migration guide.\n&quot;],&quot;truncated&quot;:[0,false],&quot;hash&quot;:[0,&quot;39c37821dc87bf05860a4214a9089b4e5d6c3ae94e8bbe2ee5e96c5e8636519c&quot;],&quot;static&quot;:[0,true],&quot;shard&quot;:[0,73]}],&quot;initialMeta&quot;:[0,{&quot;generated&quot;:[0,1796145507],&quot;total&quot;:[0,16787],&quot;raw&quot;:[0,21284],&quot;by_type&quot;:[0,{&quot;agent&quot;:[0,986],&quot;command&quot;:[0,712],&quot;hook&quot;:[0,65],&quot;instruction&quot;:[0,197],&quot;loop&quot;:[0,18],&quot;mcp&quot;:[0,5202],&quot;mod&quot;:[0,51],&quot;plugin&quot;:[0,65],&quot;prompt&quot;:[0,3544],&quot;setting&quot;:[0,88],&quot;skill&quot;:[0,5772],&quot;template&quot;:[0,1],&quot;tool&quot;:[0,13],&quot;workflow&quot;:[0,73]}],&quot;by_category&quot;:[0,{&quot;video-motion&quot;:[0,537],&quot;design&quot;:[0,1055],&quot;ai&quot;:[0,5569],&quot;data&quot;:[0,1013],&quot;security&quot;:[0,1449],&quot;automation&quot;:[0,1445],&quot;business&quot;:[0,1026],&quot;productivity&quot;:[0,1371],&quot;education&quot;:[0,555],&quot;development&quot;:[0,2705]}],&quot;categories&quot;:[1,[[0,{&quot;id&quot;:[0,&quot;video-motion&quot;],&quot;en&quot;:[0,&quot;Video &amp; Motion&quot;],&quot;ar&quot;:[0,&quot;الفيديو والموشن&quot;],&quot;count&quot;:[0,537]}],[0,{&quot;id&quot;:[0,&quot;design&quot;],&quot;en&quot;:[0,&quot;Design &amp; Creativity&quot;],&quot;ar&quot;:[0,&quot;التصميم والإبداع&quot;],&quot;count&quot;:[0,1055]}],[0,{&quot;id&quot;:[0,&quot;ai&quot;],&quot;en&quot;:[0,&quot;Artificial Intelligence&quot;],&quot;ar&quot;:[0,&quot;الذكاء الاصطناعي&quot;],&quot;count&quot;:[0,5569]}],[0,{&quot;id&quot;:[0,&quot;data&quot;],&quot;en&quot;:[0,&quot;Data &amp; Analytics&quot;],&quot;ar&quot;:[0,&quot;البيانات والتحليل&quot;],&quot;count&quot;:[0,1013]}],[0,{&quot;id&quot;:[0,&quot;security&quot;],&quot;en&quot;:[0,&quot;Security &amp; Quality&quot;],&quot;ar&quot;:[0,&quot;الأمان والجودة&quot;],&quot;count&quot;:[0,1449]}],[0,{&quot;id&quot;:[0,&quot;automation&quot;],&quot;en&quot;:[0,&quot;Automation &amp; Deployment&quot;],&quot;ar&quot;:[0,&quot;الأتمتة والنشر&quot;],&quot;count&quot;:[0,1445]}],[0,{&quot;id&quot;:[0,&quot;business&quot;],&quot;en&quot;:[0,&quot;Business &amp; Marketing&quot;],&quot;ar&quot;:[0,&quot;الأعمال والتسويق&quot;],&quot;count&quot;:[0,1026]}],[0,{&quot;id&quot;:[0,&quot;productivity&quot;],&quot;en&quot;:[0,&quot;Productivity &amp; Documents&quot;],&quot;ar&quot;:[0,&quot;الإنتاجية والمستندات&quot;],&quot;count&quot;:[0,1371]}],[0,{&quot;id&quot;:[0,&quot;education&quot;],&quot;en&quot;:[0,&quot;Education &amp; Research&quot;],&quot;ar&quot;:[0,&quot;التعليم والأبحاث&quot;],&quot;count&quot;:[0,555]}],[0,{&quot;id&quot;:[0,&quot;development&quot;],&quot;en&quot;:[0,&quot;Development&quot;],&quot;ar&quot;:[0,&quot;البرمجة والتطوير&quot;],&quot;count&quot;:[0,2705]}]]],&quot;tools&quot;:[1,[[0,{&quot;id&quot;:[0,&quot;claude-code&quot;],&quot;name&quot;:[0,&quot;Claude Code&quot;],&quot;agent&quot;:[0,&quot;claude-code&quot;],&quot;skills_dir&quot;:[0,&quot;.claude/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.claude.com/en/docs/claude-code/skills&quot;]}],[0,{&quot;id&quot;:[0,&quot;claude&quot;],&quot;name&quot;:[0,&quot;Claude (app)&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://support.claude.com/en/articles/12512180-using-skills-in-claude&quot;],&quot;manual&quot;:[0,&quot;Settings → Capabilities → Skills → upload a ZIP of the skill folder&quot;]}],[0,{&quot;id&quot;:[0,&quot;codex&quot;],&quot;name&quot;:[0,&quot;OpenAI Codex&quot;],&quot;agent&quot;:[0,&quot;codex&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://developers.openai.com/codex/skills&quot;]}],[0,{&quot;id&quot;:[0,&quot;chatgpt&quot;],&quot;name&quot;:[0,&quot;ChatGPT&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://help.openai.com/&quot;]}],[0,{&quot;id&quot;:[0,&quot;gemini-cli&quot;],&quot;name&quot;:[0,&quot;Gemini CLI&quot;],&quot;agent&quot;:[0,&quot;gemini-cli&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://geminicli.com/docs/&quot;]}],[0,{&quot;id&quot;:[0,&quot;cursor&quot;],&quot;name&quot;:[0,&quot;Cursor&quot;],&quot;agent&quot;:[0,&quot;cursor&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://cursor.com/docs&quot;]}],[0,{&quot;id&quot;:[0,&quot;copilot&quot;],&quot;name&quot;:[0,&quot;GitHub Copilot / VS Code&quot;],&quot;agent&quot;:[0,&quot;github-copilot&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://code.visualstudio.com/docs/copilot/customization/agent-skills&quot;]}],[0,{&quot;id&quot;:[0,&quot;opencode&quot;],&quot;name&quot;:[0,&quot;OpenCode&quot;],&quot;agent&quot;:[0,&quot;opencode&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://opencode.ai/docs/skills&quot;]}],[0,{&quot;id&quot;:[0,&quot;amp&quot;],&quot;name&quot;:[0,&quot;Amp&quot;],&quot;agent&quot;:[0,&quot;amp&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://ampcode.com/manual&quot;]}],[0,{&quot;id&quot;:[0,&quot;roo&quot;],&quot;name&quot;:[0,&quot;Roo Code&quot;],&quot;agent&quot;:[0,&quot;roo&quot;],&quot;skills_dir&quot;:[0,&quot;.roo/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.roocode.com/&quot;]}],[0,{&quot;id&quot;:[0,&quot;kiro&quot;],&quot;name&quot;:[0,&quot;Kiro&quot;],&quot;agent&quot;:[0,&quot;kiro-cli&quot;],&quot;skills_dir&quot;:[0,&quot;.kiro/skills&quot;],&quot;docs&quot;:[0,&quot;https://kiro.dev/docs/&quot;]}],[0,{&quot;id&quot;:[0,&quot;goose&quot;],&quot;name&quot;:[0,&quot;Goose&quot;],&quot;agent&quot;:[0,&quot;goose&quot;],&quot;skills_dir&quot;:[0,&quot;.goose/skills&quot;],&quot;docs&quot;:[0,&quot;https://block.github.io/goose/&quot;]}],[0,{&quot;id&quot;:[0,&quot;junie&quot;],&quot;name&quot;:[0,&quot;Junie&quot;],&quot;agent&quot;:[0,&quot;junie&quot;],&quot;skills_dir&quot;:[0,&quot;.junie/skills&quot;],&quot;docs&quot;:[0,&quot;https://www.jetbrains.com/help/junie/&quot;]}],[0,{&quot;id&quot;:[0,&quot;trae&quot;],&quot;name&quot;:[0,&quot;TRAE&quot;],&quot;agent&quot;:[0,&quot;trae&quot;],&quot;skills_dir&quot;:[0,&quot;.trae/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.trae.ai/&quot;]}],[0,{&quot;id&quot;:[0,&quot;cline&quot;],&quot;name&quot;:[0,&quot;Cline&quot;],&quot;agent&quot;:[0,&quot;cline&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.cline.bot/&quot;]}],[0,{&quot;id&quot;:[0,&quot;continue&quot;],&quot;name&quot;:[0,&quot;Continue&quot;],&quot;agent&quot;:[0,&quot;continue&quot;],&quot;skills_dir&quot;:[0,&quot;.continue/skills&quot;],&quot;docs&quot;:[0,&quot;https://docs.continue.dev/&quot;]}],[0,{&quot;id&quot;:[0,&quot;antigravity&quot;],&quot;name&quot;:[0,&quot;Antigravity&quot;],&quot;agent&quot;:[0,&quot;antigravity&quot;],&quot;skills_dir&quot;:[0,&quot;.agents/skills&quot;],&quot;docs&quot;:[0,&quot;https://antigravity.google/docs&quot;]}],[0,{&quot;id&quot;:[0,&quot;windsurf&quot;],&quot;name&quot;:[0,&quot;Windsurf&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://docs.windsurf.com/&quot;]}],[0,{&quot;id&quot;:[0,&quot;flowise&quot;],&quot;name&quot;:[0,&quot;Flowise&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://docs.flowiseai.com/&quot;]}],[0,{&quot;id&quot;:[0,&quot;crewai&quot;],&quot;name&quot;:[0,&quot;CrewAI&quot;],&quot;agent&quot;:[0,null],&quot;skills_dir&quot;:[0,null],&quot;docs&quot;:[0,&quot;https://docs.crewai.com/&quot;]}]]],&quot;compat_sources&quot;:[1,[[0,{&quot;title&quot;:[0,&quot;Agent Skills — clients that support the open SKILL.md format&quot;],&quot;url&quot;:[0,&quot;https://agentskills.io/&quot;],&quot;repo&quot;:[0,&quot;agentskills/agentskills (docs/snippets/clients.jsx)&quot;]}],[0,{&quot;title&quot;:[0,&quot;vercel-labs/skills — installer agent definitions (skills folder per tool)&quot;],&quot;url&quot;:[0,&quot;https://github.com/vercel-labs/skills/blob/main/src/agents/definitions.ts&quot;]}],[0,{&quot;title&quot;:[0,&quot;Model Context Protocol — clients&quot;],&quot;url&quot;:[0,&quot;https://modelcontextprotocol.io/clients&quot;]}],[0,{&quot;title&quot;:[0,&quot;Claude Code docs — subagents, slash commands, plugins&quot;],&quot;url&quot;:[0,&quot;https://docs.claude.com/en/docs/claude-code/overview&quot;]}],[0,{&quot;title&quot;:[0,&quot;GitHub Copilot — custom instructions, prompt files, custom agents&quot;],&quot;url&quot;:[0,&quot;https://docs.github.com/en/copilot/how-tos/configure-custom-instructions&quot;]}]]],&quot;review_queue&quot;:[0,972],&quot;sources&quot;:[0,28],&quot;hidden_by_review&quot;:[0,0]}]}" ssr client="load" opts="{&quot;name&quot;:&quot;HubItem&quot;,&quot;value&quot;:true}" await-children><div class="hub-item" data-no-i18n="true"><nav class="hub-crumbs" aria-label="المسار"><a href="/explore/">استكشف</a><span aria-hidden="true">/</span><a href="/explore/?type=skill">السكلز</a><span aria-hidden="true">/</span><a href="/categories/development/">البرمجة والتطوير</a></nav><header class="hub-item-head"><span class="hub-mark hub-mark-skill" aria-hidden="true">SK</span><div><h1 dir="auto">Python PyPI Package Builder Skill</h1><p class="hub-item-desc" dir="auto">End-to-end skill for building, testing, linting, versioning, and publishing a production-grade Python library to PyPI. Covers all four build backends (setuptools+setuptools_scm, hatchling, flit, poetry), PEP 440 versioning, semantic versioning, dynamic git-tag versioning, OOP/SOLID design, type hints (PEP 484/526/544/561), Trusted Publishing (OIDC), and the full PyPA packaging flow. Use for: creating Python packages, pip-installable SDKs, CLI tools, framework plugins, pyproject.toml setup, py.ty</p><div class="hub-tags"><span class="hub-badge hub-badge-off">مصدر رسمي</span><a class="hub-tag" href="/explore/?q=python">python</a></div></div><button type="button" class="hub-btn hub-btn-soft" aria-pressed="false">احفظ في مكتبتي</button></header><section class="hub-panel" aria-labelledby="use-h"><h2 id="use-h">استخدمه مع</h2><div class="hub-tools" role="radiogroup" aria-label="الأداة"><button type="button" role="radio" aria-checked="true" class="hub-tool st-native is-on"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="currentColor"></path></svg>Claude Code</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z" fill="currentColor"></path></svg>Claude (app)</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">OC</span>OpenAI Codex</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">C</span>ChatGPT</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="currentColor"></path></svg>Gemini CLI</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23" fill="currentColor"></path></svg>Cursor</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z" fill="currentColor"></path></svg>GitHub Copilot / VS Code</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M22 24H2V0h20zM17 4.8H7v14.4h10z" fill="currentColor"></path></svg>OpenCode</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 0c6.628 0 12 5.373 12 12s-5.372 12-12 12C5.373 24 0 18.627 0 12S5.373 0 12 0zm-.92 19.278l5.034-8.377a.444.444 0 00.097-.268.455.455 0 00-.455-.455l-2.851.004.924-5.468-.927-.003-5.018 8.367s-.1.183-.1.291c0 .251.204.455.455.455l2.831-.004-.901 5.458z" fill="currentColor"></path></svg>Amp</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">RC</span>Roo Code</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">K</span>Kiro</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">G</span>Goose</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M2.345 23.997A2.347 2.347 0 0 1 0 21.652V10.988C0 9.665.535 8.37 1.473 7.433l5.965-5.961A5.01 5.01 0 0 1 10.989 0h10.666A2.347 2.347 0 0 1 24 2.345v10.664a5.056 5.056 0 0 1-1.473 3.554l-5.965 5.965A5.017 5.017 0 0 1 13.007 24v-.003H2.345Zm8.969-6.854H5.486v1.371h5.828v-1.371ZM3.963 6.514h13.523v13.519l4.257-4.257a3.936 3.936 0 0 0 1.146-2.767V2.345c0-.678-.552-1.234-1.234-1.234H10.989a3.897 3.897 0 0 0-2.767 1.145L3.963 6.514Zm-.192.192L2.256 8.22a3.944 3.944 0 0 0-1.145 2.768v10.664c0 .678.552 1.234 1.234 1.234h10.666a3.9 3.9 0 0 0 2.767-1.146l1.512-1.511H3.771V6.706Z" fill="currentColor"></path></svg>Junie</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-native"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M24 20.5H3.5V17H0V3.5h24ZM3.5 17h17V7h-17Zm8.5-5-2.5 2.5L7 12l2.5-2.5Zm7 0-2.5 2.5L14 12l2.5-2.5z" fill="currentColor"></path></svg>TRAE</span><small>دعم أصلي</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-compatible"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m23.365 13.556-1.442-2.895V8.994c0-2.764-2.218-5.002-4.954-5.002h-2.464c.178-.367.276-.779.276-1.213A2.77 2.77 0 0 0 12.018 0a2.77 2.77 0 0 0-2.763 2.779c0 .434.098.846.276 1.213H7.067c-2.736 0-4.954 2.238-4.954 5.002v1.667L.64 13.549c-.149.29-.149.636 0 .927l1.472 2.855v1.667C2.113 21.762 4.33 24 7.067 24h9.902c2.736 0 4.954-2.238 4.954-5.002V17.33l1.44-2.865c.143-.286.143-.622.002-.91m-12.854 2.36a2.27 2.27 0 0 1-2.261 2.273 2.27 2.27 0 0 1-2.261-2.273v-4.042A2.27 2.27 0 0 1 8.249 9.6a2.267 2.267 0 0 1 2.262 2.274zm7.285 0a2.27 2.27 0 0 1-2.26 2.273 2.27 2.27 0 0 1-2.262-2.273v-4.042A2.267 2.267 0 0 1 15.535 9.6a2.267 2.267 0 0 1 2.261 2.274z" fill="currentColor"></path></svg>Cline</span><small>متوافق</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-compatible"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">C</span>Continue</span><small>متوافق</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-compatible"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" fill="currentColor"></path></svg>Antigravity</span><small>متوافق</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-unknown"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M23.55 5.067c-1.2038-.002-2.1806.973-2.1806 2.1765v4.8676c0 .972-.8035 1.7594-1.7597 1.7594-.568 0-1.1352-.286-1.4718-.7659l-4.9713-7.1003c-.4125-.5896-1.0837-.941-1.8103-.941-1.1334 0-2.1533.9635-2.1533 2.153v4.8957c0 .972-.7969 1.7594-1.7596 1.7594-.57 0-1.1363-.286-1.4728-.7658L.4076 5.1598C.2822 4.9798 0 5.0688 0 5.2882v4.2452c0 .2147.0656.4228.1884.599l5.4748 7.8183c.3234.462.8006.8052 1.3509.9298 1.3771.313 2.6446-.747 2.6446-2.0977v-4.893c0-.972.7875-1.7593 1.7596-1.7593h.003a1.798 1.798 0 0 1 1.4718.7658l4.9723 7.0994c.4135.5905 1.05.941 1.8093.941 1.1587 0 2.1515-.9645 2.1515-2.153v-4.8948c0-.972.7875-1.7594 1.7596-1.7594h.194a.22.22 0 0 0 .2204-.2202v-4.622a.22.22 0 0 0-.2203-.2203Z" fill="currentColor"></path></svg>Windsurf</span><small>غير معروف</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-unsupported"><span class="hub-tool-name"><span class="hub-logo hub-logo-txt" style="width:16px;height:16px;font-size:8px" aria-hidden="true">F</span>Flowise</span><small>غير مدعوم</small></button><button type="button" role="radio" aria-checked="false" class="hub-tool st-unsupported"><span class="hub-tool-name"><svg class="hub-logo" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12.482.18C7.161 1.319 1.478 9.069 1.426 15.372c-.051 5.527 3.1 8.68 8.68 8.627 6.716-.05 14.259-6.87 12.09-10.9-.672-1.292-1.396-1.344-2.687-.207-1.602 1.395-1.654.31-.207-2.893 1.757-3.98 1.705-5.322-.31-7.544C17.03.388 14.962-.388 12.482.181Zm5.322 2.068c2.273 2.015 2.376 4.236.465 8.42-1.395 3.1-2.17 3.515-3.824 1.86-1.24-1.24-1.343-3.46-.258-6.044 1.137-2.635.982-3.1-.568-1.653-3.72 3.358-6.458 9.765-5.424 12.503.464 1.189.825 1.395 2.737 1.395 2.79 0 6.303-1.705 7.957-3.926 1.756-2.274 2.79-2.274 2.79-.052 0 3.875-6.459 8.627-11.625 8.627-6.251 0-9.351-4.752-7.491-11.47.878-2.995 4.443-7.904 7.077-9.66 3.255-2.17 5.684-2.17 8.164 0z" fill="currentColor"></path></svg>CrewAI</span><small>غير مدعوم</small></button></div><div class="hub-status st-native"><strong>Claude Code<!-- -->: <!-- -->دعم أصلي</strong><a href="https://docs.claude.com/en/docs/claude-code/skills" target="_blank" rel="noopener noreferrer">الوثائق الرسمية</a></div><ol class="hub-steps"><li><p>ثبّت بأداة skills (Node 22 أو أحدث)</p><div class="hub-code"><pre dir="ltr"><code>npx skills add github/awesome-copilot --skill python-pypi-package-builder -a claude-code</code></pre><button type="button" class="hub-btn hub-btn-soft">نسخ</button></div></li><li><p>أو أضفه يدويًا</p><ul><li>أنشئ المجلد .claude/skills/python-pypi-package-builder/ داخل مشروعك</li><li>احفظ المحتوى تحت باسم SKILL.md داخله</li><li>أعد تشغيل الأداة أو افتح جلسة جديدة</li></ul><div class="hub-code"><pre dir="ltr"><code>.claude/skills/python-pypi-package-builder/SKILL.md</code></pre><button type="button" class="hub-btn hub-btn-soft">نسخ</button></div></li></ol><p class="hub-small">الأوامر تُنسخ فقط ولا تُنفذ من الموقع. راجعها قبل تشغيلها في جهازك.</p></section><section class="hub-panel" aria-labelledby="content-h"><div class="hub-panel-head"><h2 id="content-h">المحتوى</h2><div class="hub-actions"><button type="button" class="hub-btn hub-btn-soft">النص الخام</button><button type="button" class="hub-btn hub-btn-soft">نسخ المحتوى</button><button type="button" class="hub-btn hub-btn-soft">تنزيل SKILL.md</button></div></div><div class="markdown-body hub-md" dir="auto"><h2>Python PyPI Package Builder Skill</h2>
+<p>A complete, battle-tested guide for building, testing, linting, versioning, typing, and
+publishing a production-grade Python library to PyPI — from first commit to community-ready
+release.</p>
+<blockquote>
+<p><strong>AI Agent Instruction:</strong> Read this entire file before writing a single line of code or
+creating any file. Every decision — layout, backend, versioning strategy, patterns, CI —
+has a decision rule here. Follow the decision trees in order. This skill applies to any
+Python package type (utility, SDK, CLI, plugin, data library). Do not skip sections.</p>
+</blockquote>
+<hr>
+<h3>Quick Navigation</h3>
+<table>
+<thead>
+<tr>
+<th>Section in this file</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#1-skill-trigger" rel="nofollow noopener noreferrer" target="_blank">1. Skill Trigger</a></td>
+<td>When to load this skill</td>
+</tr>
+<tr>
+<td><a href="#2-package-type-decision" rel="nofollow noopener noreferrer" target="_blank">2. Package Type Decision</a></td>
+<td>Identify what you are building</td>
+</tr>
+<tr>
+<td><a href="#3-folder-structure-decision" rel="nofollow noopener noreferrer" target="_blank">3. Folder Structure Decision</a></td>
+<td>src/ vs flat vs monorepo</td>
+</tr>
+<tr>
+<td><a href="#4-build-backend-decision" rel="nofollow noopener noreferrer" target="_blank">4. Build Backend Decision</a></td>
+<td>setuptools / hatchling / flit / poetry</td>
+</tr>
+<tr>
+<td><a href="#5-pypa-packaging-flow" rel="nofollow noopener noreferrer" target="_blank">5. PyPA Packaging Flow</a></td>
+<td>The canonical publish pipeline</td>
+</tr>
+<tr>
+<td><a href="#6-project-structure-templates" rel="nofollow noopener noreferrer" target="_blank">6. Project Structure Templates</a></td>
+<td>Full layouts for every option</td>
+</tr>
+<tr>
+<td><a href="#7-versioning-strategy" rel="nofollow noopener noreferrer" target="_blank">7. Versioning Strategy</a></td>
+<td>PEP 440, semver, dynamic vs static</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>Reference file</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>references/pyproject-toml.md</code></td>
+<td>All four backend templates, <code>setuptools_scm</code>, <code>py.typed</code>, tool configs</td>
+</tr>
+<tr>
+<td><code>references/library-patterns.md</code></td>
+<td>OOP/SOLID, type hints, core class design, factory, protocols, CLI</td>
+</tr>
+<tr>
+<td><code>references/testing-quality.md</code></td>
+<td><code>conftest.py</code>, unit/backend/async tests, ruff/mypy/pre-commit</td>
+</tr>
+<tr>
+<td><code>references/ci-publishing.md</code></td>
+<td><code>ci.yml</code>, <code>publish.yml</code>, Trusted Publishing, TestPyPI, CHANGELOG, release checklist</td>
+</tr>
+<tr>
+<td><code>references/community-docs.md</code></td>
+<td>README, docstrings, CONTRIBUTING, SECURITY, anti-patterns, master checklist</td>
+</tr>
+<tr>
+<td><code>references/architecture-patterns.md</code></td>
+<td>Backend system (plugin/strategy), config layer, transport layer, CLI, backend injection</td>
+</tr>
+<tr>
+<td><code>references/versioning-strategy.md</code></td>
+<td>PEP 440, SemVer, pre-release, setuptools_scm deep-dive, flit static, decision engine</td>
+</tr>
+<tr>
+<td><code>references/release-governance.md</code></td>
+<td>Branch strategy, branch protection, OIDC, tag author validation, prevent invalid tags</td>
+</tr>
+<tr>
+<td><code>references/tooling-ruff.md</code></td>
+<td>Ruff-only setup (replaces black/isort), mypy config, pre-commit, asyncio_mode=auto</td>
+</tr>
+</tbody></table>
+<p><strong>Scaffold script:</strong> run <code>python skills/python-pypi-package-builder/scripts/scaffold.py --name your-package-name</code>
+to generate the entire directory layout, stub files, and <code>pyproject.toml</code> in one command.</p>
+<hr>
+<h3>1. Skill Trigger</h3>
+<p>Load this skill whenever the user wants to:</p>
+<ul>
+<li>Create, scaffold, or publish a Python package or library to PyPI</li>
+<li>Build a pip-installable SDK, utility, CLI tool, or framework extension</li>
+<li>Set up <code>pyproject.toml</code>, linting, mypy, pre-commit, or GitHub Actions for a Python project</li>
+<li>Understand versioning (<code>setuptools_scm</code>, PEP 440, semver, static versioning)</li>
+<li>Understand PyPA specs: <code>py.typed</code>, <code>MANIFEST.in</code>, <code>RECORD</code>, classifiers</li>
+<li>Publish to PyPI using Trusted Publishing (OIDC) or API tokens</li>
+<li>Refactor an existing package to follow modern Python packaging standards</li>
+<li>Add type hints, protocols, ABCs, or dataclasses to a Python library</li>
+<li>Apply OOP/SOLID design patterns to a Python package</li>
+<li>Choose between build backends (setuptools, hatchling, flit, poetry)</li>
+</ul>
+<p><strong>Also trigger for phrases like:</strong> &quot;build a Python SDK&quot;, &quot;publish my library&quot;, &quot;set up PyPI CI&quot;,
+&quot;create a pip package&quot;, &quot;how do I publish to PyPI&quot;, &quot;pyproject.toml help&quot;, &quot;PEP 561 typed&quot;,
+&quot;setuptools_scm version&quot;, &quot;semver Python&quot;, &quot;PEP 440&quot;, &quot;git tag release&quot;, &quot;Trusted Publishing&quot;.</p>
+<hr>
+<h3>2. Package Type Decision</h3>
+<p>Identify what the user is building <strong>before</strong> writing any code. Each type has distinct patterns.</p>
+<h4>Decision Table</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Core Pattern</th>
+<th>Entry Point</th>
+<th>Key Deps</th>
+<th>Example Packages</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Utility library</strong></td>
+<td>Module of pure functions + helpers</td>
+<td>Import API only</td>
+<td>Minimal</td>
+<td><code>arrow</code>, <code>humanize</code>, <code>boltons</code>, <code>more-itertools</code></td>
+</tr>
+<tr>
+<td><strong>API client / SDK</strong></td>
+<td>Class with methods, auth, retry logic</td>
+<td>Import API only</td>
+<td><code>httpx</code> or <code>requests</code></td>
+<td><code>boto3</code>, <code>stripe-python</code>, <code>openai</code></td>
+</tr>
+<tr>
+<td><strong>CLI tool</strong></td>
+<td>Command functions + argument parser</td>
+<td><code>[project.scripts]</code> or <code>[project.entry-points]</code></td>
+<td><code>click</code> or <code>typer</code></td>
+<td><code>black</code>, <code>ruff</code>, <code>httpie</code>, <code>rich</code></td>
+</tr>
+<tr>
+<td><strong>Framework plugin</strong></td>
+<td>Plugin class, hook registration</td>
+<td><code>[project.entry-points.&quot;framework.plugin&quot;]</code></td>
+<td>Framework dep</td>
+<td><code>pytest-*</code>, <code>django-*</code>, <code>flask-*</code></td>
+</tr>
+<tr>
+<td><strong>Data processing library</strong></td>
+<td>Classes + functional pipeline</td>
+<td>Import API only</td>
+<td>Optional: <code>numpy</code>, <code>pandas</code></td>
+<td><code>pydantic</code>, <code>marshmallow</code>, <code>cerberus</code></td>
+</tr>
+<tr>
+<td><strong>Mixed / generic</strong></td>
+<td>Combination of above</td>
+<td>Varies</td>
+<td>Varies</td>
+<td>Many real-world packages</td>
+</tr>
+</tbody></table>
+<p><strong>Decision Rule:</strong> Ask the user if unclear. A package can combine types (e.g., SDK with a CLI
+entry point) — use the primary type for structural decisions and add secondary type patterns on top.</p>
+<p>For implementation patterns of each type, see <code>references/library-patterns.md</code>.</p>
+<h4>Package Naming Rules</h4>
+<ul>
+<li>PyPI name: all lowercase, hyphens — <code>my-python-library</code></li>
+<li>Python import name: underscores — <code>my_python_library</code></li>
+<li>Check availability: <a href="https://pypi.org/search/" rel="nofollow noopener noreferrer" target="_blank">https://pypi.org/search/</a> before starting</li>
+<li>Avoid shadowing popular packages (verify <code>pip install &lt;name&gt;</code> fails first)</li>
+</ul>
+<hr>
+<h3>3. Folder Structure Decision</h3>
+<h4>Decision Tree</h4>
+<pre><code>Does the package have 5+ internal modules OR multiple contributors OR complex sub-packages?
+├── YES → Use src/ layout
+│         Reason: prevents accidental import of uninstalled code during development;
+│         separates source from project root files; PyPA-recommended for large projects.
+│
+├── NO → Is it a single-module, focused package (e.g., one file + helpers)?
+│         ├── YES → Use flat layout
+│         └── NO (medium complexity) → Use flat layout, migrate to src/ if it grows
+│
+└── Is it multiple related packages under one namespace (e.g., myorg.http, myorg.db)?
+          └── YES → Use namespace/monorepo layout
+</code></pre>
+<h4>Quick Rule Summary</h4>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>New project, unknown future size</td>
+<td><code>src/</code> layout (safest default)</td>
+</tr>
+<tr>
+<td>Single-purpose, 1–4 modules</td>
+<td>Flat layout</td>
+</tr>
+<tr>
+<td>Large library, many contributors</td>
+<td><code>src/</code> layout</td>
+</tr>
+<tr>
+<td>Multiple packages in one repo</td>
+<td>Namespace / monorepo</td>
+</tr>
+<tr>
+<td>Migrating old flat project</td>
+<td>Keep flat; migrate to <code>src/</code> at next major version</td>
+</tr>
+</tbody></table>
+<hr>
+<h3>4. Build Backend Decision</h3>
+<h4>Decision Tree</h4>
+<pre><code>Does the user need version derived automatically from git tags?
+├── YES → Use setuptools + setuptools_scm
+│         (git tag v1.0.0 → that IS your release workflow)
+│
+└── NO → Does the user want an all-in-one tool (deps + build + publish)?
+          ├── YES → Use poetry (v2+ supports standard [project] table)
+          │
+          └── NO → Is the package pure Python with no C extensions?
+                    ├── YES, minimal config preferred → Use flit
+                    │   (zero config, auto-discovers version from __version__)
+                    │
+                    └── YES, modern &amp; fast preferred → Use hatchling
+                        (zero-config, plugin system, no setup.py needed)
+
+Does the package have C/Cython/Fortran extensions?
+└── YES → MUST use setuptools (only backend with full native extension support)
+</code></pre>
+<h4>Backend Comparison</h4>
+<table>
+<thead>
+<tr>
+<th>Backend</th>
+<th>Version source</th>
+<th>Config</th>
+<th>C extensions</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setuptools</code> + <code>setuptools_scm</code></td>
+<td>git tags (automatic)</td>
+<td><code>pyproject.toml</code> + optional <code>setup.py</code> shim</td>
+<td>Yes</td>
+<td>Projects with git-tag releases; any complexity</td>
+</tr>
+<tr>
+<td><code>hatchling</code></td>
+<td>manual or plugin</td>
+<td><code>pyproject.toml</code> only</td>
+<td>No</td>
+<td>New pure-Python projects; fast, modern</td>
+</tr>
+<tr>
+<td><code>flit</code></td>
+<td><code>__version__</code> in <code>__init__.py</code></td>
+<td><code>pyproject.toml</code> only</td>
+<td>No</td>
+<td>Very simple, single-module packages</td>
+</tr>
+<tr>
+<td><code>poetry</code></td>
+<td><code>pyproject.toml</code> field</td>
+<td><code>pyproject.toml</code> only</td>
+<td>No</td>
+<td>Teams wanting integrated dep management</td>
+</tr>
+</tbody></table>
+<p>For all four complete <code>pyproject.toml</code> templates, see <code>references/pyproject-toml.md</code>.</p>
+<hr>
+<h3>5. PyPA Packaging Flow</h3>
+<p>This is the canonical end-to-end flow from source code to user install.
+<strong>Every step must be understood before publishing.</strong></p>
+<pre><code>1. SOURCE TREE
+   Your code in version control (git)
+   └── pyproject.toml describes metadata + build system
+
+2. BUILD
+   python -m build
+   └── Produces two artifacts in dist/:
+       ├── *.tar.gz   → source distribution (sdist)
+       └── *.whl      → built distribution (wheel) — preferred by pip
+
+3. VALIDATE
+   twine check dist/*
+   └── Checks metadata, README rendering, and PyPI compatibility
+
+4. TEST PUBLISH (first release only)
+   twine upload --repository testpypi dist/*
+   └── Verify: pip install --index-url https://test.pypi.org/simple/ your-package
+
+5. PUBLISH
+   twine upload dist/*          ← manual fallback
+   OR GitHub Actions publish.yml  ← recommended (Trusted Publishing / OIDC)
+
+6. USER INSTALL
+   pip install your-package
+   pip install &quot;your-package[extra]&quot;
+</code></pre>
+<h4>Key PyPA Concepts</h4>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>sdist</strong></td>
+<td>Source distribution — your source + metadata; used when no wheel is available</td>
+</tr>
+<tr>
+<td><strong>wheel (.whl)</strong></td>
+<td>Pre-built binary — pip extracts directly into site-packages; no build step</td>
+</tr>
+<tr>
+<td><strong>PEP 517/518</strong></td>
+<td>Standard build system interface via <code>pyproject.toml [build-system]</code> table</td>
+</tr>
+<tr>
+<td><strong>PEP 621</strong></td>
+<td>Standard <code>[project]</code> table in <code>pyproject.toml</code>; all modern backends support it</td>
+</tr>
+<tr>
+<td><strong>PEP 639</strong></td>
+<td><code>license</code> key as SPDX string (e.g., <code>&quot;MIT&quot;</code>, <code>&quot;Apache-2.0&quot;</code>) — not <code>{text = &quot;MIT&quot;}</code></td>
+</tr>
+<tr>
+<td><strong>PEP 561</strong></td>
+<td><code>py.typed</code> empty marker file — tells mypy/IDEs this package ships type information</td>
+</tr>
+</tbody></table>
+<p>For complete CI workflow and publishing setup, see <code>references/ci-publishing.md</code>.</p>
+<hr>
+<h3>6. Project Structure Templates</h3>
+<h4>A. src/ Layout (Recommended default for new projects)</h4>
+<pre><code>your-package/
+├── src/
+│   └── your_package/
+│       ├── __init__.py           # Public API: __all__, __version__
+│       ├── py.typed              # PEP 561 marker — EMPTY FILE
+│       ├── core.py               # Primary implementation
+│       ├── client.py             # (API client type) or remove
+│       ├── cli.py                # (CLI type) click/typer commands, or remove
+│       ├── config.py             # Settings / configuration dataclass
+│       ├── exceptions.py         # Custom exception hierarchy
+│       ├── models.py             # Data classes, Pydantic models, TypedDicts
+│       ├── utils.py              # Internal helpers (prefix _utils if private)
+│       ├── types.py              # Shared type aliases and TypeVars
+│       └── backends/             # (Plugin pattern) — remove if not needed
+│           ├── __init__.py       # Protocol / ABC interface definition
+│           ├── memory.py         # Default zero-dep implementation
+│           └── redis.py          # Optional heavy implementation
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py               # Shared fixtures
+│   ├── unit/
+│   │   ├── __init__.py
+│   │   ├── test_core.py
+│   │   ├── test_config.py
+│   │   └── test_models.py
+│   ├── integration/
+│   │   ├── __init__.py
+│   │   └── test_backends.py
+│   └── e2e/                      # Optional: end-to-end tests
+│       └── __init__.py
+├── docs/                         # Optional: mkdocs or sphinx
+├── scripts/
+│   └── scaffold.py
+├── .github/
+│   ├── workflows/
+│   │   ├── ci.yml
+│   │   └── publish.yml
+│   └── ISSUE_TEMPLATE/
+│       ├── bug_report.md
+│       └── feature_request.md
+├── .pre-commit-config.yaml
+├── pyproject.toml
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── SECURITY.md
+├── LICENSE
+├── README.md
+└── .gitignore
+</code></pre>
+<h4>B. Flat Layout (Small / focused packages)</h4>
+<pre><code>your-package/
+├── your_package/         # ← at root, not inside src/
+│   ├── __init__.py
+│   ├── py.typed
+│   └── ... (same internal structure)
+├── tests/
+└── ... (same top-level files)
+</code></pre>
+<h4>C. Namespace / Monorepo Layout (Multiple related packages)</h4>
+<pre><code>your-org/
+├── packages/
+│   ├── your-org-core/
+│   │   ├── src/your_org/core/
+│   │   └── pyproject.toml
+│   ├── your-org-http/
+│   │   ├── src/your_org/http/
+│   │   └── pyproject.toml
+│   └── your-org-cli/
+│       ├── src/your_org/cli/
+│       └── pyproject.toml
+├── .github/workflows/
+└── README.md
+</code></pre>
+<p>Each sub-package has its own <code>pyproject.toml</code>. They share the <code>your_org</code> namespace via PEP 420
+implicit namespace packages (no <code>__init__.py</code> in the namespace root).</p>
+<h4>Internal Module Guidelines</h4>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+<th>When to include</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>__init__.py</code></td>
+<td>Public API surface; re-exports; <code>__version__</code></td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>py.typed</code></td>
+<td>PEP 561 typed-package marker (empty)</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>core.py</code></td>
+<td>Primary class / main logic</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>config.py</code></td>
+<td>Settings dataclass or Pydantic model</td>
+<td>When configurable</td>
+</tr>
+<tr>
+<td><code>exceptions.py</code></td>
+<td>Exception hierarchy (<code>YourBaseError</code> → specifics)</td>
+<td>Always</td>
+</tr>
+<tr>
+<td><code>models.py</code></td>
+<td>Data models / DTOs / TypedDicts</td>
+<td>When data-heavy</td>
+</tr>
+<tr>
+<td><code>utils.py</code></td>
+<td>Internal helpers (not part of public API)</td>
+<td>As needed</td>
+</tr>
+<tr>
+<td><code>types.py</code></td>
+<td>Shared <code>TypeVar</code>, <code>TypeAlias</code>, <code>Protocol</code> definitions</td>
+<td>When complex typing</td>
+</tr>
+<tr>
+<td><code>cli.py</code></td>
+<td>CLI entry points (click/typer)</td>
+<td>CLI type only</td>
+</tr>
+<tr>
+<td><code>backends/</code></td>
+<td>Plugin/strategy pattern</td>
+<td>When swappable implementations</td>
+</tr>
+<tr>
+<td><code>_compat.py</code></td>
+<td>Python version compatibility shims</td>
+<td>When 3.9–3.13 compat needed</td>
+</tr>
+</tbody></table>
+<hr>
+<h3>7. Versioning Strategy</h3>
+<h4>PEP 440 — The Standard</h4>
+<pre><code>Canonical form:  N[.N]+[{a|b|rc}N][.postN][.devN]
+
+Examples:
+  1.0.0          Stable release
+  1.0.0a1        Alpha (pre-release)
+  1.0.0b2        Beta
+  1.0.0rc1       Release candidate
+  1.0.0.post1    Post-release (e.g., packaging fix only)
+  1.0.0.dev1     Development snapshot (not for PyPI)
+</code></pre>
+<h4>Semantic Versioning (recommended)</h4>
+<pre><code>MAJOR.MINOR.PATCH
+
+MAJOR: Breaking API change (remove/rename public function/class/arg)
+MINOR: New feature, fully backward-compatible
+PATCH: Bug fix, no API change
+</code></pre>
+<h4>Dynamic versioning with setuptools_scm (recommended for git-tag workflows)</h4>
+<pre><code class="language-bash"># How it works:
+git tag v1.0.0          →  installed version = 1.0.0
+git tag v1.1.0          →  installed version = 1.1.0
+(commits after tag)     →  version = 1.1.0.post1  (suffix stripped for PyPI)
+
+# In code — NEVER hardcode when using setuptools_scm:
+from importlib.metadata import version, PackageNotFoundError
+try:
+    __version__ = version(&quot;your-package&quot;)
+except PackageNotFoundError:
+    __version__ = &quot;0.0.0-dev&quot;    # Fallback for uninstalled dev checkouts
+</code></pre>
+<p>Required <code>pyproject.toml</code> config:</p>
+<pre><code class="language-toml">[tool.setuptools_scm]
+version_scheme = &quot;post-release&quot;
+local_scheme   = &quot;no-local-version&quot;   # Prevents +g&lt;hash&gt; from breaking PyPI uploads
+</code></pre>
+<p><strong>Critical:</strong> always set <code>fetch-depth: 0</code> in every CI checkout step. Without full git history,
+<code>setuptools_scm</code> cannot find tags and the build version silently falls back to <code>0.0.0+dev</code>.</p>
+<h4>Static versioning (flit, hatchling manual, poetry)</h4>
+<pre><code class="language-python"># your_package/__init__.py
+__version__ = &quot;1.0.0&quot;    # Update this before every release
+</code></pre>
+<h4>Version specifier best practices for dependencies</h4>
+<pre><code class="language-toml"># In [project] dependencies:
+&quot;httpx&gt;=0.24&quot;            # Minimum version — PREFERRED for libraries
+&quot;httpx&gt;=0.24,&lt;1.0&quot;       # Upper bound only when a known breaking change exists
+&quot;httpx==0.27.0&quot;          # Pin exactly ONLY in applications, NOT libraries
+
+# NEVER do this in a library — it breaks dependency resolution for users:
+# &quot;httpx~=0.24.0&quot;        # Too tight
+# &quot;httpx==0.27.*&quot;        # Fragile
+</code></pre>
+<h4>Version bump → release flow</h4>
+<pre><code class="language-bash"># 1. Update CHANGELOG.md — move [Unreleased] entries to [x.y.z] - YYYY-MM-DD
+# 2. Commit the changelog
+git add CHANGELOG.md
+git commit -m &quot;chore: prepare release vX.Y.Z&quot;
+# 3. Tag and push — this triggers publish.yml automatically
+git tag vX.Y.Z
+git push origin main --tags
+# 4. Monitor GitHub Actions → verify on https://pypi.org/project/your-package/
+</code></pre>
+<p>For complete pyproject.toml templates for all four backends, see <code>references/pyproject-toml.md</code>.</p>
+<hr>
+<h3>Where to Go Next</h3>
+<p>After understanding decisions and structure:</p>
+<ol>
+<li><p><strong>Set up <code>pyproject.toml</code></strong> → <code>references/pyproject-toml.md</code>
+All four backend templates (setuptools+scm, hatchling, flit, poetry), full tool configs,
+<code>py.typed</code> setup, versioning config.</p>
+</li>
+<li><p><strong>Write your library code</strong> → <code>references/library-patterns.md</code>
+OOP/SOLID principles, type hints (PEP 484/526/544/561), core class design, factory functions,
+<code>__init__.py</code>, plugin/backend pattern, CLI entry point.</p>
+</li>
+<li><p><strong>Add tests and code quality</strong> → <code>references/testing-quality.md</code>
+<code>conftest.py</code>, unit/backend/async tests, parametrize, ruff/mypy/pre-commit setup.</p>
+</li>
+<li><p><strong>Set up CI/CD and publish</strong> → <code>references/ci-publishing.md</code>
+<code>ci.yml</code>, <code>publish.yml</code> with Trusted Publishing (OIDC, no API tokens), CHANGELOG format,
+release checklist.</p>
+</li>
+<li><p><strong>Polish for community/OSS</strong> → <code>references/community-docs.md</code>
+README sections, docstring format, CONTRIBUTING, SECURITY, issue templates, anti-patterns
+table, and master release checklist.</p>
+</li>
+<li><p><strong>Design backends, config, transport, CLI</strong> → <code>references/architecture-patterns.md</code>
+Backend system (plugin/strategy pattern), Settings dataclass, HTTP transport layer,
+CLI with click/typer, backend injection rules.</p>
+</li>
+<li><p><strong>Choose and implement a versioning strategy</strong> → <code>references/versioning-strategy.md</code>
+PEP 440 canonical forms, SemVer rules, pre-release identifiers, setuptools_scm deep-dive,
+flit static versioning, decision engine (DEFAULT/BEGINNER/MINIMAL).</p>
+</li>
+<li><p><strong>Govern releases and secure the publish pipeline</strong> → <code>references/release-governance.md</code>
+Branch strategy, branch protection rules, OIDC Trusted Publishing setup, tag author
+validation in CI, tag format enforcement, full governed <code>publish.yml</code>.</p>
+</li>
+<li><p><strong>Simplify tooling with Ruff</strong> → <code>references/tooling-ruff.md</code>
+Ruff-only setup replacing black/isort/flake8, mypy config, pre-commit hooks,
+asyncio_mode=auto (remove @pytest.mark.asyncio), migration guide.</p>
+</li>
+</ol>
+</div></section><section class="hub-panel hub-facts" aria-labelledby="src-h"><h2 id="src-h">المصدر والترخيص</h2><dl><dt>المصدر</dt><dd><a href="/sources/#s05">GitHub Awesome Copilot</a></dd><dt>الملف</dt><dd><a href="https://github.com/github/awesome-copilot/blob/HEAD/skills/python-pypi-package-builder/SKILL.md" target="_blank" rel="noopener noreferrer" dir="ltr">github/awesome-copilot/skills/python-pypi-package-builder/SKILL.md</a></dd><dt>الترخيص</dt><dd>MIT<!-- --> (LICENSE)</dd></dl><p class="hub-small">لم يراجع Skilo هذا العنصر يدويًا. «مصدر رسمي» يعني أن الناشر هو صاحب الأداة، وليس ضمانًا للأمان.<!-- --> <a href="/report/?item=05-skill-skills-python-pypi-package-builder-skill-md">بلّغ عن مشكلة</a></p></section><p class="hub-small"><a href="/item/?id=05-skill-skills-python-pypi-package-builder-skill-md" dir="ltr">رابط دائم</a></p></div><!--astro:end--></astro-island>  </div>  <astro-island uid="Z1cacKU" prefix="r6" component-url="/_astro/HubSearch.B9o8YYtc.js" component-export="default" renderer-url="/_astro/client.XgambzTh.js" props="{}" ssr client="idle" opts="{&quot;name&quot;:&quot;HubSearch&quot;,&quot;value&quot;:true}"></astro-island> <footer class="border-t border-[var(--color-border)] mt-12 py-6 px-6 text-center text-sm text-[var(--color-text-secondary)]"> <nav aria-label="Site" class="flex items-center justify-center gap-4 flex-wrap mb-4 text-[12px]"> <a href="/about" class="hover:text-[var(--color-text-primary)] transition-colors">About</a> <a href="/library.html" class="hover:text-[var(--color-text-primary)] transition-colors">CODE TO MOTION</a> <a href="https://docs.aitmpl.com" class="hover:text-[var(--color-text-primary)] transition-colors">Docs</a> </nav> <form id="skiloNews" class="skilo-news" novalidate> <label for="skiloNewsEmail"><span class="ctm-en">New skills by email</span><span class="ctm-ar">وصلني جديد السكلز على الإيميل</span></label> <div class="skilo-news-row"> <input id="skiloNewsEmail" type="email" required placeholder="name@example.com" dir="ltr" class="skilo-input"> <button type="submit" class="skilo-btn skilo-btn-main"><span class="ctm-en">Subscribe</span><span class="ctm-ar">اشترك</span></button> </div> <p class="skilo-news-msg" role="status"></p> </form> <p class="text-[12px]" dir="rtl">© 2026 عبدالرحمن مصطفى · مبني على <a href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--color-text-primary)]">Claude Code Templates</a> (MIT)</p> </footer> </main> </div> <script type="module" src="/_astro/DashboardLayout.astro_astro_type_script_index_0_lang.BohqTEUB.js"></script> <script type="module" src="/_astro/DashboardLayout.astro_astro_type_script_index_1_lang.l0sNRNKZ.js"></script> <script type="module" src="/_astro/DashboardLayout.astro_astro_type_script_index_2_lang.Dq0aQLl-.js"></script> </body> </html>

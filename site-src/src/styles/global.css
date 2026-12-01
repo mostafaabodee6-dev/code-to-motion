@@ -1765,3 +1765,23 @@ html.dark .hub-tool.st-native small { color: #4ade80; } html.dark .hub-tool.st-c
   .hub-filters { display: grid; grid-template-columns: 1fr 1fr; }
   .hub-filters select { max-width: none; width: 100%; }
 }
+.hub-logo { flex-shrink: 0; }
+.hub-logo-txt { display: inline-grid; place-items: center; border-radius: 4px; background: var(--color-surface-3, #2a2440); color: var(--color-text-secondary); font-weight: 700; font-family: var(--font-ui-mono, monospace); letter-spacing: -.02em; }
+.hub-tool-name { display: inline-flex; align-items: center; gap: 6px; }
+.hub-chips > a.hub-toolchip { display: inline-flex; align-items: center; gap: 7px; }
+
+/* Skilo identity: type rail on cards, pixel corner, softer grid */
+.hub-card { --rail: #7b2cff; overflow: hidden; }
+.hub-card::before { content: ''; position: absolute; inset-block: 14px; inset-inline-start: 0; width: 3px; border-radius: 0 3px 3px 0; background: var(--rail); opacity: .85; }
+html[dir="rtl"] .hub-card::before { border-radius: 3px 0 0 3px; }
+.hub-card::after { content: ''; position: absolute; top: 0; inset-inline-end: 0; width: 10px; height: 10px; background:
+  linear-gradient(var(--rail), var(--rail)) 0 0 / 5px 5px no-repeat, linear-gradient(var(--rail), var(--rail)) 5px 5px / 5px 5px no-repeat; opacity: .35; }
+.hub-card:has(.hub-mark-prompt) { --rail: #ff2e9a; } .hub-card:has(.hub-mark-agent) { --rail: #2f6bff; } .hub-card:has(.hub-mark-mcp) { --rail: #0e8f9e; }
+.hub-card:has(.hub-mark-command) { --rail: #b8509a; } .hub-card:has(.hub-mark-plugin) { --rail: #4b3bbf; } .hub-card:has(.hub-mark-workflow), .hub-card:has(.hub-mark-tool) { --rail: #2a7d4f; }
+.hub-card:has(.hub-mark-instruction) { --rail: #8a5a12; }
+.hub-card .hub-fav { margin-inline-end: 6px; }
+.hub-cat { overflow: hidden; }
+.hub-cat::after { content: ''; position: absolute; inset-inline-end: -18px; bottom: -18px; width: 64px; height: 64px; border-radius: 14px; background: var(--agentry-grad); opacity: .07; transform: rotate(18deg); transition: opacity .2s, transform .3s; }
+.hub-cat:hover::after { opacity: .16; transform: rotate(8deg) scale(1.08); }
+.hub-h1 { background: linear-gradient(90deg, var(--color-text-primary) 60%, #ff2e9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) { .hub-cat::after { transition: none; } }

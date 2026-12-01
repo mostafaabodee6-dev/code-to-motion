@@ -105,6 +105,15 @@ export const GET: APIRoute = () => {
     urls.push(buildUrl(`/categories/${c}/`, { priority: '0.8', changefreq: 'daily' }));
   }
 
+  // Static item pages from the synced hub (see src/pages/i/[id].astro)
+  try {
+    const hubDir = process.env.SKILO_HUB || path.resolve(process.cwd(), '../code-to-motion/hub');
+    for (const f of fs.readdirSync(path.join(hubDir, 'items')).sort()) {
+      const shard = JSON.parse(fs.readFileSync(path.join(hubDir, 'items', f), 'utf-8'));
+      for (const it of Object.values<any>(shard)) if (it.static) urls.push(buildUrl(`/i/${it.id}/`, { priority: '0.6', changefreq: 'weekly' }));
+    }
+  } catch {}
+
   for (const item of FEATURED_ITEMS) {
     urls.push(buildUrl(item.url, { priority: '0.7', changefreq: 'monthly' }));
   }
