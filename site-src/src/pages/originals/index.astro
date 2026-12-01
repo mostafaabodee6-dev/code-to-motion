@@ -1,0 +1,12 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import HubExplorer from '../../components/HubExplorer.tsx';
+export const prerender = true;
+---
+<HubPage wide ascii="skilo" title="Skilo Originals — skills, agents and prompts by Abdulrahman Mostafa" description="Skills, agents and prompts made for the CODE TO MOTION workshop: motion graphics and video with code and AI agents."
+  en="Skilo Originals" ar="من صنع Skilo"
+  introEn="Made by Abdulrahman Mostafa for the CODE TO MOTION workshop: Remotion skills, motion agents and a prompt library."
+  introAr="من صنع عبدالرحمن مصطفى لورشة CODE TO MOTION: سكلز Remotion وإيجنتس الموشن ومكتبة برومبتات.">
+  <p class="hub-note"><a href="/mine/"><span class="ctm-en">Full pages with download links</span><span class="ctm-ar">الصفحات الكاملة مع روابط التحميل</span></a> · <a href="/library.html">CODE TO MOTION</a></p>
+  <HubExplorer client:load preset={{ original: true, types: ['skill', 'agent', 'prompt'] }} />
+</HubPage>

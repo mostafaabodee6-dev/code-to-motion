@@ -1,0 +1,14 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import HubExplorer from '../../components/HubExplorer.tsx';
+import { buildMeta } from '../../lib/hub-build';
+export const prerender = true;
+const m = buildMeta();
+const n = m.by_type['workflow'] || 0;
+---
+<HubPage wide ascii="flows" title="Workflows — Skilo" description={`${n} Workflows from ${m.sources} open sources, with license, source and tool compatibility.`}
+  en="Workflows" ar="سير العمل" introEn={`${n.toLocaleString('en')} items. Each one shows its source, license and which tools it works with.`}
+  introAr={`${n.toLocaleString('en')} عنصر. كل واحد يوضح مصدره وترخيصه والأدوات اللي يشتغل معها.`}>
+  
+  <HubExplorer client:load preset={{ type: 'workflow', types: ['workflow'] }} showTypes={false} />
+</HubPage>

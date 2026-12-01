@@ -1,6 +1,7 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
 import SkiloNav from '../components/SkiloNav.astro';
+import HubSearch from '../components/HubSearch.tsx';
 import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
@@ -181,6 +182,7 @@ const schemaData = JSON.stringify({
       <main id="main-content" class="flex-1 min-w-0 md:ml-[220px] overflow-y-auto bg-[var(--color-surface-0)] transition-all duration-300 ease-in-out">
         <SkiloNav />
         <slot />
+        <HubSearch client:idle />
         <footer class="border-t border-[var(--color-border)] mt-12 py-6 px-6 text-center text-sm text-[var(--color-text-secondary)]">
           <nav aria-label="Site" class="flex items-center justify-center gap-4 flex-wrap mb-4 text-[12px]">
             <a href="/about" class="hover:text-[var(--color-text-primary)] transition-colors">About</a>

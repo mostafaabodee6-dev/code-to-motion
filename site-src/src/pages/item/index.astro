@@ -1,0 +1,8 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import HubItem from '../../components/HubItem.tsx';
+export const prerender = true;
+---
+<HubPage wide title="Item — Skilo" description="Details, install steps per tool, source and license for a Skilo item." en="" ar="">
+  <HubItem client:load />
+</HubPage>

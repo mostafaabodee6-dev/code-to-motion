@@ -1,0 +1,73 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { buildMeta } from '../../lib/hub-build';
+export const prerender = true;
+const m = buildMeta();
+---
+<HubPage ascii="docs" title="Documentation — how Skilo works" description="How Skilo collects, labels and checks items: content types, categories, tool compatibility, licenses and the daily sync."
+  en="Documentation" ar="التوثيق">
+  <div class="hub-prose ctm-ar" dir="rtl">
+    <p>جديد؟ ابدأ من <a href="/start/">دليل البداية</a>. هنا الشرح التفصيلي لطريقة شغل Skilo.</p>
+    <h2 id="types">أنواع المحتوى</h2>
+    <ul>
+      <li><b>سكل (Skill):</b> مجلد فيه ملف SKILL.md بتعليمات يقرأها الوكيل لما تحتاجها المهمة. صيغة مفتوحة تدعمها أدوات كثيرة.</li>
+      <li><b>برومبت:</b> نص جاهز تنسخه لأي محادثة. بعضها فيه متغيرات تعبيها في <a href="/prompt-builder/">منشئ البرومبت</a>.</li>
+      <li><b>إيجنت:</b> ملف يعرّف وكيل متخصص (subagent). أغلبها مصمم لـ Claude Code.</li>
+      <li><b>خادم MCP:</b> برنامج يربط أداة الذكاء الاصطناعي بخدمة خارجية مثل GitHub أو قاعدة بيانات.</li>
+      <li><b>أمر (Command):</b> اختصار تكتبه بصيغة <code>/الاسم</code>. <b>بلقن:</b> حزمة تجمع سكلز وأوامر وإيجنتس. <b>هوك:</b> سكربت يشتغل تلقائيًا في لحظة معينة.</li>
+      <li><b>تعليمات (Instructions):</b> ملفات قواعد لـ GitHub Copilot. <b>سير عمل:</b> قوالب جاهزة لمنصات مثل Flowise و CrewAI.</li>
+    </ul>
+    <h2 id="compatibility">كيف نحدد التوافق</h2>
+    <p>ما نفترض التوافق لأن الملفات متشابهة. كل حالة مبنية على وثائق رسمية:</p>
+    <ul>
+      <li><b>دعم أصلي:</b> الأداة مذكورة رسميًا كداعمة لهذا النوع (مثل قائمة الأدوات الداعمة لصيغة Agent Skills).</li>
+      <li><b>متوافق:</b> يشتغل عبر أداة تثبيت موثقة تدعم هذه الأداة، لكن الأداة نفسها ما أعلنت الدعم في قائمتها الرسمية.</li>
+      <li><b>يحتاج تعديل:</b> الفكرة تنفع، لكن الملف مكتوب لأداة ثانية وتحتاج تنقل التعليمات لصيغة أداتك.</li>
+      <li><b>غير مدعوم:</b> النوع ما يشتغل في هذه الأداة (مثل بلقنز Claude Code داخل Cursor).</li>
+      <li><b>غير معروف:</b> ما لقينا توثيق رسمي. ما نعرض تعليمات تثبيت هنا.</li>
+    </ul>
+    <h2 id="review">حالات المراجعة</h2>
+    <p>«مصدر رسمي» يعني أن الناشر هو صاحب الأداة أو المعيار، و«مصدر مجتمعي» يعني مجتمع مطورين. «يحتاج حذر» يظهر لما نلقى في النص أوامر خطرة مثل تنزيل سكربت وتشغيله مباشرة. ما في عنصر «آمن تمامًا»، واقرأ أي ملف قبل تشغيله.</p>
+    <h2 id="licenses">التراخيص</h2>
+    <p>نفحص ترخيص كل عنصر من أقرب ملف ترخيص له، مو ترخيص المستودع فقط. ننسخ المحتوى فقط لو الترخيص يسمح (MIT أو Apache-2.0 أو CC0 أو CC BY). غير كذا نعرض الوصف ورابط المصدر. التفاصيل في <a href="/licenses/">التراخيص والإسناد</a>.</p>
+    <h2 id="sync">المزامنة اليومية</h2>
+    <p>كل يوم يشغل GitHub Actions محرك المزامنة: يجيب آخر نسخة من كل مصدر، يقرأ الملفات كنص فقط بدون تشغيل أي كود منها، يصنفها، يدمج المكرر، ويتحقق من النتيجة قبل النشر. لو فشل مصدر، نحتفظ بآخر نسخة سليمة منه. الحالة الحالية في <a href="/sources/">صفحة المصادر</a>. اليوم فيه {m.total.toLocaleString('en')} عنصر من {m.sources} مصدر.</p>
+    <h2 id="library">مكتبتي</h2>
+    <p>المحفوظات والسجل والبرومبتات الشخصية تنحفظ في متصفحك فقط. ما في حساب ولا مزامنة على السيرفر. تقدر تصدّرها كملف JSON وتستوردها في جهاز ثاني.</p>
+    <h2 id="search">البحث</h2>
+    <p>اضغط <kbd>Ctrl</kbd> + <kbd>K</kbd> (أو <kbd>⌘</kbd> + <kbd>K</kbd> في ماك) أو <kbd>/</kbd> من أي صفحة. البحث يفهم العربي والإنجليزي ويتحمل الأخطاء الإملائية البسيطة.</p>
+  </div>
+  <div class="hub-prose ctm-en">
+    <p>New here? Start with the <a href="/start/">getting started guide</a>. This page explains how Skilo works in detail.</p>
+    <h2 id="types-en">Content types</h2>
+    <ul>
+      <li><b>Skill:</b> a folder with a SKILL.md file of instructions an agent loads when a task needs it. An open format many tools support.</li>
+      <li><b>Prompt:</b> ready text to paste into any chat. Some have variables you fill in the <a href="/prompt-builder/">Prompt Builder</a>.</li>
+      <li><b>Agent:</b> a file that defines a specialist subagent, mostly for Claude Code.</li>
+      <li><b>MCP server:</b> a program that connects an AI tool to an outside service such as GitHub or a database.</li>
+      <li><b>Command</b> (typed as <code>/name</code>), <b>plugin</b> (a bundle of skills, commands and agents), <b>hook</b> (a script that runs at a set moment).</li>
+      <li><b>Instructions:</b> rule files for GitHub Copilot. <b>Workflow:</b> ready templates for platforms such as Flowise and CrewAI.</li>
+    </ul>
+    <h2 id="compatibility-en">How compatibility is decided</h2>
+    <p>We never assume a tool supports something because the files look alike. Every status comes from official documentation:</p>
+    <ul>
+      <li><b>Native support:</b> the tool is officially listed as supporting this type (for example the Agent Skills client list).</li>
+      <li><b>Compatible:</b> works through a documented installer that targets this tool, but the tool is not on the official list.</li>
+      <li><b>Requires adaptation:</b> the idea works, but the file was written for another tool and must be moved into your tool's format.</li>
+      <li><b>Unsupported:</b> this type does not work in this tool (for example Claude Code plugins in Cursor).</li>
+      <li><b>Unknown:</b> no official documentation found, so no install steps are shown.</li>
+    </ul>
+    <h2>Review labels</h2>
+    <p>"Official source" means the publisher owns the tool or standard; "Community source" means a developer community. "Requires caution" appears when the text contains risky commands, such as downloading a script and running it straight away. Nothing is "completely safe": read any file before you run it.</p>
+    <h2>Licenses</h2>
+    <p>Each item's license is read from its nearest license file, not just the repository's. Content is copied only when that license allows it (MIT, Apache-2.0, CC0 or CC BY); otherwise we show the description and a link. See <a href="/licenses/">Licenses & attribution</a>.</p>
+    <h2>Daily sync</h2>
+    <p>Every day a GitHub Action runs the sync engine: it fetches each source, reads files as text without running any of their code, categorizes them, merges duplicates and validates the result before publishing. If a source fails, its last good data stays. Current status is on the <a href="/sources/">Sources page</a>. Today: {m.total.toLocaleString('en')} items from {m.sources} sources.</p>
+    <h2>My Library</h2>
+    <p>Saved items, history and personal prompts live in your browser only. There is no account and no server sync. Export them as JSON to move them to another device.</p>
+    <h2>Search</h2>
+    <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>⌘</kbd> + <kbd>K</kbd> on Mac) or <kbd>/</kbd> on any page. Search understands Arabic and English and tolerates small typos.</p>
+  </div>
+  <h2 class="hub-h2"><span class="ctm-en">Compatibility evidence</span><span class="ctm-ar">مراجع التوافق</span></h2>
+  <ul class="hub-prose" data-no-i18n>{m.compat_sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a></li>)}</ul>
+</HubPage>

@@ -1,0 +1,29 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { buildMeta, hubJSON } from '../../lib/hub-build';
+export const prerender = true;
+const m = buildMeta();
+const log = hubJSON<{ at: number; total: number; changed: string[]; errors: Record<string, string[]> }[]>('sync-log.json', []);
+const releases: { date: string; en: string[]; ar: string[] }[] = [
+  { date: '2026-12-01', en: [`Skilo Hub: ${m.total.toLocaleString('en')} items from ${m.sources} sources, synced daily with per-item license checks.`, 'Ten categories, Explore with Arabic/English search and Ctrl/Cmd + K, collections, My Library and Prompt Builder.', 'Tool picker with documented compatibility and install steps for 20 tools.', 'New pages: Sources, Documentation, FAQ, Privacy, Terms, Licenses, Report an issue.'],
+    ar: [`Skilo Hub: ${m.total.toLocaleString('en')} عنصر من ${m.sources} مصدر، مزامنة يومية مع فحص ترخيص كل عنصر.`, 'عشرة تصنيفات، واستكشاف ببحث عربي وإنجليزي و Ctrl/Cmd + K، ومجموعات، ومكتبتي، ومنشئ البرومبت.', 'اختيار الأداة مع توافق موثّق وخطوات تثبيت لـ 20 أداة.', 'صفحات جديدة: المصادر، التوثيق، الأسئلة الشائعة، الخصوصية، الشروط، التراخيص، البلاغات.'] },
+  { date: '2026-11-30', en: ['Visitor counter, likes, suggestions, newsletter, Made by me, Start here guide.'], ar: ['عداد الزوار، والإعجابات، والاقتراحات، والنشرة، وصفحة من صنعي، ودليل البداية.'] },
+  { date: '2026-11-29', en: ['Renamed to Skilo on skilo.site; Cloudflare Workers deploy fixed.'], ar: ['الاسم صار Skilo على skilo.site، وإصلاح النشر على Cloudflare Workers.'] },
+];
+---
+<HubPage title="Changelog — Skilo" description="What changed on Skilo, and the latest automatic syncs." en="Changelog" ar="سجل التغييرات">
+  {releases.map((r) => (
+    <section class="hub-panel">
+      <h2 class="font-ui-mono">{r.date}</h2>
+      <ul class="hub-prose ctm-en">{r.en.map((x) => <li>{x}</li>)}</ul>
+      <ul class="hub-prose ctm-ar" dir="rtl">{r.ar.map((x) => <li>{x}</li>)}</ul>
+    </section>
+  ))}
+  <h2 class="hub-h2"><span class="ctm-en">Recent syncs</span><span class="ctm-ar">آخر المزامنات</span></h2>
+  <ul class="hub-list" data-no-i18n>
+    {log.slice(0, 10).map((l) => (
+      <li class="hub-row"><span class="font-ui-mono">{new Date(l.at * 1000).toISOString().slice(0, 16).replace('T', ' ')}</span><span>{l.total.toLocaleString('en')} items</span>
+        <small class="hub-muted">{l.changed.length} changed · {Object.keys(l.errors).length} failed</small></li>
+    ))}
+  </ul>
+</HubPage>

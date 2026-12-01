@@ -1,0 +1,43 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { hubJSON, buildMeta } from '../../lib/hub-build';
+export const prerender = true;
+type Rep = { id: string; name: string; website?: string; repo?: string; trust?: string; note?: string; status: string; license?: string; found?: number; indexed?: number; imported_with_content?: number; link_only?: number; duplicates?: number; by_type?: Record<string, number>; licenses?: Record<string, number>; errors: string[]; last_success?: number; commit?: string; api?: string };
+const reps = hubJSON<Rep[]>('sources.json', []);
+const m = buildMeta();
+const d = (t?: number) => (t ? new Date(t * 1000).toISOString().slice(0, 10) : '—');
+---
+<HubPage wide ascii="sources" title="Sources — where Skilo content comes from" description={`Every source Skilo indexes: ${m.sources} repositories, their licenses, item counts, and the last sync.`}
+  en="Sources" ar="المصادر"
+  introEn={`Skilo syncs ${m.sources} open sources every day. Content is copied only when the item's own license allows it; otherwise we show a description and a link.`}
+  introAr={`Skilo يزامن ${m.sources} مصدر مفتوح كل يوم. المحتوى ينسخ فقط لو ترخيص العنصر نفسه يسمح، وإلا نعرض الوصف ورابط المصدر.`}>
+  <p class="hub-note"><span class="ctm-en">Last sync:</span><span class="ctm-ar">آخر مزامنة:</span> <span class="font-ui-mono">{new Date(m.generated * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC</span></p>
+  <div class="hub-sources">
+    {reps.map((r) => (
+      <article id={`s${r.id}`} class="hub-src">
+        <header>
+          <span class="font-ui-mono hub-muted">{r.id}</span>
+          <h2 data-no-i18n>{r.name}</h2>
+          <span class:list={['hub-badge', r.trust === 'official' ? 'hub-badge-off' : '', r.status === 'error' ? 'hub-badge-warn' : '']}>
+            {r.status === 'error' ? <><span class="ctm-en">Last sync failed — showing last good data</span><span class="ctm-ar">فشلت آخر مزامنة — نعرض آخر نسخة سليمة</span></> : r.trust === 'official' ? <><span class="ctm-en">Official</span><span class="ctm-ar">رسمي</span></> : <><span class="ctm-en">Community</span><span class="ctm-ar">مجتمعي</span></>}
+          </span>
+        </header>
+        <dl>
+          <dt><span class="ctm-en">Indexed</span><span class="ctm-ar">مفهرس</span></dt><dd class="font-ui-mono">{r.indexed ?? 0}</dd>
+          <dt><span class="ctm-en">Content shown</span><span class="ctm-ar">بمحتواه</span></dt><dd class="font-ui-mono">{r.imported_with_content ?? 0}</dd>
+          <dt><span class="ctm-en">Link only</span><span class="ctm-ar">رابط فقط</span></dt><dd class="font-ui-mono">{r.link_only ?? 0}</dd>
+          <dt><span class="ctm-en">Duplicates merged</span><span class="ctm-ar">مكررات مدمجة</span></dt><dd class="font-ui-mono">{r.duplicates ?? 0}</dd>
+          <dt><span class="ctm-en">License</span><span class="ctm-ar">الترخيص</span></dt><dd data-no-i18n>{r.license || '—'}</dd>
+          <dt><span class="ctm-en">Last success</span><span class="ctm-ar">آخر نجاح</span></dt><dd class="font-ui-mono">{d(r.last_success)}</dd>
+        </dl>
+        {r.by_type && Object.keys(r.by_type).length > 0 && <p class="hub-small font-ui-mono" data-no-i18n>{Object.entries(r.by_type).map(([k, v]) => `${k} ${v}`).join(' · ')}</p>}
+        {r.note && <p class="hub-small" data-no-i18n>{r.note}</p>}
+        {r.api && <p class="hub-small" data-no-i18n>{r.api}</p>}
+        <p class="hub-small">
+          {r.repo && <a href={`https://github.com/${r.repo}`} target="_blank" rel="noopener noreferrer" dir="ltr">{r.repo}</a>}
+          {r.indexed ? <> · <a href={`/explore/?src=${r.id}`}><span class="ctm-en">Browse</span><span class="ctm-ar">تصفح</span></a></> : null}
+        </p>
+      </article>
+    ))}
+  </div>
+</HubPage>

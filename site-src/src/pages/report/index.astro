@@ -1,0 +1,39 @@
+---
+import HubPage from '../../components/HubPage.astro';
+export const prerender = true;
+const issue = 'https://github.com/mostafaabodee6-dev/code-to-motion/issues/new';
+---
+<HubPage title="Report an issue — Skilo" description="Report a broken page, wrong compatibility, a license problem or unsafe content." en="Report an issue" ar="بلّغ عن مشكلة"
+  introEn="Found a broken link, wrong compatibility, a license problem or unsafe content? Tell us." introAr="لقيت رابط خربان، أو توافق غلط، أو مشكلة ترخيص، أو محتوى غير آمن؟ قلنا.">
+  <div class="hub-report" data-no-i18n>
+    <label class="hub-field"><span class="ctm-en">What kind of problem?</span><span class="ctm-ar">نوع المشكلة</span>
+      <select id="rk">
+        <option value="Bug">Bug / خطأ في الموقع</option>
+        <option value="Compatibility">Wrong compatibility / توافق غير صحيح</option>
+        <option value="License">License or copyright / ترخيص أو حقوق</option>
+        <option value="Unsafe">Unsafe content / محتوى غير آمن</option>
+        <option value="Category">Wrong category / تصنيف غلط</option>
+      </select></label>
+    <label class="hub-field"><span class="ctm-en">Item or page link (optional)</span><span class="ctm-ar">رابط العنصر أو الصفحة (اختياري)</span><input id="ri" dir="ltr" /></label>
+    <label class="hub-field"><span class="ctm-en">Details</span><span class="ctm-ar">التفاصيل</span><textarea id="rd" rows="6" dir="auto"></textarea></label>
+    <div class="hub-actions">
+      <a id="rgo" class="hub-btn" href={issue} target="_blank" rel="noopener noreferrer"><span class="ctm-en">Open a GitHub issue</span><span class="ctm-ar">افتح بلاغ في GitHub</span></a>
+      <a id="rmail" class="hub-btn hub-btn-soft" href="mailto:mostafaabodee9@gmail.com"><span class="ctm-en">Send by email</span><span class="ctm-ar">أرسل بالبريد</span></a>
+    </div>
+    <p class="hub-small"><span class="ctm-en">GitHub needs an account; email does not. Both open in your own app; nothing is sent by this page.</span><span class="ctm-ar">GitHub يحتاج حساب، والبريد لا. الاثنين يفتحون في تطبيقك، وهذي الصفحة ما ترسل شي.</span></p>
+  </div>
+  <script>
+    const issue = 'https://github.com/mostafaabodee6-dev/code-to-motion/issues/new';
+    const k = document.getElementById('rk') as HTMLSelectElement, i = document.getElementById('ri') as HTMLInputElement, d = document.getElementById('rd') as HTMLTextAreaElement;
+    const go = document.getElementById('rgo') as HTMLAnchorElement, mail = document.getElementById('rmail') as HTMLAnchorElement;
+    const p = new URLSearchParams(location.search);
+    if (p.get('item')) i.value = location.origin + location.pathname.replace(/report\/?$/, '') + 'item/?id=' + encodeURIComponent(p.get('item')!);
+    function upd() {
+      const title = `[${k.value}] ${i.value.slice(0, 80)}`;
+      const body = `Link: ${i.value}\n\n${d.value}`;
+      go.href = `${issue}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}&labels=${encodeURIComponent(k.value.toLowerCase())}`;
+      mail.href = `mailto:mostafaabodee9@gmail.com?subject=${encodeURIComponent('Skilo: ' + title)}&body=${encodeURIComponent(body)}`;
+    }
+    [k, i, d].forEach((el) => el.addEventListener('input', upd)); upd();
+  </script>
+</HubPage>

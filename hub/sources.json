@@ -1,0 +1,953 @@
+[
+ {
+  "id": "00",
+  "name": "Skilo Originals",
+  "website": "https://skilo.site/mine/",
+  "repo": "mostafaabodee6-dev/code-to-motion",
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "originals"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "local",
+  "license": "Skilo Original",
+  "changed": true,
+  "last_success": 1796140008,
+  "synced": 1796140008,
+  "seconds": 0.1,
+  "found": 57,
+  "indexed": 57,
+  "imported_with_content": 57,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 20,
+   "agent": 8,
+   "prompt": 29
+  },
+  "licenses": {
+   "Skilo Original": 57
+  },
+  "needs_review": 0
+ },
+ {
+  "id": "01",
+  "name": "Anthropic Skills",
+  "website": "https://anthropic.com",
+  "repo": "anthropics/skills",
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "skill_md"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+  "license": "No root license",
+  "changed": false,
+  "last_success": 1796140008,
+  "synced": 1796140008,
+  "seconds": 0.9,
+  "found": 20,
+  "indexed": 20,
+  "imported_with_content": 18,
+  "link_only": 2,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 20
+  },
+  "licenses": {
+   "Apache-2.0": 18,
+   "Unknown": 2
+  },
+  "needs_review": 0
+ },
+ {
+  "id": "02",
+  "name": "OpenAI Skills",
+  "website": "https://openai.com",
+  "repo": "openai/skills",
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "skill_md"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "49f948faa9258a0c61caceaf225e179651397431",
+  "license": "No root license",
+  "changed": false,
+  "last_success": 1796140009,
+  "synced": 1796140009,
+  "seconds": 0.7,
+  "found": 44,
+  "indexed": 44,
+  "imported_with_content": 36,
+  "link_only": 8,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 44
+  },
+  "licenses": {
+   "Apache-2.0": 31,
+   "MIT": 5,
+   "Unknown": 8
+  },
+  "needs_review": 2
+ },
+ {
+  "id": "03",
+  "name": "Agent Skills (specification)",
+  "website": "https://agentskills.io",
+  "repo": "agentskills/agentskills",
+  "trust": "official",
+  "note": "The SKILL.md open standard and its list of supporting tools; used for compatibility, not as a component source.",
+  "adapters": [
+   "reference"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+  "license": "Apache-2.0",
+  "changed": false,
+  "last_success": 1796140010,
+  "synced": 1796140010,
+  "seconds": 0.7,
+  "found": 0,
+  "indexed": 0,
+  "imported_with_content": 0,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {},
+  "licenses": {},
+  "needs_review": 0
+ },
+ {
+  "id": "04",
+  "name": "Vercel Skills (CLI)",
+  "website": "https://skills.sh",
+  "repo": "vercel-labs/skills",
+  "trust": "official",
+  "note": "Also provides the cross-tool installer (npx skills add) and each tool's skills folder.",
+  "adapters": [
+   "skill_md",
+   "reference"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "6de9f49a6025650df82d05dabae7a0a5c3f254ad",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140011,
+  "synced": 1796140011,
+  "seconds": 0.6,
+  "found": 5,
+  "indexed": 4,
+  "imported_with_content": 4,
+  "link_only": 0,
+  "duplicates": 1,
+  "by_type": {
+   "skill": 4
+  },
+  "licenses": {
+   "MIT": 4
+  },
+  "needs_review": 0
+ },
+ {
+  "id": "05",
+  "name": "GitHub Awesome Copilot",
+  "website": "https://github.com/features/copilot",
+  "repo": "github/awesome-copilot",
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "skill_md",
+   "copilot_files"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "c6c7ee0fccacd621aa968a4aa2a486caafe6e794",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140011,
+  "synced": 1796140011,
+  "seconds": 0.8,
+  "found": 912,
+  "indexed": 912,
+  "imported_with_content": 912,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 487,
+   "instruction": 197,
+   "agent": 228
+  },
+  "licenses": {
+   "MIT": 906,
+   "Apache-2.0": 6
+  },
+  "needs_review": 7
+ },
+ {
+  "id": "06",
+  "name": "Model Context Protocol servers",
+  "website": "https://modelcontextprotocol.io",
+  "repo": "modelcontextprotocol/servers",
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "mcp_reference"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140012,
+  "synced": 1796140012,
+  "seconds": 0.9,
+  "found": 7,
+  "indexed": 7,
+  "imported_with_content": 7,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "mcp": 7
+  },
+  "licenses": {
+   "MIT": 7
+  },
+  "needs_review": 0
+ },
+ {
+  "id": "07",
+  "name": "Google Gemini CLI",
+  "website": "https://geminicli.com",
+  "repo": "google-gemini/gemini-cli",
+  "trust": "official",
+  "note": "Its SKILL.md files sit in .gemini/skills and help develop Gemini CLI itself; they are excluded as internal.",
+  "adapters": [
+   "skill_md"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "60f8082b14ffa7f10b608270232f3f57b5abbec8",
+  "license": "Apache-2.0",
+  "changed": false,
+  "last_success": 1796140013,
+  "synced": 1796140013,
+  "seconds": 0.9,
+  "found": 4,
+  "indexed": 4,
+  "imported_with_content": 4,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 4
+  },
+  "licenses": {
+   "Apache-2.0": 4
+  },
+  "needs_review": 1
+ },
+ {
+  "id": "08",
+  "name": "Claude Plugins Official",
+  "website": "https://claude.com",
+  "repo": "anthropics/claude-plugins-official",
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "claude_plugins",
+   "skill_md",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "d9e78ca5fbf5333a08959c6a0f0ae8cdda83c938",
+  "license": "Apache-2.0",
+  "changed": false,
+  "last_success": 1796140014,
+  "synced": 1796140014,
+  "seconds": 0.7,
+  "found": 200,
+  "indexed": 198,
+  "imported_with_content": 174,
+  "link_only": 24,
+  "duplicates": 2,
+  "by_type": {
+   "plugin": 57,
+   "skill": 60,
+   "agent": 48,
+   "command": 33
+  },
+  "licenses": {
+   "Apache-2.0": 174,
+   "Proprietary": 24
+  },
+  "needs_review": 3
+ },
+ {
+  "id": "09",
+  "name": "AI Templates",
+  "website": "https://aitmpl.com",
+  "repo": "davila7/claude-code-templates",
+  "trust": "community",
+  "note": "Already the base catalog of Skilo (components.json); linked to its existing pages.",
+  "adapters": [
+   "aitmpl_catalog"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "95bddad8c25fd48d88797b6d14956fd42f2c3406",
+  "license": "MIT",
+  "changed": true,
+  "last_success": 1796140016,
+  "synced": 1796140016,
+  "seconds": 1.6,
+  "found": 2119,
+  "indexed": 2106,
+  "imported_with_content": 0,
+  "link_only": 2106,
+  "duplicates": 13,
+  "by_type": {
+   "skill": 990,
+   "agent": 424,
+   "command": 288,
+   "mcp": 173,
+   "setting": 88,
+   "hook": 65,
+   "mod": 51,
+   "loop": 18,
+   "plugin": 8,
+   "template": 1
+  },
+  "licenses": {
+   "MIT (repository)": 2106
+  },
+  "needs_review": 27
+ },
+ {
+  "id": "10",
+  "name": "Vercel Agent Skills",
+  "website": "https://skills.sh",
+  "repo": "vercel-labs/agent-skills",
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "skill_md"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+  "license": "No root license",
+  "changed": false,
+  "last_success": 1796140016,
+  "synced": 1796140016,
+  "seconds": 0.7,
+  "found": 9,
+  "indexed": 9,
+  "imported_with_content": 0,
+  "link_only": 9,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 9
+  },
+  "licenses": {
+   "Unknown": 9
+  },
+  "needs_review": 0
+ },
+ {
+  "id": "11",
+  "name": "Awesome Agent Skills",
+  "website": null,
+  "repo": "philipbankier/awesome-agent-skills",
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "link_list"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "699edafb2b7cd99f6fdd412654bee24b0366dc7c",
+  "license": "CC0-1.0",
+  "changed": false,
+  "last_success": 1796140017,
+  "synced": 1796140017,
+  "seconds": 0.7,
+  "found": 70,
+  "indexed": 63,
+  "imported_with_content": 0,
+  "link_only": 63,
+  "duplicates": 7,
+  "by_type": {
+   "skill": 63
+  },
+  "licenses": {
+   "See linked project": 63
+  },
+  "needs_review": 8
+ },
+ {
+  "id": "12",
+  "name": "Awesome Coding Agent Skills",
+  "website": null,
+  "repo": "Abdalkaderdev/awesome-coding-agent-skills",
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "link_list"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "71f552dd553f244263f213811cca84b792e1f1d4",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140018,
+  "synced": 1796140018,
+  "seconds": 0.7,
+  "found": 292,
+  "indexed": 280,
+  "imported_with_content": 0,
+  "link_only": 280,
+  "duplicates": 12,
+  "by_type": {
+   "skill": 280
+  },
+  "licenses": {
+   "See linked project": 280
+  },
+  "needs_review": 5
+ },
+ {
+  "id": "13",
+  "name": "Agentic Awesome Skills",
+  "website": null,
+  "repo": "nwlynch/awesome-skills",
+  "trust": "community",
+  "note": " Per-skill `source:` field decides reuse: original/community content is CC BY 4.0; third-party skills are copied only when the field names MIT/Apache, else linked.",
+  "adapters": [
+   "skill_md"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "613b68163a2ab5f9e3215d7cecbd9af9e826b287",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140020,
+  "synced": 1796140020,
+  "seconds": 1.4,
+  "found": 6207,
+  "indexed": 1962,
+  "imported_with_content": 1589,
+  "link_only": 373,
+  "duplicates": 4245,
+  "by_type": {
+   "skill": 1962
+  },
+  "licenses": {
+   "CC-BY-4.0": 1515,
+   "Apache-2.0 (upstream)": 54,
+   "MIT (upstream)": 20,
+   "Upstream license": 373
+  },
+  "needs_review": 9
+ },
+ {
+  "id": "14",
+  "name": "Awesome Claude Skills",
+  "website": null,
+  "repo": "ComposioHQ/awesome-claude-skills",
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "skill_md"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
+  "license": "No root license",
+  "changed": false,
+  "last_success": 1796140021,
+  "synced": 1796140021,
+  "seconds": 1.0,
+  "found": 864,
+  "indexed": 858,
+  "imported_with_content": 4,
+  "link_only": 854,
+  "duplicates": 6,
+  "by_type": {
+   "skill": 858
+  },
+  "licenses": {
+   "Apache-2.0": 4,
+   "Unknown": 850,
+   "Proprietary": 4
+  },
+  "needs_review": 1
+ },
+ {
+  "id": "15",
+  "name": "Superpowers",
+  "website": null,
+  "repo": "obra/superpowers",
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "skill_md"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140022,
+  "synced": 1796140022,
+  "seconds": 0.7,
+  "found": 15,
+  "indexed": 15,
+  "imported_with_content": 15,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 15
+  },
+  "licenses": {
+   "MIT": 15
+  },
+  "needs_review": 0
+ },
+ {
+  "id": "16",
+  "name": "UI UX Pro Max",
+  "website": null,
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "skill_md"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "b9f48bb1bfda323a5fc64a9f0fdcb9870183be88",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140022,
+  "synced": 1796140022,
+  "seconds": 0.6,
+  "found": 13,
+  "indexed": 7,
+  "imported_with_content": 7,
+  "link_only": 0,
+  "duplicates": 6,
+  "by_type": {
+   "skill": 7
+  },
+  "licenses": {
+   "MIT": 6,
+   "Apache-2.0": 1
+  },
+  "needs_review": 0
+ },
+ {
+  "id": "17",
+  "name": "Everything Claude Code",
+  "website": null,
+  "repo": "affaan-m/everything-claude-code",
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "skill_md",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140023,
+  "synced": 1796140023,
+  "seconds": 0.8,
+  "found": 1782,
+  "indexed": 1613,
+  "imported_with_content": 1613,
+  "link_only": 0,
+  "duplicates": 169,
+  "by_type": {
+   "skill": 944,
+   "agent": 278,
+   "command": 391
+  },
+  "licenses": {
+   "MIT": 1612,
+   "CC-BY-SA-4.0": 1
+  },
+  "needs_review": 27
+ },
+ {
+  "id": "18",
+  "name": "Prompts Chat",
+  "website": "https://prompts.chat",
+  "repo": "f/awesome-chatgpt-prompts",
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "prompts_csv"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "dec8ab52576c3a6fec3b875e4b0ebd0305b96807",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140024,
+  "synced": 1796140024,
+  "seconds": 0.8,
+  "found": 3259,
+  "indexed": 3250,
+  "imported_with_content": 3250,
+  "link_only": 0,
+  "duplicates": 9,
+  "by_type": {
+   "prompt": 3250
+  },
+  "licenses": {
+   "MIT": 3250
+  },
+  "needs_review": 10
+ },
+ {
+  "id": "19",
+  "name": "Prompt Engineering Guide",
+  "website": "https://www.promptingguide.ai",
+  "repo": "dair-ai/Prompt-Engineering-Guide",
+  "trust": "community",
+  "note": "A guide, not components: linked from Documentation.",
+  "adapters": [
+   "reference"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "57673726396dd94acb23bdb1e67f27c78ee85a8e",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140025,
+  "synced": 1796140025,
+  "seconds": 0.7,
+  "found": 0,
+  "indexed": 0,
+  "imported_with_content": 0,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {},
+  "licenses": {},
+  "needs_review": 0
+ },
+ {
+  "id": "20",
+  "name": "Fabric",
+  "website": "https://danielmiessler.com",
+  "repo": "danielmiessler/fabric",
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "fabric_patterns"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "7447622a64a9daf35b10424f6be27075b6f2824c",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140025,
+  "synced": 1796140025,
+  "seconds": 0.7,
+  "found": 267,
+  "indexed": 265,
+  "imported_with_content": 265,
+  "link_only": 0,
+  "duplicates": 2,
+  "by_type": {
+   "prompt": 265
+  },
+  "licenses": {
+   "MIT": 265
+  },
+  "needs_review": 0
+ },
+ {
+  "id": "21",
+  "name": "Anthropic Cookbook",
+  "website": null,
+  "repo": "anthropics/anthropic-cookbook",
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "skill_md"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "8ad5de647d4f0f50c95d74aabc8aa20a3f70cdd3",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140026,
+  "synced": 1796140026,
+  "seconds": 0.9,
+  "found": 3,
+  "indexed": 3,
+  "imported_with_content": 3,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 3
+  },
+  "licenses": {
+   "MIT": 3
+  },
+  "needs_review": 0
+ },
+ {
+  "id": "22",
+  "name": "OpenAI Cookbook",
+  "website": "https://cookbook.openai.com",
+  "repo": "openai/openai-cookbook",
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "skill_md"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "dfd760b4de0bd175b51ad05b9b5260c36dfea09c",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140027,
+  "synced": 1796140027,
+  "seconds": 0.7,
+  "found": 2,
+  "indexed": 2,
+  "imported_with_content": 2,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 2
+  },
+  "licenses": {
+   "MIT": 2
+  },
+  "needs_review": 0
+ },
+ {
+  "id": "23",
+  "name": "MCP Registry",
+  "website": "https://registry.modelcontextprotocol.io",
+  "repo": "modelcontextprotocol/registry",
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "mcp_registry"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "e7178ca54d8fede85cb68685ec89b4f59d10e189",
+  "license": "MIT",
+  "api": "api-unavailable (URLError); used repository seed",
+  "changed": true,
+  "last_success": 1796140028,
+  "synced": 1796140028,
+  "seconds": 1.0,
+  "found": 3,
+  "indexed": 3,
+  "imported_with_content": 0,
+  "link_only": 3,
+  "duplicates": 0,
+  "by_type": {
+   "mcp": 3
+  },
+  "licenses": {
+   "See repository": 3
+  },
+  "needs_review": 0
+ },
+ {
+  "id": "24",
+  "name": "Glama / Awesome MCP Servers",
+  "website": "https://glama.ai/mcp/servers",
+  "repo": "punkpeye/awesome-mcp-servers",
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "mcp_link_list"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "964ca3b8bdcbcad73c54ab83161f6cb2ce3b3338",
+  "license": "MIT",
+  "changed": false,
+  "last_success": 1796140029,
+  "synced": 1796140029,
+  "seconds": 0.7,
+  "found": 5043,
+  "indexed": 5018,
+  "imported_with_content": 0,
+  "link_only": 5018,
+  "duplicates": 25,
+  "by_type": {
+   "mcp": 5018
+  },
+  "licenses": {
+   "See linked project": 5018
+  },
+  "needs_review": 3
+ },
+ {
+  "id": "25",
+  "name": "n8n",
+  "website": "https://n8n.io/workflows/",
+  "repo": "n8n-io/n8n",
+  "trust": "official",
+  "note": "Sustainable Use License: no workflows are copied. Its .agents/skills are internal to the n8n repo. Linked to n8n.io/workflows.",
+  "adapters": [
+   "reference"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "00479aa0403ee439f973b91db8038f2f54986f78",
+  "license": "Sustainable-Use",
+  "changed": false,
+  "last_success": 1796140030,
+  "synced": 1796140030,
+  "seconds": 1.3,
+  "found": 0,
+  "indexed": 0,
+  "imported_with_content": 0,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {},
+  "licenses": {},
+  "needs_review": 0
+ },
+ {
+  "id": "26",
+  "name": "CrewAI examples",
+  "website": "https://crewai.com",
+  "repo": "crewAIInc/crewAI-examples",
+  "trust": "official",
+  "note": "No license file in the repo: indexed with links only, nothing copied.",
+  "adapters": [
+   "crewai_examples"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "da94a91e691e1cf5b3151416bb15b5b62729bea8",
+  "license": "No root license",
+  "changed": false,
+  "last_success": 1796140031,
+  "synced": 1796140031,
+  "seconds": 0.7,
+  "found": 22,
+  "indexed": 22,
+  "imported_with_content": 0,
+  "link_only": 22,
+  "duplicates": 0,
+  "by_type": {
+   "workflow": 22
+  },
+  "licenses": {
+   "No license file": 22
+  },
+  "needs_review": 0
+ },
+ {
+  "id": "27",
+  "name": "Dify",
+  "website": "https://dify.ai",
+  "repo": "langgenius/dify",
+  "trust": "official",
+  "note": "Modified Apache license and app platform code; its .agents/skills are internal. Linked only.",
+  "adapters": [
+   "reference"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "df32026a900bdd404b3a0e2721630b452b4a2714",
+  "license": "Dify-Open-Source",
+  "changed": false,
+  "last_success": 1796140032,
+  "synced": 1796140032,
+  "seconds": 1.0,
+  "found": 0,
+  "indexed": 0,
+  "imported_with_content": 0,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {},
+  "licenses": {},
+  "needs_review": 0
+ },
+ {
+  "id": "28",
+  "name": "Flowise",
+  "website": "https://flowiseai.com",
+  "repo": "FlowiseAI/Flowise",
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "flowise_marketplace"
+  ],
+  "enabled": true,
+  "status": "ok",
+  "errors": [],
+  "commit": "9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb",
+  "license": "Apache-2.0",
+  "changed": false,
+  "last_success": 1796140033,
+  "synced": 1796140033,
+  "seconds": 0.8,
+  "found": 64,
+  "indexed": 64,
+  "imported_with_content": 64,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "workflow": 51,
+   "tool": 13
+  },
+  "licenses": {
+   "Apache-2.0": 64
+  },
+  "needs_review": 1
+ }
+]

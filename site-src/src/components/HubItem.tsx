@@ -1,0 +1,167 @@
+import { useEffect, useMemo, useState } from 'react';
+import { getItem, getMeta, isAr, L, TYPE_LABEL, REVIEW_LABEL, STATUS_LABEL, renderMarkdown, installFor, toggleFav, lib, pushHistory,
+  preferredTool, setPreferredTool, copy, itemUrl, type Item, type Meta } from '../lib/hub';
+import { TypeMark } from './HubExplorer';
+
+function CopyBtn({ text, ar, label }: { text: string; ar: boolean; label?: string }) {
+  const [ok, setOk] = useState(false);
+  return (
+    <button type="button" className="hub-btn hub-btn-soft" onClick={async () => { if (await copy(text)) { setOk(true); setTimeout(() => setOk(false), 1500); } }}>
+      {ok ? (ar ? 'تم النسخ' : 'Copied') : label || (ar ? 'نسخ' : 'Copy')}
+    </button>
+  );
+}
+
+function download(name: string, text: string) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }));
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+export default function HubItem() {
+  const [ar, setAr] = useState(true);
+  const [item, setItem] = useState<Item | null | undefined>(undefined);
+  const [meta, setMeta] = useState<Meta | null>(null);
+  const [tool, setTool] = useState('claude-code');
+  const [fav, setFav] = useState(false);
+  const [raw, setRaw] = useState(false);
+
+  useEffect(() => {
+    setAr(isAr()); setTool(preferredTool());
+    const p = new URLSearchParams(location.search);
+    const id = p.get('id') || '';
+    const h = p.get('h');
+    getMeta().then(setMeta);
+    getItem(id, h !== null && /^\d+$/.test(h) ? Number(h) : undefined).then((it) => {
+      setItem(it);
+      if (it) {
+        document.title = `${it.title || it.name} · Skilo`;
+        setFav(!!lib().fav[it.id]);
+        pushHistory({ id: it.id, n: it.title || it.name, t: it.type, h: Number(h ?? -1) });
+      }
+    }).catch(() => setItem(null));
+  }, []);
+
+  const html = useMemo(() => (item?.content && item.type !== 'workflow' && item.type !== 'tool' ? renderMarkdown(item.content) : ''), [item]);
+  if (item === undefined) return <div className="hub-item hub-skel" style={{ minHeight: 320 }} aria-busy="true" />;
+  if (item === null) return (
+    <div className="hub-empty" data-no-i18n>
+      <p>{ar ? 'هذا العنصر غير موجود أو تم حذفه من المصدر.' : 'This item does not exist or was removed by its source.'}</p>
+      <a className="hub-btn" href="/explore/">{ar ? 'ارجع للاستكشاف' : 'Back to Explore'}</a>
+    </div>
+  );
+
+  const toolObj = meta?.tools.find((t) => t.id === tool) || meta?.tools[0];
+  const status = item.compat[tool] || 'unknown';
+  const steps = toolObj ? installFor(item, toolObj) : [];
+  const cat = meta?.categories.find((c) => c.id === item.category);
+  const fileName = item.type === 'skill' ? 'SKILL.md' : `${(item.name || 'item').replace(/[^\w.-]+/g, '-')}.md`;
+
+  return (
+    <div className="hub-item" data-no-i18n>
+      <nav className="hub-crumbs" aria-label={ar ? 'المسار' : 'Breadcrumb'}>
+        <a href="/explore/">{ar ? 'استكشف' : 'Explore'}</a><span aria-hidden="true">/</span>
+        <a href={`/explore/?type=${item.type}`}>{L(TYPE_LABEL[item.type], ar)}</a>
+        {cat && <><span aria-hidden="true">/</span><a href={`/categories/${cat.id}/`}>{ar ? cat.ar : cat.en}</a></>}
+      </nav>
+
+      <header className="hub-item-head">
+        <TypeMark t={item.type} />
+        <div>
+          <h1 dir="auto">{item.title || item.name}</h1>
+          <p className="hub-item-desc" dir="auto">{item.description || (ar ? 'بدون وصف من المصدر.' : 'No description from the source.')}</p>
+          <div className="hub-tags">
+            <span className={`hub-badge ${item.review === 'official' ? 'hub-badge-off' : item.review === 'skilo-original' ? 'hub-badge-orig' : item.review === 'requires-caution' ? 'hub-badge-warn' : ''}`}>{L(REVIEW_LABEL[item.review], ar)}</span>
+            {item.tags.slice(0, 8).map((t) => <a key={t} className="hub-tag" href={`/explore/?q=${encodeURIComponent(t)}`}>{t}</a>)}
+          </div>
+        </div>
+        <button type="button" className={`hub-btn${fav ? '' : ' hub-btn-soft'}`} aria-pressed={fav}
+          onClick={() => setFav(toggleFav({ id: item.id, n: item.title || item.name, t: item.type, h: -1 }))}>
+          {fav ? (ar ? 'محفوظ في مكتبتي' : 'Saved') : (ar ? 'احفظ في مكتبتي' : 'Save to My Library')}
+        </button>
+      </header>
+
+      {item.caution.length > 0 && (
+        <div className="hub-warn" role="note">
+          <strong>{ar ? 'انتبه قبل الاستخدام:' : 'Check before using:'}</strong> {item.caution.join(' · ')}.
+          {' '}{ar ? 'اقرأ المحتوى كاملًا ولا تشغّل أوامر ما تفهمها.' : 'Read it fully and do not run commands you do not understand.'}
+        </div>
+      )}
+
+      <section className="hub-panel" aria-labelledby="use-h">
+        <h2 id="use-h">{ar ? 'استخدمه مع' : 'Use it with'}</h2>
+        <div className="hub-tools" role="radiogroup" aria-label={ar ? 'الأداة' : 'Tool'}>
+          {meta?.tools.map((t) => {
+            const st = item.compat[t.id] || 'unknown';
+            return (
+              <button type="button" role="radio" aria-checked={tool === t.id} key={t.id} className={`hub-tool st-${st}${tool === t.id ? ' is-on' : ''}`}
+                onClick={() => { setTool(t.id); setPreferredTool(t.id); }}>
+                <span>{t.name}</span><small>{L(STATUS_LABEL[st], ar)}</small>
+              </button>
+            );
+          })}
+        </div>
+        <div className={`hub-status st-${status}`}>
+          <strong>{toolObj?.name}: {L(STATUS_LABEL[status], ar)}</strong>
+          {status === 'unknown' && <span>{ar ? ' — ما لقينا توثيق رسمي يؤكد الدعم. جرّبه على مسؤوليتك.' : ' — no official documentation confirms support yet.'}</span>}
+          {toolObj && <a href={toolObj.docs} target="_blank" rel="noopener noreferrer">{ar ? 'الوثائق الرسمية' : 'Official docs'}</a>}
+        </div>
+        {steps.length === 0 ? (
+          <p className="hub-muted">{status === 'unsupported' ? (ar ? 'هذا النوع لا يعمل مع هذه الأداة.' : 'This type does not work with this tool.') : (ar ? 'لا توجد طريقة تثبيت موثّقة لهذه الأداة.' : 'No documented install method for this tool.')}</p>
+        ) : (
+          <ol className="hub-steps">
+            {steps.map((s, i) => (
+              <li key={i}>
+                <p>{L(s.title, ar)}</p>
+                {s.steps && <ul>{s.steps.map((x, j) => <li key={j}>{L(x, ar)}</li>)}</ul>}
+                {s.code && <div className="hub-code"><pre dir="ltr"><code>{s.code}</code></pre><CopyBtn text={s.code} ar={ar} /></div>}
+                {s.link && <a className="hub-btn hub-btn-soft" href={s.link} target="_blank" rel="noopener noreferrer">{ar ? 'افتح في المصدر' : 'Open at source'}</a>}
+              </li>
+            ))}
+          </ol>
+        )}
+        <p className="hub-small">{ar ? 'الأوامر تُنسخ فقط ولا تُنفذ من الموقع. راجعها قبل تشغيلها في جهازك.' : 'Commands are only copied, never run by the site. Review them before running.'}</p>
+      </section>
+
+      <section className="hub-panel" aria-labelledby="content-h">
+        <div className="hub-panel-head">
+          <h2 id="content-h">{ar ? 'المحتوى' : 'Content'}</h2>
+          {item.content && (
+            <div className="hub-actions">
+              <button type="button" className="hub-btn hub-btn-soft" onClick={() => setRaw(!raw)}>{raw ? (ar ? 'عرض منسق' : 'Formatted') : (ar ? 'النص الخام' : 'Raw text')}</button>
+              <CopyBtn text={item.content} ar={ar} label={ar ? 'نسخ المحتوى' : 'Copy content'} />
+              <button type="button" className="hub-btn hub-btn-soft" onClick={() => download(fileName, item.content!)}>{ar ? `تنزيل ${fileName}` : `Download ${fileName}`}</button>
+              {item.type === 'prompt' && <a className="hub-btn hub-btn-soft" href={`/prompt-builder/?id=${encodeURIComponent(item.id)}`}>{ar ? 'افتح في منشئ البرومبت' : 'Open in Prompt Builder'}</a>}
+            </div>
+          )}
+        </div>
+        {!item.content ? (
+          <p className="hub-muted">
+            {ar ? 'ترخيص هذا العنصر لا يسمح لنا بإعادة نشر محتواه هنا، لذلك نعرض وصفه ورابط المصدر فقط.' : "This item's license does not let us republish its content here, so we only show its description and a link to the source."}
+          </p>
+        ) : raw || !html ? (
+          <pre className="hub-raw" dir="ltr"><code>{item.content}</code></pre>
+        ) : (
+          <div className="markdown-body hub-md" dir="auto" dangerouslySetInnerHTML={{ __html: html }} />
+        )}
+        {item.truncated && <p className="hub-small">{ar ? 'المحتوى طويل وتم اختصاره هنا. النسخة الكاملة في المصدر.' : 'Long content was cut here. The full version is at the source.'}</p>}
+      </section>
+
+      <section className="hub-panel hub-facts" aria-labelledby="src-h">
+        <h2 id="src-h">{ar ? 'المصدر والترخيص' : 'Source and license'}</h2>
+        <dl>
+          <dt>{ar ? 'المصدر' : 'Source'}</dt><dd><a href={`/sources/#s${item.source.id}`}>{item.source.name}</a></dd>
+          <dt>{ar ? 'الملف' : 'File'}</dt><dd><a href={item.source.url} target="_blank" rel="noopener noreferrer" dir="ltr">{item.source.repo ? `${item.source.repo}/${item.source.path}` : item.source.url}</a></dd>
+          <dt>{ar ? 'الترخيص' : 'License'}</dt><dd>{item.license.spdx}{item.license.file ? ` (${item.license.file})` : ''}</dd>
+          {item.upstream && <><dt>{ar ? 'الأصل' : 'Upstream'}</dt><dd dir="ltr">{item.upstream}</dd></>}
+          {item.also_in && item.also_in.length > 0 && <><dt>{ar ? 'موجود أيضًا في' : 'Also in'}</dt><dd>{item.also_in.map((a, i) => <span key={i}>{i ? '، ' : ''}<a href={a.url} target="_blank" rel="noopener noreferrer">{a.name}</a></span>)}</dd></>}
+        </dl>
+        <p className="hub-small">
+          {ar ? 'لم يراجع Skilo هذا العنصر يدويًا. «مصدر رسمي» يعني أن الناشر هو صاحب الأداة، وليس ضمانًا للأمان.' : 'Skilo has not hand-reviewed this item. "Official source" means the publisher owns the tool; it is not a safety guarantee.'}
+          {' '}<a href={`/report/?item=${encodeURIComponent(item.id)}`}>{ar ? 'بلّغ عن مشكلة' : 'Report a problem'}</a>
+        </p>
+      </section>
+      <p className="hub-small"><a href={itemUrl(item.id)} dir="ltr">{ar ? 'رابط دائم' : 'Permalink'}</a></p>
+    </div>
+  );
+}

@@ -1,0 +1,254 @@
+// Skilo Hub client: reads the static data written by sync/skilo_sync.py (folder /hub/ at the site root).
+// Everything here runs in the browser. Imported content is treated as untrusted text: markdown is
+// rendered with marked and then filtered by an allow-list sanitizer (xss), and nothing is executed.
+import { marked } from 'marked';
+import { FilterXSS } from 'xss';
+
+export type Entry = {
+  id: string; n: string; k: string; d: string; c: string | null; g: string[]; s: string; l: string; r: string;
+  x: string[]; h: number; u: string | null; o: 0 | 1; f: 0 | 1; t?: string;
+};
+export type Tool = { id: string; name: string; agent: string | null; skills_dir: string | null; docs: string; manual?: string };
+export type Meta = {
+  generated: number; total: number; by_type: Record<string, number>; by_category: Record<string, number>;
+  categories: { id: string; en: string; ar: string; count: number }[]; tools: Tool[];
+  compat_sources: { title: string; url: string }[]; review_queue: number; sources: number;
+};
+export type Item = {
+  id: string; type: string; name: string; title: string; description: string; category: string | null; subcategories: string[];
+  tags: string[]; source: { id: string; name: string; repo: string | null; path: string; url: string };
+  license: { spdx: string; redistributable: boolean; file: string | null }; review: string; caution: string[];
+  compat: Record<string, string>; install: any; content: string | null; truncated: boolean; also_in?: { source: string; name: string; url: string }[];
+  upstream?: string; platform?: string; original?: boolean; local_page?: boolean; meta?: any;
+};
+
+// '/hub/' is rewritten to '/code-to-motion/hub/' for GitHub Pages at build time; Cloudflare strips it back.
+export const HUB = '/hub/';
+
+const cache = new Map<string, Promise<any>>();
+export function getJSON<T>(file: string): Promise<T> {
+  if (!cache.has(file)) cache.set(file, fetch(HUB + file).then((r) => { if (!r.ok) throw new Error(r.status + ' ' + file); return r.json(); }));
+  return cache.get(file)!;
+}
+export const getMeta = () => getJSON<Meta>('meta.json');
+export const TYPES = ['skill', 'prompt', 'agent', 'mcp', 'command', 'plugin', 'hook', 'setting', 'instruction', 'workflow', 'tool', 'mod', 'loop', 'template'];
+export async function getIndex(types: string[] = TYPES): Promise<Entry[]> {
+  const meta = await getMeta();
+  const lists = await Promise.all(types.filter((t) => meta.by_type[t]).map((t) => getJSON<Entry[]>(`index-${t}.json`).then((l) => l.map((e) => ((e.t = t), e)))));
+  return lists.flat();
+}
+export async function getItem(id: string, shard?: number): Promise<Item | null> {
+  if (shard === undefined) {
+    const all = await getIndex();
+    const e = all.find((x) => x.id === id);
+    if (!e) return null;
+    shard = e.h;
+  }
+  const s = await getJSON<Record<string, Item>>(`items/${String(shard).padStart(3, '0')}.json`);
+  return s[id] || null;
+}
+
+// ---------- labels ----------
+export const isAr = () => { try { return localStorage.getItem('ctm-lang') !== 'en'; } catch { return true; } };
+export const TYPE_LABEL: Record<string, [string, string]> = {
+  skill: ['Skills', 'السكلز'], prompt: ['Prompts', 'البرومبتات'], agent: ['Agents', 'الإيجنتس'], mcp: ['MCP servers', 'خوادم MCP'],
+  command: ['Commands', 'الأوامر'], plugin: ['Plugins', 'البلقنز'], hook: ['Hooks', 'الهوكس'], setting: ['Settings', 'الإعدادات'],
+  instruction: ['Instructions', 'التعليمات'], workflow: ['Workflows', 'سير العمل'], tool: ['Tools', 'الأدوات'], mod: ['Mods', 'المودز'],
+  loop: ['Loops', 'اللوبات'], template: ['Templates', 'القوالب'],
+};
+export const REVIEW_LABEL: Record<string, [string, string]> = {
+  official: ['Official source', 'مصدر رسمي'], community: ['Community source', 'مصدر مجتمعي'],
+  'skilo-original': ['Skilo Original', 'من Skilo'], 'requires-caution': ['Requires caution', 'يحتاج حذر'],
+};
+export const STATUS_LABEL: Record<string, [string, string]> = {
+  native: ['Native support', 'دعم أصلي'], compatible: ['Compatible', 'متوافق'], adapt: ['Requires adaptation', 'يحتاج تعديل'],
+  experimental: ['Experimental', 'تجريبي'], unsupported: ['Unsupported', 'غير مدعوم'], unknown: ['Unknown', 'غير معروف'],
+};
+export const L = (pair: [string, string] | undefined, ar = isAr()) => (pair ? (ar ? pair[1] : pair[0]) : '');
+
+// ---------- search ----------
+// Normalizes Arabic (alef forms, ta marbuta, ya, diacritics) and Latin (case, accents) so both match loosely.
+export function norm(s: string): string {
+  return (s || '').toLowerCase().normalize('NFKD').replace(/[̀-ًͯ-ٰٟ]/g, '')
+    .replace(/[إأآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ـ/g, '')
+    .replace(/[_\-./]+/g, ' ');
+}
+// Arabic words people type → English terms used in the catalog.
+const AR_SYN: Record<string, string> = {
+  'فيديو': 'video', 'موشن': 'motion', 'انيميشن': 'animation', 'تصميم': 'design', 'واجهه': 'ui', 'واجهات': 'ui', 'برمجه': 'code',
+  'كود': 'code', 'بيانات': 'data', 'تحليل': 'analysis', 'امان': 'security', 'حمايه': 'security', 'اختبار': 'test', 'نشر': 'deploy',
+  'تسويق': 'marketing', 'مبيعات': 'sales', 'مستند': 'document', 'مستندات': 'document', 'عرض': 'presentation', 'شرائح': 'slides',
+  'جدول': 'spreadsheet', 'اكسل': 'excel', 'بحث': 'research', 'تعليم': 'learn', 'كتابه': 'writing', 'ترجمه': 'translate',
+  'ملخص': 'summary', 'تلخيص': 'summarize', 'صوره': 'image', 'صور': 'image', 'صوت': 'audio', 'اتمته': 'automation',
+  'قاعده بيانات': 'database', 'موقع': 'website', 'تطبيق': 'app', 'جوال': 'mobile', 'سيو': 'seo', 'برومبت': 'prompt',
+  'وكيل': 'agent', 'ايجنت': 'agent', 'سكل': 'skill', 'مهاره': 'skill', 'اوامر': 'command', 'خادم': 'server', 'بريد': 'email',
+};
+export function expandQuery(q: string): string[] {
+  const n = norm(q).trim();
+  if (!n) return [];
+  const words = n.split(/\s+/);
+  const out = new Set(words);
+  for (const [ar, en] of Object.entries(AR_SYN)) if (n.includes(norm(ar))) en.split(' ').forEach((w) => out.add(w));
+  return [...out].filter((w) => w.length > 1 || /[؀-ۿ]/.test(w));
+}
+// Small edit-distance check for typos on words of 4+ letters.
+function near(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, e = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++e > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return e + (a.length - i) + (b.length - j) <= 1;
+}
+const hayCache = new WeakMap<Entry, { name: string; all: string; words: string[] }>();
+function hay(e: Entry) {
+  let h = hayCache.get(e);
+  if (!h) {
+    const name = norm(e.n + ' ' + e.k);
+    const all = name + ' ' + norm(e.d) + ' ' + e.g.join(' ') + ' ' + (e.c || '');
+    h = { name, all, words: all.split(/\s+/) };
+    hayCache.set(e, h);
+  }
+  return h;
+}
+export function score(e: Entry, terms: string[]): number {
+  if (!terms.length) return 1;
+  const h = hay(e); let s = 0;
+  for (const t of terms) {
+    if (h.name.includes(t)) s += h.name.startsWith(t) ? 12 : 8;
+    else if (h.all.includes(t)) s += 3;
+    else if (t.length >= 4 && h.words.some((w) => near(w, t))) s += 2;
+    else return 0;
+  }
+  if (e.o) s += 4;
+  if (e.r === 'official') s += 2;
+  return s;
+}
+export function search(all: Entry[], q: string, limit = 60): Entry[] {
+  const terms = expandQuery(q);
+  if (!terms.length) return all.slice(0, limit);
+  // every typed word must match; Arabic synonyms are optional extras
+  const typed = norm(q).trim().split(/\s+/);
+  const scored: [number, Entry][] = [];
+  const latin = typed.filter((w) => !/[\u0600-\u06FF]/.test(w));
+  const arabic = typed.filter((w) => /[\u0600-\u06FF]/.test(w));
+  const extra = terms.filter((t) => !typed.includes(t));
+  for (const e of all) {
+    // every Latin word must match; each Arabic word matches itself or its English synonym
+    let s = latin.length ? score(e, latin) : 0;
+    if (latin.length && s === 0) continue;
+    if (arabic.length) {
+      const ar = Math.max(score(e, arabic), extra.length ? Math.max(...extra.map((t) => score(e, [t]))) : 0);
+      if (ar === 0) continue;
+      s += ar;
+    }
+    if (s > 0) scored.push([s, e]);
+  }
+  scored.sort((a, b) => b[0] - a[0]);
+  return scored.slice(0, limit).map((x) => x[1]);
+}
+
+// ---------- markdown (sanitized) ----------
+const filter = new FilterXSS({
+  whiteList: {
+    h1: [], h2: [], h3: [], h4: [], h5: [], h6: [], p: [], br: [], hr: [], strong: [], em: [], del: [], code: ['class'], pre: [],
+    blockquote: [], ul: [], ol: ['start'], li: [], table: [], thead: [], tbody: [], tr: [], th: ['align'], td: ['align'],
+    a: ['href', 'title'], img: ['alt', 'title'], details: [], summary: [], kbd: [], sup: [], sub: [], input: ['type', 'checked', 'disabled'],
+  },
+  stripIgnoreTag: true,
+  stripIgnoreTagBody: ['script', 'style', 'iframe', 'object', 'embed', 'form'],
+  onTagAttr(tag, name, value) {
+    if (tag === 'a' && name === 'href') {
+      const v = value.trim();
+      if (/^(https?:|mailto:|#)/i.test(v)) return `href="${v.replace(/"/g, '&quot;')}" rel="nofollow noopener noreferrer" target="_blank"`;
+      return ''; // drops javascript:, data:, relative links into someone else's repo
+    }
+    if (tag === 'input' && name === 'type') return value === 'checkbox' ? 'type="checkbox"' : '';
+    return undefined;
+  },
+});
+export function renderMarkdown(md: string): string {
+  const body = md.replace(/^﻿?---\s*\n[\s\S]*?\n---\s*\n?/, '');
+  return filter.process(marked.parse(body, { async: false, gfm: true }) as string);
+}
+export function frontmatter(md: string): Record<string, string> {
+  const m = md.match(/^﻿?---\s*\n([\s\S]*?)\n---/);
+  const out: Record<string, string> = {};
+  if (!m) return out;
+  for (const line of m[1].split('\n')) {
+    const mm = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+    if (mm) out[mm[1]] = mm[2].replace(/^["']|["']$/g, '');
+  }
+  return out;
+}
+
+// ---------- install ----------
+export type Install = { title: [string, string]; code?: string; steps?: [string, string][]; link?: string };
+export function installFor(item: Item, tool: Tool): Install[] {
+  const st = item.compat[tool.id] || 'unknown';
+  const out: Install[] = [];
+  const inst = item.install || {};
+  const slug = (item.name || 'item').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (st === 'unsupported') return out;
+  if (item.type === 'skill') {
+    if (inst.npx_skills && tool.agent) {
+      out.push({ title: ['Install with the skills CLI (Node 22+)', 'ثبّت بأداة skills (Node 22 أو أحدث)'],
+        code: `npx skills add ${inst.npx_skills.repo} --skill ${inst.npx_skills.skill} -a ${tool.agent}` });
+    }
+    if (tool.skills_dir) {
+      out.push({ title: ['Or add it by hand', 'أو أضفه يدويًا'], code: `${tool.skills_dir}/${slug}/SKILL.md`,
+        steps: [[`Create the folder ${tool.skills_dir}/${slug}/ in your project`, `أنشئ المجلد ${tool.skills_dir}/${slug}/ داخل مشروعك`],
+                ['Save the content below as SKILL.md inside it', 'احفظ المحتوى تحت باسم SKILL.md داخله'],
+                ['Restart the tool or start a new session', 'أعد تشغيل الأداة أو افتح جلسة جديدة']] });
+    } else if (tool.manual) {
+      out.push({ title: ['Add it in the app', 'أضفه من التطبيق'], steps: [[tool.manual, tool.manual]] });
+    }
+    if (inst.cct && tool.id === 'claude-code') out.push({ title: ['With Claude Code Templates', 'عبر Claude Code Templates'], code: `npx claude-code-templates@latest --skill=${inst.cct.path} --yes` });
+  } else if (item.type === 'mcp' && inst.mcp && inst.mcp.args?.length) {
+    const cfg = JSON.stringify({ mcpServers: { [inst.mcp.name]: { command: inst.mcp.command, args: inst.mcp.args } } }, null, 2);
+    if (tool.id === 'claude-code') out.push({ title: ['Add to Claude Code', 'أضفه إلى Claude Code'], code: `claude mcp add ${inst.mcp.name} -- ${inst.mcp.command} ${inst.mcp.args.join(' ')}` });
+    out.push({ title: ['MCP config (JSON)', 'إعداد MCP بصيغة JSON'], code: cfg });
+  } else if (item.type === 'mcp' && inst.cct && tool.id === 'claude-code') {
+    out.push({ title: ['With Claude Code Templates', 'عبر Claude Code Templates'], code: `npx claude-code-templates@latest --mcp=${inst.cct.path} --yes` });
+  } else if (['agent', 'command', 'hook', 'setting', 'mod', 'loop'].includes(item.type) && tool.id === 'claude-code') {
+    if (inst.cct) out.push({ title: ['With Claude Code Templates', 'عبر Claude Code Templates'], code: `npx claude-code-templates@latest --${inst.cct.flag}=${inst.cct.path} --yes` });
+    const dir = item.type === 'agent' ? '.claude/agents' : item.type === 'command' ? '.claude/commands' : null;
+    if (dir) out.push({ title: ['Or add it by hand', 'أو أضفه يدويًا'], code: inst.file_path || `${dir}/${inst.file || slug + '.md'}` });
+  } else if (item.type === 'plugin' && inst.claude_plugin && tool.id === 'claude-code') {
+    out.push({ title: ['In Claude Code', 'داخل Claude Code'], code: `/plugin marketplace add ${inst.claude_plugin.marketplace}\n/plugin install ${inst.claude_plugin.name}` });
+  } else if (['instruction', 'prompt'].includes(item.type) && item.source.id === '05' && tool.id === 'copilot') {
+    out.push({ title: ['Add to your repository', 'أضفه إلى مستودعك'], code: `.github/${item.type === 'prompt' ? 'prompts' : 'instructions'}/${inst.copilot_file}` });
+  } else if (item.type === 'prompt') {
+    out.push({ title: ['Copy and paste it into the chat', 'انسخه والصقه في المحادثة'] });
+  } else if (item.platform && tool.name === item.platform) {
+    out.push({ title: [`Import into ${item.platform}`, `استورده في ${item.platform}`], link: item.source.url });
+  }
+  if (st === 'adapt') out.push({ title: ['Needs adaptation: this format was made for another tool. Move the instructions into this tool\'s rules or prompt file.', 'يحتاج تعديل: هذا الشكل مصمم لأداة أخرى. انقل التعليمات إلى ملف القواعد أو البرومبت في هذه الأداة.'] });
+  return out;
+}
+
+// ---------- My Library (this browser only) ----------
+export type Lib = { fav: Record<string, { n: string; t: string; h: number; at: number }>; hist: { id: string; n: string; t: string; h: number; at: number }[]; prompts: { id: string; title: string; text: string; at: number }[]; tool?: string };
+const KEY = 'skilo-library-v1';
+export function lib(): Lib {
+  try { const v = JSON.parse(localStorage.getItem(KEY) || ''); if (v && v.fav) return v; } catch {}
+  return { fav: {}, hist: [], prompts: [] };
+}
+export function saveLib(l: Lib) { try { localStorage.setItem(KEY, JSON.stringify(l)); window.dispatchEvent(new Event('skilo-lib')); } catch {} }
+export function toggleFav(e: { id: string; n: string; t: string; h: number }): boolean {
+  const l = lib();
+  if (l.fav[e.id]) delete l.fav[e.id]; else l.fav[e.id] = { n: e.n, t: e.t, h: e.h, at: Date.now() };
+  saveLib(l); return !!l.fav[e.id];
+}
+export function pushHistory(e: { id: string; n: string; t: string; h: number }) {
+  const l = lib();
+  l.hist = [{ ...e, at: Date.now() }, ...l.hist.filter((x) => x.id !== e.id)].slice(0, 60);
+  saveLib(l);
+}
+export function preferredTool(): string { return lib().tool || 'claude-code'; }
+export function setPreferredTool(id: string) { const l = lib(); l.tool = id; saveLib(l); }
+
+export const itemUrl = (id: string, h?: number) => `/item/?id=${encodeURIComponent(id)}${h !== undefined && h >= 0 ? `&h=${h}` : ''}`;
+export async function copy(text: string): Promise<boolean> { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } }

@@ -1,0 +1,79 @@
+import { useEffect, useState } from 'react';
+import { lib, saveLib, isAr, L, TYPE_LABEL, itemUrl, type Lib } from '../lib/hub';
+import { TypeMark } from './HubExplorer';
+
+export default function HubLibrary() {
+  const [ar, setAr] = useState(true);
+  const [l, setL] = useState<Lib>({ fav: {}, hist: [], prompts: [] });
+  const [tab, setTab] = useState<'fav' | 'hist' | 'prompts'>('fav');
+  const [msg, setMsg] = useState('');
+
+  useEffect(() => {
+    setAr(isAr()); setL(lib());
+    const on = () => setL(lib());
+    window.addEventListener('skilo-lib', on); window.addEventListener('storage', on);
+    return () => { window.removeEventListener('skilo-lib', on); window.removeEventListener('storage', on); };
+  }, []);
+
+  const update = (next: Lib) => { saveLib(next); setL(next); };
+  const exportLib = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(lib(), null, 2)], { type: 'application/json' }));
+    a.download = `skilo-library-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+  };
+  const importLib = (f: File) => {
+    f.text().then((t) => {
+      const v = JSON.parse(t);
+      if (!v || typeof v.fav !== 'object' || !Array.isArray(v.hist) || !Array.isArray(v.prompts)) throw new Error('format');
+      const cur = lib();
+      const clean = (s: unknown, n = 400) => String(s ?? '').slice(0, n);
+      for (const [id, x] of Object.entries<any>(v.fav)) cur.fav[clean(id, 200)] = { n: clean(x.n, 200), t: clean(x.t, 20), h: Number(x.h) || -1, at: Number(x.at) || Date.now() };
+      cur.prompts = [...v.prompts.map((p: any) => ({ id: clean(p.id, 60), title: clean(p.title, 200), text: clean(p.text, 50000), at: Number(p.at) || Date.now() })), ...cur.prompts]
+        .filter((p, i, a) => a.findIndex((q) => q.id === p.id) === i).slice(0, 500);
+      update(cur); setMsg(ar ? 'تم الاستيراد.' : 'Imported.');
+    }).catch(() => setMsg(ar ? 'الملف غير صالح.' : 'That file is not a Skilo library export.'));
+  };
+
+  const favs = Object.entries(l.fav).sort((a, b) => b[1].at - a[1].at);
+  const Row = ({ id, n, t, h, onRemove }: { id: string; n: string; t: string; h: number; onRemove?: () => void }) => (
+    <li className="hub-row">
+      <TypeMark t={t} />
+      <a href={itemUrl(id, h)} dir="auto">{n}</a>
+      <small className="hub-muted">{L(TYPE_LABEL[t], ar)}</small>
+      {onRemove && <button type="button" className="hub-btn hub-btn-soft" onClick={onRemove}>{ar ? 'إزالة' : 'Remove'}</button>}
+    </li>
+  );
+
+  return (
+    <div className="hub-library" data-no-i18n>
+      <p className="hub-note">{ar ? 'مكتبتك محفوظة في هذا المتصفح فقط، بدون حساب. صدّرها كملف لو تبغى تنقلها لجهاز ثاني.' : 'Your library is stored in this browser only, without an account. Export it to move it to another device.'}</p>
+      <div className="hub-chips" role="tablist">
+        {([['fav', ar ? `المحفوظات (${favs.length})` : `Saved (${favs.length})`], ['hist', ar ? `آخر ما فتحته (${l.hist.length})` : `Recently opened (${l.hist.length})`], ['prompts', ar ? `برومبتاتي (${l.prompts.length})` : `My prompts (${l.prompts.length})`]] as const).map(([k, label]) => (
+          <button type="button" role="tab" aria-selected={tab === k} key={k} className={tab === k ? 'is-on' : ''} onClick={() => setTab(k)}>{label}</button>
+        ))}
+      </div>
+
+      {tab === 'fav' && (favs.length ? <ul className="hub-list">{favs.map(([id, x]) => <Row key={id} id={id} n={x.n} t={x.t} h={x.h} onRemove={() => { const c = lib(); delete c.fav[id]; update(c); }} />)}</ul>
+        : <p className="hub-empty">{ar ? 'ما حفظت شي للحين. اضغط علامة الحفظ على أي عنصر.' : 'Nothing saved yet. Use the bookmark on any item.'} <a href="/explore/">{ar ? 'استكشف' : 'Explore'}</a></p>)}
+      {tab === 'hist' && (l.hist.length ? <>
+          <ul className="hub-list">{l.hist.map((x) => <Row key={x.id} {...x} />)}</ul>
+          <button type="button" className="hub-btn hub-btn-soft" onClick={() => update({ ...lib(), hist: [] })}>{ar ? 'مسح السجل' : 'Clear history'}</button>
+        </> : <p className="hub-empty">{ar ? 'السجل فاضي.' : 'No history yet.'}</p>)}
+      {tab === 'prompts' && (l.prompts.length ? (
+        <ul className="hub-list">{l.prompts.map((p) => (
+          <li className="hub-row" key={p.id}>
+            <TypeMark t="prompt" />
+            <a href={`/prompt-builder/?mine=${encodeURIComponent(p.id)}`} dir="auto">{p.title || (ar ? 'بدون عنوان' : 'Untitled')}</a>
+            <small className="hub-muted">{new Date(p.at).toLocaleDateString(ar ? 'ar' : 'en')}</small>
+            <button type="button" className="hub-btn hub-btn-soft" onClick={() => update({ ...lib(), prompts: lib().prompts.filter((q) => q.id !== p.id) })}>{ar ? 'حذف' : 'Delete'}</button>
+          </li>))}
+        </ul>) : <p className="hub-empty">{ar ? 'ما عندك برومبتات محفوظة.' : 'No saved prompts.'} <a href="/prompt-builder/">{ar ? 'افتح منشئ البرومبت' : 'Open Prompt Builder'}</a></p>)}
+
+      <div className="hub-actions" style={{ marginTop: 24 }}>
+        <button type="button" className="hub-btn" onClick={exportLib}>{ar ? 'تصدير المكتبة (JSON)' : 'Export library (JSON)'}</button>
+        <label className="hub-btn hub-btn-soft">{ar ? 'استيراد' : 'Import'}<input type="file" accept="application/json,.json" hidden onChange={(e) => e.target.files?.[0] && importLib(e.target.files[0])} /></label>
+        <span role="status" className="hub-muted">{msg}</span>
+      </div>
+    </div>
+  );
+}

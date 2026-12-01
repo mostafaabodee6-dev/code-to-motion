@@ -1,0 +1,11 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import PromptBuilder from '../../components/PromptBuilder.tsx';
+export const prerender = true;
+---
+<HubPage title="Prompt Builder — Skilo" description="Fill the variables of any prompt, copy the result, save it or download it as TXT or Markdown."
+  en="Prompt Builder" ar="منشئ البرومبت"
+  introEn="Write a prompt with variables like {{topic}}, fill them in, then copy, save or download the result. Nothing is sent anywhere."
+  introAr="اكتب برومبت فيه متغيرات مثل {{الموضوع}}، عبّها، وبعدها انسخ النتيجة أو احفظها أو نزلها. ما ينرسل شي لأي مكان.">
+  <PromptBuilder client:load />
+</HubPage>

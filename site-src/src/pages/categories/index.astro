@@ -1,0 +1,20 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { buildMeta, CATEGORY_TEXT } from '../../lib/hub-build';
+export const prerender = true;
+const m = buildMeta();
+---
+<HubPage wide ascii="categories" title="Categories — Skilo" description="Ten clear categories for every skill, prompt, agent and MCP server on Skilo."
+  en="Categories" ar="التصنيفات" introEn="Everything on Skilo sits in one of ten categories." introAr="كل شي في Skilo داخل واحد من عشرة تصنيفات.">
+  <div class="hub-cats">
+    {m.categories.map((c, i) => (
+      <a href={`/categories/${c.id}/`} class="hub-cat">
+        <span class="hub-cat-num font-ui-mono">{String(i + 1).padStart(2, '0')}</span>
+        <span class="hub-cat-name"><span class="ctm-en">{c.en}</span><span class="ctm-ar">{c.ar}</span></span>
+        <span class="hub-cat-desc"><span class="ctm-en">{CATEGORY_TEXT[c.id]?.en}</span><span class="ctm-ar">{CATEGORY_TEXT[c.id]?.ar}</span></span>
+        <span class="hub-cat-count font-ui-mono">{c.count.toLocaleString('en')}</span>
+      </a>
+    ))}
+  </div>
+  <p class="hub-note"><span class="ctm-en">{m.review_queue} items are waiting for a category or license check and are listed under "Uncategorized" in </span><span class="ctm-ar">{m.review_queue} عنصر ينتظر مراجعة التصنيف أو الترخيص، وتلقاه تحت «بدون تصنيف» في </span><a href="/explore/?cat=none"><span class="ctm-en">Explore</span><span class="ctm-ar">الاستكشاف</span></a>.</p>
+</HubPage>

@@ -1,0 +1,325 @@
+{
+ "_doc": "Skilo Source Registry. enabled=false skips a source without touching the others. adapters: see sync/skilo_sync.py.",
+ "sources": [
+  {
+   "id": "01",
+   "name": "Anthropic Skills",
+   "website": "https://anthropic.com",
+   "repo": "anthropics/skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "02",
+   "name": "OpenAI Skills",
+   "website": "https://openai.com",
+   "repo": "openai/skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "03",
+   "name": "Agent Skills (specification)",
+   "website": "https://agentskills.io",
+   "repo": "agentskills/agentskills",
+   "trust": "official",
+   "adapters": [
+    "reference"
+   ],
+   "enabled": true,
+   "note": "The SKILL.md open standard and its list of supporting tools; used for compatibility, not as a component source."
+  },
+  {
+   "id": "04",
+   "name": "Vercel Skills (CLI)",
+   "website": "https://skills.sh",
+   "repo": "vercel-labs/skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "reference"
+   ],
+   "enabled": true,
+   "note": "Also provides the cross-tool installer (npx skills add) and each tool's skills folder."
+  },
+  {
+   "id": "05",
+   "name": "GitHub Awesome Copilot",
+   "website": "https://github.com/features/copilot",
+   "repo": "github/awesome-copilot",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "copilot_files"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "06",
+   "name": "Model Context Protocol servers",
+   "website": "https://modelcontextprotocol.io",
+   "repo": "modelcontextprotocol/servers",
+   "trust": "official",
+   "adapters": [
+    "mcp_reference"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "07",
+   "name": "Google Gemini CLI",
+   "website": "https://geminicli.com",
+   "repo": "google-gemini/gemini-cli",
+   "trust": "official",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true,
+   "skip_hidden_dirs": true,
+   "note": "Its SKILL.md files sit in .gemini/skills and help develop Gemini CLI itself; they are excluded as internal."
+  },
+  {
+   "id": "08",
+   "name": "Claude Plugins Official",
+   "website": "https://claude.com",
+   "repo": "anthropics/claude-plugins-official",
+   "trust": "official",
+   "adapters": [
+    "claude_plugins",
+    "skill_md",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "09",
+   "name": "AI Templates",
+   "website": "https://aitmpl.com",
+   "repo": "davila7/claude-code-templates",
+   "trust": "community",
+   "adapters": [
+    "aitmpl_catalog"
+   ],
+   "enabled": true,
+   "note": "Already the base catalog of Skilo (components.json); linked to its existing pages."
+  },
+  {
+   "id": "10",
+   "name": "Vercel Agent Skills",
+   "website": "https://skills.sh",
+   "repo": "vercel-labs/agent-skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "11",
+   "name": "Awesome Agent Skills",
+   "repo": "philipbankier/awesome-agent-skills",
+   "trust": "community",
+   "adapters": [
+    "link_list"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "12",
+   "name": "Awesome Coding Agent Skills",
+   "repo": "Abdalkaderdev/awesome-coding-agent-skills",
+   "trust": "community",
+   "adapters": [
+    "link_list"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "13",
+   "name": "Agentic Awesome Skills",
+   "repo": "nwlynch/awesome-skills",
+   "trust": "community",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true,
+   "item_source_field": true,
+   "note": " Per-skill `source:` field decides reuse: original/community content is CC BY 4.0; third-party skills are copied only when the field names MIT/Apache, else linked."
+  },
+  {
+   "id": "14",
+   "name": "Awesome Claude Skills",
+   "repo": "ComposioHQ/awesome-claude-skills",
+   "trust": "community",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "15",
+   "name": "Superpowers",
+   "repo": "obra/superpowers",
+   "trust": "community",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "16",
+   "name": "UI UX Pro Max",
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "trust": "community",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "17",
+   "name": "Everything Claude Code",
+   "repo": "affaan-m/everything-claude-code",
+   "trust": "community",
+   "adapters": [
+    "skill_md",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "18",
+   "name": "Prompts Chat",
+   "website": "https://prompts.chat",
+   "repo": "f/awesome-chatgpt-prompts",
+   "trust": "community",
+   "adapters": [
+    "prompts_csv"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "19",
+   "name": "Prompt Engineering Guide",
+   "website": "https://www.promptingguide.ai",
+   "repo": "dair-ai/Prompt-Engineering-Guide",
+   "trust": "community",
+   "adapters": [
+    "reference"
+   ],
+   "enabled": true,
+   "note": "A guide, not components: linked from Documentation."
+  },
+  {
+   "id": "20",
+   "name": "Fabric",
+   "website": "https://danielmiessler.com",
+   "repo": "danielmiessler/fabric",
+   "trust": "community",
+   "adapters": [
+    "fabric_patterns"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "21",
+   "name": "Anthropic Cookbook",
+   "repo": "anthropics/anthropic-cookbook",
+   "trust": "official",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true,
+   "skip_hidden_dirs": true
+  },
+  {
+   "id": "22",
+   "name": "OpenAI Cookbook",
+   "website": "https://cookbook.openai.com",
+   "repo": "openai/openai-cookbook",
+   "trust": "official",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true,
+   "skip_hidden_dirs": true
+  },
+  {
+   "id": "23",
+   "name": "MCP Registry",
+   "website": "https://registry.modelcontextprotocol.io",
+   "repo": "modelcontextprotocol/registry",
+   "trust": "official",
+   "adapters": [
+    "mcp_registry"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "24",
+   "name": "Glama / Awesome MCP Servers",
+   "website": "https://glama.ai/mcp/servers",
+   "repo": "punkpeye/awesome-mcp-servers",
+   "trust": "community",
+   "adapters": [
+    "mcp_link_list"
+   ],
+   "enabled": true
+  },
+  {
+   "id": "25",
+   "name": "n8n",
+   "website": "https://n8n.io/workflows/",
+   "repo": "n8n-io/n8n",
+   "trust": "official",
+   "adapters": [
+    "reference"
+   ],
+   "enabled": true,
+   "note": "Sustainable Use License: no workflows are copied. Its .agents/skills are internal to the n8n repo. Linked to n8n.io/workflows."
+  },
+  {
+   "id": "26",
+   "name": "CrewAI examples",
+   "website": "https://crewai.com",
+   "repo": "crewAIInc/crewAI-examples",
+   "trust": "official",
+   "adapters": [
+    "crewai_examples"
+   ],
+   "enabled": true,
+   "note": "No license file in the repo: indexed with links only, nothing copied."
+  },
+  {
+   "id": "27",
+   "name": "Dify",
+   "website": "https://dify.ai",
+   "repo": "langgenius/dify",
+   "trust": "official",
+   "adapters": [
+    "reference"
+   ],
+   "enabled": true,
+   "note": "Modified Apache license and app platform code; its .agents/skills are internal. Linked only."
+  },
+  {
+   "id": "28",
+   "name": "Flowise",
+   "website": "https://flowiseai.com",
+   "repo": "FlowiseAI/Flowise",
+   "trust": "official",
+   "adapters": [
+    "flowise_marketplace"
+   ],
+   "enabled": true
+  }
+ ]
+}

@@ -1,47 +1,67 @@
 ---
-// Desktop top navigation (replaces the side menu from 1024px up).
-// On smaller screens the side menu stays as a drawer behind the ☰ button.
-import counts from '../../public/counts.json';
+// Desktop top navigation (from 1024px up). Smaller screens use the side drawer (Sidebar.astro).
 const path = Astro.url.pathname.replace(/^\/code-to-motion/, '') || '/';
-const c = counts as Record<string, number>;
-const items: Array<{ href: string; en: string; ar: string; n?: number }> = [
-  { href: '/skills', en: 'Skills', ar: 'السكلز', n: c.skills },
-  { href: '/agents', en: 'Agents', ar: 'الإيجنتس', n: c.agents },
-  { href: '/commands', en: 'Commands', ar: 'الأوامر', n: c.commands },
-  { href: '/mcps', en: 'MCPs', ar: 'MCPs', n: c.mcps },
-  { href: '/hooks', en: 'Hooks', ar: 'الهوكس', n: c.hooks },
-  { href: '/settings', en: 'Settings', ar: 'الإعدادات', n: c.settings },
-  { href: '/mods', en: 'Mods', ar: 'المودز', n: c.mods },
-  { href: '/plugins', en: 'Plugins', ar: 'البلقنز' },
+const main: Array<{ href: string; en: string; ar: string }> = [
+  { href: '/explore/', en: 'Explore', ar: 'استكشف' },
+  { href: '/categories/', en: 'Categories', ar: 'التصنيفات' },
+  { href: '/collections/', en: 'Collections', ar: 'المجموعات' },
+  { href: '/my-library/', en: 'My Library', ar: 'مكتبتي' },
 ];
-const more: Array<{ href: string; en: string; ar: string }> = [
-  { href: '/mine/', en: 'Made by me', ar: 'من صنعي' },
-  { href: '/start/', en: 'Start here', ar: 'ابدأ هنا' },
-  { href: '/leaderboard', en: 'Leaderboard', ar: 'الترتيب' },
-  { href: '/companies/', en: 'Companies', ar: 'الشركات' },
-  { href: '/suggest/', en: 'Suggest', ar: 'اقترح' },
-  { href: '/my-components', en: 'My components', ar: 'مكوناتي' },
+const more: Array<[string, Array<{ href: string; en: string; ar: string }>]> = [
+  ['Browse|تصفح', [
+    { href: '/originals/', en: 'Skilo Originals', ar: 'من Skilo' },
+    { href: '/prompts/', en: 'Prompts', ar: 'البرومبتات' },
+    { href: '/prompt-builder/', en: 'Prompt Builder', ar: 'منشئ البرومبت' },
+    { href: '/workflows/', en: 'Workflows', ar: 'سير العمل' },
+    { href: '/skills', en: 'Claude Code catalog', ar: 'كتالوج Claude Code' },
+    { href: '/plugins', en: 'Plugins', ar: 'البلقنز' },
+  ]],
+  ['Learn|تعلّم', [
+    { href: '/start/', en: 'Getting started', ar: 'ابدأ هنا' },
+    { href: '/docs/', en: 'Documentation', ar: 'التوثيق' },
+    { href: '/faq/', en: 'FAQ', ar: 'الأسئلة الشائعة' },
+    { href: '/changelog/', en: 'Changelog', ar: 'سجل التغييرات' },
+    { href: '/library.html', en: 'CODE TO MOTION workshop', ar: 'ورشة CODE TO MOTION' },
+  ]],
+  ['Skilo|Skilo', [
+    { href: '/sources/', en: 'Sources', ar: 'المصادر' },
+    { href: '/about', en: 'About', ar: 'عن Skilo' },
+    { href: '/suggest/', en: 'Suggest', ar: 'اقترح' },
+    { href: '/report/', en: 'Report an issue', ar: 'بلّغ عن مشكلة' },
+    { href: '/licenses/', en: 'Licenses', ar: 'التراخيص' },
+    { href: '/privacy/', en: 'Privacy', ar: 'الخصوصية' },
+    { href: '/terms/', en: 'Terms', ar: 'الشروط' },
+  ]],
 ];
-const on = (h: string) => (h === '/' ? path === '/' : path.replace(/\/$/, '').startsWith(h.replace(/\/$/, '')));
+const on = (h: string) => path.replace(/\/$/, '').startsWith(h.replace(/\/$/, ''));
 ---
 <nav class="skilo-nav" aria-label="Skilo">
-  <a href="/" class="skilo-nav-brand" aria-label="Skilo home">
+  <a href="/" class="skilo-nav-brand" aria-label="Skilo">
     <span class="agentry-logo-tile w-8 h-8 rounded-lg grid place-items-center"><img src="/agentry-mascot.svg" alt="" width="22" height="18" /></span>
     <span class="agentry-wordmark text-[17px] font-bold">Skilo</span>
   </a>
   <div class="skilo-nav-links">
-    {items.map((i) => (
-      <a href={i.href} class:list={['skilo-nav-link', on(i.href) && 'is-on']}>
-        <span class="ctm-en">{i.en}</span><span class="ctm-ar">{i.ar}</span>
-        {i.n ? <small class="font-ui-mono">{i.n}</small> : null}
-      </a>
-    ))}
-    <span class="skilo-nav-sep" aria-hidden="true"></span>
-    {more.map((i) => (
-      <a href={i.href} class:list={['skilo-nav-link skilo-nav-link-soft', on(i.href) && 'is-on']}>
+    {main.map((i) => (
+      <a href={i.href} class:list={['skilo-nav-link', on(i.href) && 'is-on']} aria-current={on(i.href) ? 'page' : undefined}>
         <span class="ctm-en">{i.en}</span><span class="ctm-ar">{i.ar}</span>
       </a>
     ))}
-    <a href="/library.html" class="skilo-nav-link skilo-nav-ctm">CODE TO MOTION</a>
   </div>
+  <details class="skilo-more">
+    <summary class="skilo-nav-link"><span class="ctm-en">More</span><span class="ctm-ar">المزيد</span>
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" /></svg></summary>
+    <div class="skilo-more-panel">
+      {more.map(([g, links]) => (
+        <div>
+          <p class="skilo-more-h"><span class="ctm-en">{g.split('|')[0]}</span><span class="ctm-ar">{g.split('|')[1]}</span></p>
+          {links.map((i) => <a href={i.href}><span class="ctm-en">{i.en}</span><span class="ctm-ar">{i.ar}</span></a>)}
+        </div>
+      ))}
+    </div>
+  </details>
 </nav>
+<script>
+  // close the More menu on outside click or Escape
+  document.addEventListener('click', (e) => { document.querySelectorAll('details.skilo-more[open]').forEach((d) => { if (!d.contains(e.target as Node)) d.removeAttribute('open'); }); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('details.skilo-more[open]').forEach((d) => d.removeAttribute('open')); });
+</script>

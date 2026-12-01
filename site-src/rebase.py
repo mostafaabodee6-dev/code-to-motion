@@ -8,7 +8,9 @@ B = "/code-to-motion"
 P = (r"(?:component/|components\b|component-content|skills\b|agents\b|commands\b|settings\b|hooks\b|mcps\b|mods\b"
      r"|plugins\b|loops\b|templates\b|companies\b|my-components\b|c/|leaderboard\b|about\b|security\b|developers/"
      r"|search-index\.json|trending-data\.json|counts\.json|companies\.json|plugins\.json|logos/|static/|css/|favicon"
-     r"|library\.html|mine/|mine-files/|start/|suggest/|kit/|og/|llms|openapi\.json|marketplace\.json|site\.webmanifest|icon-|apple-touch|agentry-mascot|_astro/)")
+     r"|library\.html|mine/|mine-files/|start/|suggest/|kit/|og/|llms|openapi\.json|marketplace\.json|site\.webmanifest|icon-|apple-touch|agentry-mascot|_astro/"
+     r"|hub/|item/|explore/|categories/|collections/|my-library/|prompts/|prompt-builder/|workflows/|originals/|sources/"
+     r"|docs/|changelog/|faq/|privacy/|terms/|licenses/|report/)")
 
 TAG = re.compile(r"<[a-zA-Z][a-zA-Z0-9-]*\s[^<>]*>")
 ATTR = re.compile(r'(\s(?:href|src|action|poster|data-href|data-url|data-copy-url|srcset|content)=)(["\'])/(?!/|code-to-motion)')

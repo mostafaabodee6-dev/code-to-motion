@@ -1,0 +1,36 @@
+---
+import HubPage from '../../components/HubPage.astro';
+export const prerender = true;
+---
+<HubPage title="Privacy policy — Skilo" description="What Skilo stores, where, and why." en="Privacy policy" ar="سياسة الخصوصية" introEn="Last updated: 1 December 2026." introAr="آخر تحديث: 1 ديسمبر 2026.">
+  <div class="hub-prose ctm-ar" dir="rtl">
+    <h2>اللي يبقى في جهازك</h2>
+    <p>«مكتبتي» (المحفوظات، والسجل، والبرومبتات الشخصية، والأداة المفضلة) واللغة والثيم تنحفظ في متصفحك عبر localStorage. ما تنرسل لنا. تقدر تمسحها من صفحة مكتبتي أو من إعدادات المتصفح.</p>
+    <h2>اللي نخزنه في السيرفر (Supabase)</h2>
+    <ul>
+      <li><b>العدادات:</b> عدد الزيارات والتحميلات والإعجابات. بدل عنوان IP نخزن بصمة مشفرة (SHA-256) منه عشان نمنع التكرار، وما نقدر نرجعها لعنوانك.</li>
+      <li><b>النشرة البريدية:</b> بريدك ولغتك لو اشتركت. نستخدمه للنشرة فقط.</li>
+      <li><b>الاقتراحات:</b> النص والرابط والبريد (اختياري) اللي ترسله في صفحة الاقتراح.</li>
+      <li><b>تسجيل الدخول (اختياري):</b> لو سجلت برابط البريد لحفظ المجموعات، نخزن بريدك ومجموعاتك.</li>
+    </ul>
+    <h2>خدمات خارجية</h2>
+    <p>الموقع مستضاف على Cloudflare و GitHub Pages، وهذي الخدمات تسجل طلبات الشبكة حسب سياساتها. ما نستخدم إعلانات ولا متتبعات تسويقية.</p>
+    <h2>حذف بياناتك</h2>
+    <p>راسلنا على <a href="mailto:mostafaabodee9@gmail.com">mostafaabodee9@gmail.com</a> ونحذف بريدك أو اقتراحاتك أو حسابك.</p>
+  </div>
+  <div class="hub-prose ctm-en">
+    <h2>Stored on your device</h2>
+    <p>My Library (saved items, history, personal prompts, preferred tool), language and theme are kept in your browser's localStorage. They are not sent to us. Clear them from My Library or your browser settings.</p>
+    <h2>Stored on our server (Supabase)</h2>
+    <ul>
+      <li><b>Counters:</b> visits, downloads and likes. Instead of your IP address we store a one-way SHA-256 fingerprint of it to stop repeats; it cannot be turned back into your address.</li>
+      <li><b>Newsletter:</b> your email and language if you subscribe, used only for the newsletter.</li>
+      <li><b>Suggestions:</b> the text, link and optional email you send on the Suggest page.</li>
+      <li><b>Sign-in (optional):</b> if you sign in with an email link to keep collections, we store your email and collections.</li>
+    </ul>
+    <h2>Third parties</h2>
+    <p>The site is hosted on Cloudflare and GitHub Pages, which log network requests under their own policies. We use no ads and no marketing trackers.</p>
+    <h2>Deleting your data</h2>
+    <p>Email <a href="mailto:mostafaabodee9@gmail.com">mostafaabodee9@gmail.com</a> and we will delete your email, suggestions or account.</p>
+  </div>
+</HubPage>

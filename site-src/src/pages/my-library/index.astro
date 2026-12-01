@@ -1,0 +1,9 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import HubLibrary from '../../components/HubLibrary.tsx';
+export const prerender = true;
+---
+<HubPage ascii="library" title="My Library — Skilo" description="Your saved items, recently opened items and personal prompts, stored in your browser."
+  en="My Library" ar="مكتبتي">
+  <HubLibrary client:load />
+</HubPage>

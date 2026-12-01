@@ -26,3 +26,4 @@ arena/supabase/
 # Over the 25 MiB Cloudflare limit: downloaded from GitHub Releases instead
 # (https://github.com/mostafaabodee6-dev/code-to-motion/releases/tag/kit-v1)
 kit/CODE-TO-MOTION-KIT.zip
+sync/

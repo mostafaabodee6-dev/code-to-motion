@@ -1,0 +1,25 @@
+---
+import HubPage from '../../components/HubPage.astro';
+export const prerender = true;
+const qa: [string, string, string, string][] = [
+  ['What is Skilo?', 'Skilo is a free index of skills, prompts, agents, MCP servers and workflows for AI tools, collected from open sources, in Arabic and English.', 'وش هو Skilo؟', 'Skilo فهرس مجاني للسكلز والبرومبتات والإيجنتس وخوادم MCP وسير العمل لأدوات الذكاء الاصطناعي، مجمعة من مصادر مفتوحة، بالعربي والإنجليزي.'],
+  ['Do I need an account?', 'No. Browsing, copying and My Library work without an account. My Library is saved in your browser.', 'أحتاج حساب؟', 'لا. التصفح والنسخ ومكتبتي تشتغل بدون حساب، ومكتبتي تنحفظ في متصفحك.'],
+  ['Does a skill work in Cursor, Codex or Gemini?', 'Open the item and pick your tool. The status comes from official documentation; if it says Unknown, we found no official confirmation.', 'السكل يشتغل في Cursor أو Codex أو Gemini؟', 'افتح العنصر واختر أداتك. الحالة مأخوذة من الوثائق الرسمية، ولو مكتوب «غير معروف» معناه ما لقينا تأكيد رسمي.'],
+  ['Why do some items show only a link?', "Their license does not let us republish the content, so we show the description and send you to the source.", 'ليش بعض العناصر فيها رابط بس؟', 'لأن ترخيصها ما يسمح بإعادة نشر المحتوى، فنعرض الوصف ونوديك للمصدر.'],
+  ['Is everything here safe?', 'No index can promise that. Items with risky commands are marked "Requires caution". Read every file before you run it.', 'كل شي هنا آمن؟', 'ما في فهرس يقدر يضمن هذا. العناصر اللي فيها أوامر خطرة نعلّمها بـ «يحتاج حذر». اقرأ أي ملف قبل تشغيله.'],
+  ['How often is it updated?', 'Every day, automatically. The Sources page shows the last sync of each source.', 'كل كم يتحدث؟', 'كل يوم تلقائيًا. صفحة المصادر توضح آخر مزامنة لكل مصدر.'],
+  ['How do I suggest a source or a skill?', 'Use the Suggest page, or open an issue from Report an issue.', 'كيف أقترح مصدر أو سكل؟', 'من صفحة «اقترح»، أو افتح بلاغ من صفحة «بلّغ عن مشكلة».'],
+  ['Who made Skilo Originals?', 'Abdulrahman Mostafa, for the CODE TO MOTION workshop on motion graphics with code and AI.', 'مين صنع «من Skilo»؟', 'عبدالرحمن مصطفى، لورشة CODE TO MOTION عن الموشن جرافيك بالكود والذكاء الاصطناعي.'],
+];
+---
+<HubPage title="FAQ — Skilo" description="Common questions about Skilo: accounts, compatibility, licenses, safety and updates." en="Frequently asked questions" ar="الأسئلة الشائعة">
+  <div class="hub-faq">
+    {qa.map(([qe, ae, qa_, aa]) => (
+      <details class="hub-panel">
+        <summary><span class="ctm-en">{qe}</span><span class="ctm-ar">{qa_}</span></summary>
+        <p><span class="ctm-en">{ae}</span><span class="ctm-ar">{aa}</span></p>
+      </details>
+    ))}
+  </div>
+  <p class="hub-note"><a href="/suggest/"><span class="ctm-en">Suggest</span><span class="ctm-ar">اقترح</span></a> · <a href="/report/"><span class="ctm-en">Report an issue</span><span class="ctm-ar">بلّغ عن مشكلة</span></a></p>
+</HubPage>

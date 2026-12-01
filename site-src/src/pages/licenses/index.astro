@@ -1,0 +1,31 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { hubJSON } from '../../lib/hub-build';
+export const prerender = true;
+type Rep = { id: string; name: string; repo?: string; license?: string; indexed?: number; imported_with_content?: number; licenses?: Record<string, number> };
+const reps = hubJSON<Rep[]>('sources.json', []).filter((r) => r.indexed);
+---
+<HubPage wide title="Licenses & attribution — Skilo" description="The license of every source Skilo indexes, and how content is attributed." en="Licenses & attribution" ar="التراخيص والإسناد"
+  introEn="Every item links to its source and shows its own license. This table sums them per source."
+  introAr="كل عنصر يربط لمصدره ويعرض ترخيصه. هذا الجدول يجمعها لكل مصدر.">
+  <div class="hub-prose">
+    <p><span class="ctm-en">Site code: based on </span><span class="ctm-ar">كود الموقع مبني على </span><a href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener noreferrer">Claude Code Templates</a> (MIT, © Daniel Avila). <span class="ctm-en">Fonts: IBM Plex Sans Arabic, Space Grotesk, JetBrains Mono (SIL Open Font License). Product names and logos belong to their owners.</span><span class="ctm-ar">الخطوط: IBM Plex Sans Arabic و Space Grotesk و JetBrains Mono (رخصة SIL المفتوحة). أسماء المنتجات وشعاراتها ملك أصحابها.</span></p>
+  </div>
+  <div class="hub-table-wrap">
+    <table class="hub-table" data-no-i18n>
+      <thead><tr><th>#</th><th>Source</th><th>Repository license</th><th>Items</th><th>Content shown</th><th>Item licenses</th></tr></thead>
+      <tbody>
+        {reps.map((r) => (
+          <tr>
+            <td class="font-ui-mono">{r.id}</td>
+            <td>{r.repo ? <a href={`https://github.com/${r.repo}`} target="_blank" rel="noopener noreferrer">{r.name}</a> : r.name}</td>
+            <td>{r.license}</td>
+            <td class="font-ui-mono">{r.indexed}</td>
+            <td class="font-ui-mono">{r.imported_with_content}</td>
+            <td class="hub-small">{Object.entries(r.licenses || {}).map(([k, v]) => `${k} (${v})`).join(', ')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</HubPage>

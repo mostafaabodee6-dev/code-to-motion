@@ -1,0 +1,34 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { hubJSON } from '../../lib/hub-build';
+export const prerender = true;
+type Col = { id: string; en: string; ar: string; den: string; dar: string; matches: number; items: { id: string; n: string; t: string; d: string; h: number; s: string; o: number }[] };
+const cols = hubJSON<Col[]>('collections.json', []);
+const T: Record<string, string> = { skill: 'SK', prompt: 'PR', agent: 'AG', mcp: 'MC', command: 'CM', plugin: 'PL', hook: 'HK', workflow: 'WF', tool: 'TL', instruction: 'IN' };
+---
+<HubPage wide ascii="kits" title="Collections — ready kits of skills, prompts and agents — Skilo" description={`${cols.length} collections that group real items by job: motion and video, design, frontend, data, security, marketing and more.`}
+  en="Collections" ar="المجموعات"
+  introEn="Ready kits grouped by job. Each list is picked automatically from real items, official and original sources first."
+  introAr="عدد جاهزة مجمعة حسب الشغل. كل قائمة تنختار تلقائيًا من عناصر حقيقية، والمصادر الرسمية والأصلية أولًا.">
+  <nav class="hub-chips" aria-label="Collections">
+    {cols.map((c) => <a href={`#${c.id}`}><span class="ctm-en">{c.en}</span><span class="ctm-ar">{c.ar}</span></a>)}
+  </nav>
+  {cols.map((c) => (
+    <section id={c.id} class="hub-col">
+      <header>
+        <h2><span class="ctm-en">{c.en}</span><span class="ctm-ar">{c.ar}</span></h2>
+        <p><span class="ctm-en">{c.den}</span><span class="ctm-ar">{c.dar}</span></p>
+        <small class="hub-muted"><span class="ctm-en">{c.items.length} picked from {c.matches} matching items</span><span class="ctm-ar">{c.items.length} مختار من {c.matches} عنصر مطابق</span></small>
+      </header>
+      <ul class="hub-list">
+        {c.items.map((i) => (
+          <li class="hub-row">
+            <span class={`hub-mark hub-mark-${i.t}`} aria-hidden="true">{T[i.t] || '··'}</span>
+            <a href={`/item/?id=${encodeURIComponent(i.id)}&h=${i.h}`} dir="auto" data-no-i18n>{i.n}</a>
+            <small class="hub-muted" data-no-i18n>{i.s}</small>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</HubPage>

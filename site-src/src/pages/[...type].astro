@@ -111,6 +111,9 @@ export function getStaticPaths() {
           <p class="text-[13px] sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed max-w-2xl">
             {meta?.tagline ?? meta?.description}
           </p>
+          {['skills', 'agents', 'commands', 'mcps', 'plugins'].includes(activeType) && (
+            <p class="hub-note"><span class="ctm-en">This page lists the Claude Code Templates catalog. For the same type from all 28 sources, with compatibility for other tools, open </span><span class="ctm-ar">هذي الصفحة لكتالوج Claude Code Templates. لنفس النوع من كل الـ 28 مصدر مع التوافق مع أدوات ثانية، افتح </span><a href={`/explore/?type=${({ skills: 'skill', agents: 'agent', commands: 'command', mcps: 'mcp', plugins: 'plugin' } as Record<string, string>)[activeType]}`}><span class="ctm-en">Explore</span><span class="ctm-ar">الاستكشاف</span></a>.</p>
+          )}
         </div>
       </div>
     </div>
