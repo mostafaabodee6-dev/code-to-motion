@@ -1,0 +1,25 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import ItemCards from '../../components/ItemCards.astro';
+import { hubJSON } from '../../lib/hub-build';
+export const prerender = true;
+export function getStaticPaths() {
+  return hubJSON<any[]>('publishers.json', []).filter((p) => p.items > 0).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as any;
+const claim = `https://github.com/mostafaabodee6-dev/code-to-motion/issues/new?title=${encodeURIComponent(`Claim publisher profile: ${p.name}`)}&body=${encodeURIComponent(`Profile: https://skilo.site/publishers/${p.slug}/\n\nProof that I own or maintain it (e.g. a link to this issue from the official repository or website):\n\nWhat should change:\n`)}`;
+---
+<HubPage wide title={`${p.name} — skills, agents and MCP servers on Skilo`} description={`${p.items} items from ${p.name} on Skilo, from ${p.sources.length} source(s).`}
+  en={p.name} ar={p.name}>
+  <dl class="hub-meta" style="margin-top:14px">
+    <dt><span class="ctm-en">Type</span><span class="ctm-ar">النوع</span></dt><dd><span class="ctm-en">{p.official ? 'Official publisher (from the source registry)' : 'Community'}</span><span class="ctm-ar">{p.official ? 'ناشر رسمي (حسب سجل المصادر)' : 'مجتمعي'}</span></dd>
+    {p.website && <><dt><span class="ctm-en">Website</span><span class="ctm-ar">الموقع</span></dt><dd><a href={p.website} rel="nofollow noopener" target="_blank" data-no-i18n>{p.website}</a></dd></>}
+    <dt><span class="ctm-en">Items</span><span class="ctm-ar">العناصر</span></dt><dd data-no-i18n>{p.items.toLocaleString('en')} — {Object.entries(p.by_type).map(([t, c]) => `${t} ${c}`).join(' · ')}</dd>
+    <dt><span class="ctm-en">Licenses</span><span class="ctm-ar">التراخيص</span></dt><dd data-no-i18n>{Object.entries(p.licenses).sort((a: any, b: any) => b[1] - a[1]).map(([l, c]) => `${l} (${c})`).join(' · ')}</dd>
+  </dl>
+  <section class="hub-col"><header><h2><span class="ctm-en">Sources</span><span class="ctm-ar">المصادر</span></h2></header>
+    <ul class="hub-list">{p.sources.map((s: any) => <li><a href={`/sources/${s.id}/`} data-no-i18n>{s.id} · {s.name}</a> <span class="hub-muted" data-no-i18n>{s.repo ? `github.com/${s.repo}` : ''} · {s.status} · {s.items}{s.policy && s.policy !== 'FULL_IMPORT' ? ` · ${s.policy}` : ''}</span></li>)}</ul></section>
+  <section class="hub-col"><header><h2><span class="ctm-en">Top items</span><span class="ctm-ar">أبرز العناصر</span></h2></header><ItemCards items={p.top} /></section>
+  <p class="hub-note"><span class="ctm-en">Is this you? <a href={claim} rel="nofollow noopener" target="_blank">Claim or correct this profile</a> on GitHub (we check ownership before changing anything).</span>
+    <span class="ctm-ar">هذا أنت؟ <a href={claim} rel="nofollow noopener" target="_blank">اطلب ملكية الصفحة أو صحّحها</a> على GitHub (نتأكد من الملكية قبل أي تعديل).</span></p>
+</HubPage>

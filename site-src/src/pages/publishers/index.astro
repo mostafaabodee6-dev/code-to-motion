@@ -1,0 +1,20 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { hubJSON } from '../../lib/hub-build';
+export const prerender = true;
+const pubs = hubJSON<any[]>('publishers.json', []).filter((p) => p.items > 0);
+---
+<HubPage wide title="Publishers and creators — Skilo" description={`${pubs.length} publishers and creators whose skills, agents, MCP servers and prompts are in Skilo.`}
+  en="Publishers & creators" ar="الناشرون والصنّاع"
+  introEn="Companies, teams and people whose work Skilo lists, with their sources, licenses and item counts from the last sync."
+  introAr="الشركات والفرق والأشخاص اللي يعرض Skilo أعمالهم، مع مصادرهم وتراخيصهم وعدد عناصرهم من آخر مزامنة.">
+  <div class="hub-goals">
+    {pubs.map((p) => (
+      <a class="hub-goal" href={`/publishers/${p.slug}/`}>
+        <strong data-no-i18n dir="auto">{p.name}</strong>
+        <span class="hub-goal-desc"><span class="ctm-en">{p.official ? 'Official publisher' : 'Community'} · {p.sources.length} source{p.sources.length > 1 ? 's' : ''}</span><span class="ctm-ar">{p.official ? 'ناشر رسمي' : 'مجتمعي'} · {p.sources.length} مصدر</span></span>
+        <span class="hub-goal-meta" data-no-i18n>{p.items.toLocaleString('en')} · {Object.entries(p.by_type).sort((a: any, b: any) => b[1] - a[1]).slice(0, 3).map(([t, c]) => `${t} ${c}`).join(' · ')}</span>
+      </a>
+    ))}
+  </div>
+</HubPage>

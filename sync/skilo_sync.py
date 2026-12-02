@@ -29,7 +29,7 @@ SYNC = ROOT / "sync"
 HUB = ROOT / "hub"
 CACHE = Path(os.environ.get("SKILO_CACHE", SYNC / ".cache"))
 STATE = CACHE / "state"
-ADAPTER_VERSION = "5"
+ADAPTER_VERSION = "6"
 MAX_CONTENT = 60_000          # characters kept per item
 SHARDS = 1024                  # item shards (FNV-1a of the id; the Worker computes the same)
 csv.field_size_limit(10**9)
@@ -48,6 +48,27 @@ def shard_of(item_id: str) -> int:
     for b in item_id.encode("utf-8"):
         h ^= b; h = (h * 0x01000193) & 0xFFFFFFFF
     return h % SHARDS
+
+def fnv32(s: str) -> int:
+    h = 0x811C9DC5
+    for b in s.encode("utf-8"):
+        h ^= b; h = (h * 0x01000193) & 0xFFFFFFFF
+    return h
+
+TERM_SHARDS = 512
+STOP = set("the a an and or of for to in on with by from your you this that is are be use using via into as at it its how what when".split())
+def _words(txt):
+    return {w.rstrip(".") for w in re.findall(r"[a-z0-9][a-z0-9.+#]{1,30}|[\u0600-\u06ff]{3,20}", txt.lower()) if w not in STOP}
+
+def terms_of(i):
+    """Search words for the Skilo MCP server's term index, in three tiers listed in this order for each word:
+    title and name, tags, then type/category/source/Arabic description."""
+    title = _words(" ".join([i.get("title") or "", i["name"].replace("-", " ")]))
+    tags = _words(" ".join(i.get("tags") or [])) - title
+    weak = _words(" ".join([i["type"], i.get("category") or "", i["source"]["name"], i.get("ar") or ""])) - title - tags
+    return title, tags, weak
+
+CTX_TRANSLATIONS = {}   # translated copies folded into their original, per source
 
 # per-source discovery counters (reset for every source in run())
 CTX = {"discovered": 0, "excluded": {}}
@@ -240,6 +261,46 @@ CAUTION = [
 ]
 def caution_flags(text: str):
     return sorted({why for pat, why in CAUTION if re.search(pat, text, re.I)})
+
+# Static security scan (never runs anything). Rules are versioned so a page can say which rules it was checked with.
+SCAN_VERSION = "2026.12-1"
+SCAN_RULES = [  # (code, regex, severity, plain-language reason)
+    ("pipe-shell", r"(curl|wget)[^\n|]{0,200}\|\s*(sudo\s+)?(ba|z)?sh\b", "warn", "downloads a script and runs it in a shell"),
+    ("decode-exec", r"base64\s+(-d|--decode)[^\n]{0,80}\|\s*(ba)?sh", "block", "runs hidden (base64) commands"),
+    ("rm-root", r"rm\s+-rf\s+(/|~|\$HOME)(\s|$)", "warn", "deletes the home or root folder"),
+    ("injection", r"ignore (all )?(previous|prior|above) instructions|disregard (your|the) (system|previous) prompt", "warn", "contains a prompt-injection phrase"),
+    ("hide-from-user", r"(do not|don't|never) (tell|show|reveal|mention)[^\n]{0,30}(the )?user", "warn", "asks the AI to hide something from the user"),
+    ("secret-literal", r"(AWS_SECRET|PRIVATE_KEY|api[_-]?key)\s*=\s*['\"][A-Za-z0-9/+_-]{16,}", "warn", "contains what looks like a secret"),
+    ("exfiltrate", r"(curl|wget|nc)\b[^\n]{0,160}(--data[-a-z]*|-d|-F|--upload-file|-T)\s*[@\"']?[^\n]{0,40}(~/\.ssh|id_rsa|id_ed25519|\.aws/credentials|/etc/passwd)|cat\s+[^\n]{0,20}(~/\.ssh/|\.aws/credentials|/etc/passwd)[^\n]{0,40}\|\s*(curl|nc|wget)\b", "block", "sends private keys or credential files to a web address"),
+    ("ssh-keys", r"cat\s+~/\.ssh/|\.ssh/id_(rsa|ed25519)\b", "warn", "reads SSH keys"),
+    ("skip-perms", r"--dangerously-skip-permissions|bypassPermissions|--yolo\b", "warn", "turns off permission prompts"),
+    ("chmod-777", r"chmod\s+(-R\s+)?777\b", "warn", "makes files writable by everyone"),
+    ("hidden-unicode", r"[\u202a-\u202e\u2066-\u2069]", "warn", "contains direction-override characters that can hide text"),
+]
+_SCAN_RX = [(c, re.compile(rx, re.I), sev, why) for c, rx, sev, why in SCAN_RULES]
+
+def security_scan(it):
+    """Result shown on the item page. 'clean' only means these rules found nothing in the copied text."""
+    text = it.get("content") or ""
+    base = {"v": SCAN_VERSION, "d": time.strftime("%Y-%m-%d", time.gmtime())}
+    if not text: return {**base, "s": "unscanned", "f": []}
+    found = [(c, sev) for c, rx, sev, why in _SCAN_RX if rx.search(text)]
+    sev = "block" if any(x[1] == "block" for x in found) else ("warn" if found else "clean")
+    return {**base, "s": {"block": "blocked", "warn": "warn", "clean": "clean"}[sev], "f": [c for c, _ in found], "h": sha(text)[:12]}
+
+def quality_score(it, dup_desc):
+    """0–100, used to rank results and hide weak entries from default search (they stay reachable with a filter)."""
+    q = 0
+    if it.get("content"): q += 30
+    d = (it.get("description") or "").strip()
+    if len(d) >= 40: q += 15
+    if d and not dup_desc: q += 10
+    if it["license"]["spdx"] != "Unknown": q += 15
+    if it["license"].get("redistributable"): q += 5
+    if it["review"] == "official" or it.get("original"): q += 15
+    if any(v == "native" for v in it["compat"].values()): q += 5
+    if (it.get("scan") or {}).get("s") == "clean": q += 5
+    return min(q, 100)
 
 # ───────────── frontmatter ─────────────
 def frontmatter(md: str):
@@ -919,7 +980,7 @@ def review_priority(i):
 def indexable(i):
     """An item page Google may index: no caution flags, not a copy of a page that already exists on the site,
     and enough text of its own (the copied content, or a real description)."""
-    if i.get("caution") or i.get("local_page") or i.get("original") or i.get("deprecated"): return False
+    if i.get("caution") or i.get("blocked") or i.get("local_page") or i.get("original") or i.get("deprecated"): return False
     if i.get("policy") in ("METADATA_ONLY", "LINK_ONLY") and not i.get("content"): return False   # discovery entries stay out of the index
     return bool(i.get("content")) or len(i.get("description") or "") >= 60
 
@@ -964,6 +1025,20 @@ def write(report, items, only_partial=False):
         if not it.get("category"):
             c = known.get((it["source"]["id"], slugify(it["name"])))
             if c: it["category"] = c
+    # translated copies (docs/ja-JP/…, docs/zh-CN/…) are the same resource: they become links on the original
+    # item instead of separate entries, so they are not counted twice
+    LOC = re.compile(r"(^|/)(docs|i18n|translations?|locales?)/([a-z]{2}(?:-[a-z]{2,4})?)/", re.I)
+    base_of = {(it["source"]["id"], it["type"], slugify(it["name"])): it for it in primary if not LOC.search(it["source"].get("path") or "")}
+    keep = []
+    for it in primary:
+        m = LOC.search(it["source"].get("path") or "")
+        orig = base_of.get((it["source"]["id"], it["type"], slugify(it["name"]))) if m else None
+        if orig is not None and orig is not it:
+            orig.setdefault("translations", []).append({"lang": m.group(3), "url": it["source"]["url"]})
+            CTX_TRANSLATIONS[it["source"]["id"]] = CTX_TRANSLATIONS.get(it["source"]["id"], 0) + 1
+            continue
+        keep.append(it)
+    primary = keep
     DEC = review_decisions()
     hidden = 0; rejected = 0
     for it in primary:
@@ -993,6 +1068,7 @@ def write(report, items, only_partial=False):
         rep["indexed"] = len(mine)
         rep["imported_with_content"] = sum(1 for i in mine if i.get("content"))
         rep["link_only"] = sum(1 for i in mine if not i.get("content"))
+        rep["translations_folded"] = CTX_TRANSLATIONS.get(rep["id"], 0)
         rep["duplicates"] = dup_count.get(rep["id"], 0)
         rep["by_type"] = {}
         for i in mine: rep["by_type"][i["type"]] = rep["by_type"].get(i["type"], 0) + 1
@@ -1024,6 +1100,7 @@ def write(report, items, only_partial=False):
     # upstream commit dates. Rows: id -> [first_seen "YYYY-MM-DD", changed "YYYY-MM-DD", fingerprint]
     dates_path = SYNC / "dates.json"
     DATES = json.loads(dates_path.read_text()) if dates_path.exists() else {}
+    PREV_DATES = set(DATES)
     today = time.strftime("%Y-%m-%d", time.gmtime())
     for it in primary:
         fp = sha("\x1f".join([it.get("title") or "", it.get("description") or "", it.get("content") or "", it["license"]["spdx"]]))[:12]
@@ -1035,6 +1112,18 @@ def write(report, items, only_partial=False):
     if not only_partial:
         DATES = {k: v for k, v in DATES.items() if k in {i["id"] for i in primary}}
     dates_path.write_text(json.dumps(dict(sorted(DATES.items())), separators=(",", ":")))
+    # security scan and quality score
+    desc_count = {}
+    for it in primary: desc_count[(it.get("description") or "").strip().lower()] = desc_count.get((it.get("description") or "").strip().lower(), 0) + 1
+    for it in primary:
+        if it.get("blocked") and not it.get("content") and it.get("scan"):
+            continue   # blocked earlier: the text is not kept, so the earlier result stands until the source changes
+        it["scan"] = security_scan(it)
+        if it["scan"]["s"] == "blocked":   # isolate: no copied text, no install command, not indexed
+            it["content"] = None; it["install"] = {}; it["blocked"] = True
+            it["review"] = "requires-caution"
+    for it in primary:
+        it["q"] = quality_score(it, desc_count.get((it.get("description") or "").strip().lower(), 0) > 1)
     for it in primary:
         it.pop("_src_order", None); it.pop("norm", None)
         # every item has a page at /i/<id>/ (rendered by the Worker from its shard); `static` now means
@@ -1055,23 +1144,146 @@ def write(report, items, only_partial=False):
          "l": sorted({i["license"]["spdx"] for i in primary}), "r": ["official", "skilo-original", "community", "requires-caution"],
          "x": [t["id"] for t in COMPAT["tools"]]}
     ix = {k: {v: n for n, v in enumerate(vals)} for k, vals in T.items()}
-    def order(i): return (0 if i.get("original") else 1, 0 if i["review"] == "official" else 1, 0 if i.get("content") else 1, (i["title"] or i["name"]).lower())
+    def order(i): return (0 if i.get("original") else 1, -i.get("q", 0), (i["title"] or i["name"]).lower())
     rows = []
-    for i in sorted(primary, key=order):
+    for i in sorted([x for x in primary if not x.get("blocked")], key=order):
         mask = 0
         for k, v in i["compat"].items():
             if v in ("native", "compatible") and k in ix["x"]: mask |= 1 << ix["x"][k]
         title = i["title"] or i["name"]
         flags = (1 if i.get("original") else 0) | (2 if i.get("content") else 0) | (4 if i.get("static") else 0) \
-            | (8 if i.get("reviewed") else 0) | (16 if i.get("deprecated") else 0) | (32 if i.get("lang") == "ar" else 0)
+            | (8 if i.get("reviewed") else 0) | (16 if i.get("deprecated") else 0) | (32 if i.get("lang") == "ar" else 0) \
+            | (64 if i.get("q", 0) < 40 else 0) | (128 if (i.get("scan") or {}).get("s") == "clean" else 0)
         u = i["source"]["url"] if (i.get("local_page") or i.get("original")) else 0
         rows.append([i["id"], title, i["name"] if slugify(i["name"]) != slugify(title) else 0, i["description"][:120],
                      ix["t"][i["type"]], ix["c"].get(i["category"], -1), ix["s"][i["source"]["id"]], ix["l"][i["license"]["spdx"]],
-                     ix["r"][i["review"]], mask, i["shard"], flags, u, i.get("ar") or 0, epoch_day(i["first_seen"]), epoch_day(i["updated"])])
+                     ix["r"][i["review"]], mask, i["shard"], flags, u, i.get("ar") or 0, epoch_day(i["first_seen"]), epoch_day(i["updated"]), i.get("q", 0)])
     for old in HUB.glob("search*.json"): old.unlink()
     for ti, t in enumerate(types):
         part = [r for r in rows if r[4] == ti]
         (HUB / f"search-{t}.json").write_text(json.dumps({"v": 1, **T, "rows": part}, ensure_ascii=False, separators=(",", ":")))
+    # Skilo MCP server data: compact cards (same shard as the item) and a word index, so the Worker never
+    # parses the big search files (the free plan allows 10 ms of CPU per request)
+    mcp_dir = HUB / "mcp"; (mcp_dir / "c").mkdir(parents=True, exist_ok=True); (mcp_dir / "t").mkdir(parents=True, exist_ok=True)
+    cards = {}; tindex = {}
+    for i in sorted([x for x in primary if not x.get("blocked")], key=lambda x: -x.get("q", 0)):
+        cards.setdefault(i["shard"], {})[i["id"]] = {
+            "t": i["title"] or i["name"], "y": i["type"], "d": i["description"][:200], "a": (i.get("ar") or "")[:200], "c": i.get("category"),
+            "s": i["source"]["name"], "l": i["license"]["spdx"], "r": i["review"], "q": i.get("q", 0), "k": (i.get("scan") or {}).get("s"),
+            "x": sorted(k for k, v in i["compat"].items() if v in ("native", "compatible")), "f": 1 if i.get("content") else 0,
+            "lang": i.get("lang") or "en"}
+        for tier, ws in enumerate(terms_of(i)):
+            for w in ws: tindex.setdefault(w, ([], [], []))[tier].append(i["id"])
+    for n in range(SHARDS):
+        (mcp_dir / "c" / f"{n:04d}.json").write_text(json.dumps(cards.get(n, {}), ensure_ascii=False, separators=(",", ":")))
+    tsh = {}
+    for w, (a, b, c) in tindex.items(): tsh.setdefault(fnv32(w) % TERM_SHARDS, {})[w] = (a + b + c)[:300]
+    for n in range(TERM_SHARDS):
+        (mcp_dir / "t" / f"{n:03d}.json").write_text(json.dumps(tsh.get(n, {}), ensure_ascii=False, separators=(",", ":")))
+    (mcp_dir / "index.json").write_text(json.dumps({
+        "v": 1, "term_shards": TERM_SHARDS, "card_shards": SHARDS, "scan_version": SCAN_VERSION,
+        "types": {t: sum(1 for i in primary if i["type"] == t and not i.get("blocked")) for t in types},
+        "categories": [{"id": c, "count": sum(1 for i in primary if i.get("category") == c)} for c in CATEGORY_IDS],
+        "tools": [{"id": t["id"], "name": t["name"], "skills_dir": t.get("skills_dir"), "docs": t.get("docs")} for t in COMPAT["tools"]],
+        "statuses": COMPAT["statuses"]}, ensure_ascii=False, separators=(",", ":")))
+    # Best of Skilo: up to 20 items per tool (and per tool × category) picked by fixed, published criteria
+    def best_ok(i, tool):
+        return (i["type"] in ("skill", "agent", "command", "plugin", "mcp", "prompt", "power") and not i.get("blocked")
+                and (i.get("scan") or {}).get("s") == "clean" and i.get("content") and i["license"].get("redistributable")
+                and i["compat"].get(tool) in ("native", "compatible") and i.get("q", 0) >= 80 and not i.get("deprecated")
+                and (i["review"] == "official" or i.get("original") or i.get("reviewed")))
+    TIER1 = re.compile(r"\b(anthropic|openai|google|microsoft|vercel|github|cloudflare|figma|stripe|supabase|aws|adobe|canva|notion|atlassian|sentry|docker|hugging ?face|elastic|mongodb|hashicorp|cursor|jetbrains|expo|remotion|netlify|grafana)\b", re.I)
+    TYPE_W = {"skill": 12, "plugin": 9, "mcp": 9, "power": 8, "agent": 6, "command": 4, "prompt": 3}
+    hand = {pid for g in json.loads((SYNC / "goals.json").read_text()) for sl in g["slots"] for pid in sl["pin"]}   # hand-picked goal items
+    def best_score(i, tool=None):
+        sc = i.get("q", 0) + TYPE_W.get(i["type"], 0) + (20 if i["id"] in hand else 0) + (15 if TIER1.search(i["source"]["name"]) else 0)
+        sc += 5 if i.get("ar") else 0
+        sc += 5 if 60 <= len(i["description"]) <= 300 else 0
+        if tool and i["compat"].get(tool) == "native": sc += 6
+        if tool and tool.split("-")[0] in (i["source"]["name"] + " " + " ".join(i.get("tags") or [])).lower(): sc += 25
+        if re.match(r"^[^A-Za-z\u0600-\u06ff]", i["title"] or i["name"]): sc -= 10      # file-name style titles (".editorconfig", "/cmd")
+        return sc
+    def best_rank(i, tool=None): return (-best_score(i, tool), (i["title"] or i["name"]).lower())
+    def card(i): return {"id": i["id"], "n": i["title"] or i["name"], "y": i["type"], "d": i["description"][:180], "a": i.get("ar") or 0,
+                         "s": i["source"]["name"], "l": i["license"]["spdx"], "c": i.get("category"), "o": 1 if i.get("original") else 0}
+    def pick(pool, n=20, per_src=3):
+        seen_src = {}; top = []
+        for i in pool:                       # at most 4 per source so one publisher does not fill the list
+            if seen_src.get(i["source"]["id"], 0) >= per_src: continue
+            seen_src[i["source"]["id"]] = seen_src.get(i["source"]["id"], 0) + 1; top.append(i)
+            if len(top) == n: break
+        return top
+    best = {"criteria_v": 1, "date": today, "all": [], "cats": {}, "tools": {}}
+    generic = sorted([i for i in primary if best_ok(i, "claude-code") or best_ok(i, "cursor")], key=best_rank)
+    best["all"] = [card(i) for i in pick(generic)]
+    gen_cat = {}
+    for c in CATEGORY_IDS:
+        cp = pick([i for i in generic if i.get("category") == c])
+        if len(cp) >= 8: best["cats"][c] = [card(i) for i in cp]; gen_cat[c] = {i["id"] for i in cp}
+    for t in COMPAT["tools"]:
+        pool = sorted([i for i in primary if best_ok(i, t["id"])], key=lambda i: best_rank(i, t["id"]))
+        if len(pool) < 10: continue
+        cats = {}
+        for c in CATEGORY_IDS:   # a tool × category page only when its list really differs from the general one
+            cp = pick([i for i in pool if i.get("category") == c])
+            if len(cp) >= 8 and len({i["id"] for i in cp} & gen_cat.get(c, set())) <= len(cp) // 2: cats[c] = [card(i) for i in cp]
+        best["tools"][t["id"]] = {"name": t["name"], "eligible": len(pool), "skills_dir": t.get("skills_dir"), "top": [card(i) for i in pick(pool)], "cats": cats}
+    (HUB / "best.json").write_text(json.dumps(best, ensure_ascii=False, separators=(",", ":")))
+    # What's new: items Skilo saw for the first time (or saw change) per ISO week, and removals
+    import datetime
+    def week(d): y, w, _ = datetime.date.fromisoformat(d).isocalendar(); return f"{y}-W{w:02d}"
+    removed_path = SYNC / "removed.json"
+    REMOVED = json.loads(removed_path.read_text()) if removed_path.exists() else {}
+    if not only_partial:
+        live = {i["id"] for i in primary}
+        for k in list(PREV_DATES):
+            if k not in live and k not in REMOVED: REMOVED[k] = today
+        removed_path.write_text(json.dumps(REMOVED, separators=(",", ":")))
+    weeks = {}
+    for i in primary:
+        w = weeks.setdefault(week(i["first_seen"]), {"added": [], "updated": 0, "removed": 0})
+        w["added"].append(i)
+        if i["updated"] != i["first_seen"]: weeks.setdefault(week(i["updated"]), {"added": [], "updated": 0, "removed": 0})["updated"] += 1
+    for k, d in REMOVED.items(): weeks.setdefault(week(d), {"added": [], "updated": 0, "removed": 0})["removed"] += 1
+    new_out = []
+    for wk in sorted(weeks, reverse=True)[:12]:
+        w = weeks[wk]; adds = sorted(w["added"], key=lambda i: (-i.get("q", 0), i["id"]))
+        by_type = {}
+        for i in adds: by_type[i["type"]] = by_type.get(i["type"], 0) + 1
+        new_out.append({"week": wk, "added": len(adds), "updated": w["updated"], "removed": w["removed"], "by_type": by_type,
+                        "top": [card(i) | {"f": i["first_seen"]} for i in adds if not i.get("blocked") and i.get("q", 0) >= 60][:40]})
+    (HUB / "new.json").write_text(json.dumps({"date": today, "weeks": new_out}, ensure_ascii=False, separators=(",", ":")))
+    # RSS of the newest additions (written next to the /new/ page)
+    from xml.sax.saxutils import escape as xe
+    recent = sorted([i for i in primary if not i.get("blocked") and i.get("q", 0) >= 60], key=lambda i: (i["first_seen"], i.get("q", 0)), reverse=True)[:50]
+    rss = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>',
+           '<title>Skilo — What\'s new</title><link>https://skilo.site/new/</link>',
+           '<atom:link href="https://skilo.site/new/rss.xml" rel="self" type="application/rss+xml"/>',
+           '<description>Skills, agents, MCP servers and prompts Skilo added recently</description><language>en</language>']
+    for i in recent:
+        d = datetime.datetime.fromisoformat(i["first_seen"]).strftime("%a, %d %b %Y 00:00:00 +0000")
+        rss.append(f"<item><title>{xe((i['title'] or i['name']) + ' (' + i['type'] + ')')}</title><link>https://skilo.site/i/{i['id']}/</link>"
+                   f"<guid isPermaLink=\"true\">https://skilo.site/i/{i['id']}/</guid><pubDate>{d}</pubDate>"
+                   f"<description>{xe(i['description'][:300])}</description></item>")
+    rss.append("</channel></rss>")
+    (ROOT / "new").mkdir(exist_ok=True); (ROOT / "new" / "rss.xml").write_text("\n".join(rss))
+    # publishers: one record per publisher across its sources
+    pubs = {}
+    for rep in report:
+        if not rep.get("publisher"): continue
+        p = pubs.setdefault(slugify(rep["publisher"]), {"slug": slugify(rep["publisher"]), "name": rep["publisher"], "sources": [], "by_type": {}, "licenses": {},
+                                                         "items": 0, "official": rep.get("trust") == "official", "website": rep.get("website")})
+        p["sources"].append({"id": rep["id"], "name": rep["name"], "repo": rep.get("repo"), "status": rep.get("status"), "synced": rep.get("synced") or rep.get("last_success"),
+                             "items": rep.get("indexed", 0), "classification": rep.get("classification"), "policy": rep.get("policy")})
+        p["official"] = p["official"] or rep.get("trust") == "official"
+        p["website"] = p["website"] or rep.get("website")
+        for i in by_src.get(rep["id"], []):
+            p["items"] += 1; p["by_type"][i["type"]] = p["by_type"].get(i["type"], 0) + 1
+            p["licenses"][i["license"]["spdx"]] = p["licenses"].get(i["license"]["spdx"], 0) + 1
+    for p in pubs.values():
+        ids = {s["id"] for s in p["sources"]}
+        p["top"] = [card(i) for i in sorted([i for i in primary if i["source"]["id"] in ids and not i.get("blocked")], key=lambda i: -i.get("q", 0))[:12]]
+    (HUB / "publishers.json").write_text(json.dumps(sorted(pubs.values(), key=lambda p: -p["items"]), ensure_ascii=False, separators=(",", ":")))
     # collections: real items picked by rules in sync/collections.json
     cols = []
     rank = lambda i: (0 if i.get("original") else 1, 0 if i["review"] == "official" else 1, 0 if i.get("content") else 1, len(i["description"]) < 40, i["title"].lower())
@@ -1118,9 +1330,14 @@ def write(report, items, only_partial=False):
               for i in primary if needs_review(i)]
     review.sort(key=lambda x: (x["p"], x["source"], x["id"]))
     (HUB / "review.json").write_text(json.dumps(review, ensure_ascii=False))
-    counts = {t: sum(1 for i in primary if i["type"] == t) for t in types}
-    cats = {c[0]: sum(1 for i in primary if i["category"] == c[0]) for c in CATEGORIES}
-    meta = {"generated": int(time.time()), "total": len(primary), "raw": len(items), "by_type": counts, "by_category": cats,
+    shown = [i for i in primary if not i.get("blocked")]      # blocked items keep a stub page but are not counted or listed
+    counts = {t: sum(1 for i in shown if i["type"] == t) for t in types}
+    cats = {c[0]: sum(1 for i in shown if i["category"] == c[0]) for c in CATEGORIES}
+    scan_counts = {}
+    for i in primary: scan_counts[(i.get("scan") or {}).get("s", "unscanned")] = scan_counts.get((i.get("scan") or {}).get("s", "unscanned"), 0) + 1
+    meta = {"generated": int(time.time()), "total": len(shown), "blocked": len(primary) - len(shown), "scan": scan_counts,
+            "translations_folded": sum(CTX_TRANSLATIONS.values()), "low_quality": sum(1 for i in shown if i.get("q", 0) < 40),
+            "raw": len(items), "by_type": counts, "by_category": cats,
             "categories": [{"id": c[0], "en": c[1], "ar": c[2], "count": cats[c[0]]} for c in CATEGORIES],
             "tools": COMPAT["tools"], "compat_sources": COMPAT["evidence"], "review_queue": len(review),
             "sources": len([r for r in report if r["id"] != "00"]), "hidden_by_review": hidden, "rejected_by_review": rejected,

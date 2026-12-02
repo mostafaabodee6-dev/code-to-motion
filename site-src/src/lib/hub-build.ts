@@ -5,6 +5,7 @@ const DIR = process.env.SKILO_HUB || path.resolve(process.cwd(), '../code-to-mot
 export function hubJSON<T>(file: string, fallback: T): T {
   try { return JSON.parse(fs.readFileSync(path.join(DIR, file), 'utf-8')) as T; } catch { return fallback; }
 }
+export const hubFiles = (rx: RegExp): string[] => { try { return fs.readdirSync(DIR).filter((f) => rx.test(f)); } catch { return []; } };
 export type BuildMeta = { generated: number; total: number; by_type: Record<string, number>; categories: { id: string; en: string; ar: string; count: number }[]; tools: { id: string; name: string; docs: string }[]; compat_sources: { title: string; url: string }[]; review_queue: number; sources: number };
 export const buildMeta = () => hubJSON<BuildMeta>('meta.json', { generated: 0, total: 0, by_type: {}, categories: [], tools: [], compat_sources: [], review_queue: 0, sources: 0 });
 export const CATEGORY_TEXT: Record<string, { en: string; ar: string }> = {

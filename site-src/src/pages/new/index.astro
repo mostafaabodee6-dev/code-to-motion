@@ -1,0 +1,24 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import ItemCards from '../../components/ItemCards.astro';
+import { hubJSON } from '../../lib/hub-build';
+export const prerender = true;
+type W = { week: string; added: number; updated: number; removed: number; by_type: Record<string, number>; top: any[] };
+const n = hubJSON<{ date: string; weeks: W[] }>('new.json', { date: '', weeks: [] });
+---
+<HubPage wide title="What's new in Skilo — weekly" description="Skills, agents, MCP servers and prompts Skilo added or saw change each week, with an RSS feed."
+  en="What's new" ar="الجديد في Skilo"
+  introEn="Each week: what Skilo added, what changed at its source and what was removed. Dates are when Skilo saw the change, not the publisher's release date."
+  introAr="كل أسبوع: وش أضاف Skilo، ووش تغير في مصدره، ووش انحذف. التواريخ هي يوم ما رصد Skilo التغيير، مو تاريخ إصدار الناشر.">
+  <p class="hub-note" style="margin-top:12px"><a href="/new/rss.xml">RSS</a> · <a href="/explore/?sort=new"><span class="ctm-en">Newest in Explore</span><span class="ctm-ar">الأحدث في الاستكشاف</span></a> ·
+    <span class="ctm-en">Email updates are not available yet (no free mail service is set up).</span><span class="ctm-ar">التحديثات بالإيميل غير متاحة حاليًا (ما فيه خدمة بريد مجانية مجهزة).</span></p>
+  {n.weeks.map((w) => (
+    <section class="hub-col" id={w.week}>
+      <header><h2 data-no-i18n>{w.week}</h2>
+        <p><span class="ctm-en">{w.added.toLocaleString('en')} added · {w.updated.toLocaleString('en')} changed · {w.removed.toLocaleString('en')} removed</span>
+           <span class="ctm-ar">{w.added.toLocaleString('en')} مضاف · {w.updated.toLocaleString('en')} متغير · {w.removed.toLocaleString('en')} محذوف</span></p>
+        <p class="hub-muted" data-no-i18n>{Object.entries(w.by_type).sort((a, b) => b[1] - a[1]).map(([t, c]) => `${t} ${c}`).join(' · ')}</p></header>
+      <ItemCards items={w.top.slice(0, 12)} />
+    </section>
+  ))}
+</HubPage>

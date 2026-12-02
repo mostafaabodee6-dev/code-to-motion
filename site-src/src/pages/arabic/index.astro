@@ -1,12 +1,33 @@
 ---
-// Content whose original language is Arabic (detected from its own title and description), not translations.
 import HubPage from '../../components/HubPage.astro';
-import HubExplorer from '../../components/HubExplorer.tsx';
+import ItemCards from '../../components/ItemCards.astro';
+import { hubJSON, hubFiles } from '../../lib/hub-build';
 export const prerender = true;
+// Arabic-original items (language flag 32 in the search rows) and the number of items with an Arabic description
+const groups: Record<string, any[]> = {}; let translated = 0;
+for (const f of hubFiles(/^search-.+\.json$/)) {
+  const d = hubJSON<any>(f, { rows: [] });
+  for (const r of d.rows) {
+    if (r[13]) translated++;
+    if (!(r[11] & 32) || (r[11] & 64)) continue;
+    const t = d.t[r[4]];
+    (groups[t] ||= []).push({ id: r[0], n: r[1], y: t, d: r[3], a: r[13] || 0, s: d.s[r[6]], l: d.l[r[7]], o: r[11] & 1 });
+  }
+}
+const total = Object.values(groups).reduce((n, g) => n + g.length, 0);
+const order = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
+const TYPE_AR: Record<string, string> = { skill: 'سكلز', prompt: 'برومبتات', agent: 'وكلاء', command: 'أوامر', example: 'أمثلة', tool: 'أدوات', mcp: 'سيرفرات MCP', tutorial: 'شروحات' };
 ---
-<HubPage wide ascii="arabic" title="Arabic content — skills and prompts written in Arabic · Skilo" description="Skills, prompts and resources written in Arabic, from Arab and MENA sources and others."
-  en="Arabic content" ar="محتوى عربي أصلي"
-  introEn="Resources written in Arabic in the first place (not translations), from Arab Agent Skills, Hurmoz, Prompt Stash, Enterprise AI Prompts and others."
-  introAr="موارد مكتوبة بالعربي من الأساس (مو ترجمات)، من Arab Agent Skills و Hurmoz و Prompt Stash و Enterprise AI Prompts وغيرها.">
-  <HubExplorer client:load preset={{ arabic: true }} />
+<HubPage wide title="Arabic AI skills and prompts — Skilo" description={`${total} Arabic-original skills, prompts and agents, plus ${translated} items with an Arabic description.`}
+  en="Arabic skills" ar="مهارات عربية"
+  introEn={`${total} items written in Arabic from the start, and ${translated.toLocaleString('en')} more with an Arabic description (machine-assisted, marked on each page).`}
+  introAr={`${total} عنصر مكتوب بالعربي من الأساس، و${translated.toLocaleString('en')} عنصر ثاني له وصف عربي (بمساعدة الذكاء الاصطناعي، ومكتوب هذا على صفحته).`}>
+  <p class="hub-note" style="margin-top:12px"><a href="/explore/?lang=ar"><span class="ctm-en">Arabic items in Explore</span><span class="ctm-ar">العناصر العربية في الاستكشاف</span></a> · <a href="/sources/?group=I"><span class="ctm-en">Arabic sources</span><span class="ctm-ar">المصادر العربية</span></a></p>
+  {order.map((t) => (
+    <section class="hub-col" id={t}>
+      <header><h2><span class="ctm-en" data-no-i18n>{t} ({groups[t].length})</span><span class="ctm-ar">{TYPE_AR[t] || t} ({groups[t].length})</span></h2></header>
+      <ItemCards items={groups[t].slice(0, 24)} />
+      {groups[t].length > 24 && <a class="hub-more" href={`/explore/?lang=ar&type=${t}`}><span class="ctm-en">All {groups[t].length}</span><span class="ctm-ar">الكل ({groups[t].length})</span></a>}
+    </section>
+  ))}
 </HubPage>

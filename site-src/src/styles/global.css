@@ -1929,3 +1929,21 @@ html.light .hub-badge-off { color: #2449b8; }
 .hub-goal-list p { font-size: 13.5px; color: var(--color-text-secondary); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .hub-goal-list small { font-size: 11.5px; }
 .hub-more { display: inline-block; margin-top: 10px; font-size: 13.5px; }
+
+/* security scan badge, feedback (item pages) */
+.hub-scan { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--color-border); }
+.hub-scan-clean { color: #0a7a3d; border-color: color-mix(in srgb, #0a7a3d 40%, transparent); }
+.hub-scan-warn { color: #9a5b00; border-color: color-mix(in srgb, #9a5b00 45%, transparent); }
+.hub-scan-blocked { color: #b4232a; border-color: color-mix(in srgb, #b4232a 45%, transparent); }
+.hub-scan-unscanned { color: var(--color-text-secondary); }
+:root.dark .hub-scan-clean, [data-theme="dark"] .hub-scan-clean { color: #4ade80; }
+:root.dark .hub-scan-warn, [data-theme="dark"] .hub-scan-warn { color: #fbbf24; }
+:root.dark .hub-scan-blocked, [data-theme="dark"] .hub-scan-blocked { color: #f87171; }
+.hub-fb { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+.hub-fb label { font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+.hub-fb select, .hub-fb input, .hub-fb textarea { border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface-1); color: var(--color-text-primary); padding: 6px 8px; min-height: 36px; }
+.hub-fb-c { flex-basis: 100%; flex-direction: column; align-items: stretch !important; }
+.hub-fb-c textarea { width: 100%; }
+.hub-fb-list { margin-top: 10px; display: grid; gap: 6px; font-size: 13.5px; }
+.hub-code { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 13px; }
+.hub-table { width: 100%; border-collapse: collapse; font-size: 13.5px; } .hub-table td { border-top: 1px solid var(--color-border); padding: 8px 6px; vertical-align: top; }

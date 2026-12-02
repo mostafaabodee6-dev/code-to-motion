@@ -1,0 +1,11 @@
+---
+import { CRITERIA } from '../lib/best';
+const { date } = Astro.props as { date: string };
+---
+<details class="hub-note" style="margin-top:14px">
+  <summary><span class="ctm-en">How this list is chosen (automatic, updated {date})</span><span class="ctm-ar">كيف نختار القائمة (آليًا، آخر تحديث {date})</span></summary>
+  <ul style="margin:8px 0 0;padding-inline-start:18px;list-style:disc">
+    {CRITERIA.map(([en, ar]) => <li><span class="ctm-en">{en}</span><span class="ctm-ar">{ar}</span></li>)}
+  </ul>
+  <p style="margin-top:6px"><span class="ctm-en">No one paid to be here, and a clean scan is not a guarantee: read each file before you use it.</span><span class="ctm-ar">ما أحد دفع عشان يظهر هنا، والفحص النظيف مو ضمان: اقرأ كل ملف قبل ما تستخدمه.</span></p>
+</details>

@@ -24,17 +24,18 @@
   "license": "Skilo Original",
   "commit": "local",
   "changed": true,
-  "adapter_version": "5",
-  "last_success": 1796202997,
+  "adapter_version": "6",
+  "last_success": 1796209926,
   "failures": 0,
   "discovered": 57,
   "repo_meta": null,
-  "synced": 1796202997,
+  "synced": 1796209926,
   "seconds": 0.1,
   "found": 57,
   "indexed": 57,
   "imported_with_content": 57,
   "link_only": 0,
+  "translations_folded": 0,
   "duplicates": 0,
   "by_type": {
    "skill": 20,
@@ -155,7 +156,8 @@
    "windsurf": 20,
    "augment": 20,
    "qwen-code": 20
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "02",
@@ -240,7 +242,8 @@
    "windsurf": 44,
    "augment": 44,
    "qwen-code": 44
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "03",
@@ -298,7 +301,8 @@
   "excluded": 0,
   "eligible": 0,
   "indexable_pages": 0,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "04",
@@ -349,7 +353,7 @@
   "indexed": 4,
   "imported_with_content": 4,
   "link_only": 0,
-  "duplicates": 1,
+  "duplicates": 0,
   "by_type": {
    "skill": 4
   },
@@ -359,7 +363,7 @@
   "needs_review": 0,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 5,
+  "eligible": 4,
   "indexable_pages": 4,
   "platforms": {
    "claude-code": 4,
@@ -382,7 +386,8 @@
    "windsurf": 4,
    "augment": 4,
    "qwen-code": 4
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "05",
@@ -431,31 +436,31 @@
   "seconds": 4.5,
   "found": 912,
   "indexed": 912,
-  "imported_with_content": 912,
-  "link_only": 0,
+  "imported_with_content": 911,
+  "link_only": 1,
   "duplicates": 0,
   "by_type": {
+   "agent": 228,
    "skill": 487,
-   "instruction": 197,
-   "agent": 228
+   "instruction": 197
   },
   "licenses": {
    "MIT": 907,
    "Apache-2.0": 5
   },
-  "needs_review": 7,
+  "needs_review": 8,
   "reviewed": 0,
   "excluded": 0,
   "eligible": 912,
-  "indexable_pages": 905,
+  "indexable_pages": 904,
   "platforms": {
+   "copilot": 912,
    "claude-code": 487,
    "claude": 487,
    "codex": 487,
    "chatgpt": 487,
    "gemini-cli": 487,
    "cursor": 487,
-   "copilot": 912,
    "opencode": 487,
    "amp": 487,
    "roo": 487,
@@ -469,7 +474,8 @@
    "windsurf": 487,
    "augment": 487,
    "qwen-code": 487
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "06",
@@ -552,7 +558,8 @@
    "windsurf": 7,
    "augment": 7,
    "qwen-code": 7
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "07",
@@ -635,7 +642,8 @@
    "windsurf": 4,
    "augment": 4,
    "qwen-code": 4
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "08",
@@ -688,12 +696,12 @@
   "indexed": 198,
   "imported_with_content": 182,
   "link_only": 16,
-  "duplicates": 2,
+  "duplicates": 0,
   "by_type": {
-   "plugin": 57,
    "skill": 60,
-   "agent": 48,
-   "command": 33
+   "plugin": 57,
+   "command": 33,
+   "agent": 48
   },
   "licenses": {
    "Apache-2.0": 182,
@@ -702,7 +710,7 @@
   "needs_review": 3,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 200,
+  "eligible": 198,
   "indexable_pages": 195,
   "platforms": {
    "claude-code": 198,
@@ -725,7 +733,8 @@
    "windsurf": 60,
    "augment": 60,
    "qwen-code": 60
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "09",
@@ -775,17 +784,17 @@
   "indexed": 2106,
   "imported_with_content": 0,
   "link_only": 2106,
-  "duplicates": 13,
+  "duplicates": 0,
   "by_type": {
-   "skill": 990,
    "agent": 424,
    "command": 288,
-   "mcp": 173,
    "setting": 88,
-   "hook": 65,
-   "mod": 51,
+   "skill": 990,
    "loop": 18,
+   "mcp": 173,
+   "hook": 65,
    "plugin": 8,
+   "mod": 51,
    "template": 1
   },
   "licenses": {
@@ -794,7 +803,7 @@
   "needs_review": 24,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 2119,
+  "eligible": 2106,
   "indexable_pages": 0,
   "platforms": {
    "claude-code": 2106,
@@ -817,7 +826,8 @@
    "windsurf": 1163,
    "augment": 1163,
    "qwen-code": 1163
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "10",
@@ -901,7 +911,879 @@
    "windsurf": 9,
    "augment": 9,
    "qwen-code": 9
-  }
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "100",
+  "name": "Zapier MCP",
+  "website": "https://docs.zapier.com/mcp",
+  "repo": "zapier/mcp",
+  "repos": null,
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "repo_card",
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands",
+   "docs"
+  ],
+  "enabled": true,
+  "publisher": "Zapier",
+  "group": "G · Official publishers & marketplaces",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {
+   "contributor-only (hidden folder)": 1
+  },
+  "commit_date": "2026-11-20T08:24:10-08:00",
+  "license": "MIT",
+  "commit": "3be430ac82b080c1719b1c36d6cc34d61a94f61d",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203206,
+  "failures": 0,
+  "discovered": 8,
+  "repo_meta": {
+   "full_name": "zapier/mcp",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-11-20T16:24:10Z",
+   "homepage": "https://docs.zapier.com/mcp",
+   "license": "MIT",
+   "owner_type": "Organization",
+   "description": "Official plugin distribution for the hosted Zapier MCP server. Install it in your AI client and connect to thousands of apps.",
+   "stars": 467,
+   "rate_remaining": "4890"
+  },
+  "synced": 1796203206,
+  "seconds": 1.0,
+  "found": 7,
+  "indexed": 7,
+  "imported_with_content": 7,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "mcp": 1,
+   "skill": 4,
+   "power": 1,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 7
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 1,
+  "eligible": 7,
+  "indexable_pages": 7,
+  "platforms": {
+   "claude-code": 6,
+   "claude": 5,
+   "codex": 5,
+   "chatgpt": 5,
+   "gemini-cli": 5,
+   "cursor": 5,
+   "copilot": 5,
+   "opencode": 5,
+   "amp": 5,
+   "roo": 5,
+   "kiro": 6,
+   "goose": 5,
+   "junie": 5,
+   "trae": 5,
+   "cline": 5,
+   "continue": 5,
+   "antigravity": 5,
+   "windsurf": 5,
+   "augment": 5,
+   "qwen-code": 5
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "101",
+  "name": "Make Skills",
+  "website": null,
+  "repo": "integromat/make-skills",
+  "repos": null,
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "Make (Celonis)",
+  "group": "G · Official publishers & marketplaces",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-12-01T16:12:38+01:00",
+  "license": "MIT",
+  "commit": "67e01780b23d10b1492d281bb58835f5f658a272",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203207,
+  "failures": 0,
+  "discovered": 57,
+  "repo_meta": {
+   "full_name": "integromat/make-skills",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-01T15:12:41Z",
+   "homepage": "https://integromat.github.io/make-skills/",
+   "license": "MIT",
+   "owner_type": "Organization",
+   "description": "Make Skills",
+   "stars": 179,
+   "rate_remaining": "4889"
+  },
+  "synced": 1796203207,
+  "seconds": 1.4,
+  "found": 57,
+  "indexed": 8,
+  "imported_with_content": 8,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 7,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 8
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 8,
+  "indexable_pages": 8,
+  "platforms": {
+   "claude-code": 8,
+   "claude": 7,
+   "codex": 7,
+   "chatgpt": 7,
+   "gemini-cli": 7,
+   "cursor": 7,
+   "copilot": 7,
+   "opencode": 7,
+   "amp": 7,
+   "roo": 7,
+   "kiro": 7,
+   "goose": 7,
+   "junie": 7,
+   "trae": 7,
+   "cline": 7,
+   "continue": 7,
+   "antigravity": 7,
+   "windsurf": 7,
+   "augment": 7,
+   "qwen-code": 7
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "102",
+  "name": "Shopify Plugins",
+  "website": null,
+  "repo": "Shopify/shopify-plugins",
+  "repos": null,
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "Shopify",
+  "group": "G · Official publishers & marketplaces",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_MARKETPLACE",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-04-07T13:39:43-04:00",
+  "license": "MIT",
+  "commit": "5631b93b88759561fec321192b6b083dbf0a2fd2",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203208,
+  "failures": 0,
+  "discovered": 1,
+  "repo_meta": {
+   "full_name": "Shopify/shopify-plugins",
+   "moved": false,
+   "archived": true,
+   "pushed_at": "2026-04-07T17:39:56Z",
+   "homepage": null,
+   "license": "MIT",
+   "owner_type": "Organization",
+   "description": "Agent plugins/extensions for CLIs and IDEs",
+   "stars": 9,
+   "rate_remaining": "4888"
+  },
+  "synced": 1796203208,
+  "seconds": 0.9,
+  "found": 1,
+  "indexed": 1,
+  "imported_with_content": 1,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 1
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 1,
+  "indexable_pages": 1,
+  "platforms": {
+   "claude-code": 1
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "103",
+  "name": "Atlassian MCP Server",
+  "website": "https://www.atlassian.com/platform/remote-mcp-server",
+  "repo": "atlassian/atlassian-mcp-server",
+  "repos": null,
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "repo_card",
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "Atlassian",
+  "group": "G · Official publishers & marketplaces",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-11-30T13:40:05-08:00",
+  "license": "Apache-2.0",
+  "commit": "e7b96a35085bcfcf1f7e62368b2069caee492fa4",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203209,
+  "failures": 0,
+  "discovered": 23,
+  "repo_meta": {
+   "full_name": "atlassian/atlassian-mcp-server",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-01T23:49:43Z",
+   "homepage": "https://atlassian.com/platform/rovo-mcp",
+   "license": "Apache-2.0",
+   "owner_type": "Organization",
+   "description": "Official remote MCP server for Atlassian. Securely connect Jira, Confluence, Jira Service Management, Bitbucket, and Compass to Claude, ChatGPT, Cursor, VS Code, and other AI tools using OAuth 2.1 or API tokens.",
+   "stars": 1204,
+   "rate_remaining": "4887"
+  },
+  "synced": 1796203209,
+  "seconds": 1.1,
+  "found": 23,
+  "indexed": 23,
+  "imported_with_content": 23,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 21,
+   "plugin": 1,
+   "mcp": 1
+  },
+  "licenses": {
+   "Apache-2.0": 23
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 23,
+  "indexable_pages": 23,
+  "platforms": {
+   "claude-code": 23,
+   "claude": 22,
+   "codex": 22,
+   "chatgpt": 22,
+   "gemini-cli": 22,
+   "cursor": 22,
+   "copilot": 22,
+   "opencode": 22,
+   "amp": 22,
+   "roo": 22,
+   "kiro": 22,
+   "goose": 22,
+   "junie": 22,
+   "trae": 22,
+   "cline": 22,
+   "continue": 22,
+   "antigravity": 22,
+   "windsurf": 22,
+   "augment": 22,
+   "qwen-code": 22
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "104",
+  "name": "Sentry Toolkit (Sentry MCP)",
+  "website": null,
+  "repo": "getsentry/toolkit",
+  "repos": null,
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "repo_card",
+   "skill_md"
+  ],
+  "enabled": true,
+  "publisher": "Sentry",
+  "group": "G · Official publishers & marketplaces",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {
+   "outside the published folders": 9
+  },
+  "commit_date": "2026-12-02T03:59:40Z",
+  "license": "Apache-2.0",
+  "commit": "2084bfde5030465e118796e4b332d20bc690b319",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203211,
+  "failures": 0,
+  "discovered": 11,
+  "repo_meta": {
+   "full_name": "getsentry/toolkit",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-02T09:06:42Z",
+   "homepage": "https://mcp.sentry.dev",
+   "license": "NOASSERTION",
+   "owner_type": "Organization",
+   "description": "Agentic tooling for Sentry",
+   "stars": 983,
+   "rate_remaining": "4886"
+  },
+  "synced": 1796203211,
+  "seconds": 1.3,
+  "found": 2,
+  "indexed": 2,
+  "imported_with_content": 2,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "mcp": 1,
+   "skill": 1
+  },
+  "licenses": {
+   "Apache-2.0": 2
+  },
+  "needs_review": 2,
+  "reviewed": 0,
+  "excluded": 9,
+  "eligible": 2,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 2,
+   "claude": 2,
+   "codex": 2,
+   "chatgpt": 2,
+   "gemini-cli": 2,
+   "cursor": 2,
+   "copilot": 2,
+   "opencode": 2,
+   "amp": 2,
+   "roo": 2,
+   "kiro": 2,
+   "goose": 2,
+   "junie": 2,
+   "trae": 2,
+   "cline": 2,
+   "continue": 2,
+   "antigravity": 2,
+   "windsurf": 2,
+   "augment": 2,
+   "qwen-code": 2
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "105",
+  "name": "Taskade MCP",
+  "website": "https://www.taskade.com/mcp",
+  "repo": "taskade/mcp",
+  "repos": null,
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "repo_card",
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "Taskade",
+  "group": "G · Official publishers & marketplaces",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-11-25T10:37:02-08:00",
+  "license": "MIT",
+  "commit": "d38e36b56101db8feb2cbf79ba1b61d0ad315ebc",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203212,
+  "failures": 0,
+  "discovered": 31,
+  "repo_meta": {
+   "full_name": "taskade/mcp",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-11-26T00:50:51Z",
+   "homepage": "https://www.taskade.com/docs/mcp",
+   "license": "MIT",
+   "owner_type": "Organization",
+   "description": "🤖 Official Taskade MCP server and agent plugin. Connect Claude, Cursor, Codex and other MCP clients to your Taskade workspace. Plus OpenAPI-to-MCP codegen.",
+   "stars": 170,
+   "rate_remaining": "4885"
+  },
+  "synced": 1796203212,
+  "seconds": 1.2,
+  "found": 31,
+  "indexed": 17,
+  "imported_with_content": 17,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "plugin": 2,
+   "skill": 14,
+   "mcp": 1
+  },
+  "licenses": {
+   "MIT": 17
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 17,
+  "indexable_pages": 17,
+  "platforms": {
+   "claude-code": 17,
+   "claude": 15,
+   "codex": 15,
+   "chatgpt": 15,
+   "gemini-cli": 15,
+   "cursor": 15,
+   "copilot": 15,
+   "opencode": 15,
+   "amp": 15,
+   "roo": 15,
+   "kiro": 15,
+   "goose": 15,
+   "junie": 15,
+   "trae": 15,
+   "cline": 15,
+   "continue": 15,
+   "antigravity": 15,
+   "windsurf": 15,
+   "augment": 15,
+   "qwen-code": 15
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "106",
+  "name": "HashiCorp Agent Skills",
+  "website": null,
+  "repo": "hashicorp/agent-skills",
+  "repos": null,
+  "trust": "official",
+  "note": "MPL-2.0 (file-level copyleft): skills are linked, not copied.",
+  "adapters": [
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "HashiCorp",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-11-03T20:26:36-05:00",
+  "license": "MPL-2.0",
+  "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203213,
+  "failures": 0,
+  "discovered": 22,
+  "repo_meta": {
+   "full_name": "hashicorp/agent-skills",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-11-04T01:26:37Z",
+   "homepage": "",
+   "license": "MPL-2.0",
+   "owner_type": "Organization",
+   "description": "A collection of Agent skills and Claude Code plugins for HashiCorp products.",
+   "stars": 949,
+   "rate_remaining": "4884"
+  },
+  "synced": 1796203213,
+  "seconds": 1.1,
+  "found": 22,
+  "indexed": 22,
+  "imported_with_content": 0,
+  "link_only": 22,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 20,
+   "plugin": 2
+  },
+  "licenses": {
+   "MPL-2.0": 22
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 22,
+  "indexable_pages": 22,
+  "platforms": {
+   "claude-code": 22,
+   "claude": 20,
+   "codex": 20,
+   "chatgpt": 20,
+   "gemini-cli": 20,
+   "cursor": 20,
+   "copilot": 20,
+   "opencode": 20,
+   "amp": 20,
+   "roo": 20,
+   "kiro": 20,
+   "goose": 20,
+   "junie": 20,
+   "trae": 20,
+   "cline": 20,
+   "continue": 20,
+   "antigravity": 20,
+   "windsurf": 20,
+   "augment": 20,
+   "qwen-code": 20
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "107",
+  "name": "MongoDB Agent Skills",
+  "website": null,
+  "repo": "mongodb/agent-skills",
+  "repos": null,
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "MongoDB",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-11-25T10:22:13-05:00",
+  "license": "Apache-2.0",
+  "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203214,
+  "failures": 0,
+  "discovered": 27,
+  "repo_meta": {
+   "full_name": "mongodb/agent-skills",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-01T21:52:45Z",
+   "homepage": "",
+   "license": "Apache-2.0",
+   "owner_type": "Organization",
+   "description": "Use the official MongoDB Skills with your favorite coding agent to build faster.",
+   "stars": 211,
+   "rate_remaining": "4883"
+  },
+  "synced": 1796203214,
+  "seconds": 1.3,
+  "found": 27,
+  "indexed": 12,
+  "imported_with_content": 12,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "plugin": 2,
+   "skill": 10
+  },
+  "licenses": {
+   "Apache-2.0": 12
+  },
+  "needs_review": 1,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 12,
+  "indexable_pages": 11,
+  "platforms": {
+   "claude-code": 12,
+   "claude": 10,
+   "codex": 10,
+   "chatgpt": 10,
+   "gemini-cli": 10,
+   "cursor": 10,
+   "copilot": 10,
+   "opencode": 10,
+   "amp": 10,
+   "roo": 10,
+   "kiro": 10,
+   "goose": 10,
+   "junie": 10,
+   "trae": 10,
+   "cline": 10,
+   "continue": 10,
+   "antigravity": 10,
+   "windsurf": 10,
+   "augment": 10,
+   "qwen-code": 10
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "108",
+  "name": "Elastic Agent Skills",
+  "website": null,
+  "repo": "elastic/agent-skills",
+  "repos": null,
+  "trust": "official",
+  "note": "Elastic marks parts of this as a technical preview; behaviour may change.",
+  "adapters": [
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "Elastic",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-11-25T13:11:08+01:00",
+  "license": "Apache-2.0",
+  "commit": "c0a85e3f7d409db057fece802660627cecf7022c",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203215,
+  "failures": 0,
+  "discovered": 69,
+  "repo_meta": {
+   "full_name": "elastic/agent-skills",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-01T14:25:57Z",
+   "homepage": null,
+   "license": "Apache-2.0",
+   "owner_type": "Organization",
+   "description": "Official Elastic Skills",
+   "stars": 616,
+   "rate_remaining": "4882"
+  },
+  "synced": 1796203215,
+  "seconds": 1.3,
+  "found": 69,
+  "indexed": 37,
+  "imported_with_content": 37,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 32,
+   "plugin": 5
+  },
+  "licenses": {
+   "Apache-2.0": 37
+  },
+  "needs_review": 2,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 37,
+  "indexable_pages": 35,
+  "platforms": {
+   "claude-code": 37,
+   "claude": 32,
+   "codex": 32,
+   "chatgpt": 32,
+   "gemini-cli": 32,
+   "cursor": 32,
+   "copilot": 32,
+   "opencode": 32,
+   "amp": 32,
+   "roo": 32,
+   "kiro": 32,
+   "goose": 32,
+   "junie": 32,
+   "trae": 32,
+   "cline": 32,
+   "continue": 32,
+   "antigravity": 32,
+   "windsurf": 32,
+   "augment": 32,
+   "qwen-code": 32
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "109",
+  "name": "Qt Agent Skills",
+  "website": null,
+  "repo": "TheQtCompanyRnD/agent-skills",
+  "repos": null,
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "The Qt Company",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-12-01T11:39:31Z",
+  "license": "BSD",
+  "commit": "6b14b705c2cda548cf7d40d0473320ffea5bb642",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203216,
+  "failures": 0,
+  "discovered": 17,
+  "repo_meta": {
+   "full_name": "TheQtCompanyRnD/agent-skills",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-01T12:26:55Z",
+   "homepage": "",
+   "license": "NOASSERTION",
+   "owner_type": "Organization",
+   "description": "Official Qt AI engineering skills for Claude Code, Codex, Copilot, Gemini,and other AI coding tools",
+   "stars": 581,
+   "rate_remaining": "4881"
+  },
+  "synced": 1796203216,
+  "seconds": 1.1,
+  "found": 17,
+  "indexed": 17,
+  "imported_with_content": 17,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 14,
+   "plugin": 1,
+   "agent": 2
+  },
+  "licenses": {
+   "BSD": 17
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 17,
+  "indexable_pages": 17,
+  "platforms": {
+   "claude-code": 17,
+   "claude": 14,
+   "codex": 14,
+   "chatgpt": 14,
+   "gemini-cli": 14,
+   "cursor": 14,
+   "copilot": 14,
+   "opencode": 14,
+   "amp": 14,
+   "roo": 14,
+   "kiro": 14,
+   "goose": 14,
+   "junie": 14,
+   "trae": 14,
+   "cline": 14,
+   "continue": 14,
+   "antigravity": 14,
+   "windsurf": 14,
+   "augment": 14,
+   "qwen-code": 14
+  },
+  "translations_folded": 0
  },
  {
   "id": "11",
@@ -951,7 +1833,7 @@
   "indexed": 63,
   "imported_with_content": 0,
   "link_only": 63,
-  "duplicates": 7,
+  "duplicates": 0,
   "by_type": {
    "skill": 63
   },
@@ -961,7 +1843,7 @@
   "needs_review": 8,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 70,
+  "eligible": 63,
   "indexable_pages": 9,
   "platforms": {
    "claude-code": 63,
@@ -984,7 +1866,862 @@
    "windsurf": 63,
    "augment": 63,
    "qwen-code": 63
-  }
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "110",
+  "name": "WordPress Agent Skills",
+  "website": null,
+  "repo": "WordPress/agent-skills",
+  "repos": null,
+  "trust": "official",
+  "note": "GPL-2.0-or-later: skills are linked, not copied.",
+  "adapters": [
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "WordPress",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-11-30T12:54:35-06:00",
+  "license": "GPL-2.0-or-later",
+  "commit": "2410a9f553542c213f1605db8e02e70acae8e43a",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203218,
+  "failures": 0,
+  "discovered": 20,
+  "repo_meta": {
+   "full_name": "WordPress/agent-skills",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-11-30T18:54:37Z",
+   "homepage": null,
+   "license": "NOASSERTION",
+   "owner_type": "Organization",
+   "description": "Expert-level WordPress knowledge for AI coding assistants - blocks, themes, plugins, and best practices",
+   "stars": 2420,
+   "rate_remaining": "4880"
+  },
+  "synced": 1796203218,
+  "seconds": 1.1,
+  "found": 20,
+  "indexed": 20,
+  "imported_with_content": 0,
+  "link_only": 20,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 20
+  },
+  "licenses": {
+   "GPL-2.0-or-later": 20
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 20,
+  "indexable_pages": 20,
+  "platforms": {
+   "claude-code": 20,
+   "claude": 20,
+   "codex": 20,
+   "chatgpt": 20,
+   "gemini-cli": 20,
+   "cursor": 20,
+   "copilot": 20,
+   "opencode": 20,
+   "amp": 20,
+   "roo": 20,
+   "kiro": 20,
+   "goose": 20,
+   "junie": 20,
+   "trae": 20,
+   "cline": 20,
+   "continue": 20,
+   "antigravity": 20,
+   "windsurf": 20,
+   "augment": 20,
+   "qwen-code": 20
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "111",
+  "name": "Laravel Agent Skills",
+  "website": "https://skills.laravel.cloud/",
+  "repo": "laravel/agent-skills",
+  "repos": null,
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "Laravel",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-12-01T00:27:42Z",
+  "license": "No root license",
+  "commit": "2542656831cc3ad0fc84deb5e2cf22cec795e904",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203219,
+  "failures": 0,
+  "discovered": 8,
+  "repo_meta": {
+   "full_name": "laravel/agent-skills",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-01T00:27:43Z",
+   "homepage": "https://skills.laravel.cloud/",
+   "license": null,
+   "owner_type": "Organization",
+   "description": "Laravel official collection of agent skills",
+   "stars": 747,
+   "rate_remaining": "4879"
+  },
+  "synced": 1796203219,
+  "seconds": 1.1,
+  "found": 8,
+  "indexed": 8,
+  "imported_with_content": 2,
+  "link_only": 6,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 3,
+   "plugin": 4,
+   "agent": 1
+  },
+  "licenses": {
+   "MIT": 2,
+   "Unknown": 6
+  },
+  "needs_review": 6,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 8,
+  "indexable_pages": 5,
+  "platforms": {
+   "claude-code": 8,
+   "claude": 3,
+   "codex": 3,
+   "chatgpt": 3,
+   "gemini-cli": 3,
+   "cursor": 3,
+   "copilot": 3,
+   "opencode": 3,
+   "amp": 3,
+   "roo": 3,
+   "kiro": 3,
+   "goose": 3,
+   "junie": 3,
+   "trae": 3,
+   "cline": 3,
+   "continue": 3,
+   "antigravity": 3,
+   "windsurf": 3,
+   "augment": 3,
+   "qwen-code": 3
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "112",
+  "name": "Prisma Skills",
+  "website": null,
+  "repo": "prisma/skills",
+  "repos": null,
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "Prisma",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-12-01T22:26:06+09:00",
+  "license": "MIT",
+  "commit": "6d56d7def81044e9b02dd2eefcd1edaf833cbe6d",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203220,
+  "failures": 0,
+  "discovered": 11,
+  "repo_meta": {
+   "full_name": "prisma/skills",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-01T13:26:56Z",
+   "homepage": null,
+   "license": "MIT",
+   "owner_type": "Organization",
+   "description": null,
+   "stars": 80,
+   "rate_remaining": "4878"
+  },
+  "synced": 1796203220,
+  "seconds": 1.0,
+  "found": 11,
+  "indexed": 11,
+  "imported_with_content": 11,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 11
+  },
+  "licenses": {
+   "MIT": 11
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 11,
+  "indexable_pages": 11,
+  "platforms": {
+   "claude-code": 11,
+   "claude": 11,
+   "codex": 11,
+   "chatgpt": 11,
+   "gemini-cli": 11,
+   "cursor": 11,
+   "copilot": 11,
+   "opencode": 11,
+   "amp": 11,
+   "roo": 11,
+   "kiro": 11,
+   "goose": 11,
+   "junie": 11,
+   "trae": 11,
+   "cline": 11,
+   "continue": 11,
+   "antigravity": 11,
+   "windsurf": 11,
+   "augment": 11,
+   "qwen-code": 11
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "113",
+  "name": "JetBrains Skills Catalog",
+  "website": null,
+  "repo": "JetBrains/skills",
+  "repos": null,
+  "trust": "official",
+  "note": "A catalog: each skill keeps its own license file and upstream.",
+  "adapters": [
+   "skill_md"
+  ],
+  "enabled": true,
+  "publisher": "JetBrains",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_COMMUNITY_INDEX",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-10-21T21:05:25+02:00",
+  "license": "No root license",
+  "commit": "3f53782dec7b5424bf6e8efbb90a46ee26f31798",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203221,
+  "failures": 0,
+  "discovered": 130,
+  "repo_meta": {
+   "full_name": "JetBrains/skills",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-10-21T19:05:26Z",
+   "homepage": "",
+   "license": null,
+   "owner_type": "Organization",
+   "description": "Curated agent skills collection verified by JetBrains",
+   "stars": 405,
+   "rate_remaining": "4877"
+  },
+  "synced": 1796203221,
+  "seconds": 1.5,
+  "found": 130,
+  "indexed": 130,
+  "imported_with_content": 57,
+  "link_only": 73,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 130
+  },
+  "licenses": {
+   "Apache-2.0": 39,
+   "MIT": 18,
+   "Unknown": 73
+  },
+  "needs_review": 74,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 130,
+  "indexable_pages": 113,
+  "platforms": {
+   "claude-code": 130,
+   "claude": 130,
+   "codex": 130,
+   "chatgpt": 130,
+   "gemini-cli": 130,
+   "cursor": 130,
+   "copilot": 130,
+   "opencode": 130,
+   "amp": 130,
+   "roo": 130,
+   "kiro": 130,
+   "goose": 130,
+   "junie": 130,
+   "trae": 130,
+   "cline": 130,
+   "continue": 130,
+   "antigravity": 130,
+   "windsurf": 130,
+   "augment": 130,
+   "qwen-code": 130
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "114",
+  "name": "JetBrains Junie Guidelines",
+  "website": null,
+  "repo": "JetBrains/junie-guidelines",
+  "repos": null,
+  "trust": "official",
+  "note": "Guidelines are rules for Junie (.junie/guidelines.md), not skills. No license file: linked, not copied.",
+  "adapters": [
+   "docs"
+  ],
+  "enabled": true,
+  "publisher": "JetBrains",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-03-04T17:12:16+05:30",
+  "license": "No root license",
+  "commit": "ce1ce3ee5fdaaeb2edc1df95401258278f89f3a0",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203222,
+  "failures": 0,
+  "discovered": 5,
+  "repo_meta": {
+   "full_name": "JetBrains/junie-guidelines",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-03-04T11:42:16Z",
+   "homepage": null,
+   "license": null,
+   "owner_type": "Organization",
+   "description": null,
+   "stars": 429,
+   "rate_remaining": "4876"
+  },
+  "synced": 1796203222,
+  "seconds": 0.9,
+  "found": 5,
+  "indexed": 5,
+  "imported_with_content": 0,
+  "link_only": 5,
+  "duplicates": 0,
+  "by_type": {
+   "instruction": 5
+  },
+  "licenses": {
+   "Unknown": 5
+  },
+  "needs_review": 5,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 5,
+  "indexable_pages": 3,
+  "platforms": {
+   "junie": 5
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "115",
+  "name": "Kiro Powers",
+  "website": "https://kiro.dev/powers",
+  "repo": "kirodotdev/powers",
+  "repos": null,
+  "trust": "official",
+  "note": "Powers are Kiro bundles (POWER.md + MCP + steering), kept as their own type, not turned into skills.",
+  "adapters": [
+   "docs",
+   "skill_md"
+  ],
+  "enabled": true,
+  "publisher": "Kiro (AWS)",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_MARKETPLACE",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-11-30T19:30:05-08:00",
+  "license": "No root license",
+  "commit": "ae956ee82200e4d448bb1625e2b36f30b524f73f",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203223,
+  "failures": 0,
+  "discovered": 33,
+  "repo_meta": {
+   "full_name": "kirodotdev/powers",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-01T03:30:06Z",
+   "homepage": "https://kiro.dev/powers",
+   "license": null,
+   "owner_type": "Organization",
+   "description": "Powers add specialized context and tools to the Kiro agents on-demand. No more MCP context overload.",
+   "stars": 403,
+   "rate_remaining": "4875"
+  },
+  "synced": 1796203223,
+  "seconds": 1.3,
+  "found": 33,
+  "indexed": 33,
+  "imported_with_content": 4,
+  "link_only": 29,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 6,
+   "power": 27
+  },
+  "licenses": {
+   "Apache-2.0": 1,
+   "MIT": 3,
+   "Unknown": 29
+  },
+  "needs_review": 29,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 33,
+  "indexable_pages": 31,
+  "platforms": {
+   "claude-code": 6,
+   "claude": 6,
+   "codex": 6,
+   "chatgpt": 6,
+   "gemini-cli": 6,
+   "cursor": 6,
+   "copilot": 6,
+   "opencode": 6,
+   "amp": 6,
+   "roo": 6,
+   "kiro": 33,
+   "goose": 6,
+   "junie": 6,
+   "trae": 6,
+   "cline": 6,
+   "continue": 6,
+   "antigravity": 6,
+   "windsurf": 6,
+   "augment": 6,
+   "qwen-code": 6
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "116",
+  "name": "Microsoft Learn MCP & Agent Skills",
+  "website": "https://learn.microsoft.com/api/mcp",
+  "repo": "MicrosoftDocs/mcp",
+  "repos": null,
+  "trust": "official",
+  "note": null,
+  "adapters": [
+   "repo_card",
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "Microsoft",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-10-30T12:02:36+08:00",
+  "license": "CC-BY-4.0",
+  "commit": "f0a9478a954c9b3a7c6525a5183466902ca60731",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203225,
+  "failures": 0,
+  "discovered": 6,
+  "repo_meta": {
+   "full_name": "MicrosoftDocs/mcp",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-11-13T13:11:55Z",
+   "homepage": "https://learn.microsoft.com",
+   "license": "CC-BY-4.0",
+   "owner_type": "Organization",
+   "description": "Official Microsoft Learn MCP Server and CLI tool – powering LLMs and AI agents with real-time, trusted Microsoft docs & code samples.",
+   "stars": 2029,
+   "rate_remaining": "4874"
+  },
+  "synced": 1796203225,
+  "seconds": 1.1,
+  "found": 6,
+  "indexed": 6,
+  "imported_with_content": 6,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 4,
+   "plugin": 1,
+   "mcp": 1
+  },
+  "licenses": {
+   "CC-BY-4.0": 6
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 6,
+  "indexable_pages": 6,
+  "platforms": {
+   "claude-code": 6,
+   "claude": 5,
+   "codex": 5,
+   "chatgpt": 5,
+   "gemini-cli": 5,
+   "cursor": 5,
+   "copilot": 5,
+   "opencode": 5,
+   "amp": 5,
+   "roo": 5,
+   "kiro": 5,
+   "goose": 5,
+   "junie": 5,
+   "trae": 5,
+   "cline": 5,
+   "continue": 5,
+   "antigravity": 5,
+   "windsurf": 5,
+   "augment": 5,
+   "qwen-code": 5
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "117",
+  "name": "OpenClaw",
+  "website": null,
+  "repo": "openclaw/openclaw",
+  "repos": null,
+  "trust": "community",
+  "note": "Only the skills shipped in skills/ are taken; the app and community add-ons are not imported.",
+  "adapters": [
+   "repo_card",
+   "skill_md"
+  ],
+  "enabled": true,
+  "publisher": "OpenClaw",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {
+   "outside the published folders": 85
+  },
+  "commit_date": "2026-12-02T06:17:46-03:00",
+  "license": "MIT",
+  "commit": "65c6ae053ce0be83177134e38482f850a8bbaf5e",
+  "changed": true,
+  "adapter_version": "5",
+  "last_success": 1796203227,
+  "failures": 0,
+  "discovered": 138,
+  "repo_meta": {
+   "full_name": "openclaw/openclaw",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-02T09:20:24Z",
+   "homepage": "https://openclaw.ai",
+   "license": "MIT",
+   "owner_type": "Organization",
+   "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
+   "stars": 395549,
+   "rate_remaining": "4873"
+  },
+  "synced": 1796203227,
+  "seconds": 2.7,
+  "found": 53,
+  "indexed": 53,
+  "imported_with_content": 52,
+  "link_only": 1,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 52,
+   "tool": 1
+  },
+  "licenses": {
+   "MIT": 53
+  },
+  "needs_review": 3,
+  "reviewed": 0,
+  "excluded": 85,
+  "eligible": 53,
+  "indexable_pages": 50,
+  "platforms": {
+   "claude-code": 52,
+   "claude": 52,
+   "codex": 52,
+   "chatgpt": 52,
+   "gemini-cli": 52,
+   "cursor": 52,
+   "copilot": 52,
+   "opencode": 52,
+   "amp": 52,
+   "roo": 52,
+   "kiro": 52,
+   "goose": 52,
+   "junie": 52,
+   "trae": 52,
+   "cline": 52,
+   "continue": 52,
+   "antigravity": 52,
+   "windsurf": 52,
+   "augment": 52,
+   "qwen-code": 52
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "118",
+  "name": "Hermes Agent",
+  "website": null,
+  "repo": "NousResearch/hermes-agent",
+  "repos": null,
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "repo_card",
+   "skill_md"
+  ],
+  "enabled": true,
+  "publisher": "Nous Research",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "OFFICIAL_VENDOR",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-12-02T00:31:12-08:00",
+  "license": "MIT",
+  "commit": "c93b0ae4e075bc6996e5bf714f97b6254edbb106",
+  "changed": true,
+  "adapter_version": "5",
+  "last_success": 1796203322,
+  "failures": 0,
+  "discovered": 186,
+  "repo_meta": {
+   "full_name": "NousResearch/hermes-agent",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-02T09:17:30Z",
+   "homepage": "https://hermes-agent.nousresearch.com",
+   "license": "MIT",
+   "owner_type": "Organization",
+   "description": "The agent that grows with you",
+   "stars": 267629,
+   "rate_remaining": "4872"
+  },
+  "synced": 1796203322,
+  "seconds": 94.8,
+  "found": 186,
+  "indexed": 186,
+  "imported_with_content": 177,
+  "link_only": 9,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 185,
+   "tool": 1
+  },
+  "licenses": {
+   "MIT": 186
+  },
+  "needs_review": 20,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 186,
+  "indexable_pages": 166,
+  "platforms": {
+   "claude-code": 185,
+   "claude": 185,
+   "codex": 185,
+   "chatgpt": 185,
+   "gemini-cli": 185,
+   "cursor": 185,
+   "copilot": 185,
+   "opencode": 185,
+   "amp": 185,
+   "roo": 185,
+   "kiro": 185,
+   "goose": 185,
+   "junie": 185,
+   "trae": 185,
+   "cline": 185,
+   "continue": 185,
+   "antigravity": 185,
+   "windsurf": 185,
+   "augment": 185,
+   "qwen-code": 185
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "119",
+  "name": "Agent Skill Exchange",
+  "website": null,
+  "repo": "agentskillexchange/skills",
+  "repos": null,
+  "trust": "community",
+  "note": "A discovery index of generated wrapper skills about upstream projects. Imported as metadata with links; each entry keeps its upstream. Not counted as indexable pages.",
+  "adapters": [
+   "skill_md"
+  ],
+  "enabled": true,
+  "publisher": "Agent Skill Exchange",
+  "group": "H · Engineering & infrastructure",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "DISCOVERY_INDEX",
+  "policy": "METADATA_ONLY",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {
+   "outside the published folders": 4
+  },
+  "commit_date": "2026-12-02T07:28:01Z",
+  "license": "MIT",
+  "commit": "ee3fb480bf99954b3f27f922318429a4d74795a2",
+  "changed": true,
+  "adapter_version": "5",
+  "last_success": 1796203330,
+  "failures": 0,
+  "discovered": 3330,
+  "repo_meta": {
+   "full_name": "agentskillexchange/skills",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-02T07:28:03Z",
+   "homepage": "https://agentskillexchange.com",
+   "license": "MIT",
+   "owner_type": "Organization",
+   "description": "Curated, trusted open catalog of AI agent skills for OpenClaw, Claude Code, Codex, GitHub Copilot, Gemini, Cursor, MCP, LangChain, and more. Browse, install, and verify reusable agent workflows.",
+   "stars": 66,
+   "rate_remaining": "4871"
+  },
+  "synced": 1796203330,
+  "seconds": 7.9,
+  "found": 3326,
+  "indexed": 3326,
+  "imported_with_content": 0,
+  "link_only": 3326,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 3326
+  },
+  "licenses": {
+   "MIT": 3325,
+   "Apache-2.0": 1
+  },
+  "needs_review": 3,
+  "reviewed": 0,
+  "excluded": 4,
+  "eligible": 3326,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 3326,
+   "claude": 3326,
+   "codex": 3326,
+   "chatgpt": 3326,
+   "gemini-cli": 3326,
+   "cursor": 3326,
+   "copilot": 3326,
+   "opencode": 3326,
+   "amp": 3326,
+   "roo": 3326,
+   "kiro": 3326,
+   "goose": 3326,
+   "junie": 3326,
+   "trae": 3326,
+   "cline": 3326,
+   "continue": 3326,
+   "antigravity": 3326,
+   "windsurf": 3326,
+   "augment": 3326,
+   "qwen-code": 3326
+  },
+  "translations_folded": 0
  },
  {
   "id": "12",
@@ -1034,7 +2771,7 @@
   "indexed": 268,
   "imported_with_content": 0,
   "link_only": 268,
-  "duplicates": 24,
+  "duplicates": 0,
   "by_type": {
    "skill": 268
   },
@@ -1044,7 +2781,7 @@
   "needs_review": 5,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 292,
+  "eligible": 268,
   "indexable_pages": 151,
   "platforms": {
    "claude-code": 268,
@@ -1067,7 +2804,712 @@
    "windsurf": 268,
    "augment": 268,
    "qwen-code": 268
-  }
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "120",
+  "name": "Arab Agent Skills",
+  "website": "https://ArabSkills.info",
+  "repo": "ArabAgentSkills/Skills",
+  "repos": null,
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "Arab Agent Skills",
+  "group": "I · Arabic & MENA",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "COMMUNITY_CURATED",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-08-10T09:25:05+03:00",
+  "license": "MIT",
+  "commit": "8b97dcffb648a2e9fa7b36837d76f0d1a0d08b9a",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203331,
+  "failures": 0,
+  "discovered": 22,
+  "repo_meta": {
+   "full_name": "ArabAgentSkills/Skills",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-08-10T06:25:09Z",
+   "homepage": "https://arabskills.info",
+   "license": "MIT",
+   "owner_type": "Organization",
+   "description": "Public source-backed Arab-world agent skills: APIs, marketing, sales, support, localization, Arabic NLP, open data, and MENA workflows.",
+   "stars": 12,
+   "rate_remaining": "4870"
+  },
+  "synced": 1796203331,
+  "seconds": 1.2,
+  "found": 22,
+  "indexed": 22,
+  "imported_with_content": 22,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 22
+  },
+  "licenses": {
+   "MIT": 22
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 22,
+  "indexable_pages": 22,
+  "platforms": {
+   "claude-code": 22,
+   "claude": 22,
+   "codex": 22,
+   "chatgpt": 22,
+   "gemini-cli": 22,
+   "cursor": 22,
+   "copilot": 22,
+   "opencode": 22,
+   "amp": 22,
+   "roo": 22,
+   "kiro": 22,
+   "goose": 22,
+   "junie": 22,
+   "trae": 22,
+   "cline": 22,
+   "continue": 22,
+   "antigravity": 22,
+   "windsurf": 22,
+   "augment": 22,
+   "qwen-code": 22
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "121",
+  "name": "Hurmoz Arabic Agent Skills",
+  "website": null,
+  "repo": "Moshe-ship/hurmoz",
+  "repos": null,
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "Moshe-ship",
+  "group": "I · Arabic & MENA",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "COMMUNITY_CURATED",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-05-30T19:18:22-04:00",
+  "license": "MIT",
+  "commit": "e053ba8a324984b326710769151d4ae155e40041",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203333,
+  "failures": 0,
+  "discovered": 63,
+  "repo_meta": {
+   "full_name": "Moshe-ship/hurmoz",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-05-30T23:18:23Z",
+   "homepage": null,
+   "license": "MIT",
+   "owner_type": "User",
+   "description": "63 Arabic AI skills for Hermes Agent — the first and largest Arabic skills collection for any AI agent platform",
+   "stars": 21,
+   "rate_remaining": "4869"
+  },
+  "synced": 1796203333,
+  "seconds": 1.4,
+  "found": 63,
+  "indexed": 63,
+  "imported_with_content": 62,
+  "link_only": 1,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 63
+  },
+  "licenses": {
+   "MIT": 63
+  },
+  "needs_review": 2,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 63,
+  "indexable_pages": 61,
+  "platforms": {
+   "claude-code": 63,
+   "claude": 63,
+   "codex": 63,
+   "chatgpt": 63,
+   "gemini-cli": 63,
+   "cursor": 63,
+   "copilot": 63,
+   "opencode": 63,
+   "amp": 63,
+   "roo": 63,
+   "kiro": 63,
+   "goose": 63,
+   "junie": 63,
+   "trae": 63,
+   "cline": 63,
+   "continue": 63,
+   "antigravity": 63,
+   "windsurf": 63,
+   "augment": 63,
+   "qwen-code": 63
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "122",
+  "name": "Prompt Stash",
+  "website": null,
+  "repo": "Ziadtareks/prompt-stash",
+  "repos": null,
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "docs"
+  ],
+  "enabled": true,
+  "publisher": "Ziad Tarek",
+  "group": "I · Arabic & MENA",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "COMMUNITY_CURATED",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {
+   "index page": 1
+  },
+  "commit_date": "2026-10-05T05:17:09+03:00",
+  "license": "MIT",
+  "commit": "93f7fd78b457fb5425cbf70af9f5fcfb66ddda71",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203334,
+  "failures": 0,
+  "discovered": 37,
+  "repo_meta": {
+   "full_name": "Ziadtareks/prompt-stash",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-10-05T02:17:13Z",
+   "homepage": null,
+   "license": "MIT",
+   "owner_type": "User",
+   "description": "135 free copy-paste AI prompts in plain .txt — zero setup, no API keys. Debugging, career, business, study + a full Arabic/Egyptian-dialect section. MIT prompt library for ChatGPT, Claude & Gemini.",
+   "stars": 1,
+   "rate_remaining": "4868"
+  },
+  "synced": 1796203334,
+  "seconds": 1.4,
+  "found": 36,
+  "indexed": 36,
+  "imported_with_content": 36,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "prompt": 36
+  },
+  "licenses": {
+   "MIT": 36
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 1,
+  "eligible": 36,
+  "indexable_pages": 36,
+  "platforms": {
+   "claude-code": 36,
+   "claude": 36,
+   "codex": 36,
+   "chatgpt": 36,
+   "gemini-cli": 36,
+   "cursor": 36,
+   "copilot": 36,
+   "opencode": 36,
+   "amp": 36,
+   "roo": 36,
+   "kiro": 36,
+   "goose": 36,
+   "junie": 36,
+   "trae": 36,
+   "cline": 36,
+   "continue": 36,
+   "antigravity": 36,
+   "windsurf": 36,
+   "augment": 36,
+   "qwen-code": 36,
+   "aider": 36
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "123",
+  "name": "Enterprise AI Prompts",
+  "website": null,
+  "repo": "m0shaban/enterprise-ai-prompts",
+  "repos": null,
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "docs"
+  ],
+  "enabled": true,
+  "publisher": "m0shaban",
+  "group": "I · Arabic & MENA",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "COMMUNITY_CURATED",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-06-08T00:03:05+03:00",
+  "license": "MIT",
+  "commit": "5e63168f036d7edd2678a296363716de99cebe06",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203335,
+  "failures": 0,
+  "discovered": 13,
+  "repo_meta": {
+   "full_name": "m0shaban/enterprise-ai-prompts",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-06-07T21:03:22Z",
+   "homepage": null,
+   "license": "MIT",
+   "owner_type": "User",
+   "description": "Production-grade prompts & system prompts for Claude Code, Cursor, Gemini/Antigravity, and n8n. Arabic & English. Enterprise-ready.",
+   "stars": 0,
+   "rate_remaining": "4867"
+  },
+  "synced": 1796203335,
+  "seconds": 1.0,
+  "found": 13,
+  "indexed": 13,
+  "imported_with_content": 13,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "prompt": 13
+  },
+  "licenses": {
+   "MIT": 13
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 13,
+  "indexable_pages": 13,
+  "platforms": {
+   "claude-code": 13,
+   "claude": 13,
+   "codex": 13,
+   "chatgpt": 13,
+   "gemini-cli": 13,
+   "cursor": 13,
+   "copilot": 13,
+   "opencode": 13,
+   "amp": 13,
+   "roo": 13,
+   "kiro": 13,
+   "goose": 13,
+   "junie": 13,
+   "trae": 13,
+   "cline": 13,
+   "continue": 13,
+   "antigravity": 13,
+   "windsurf": 13,
+   "augment": 13,
+   "qwen-code": 13,
+   "aider": 13
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "124",
+  "name": "Arabic Writing Skill",
+  "website": null,
+  "repo": "a-khalid/arabic-writing-skill",
+  "repos": null,
+  "trust": "community",
+  "note": null,
+  "adapters": [
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "a-khalid",
+  "group": "I · Arabic & MENA",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "COMMUNITY_CURATED",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-11-18T22:18:39+03:00",
+  "license": "MIT",
+  "commit": "8df4082f5c0f676253dc83778d9cbda8e6036465",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203336,
+  "failures": 0,
+  "discovered": 2,
+  "repo_meta": {
+   "full_name": "a-khalid/arabic-writing-skill",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-11-18T19:18:39Z",
+   "homepage": null,
+   "license": "MIT",
+   "owner_type": "User",
+   "description": "مدقق لغوي عربي لوكلاء الذكاء الاصطناعي: إملاء، نحو، ترقيم، مراجعة تركيب، وصياغة بلاغية — Arabic proofreading Agent Skill (SKILL.md)",
+   "stars": 2,
+   "rate_remaining": "4866"
+  },
+  "synced": 1796203336,
+  "seconds": 1.0,
+  "found": 2,
+  "indexed": 2,
+  "imported_with_content": 2,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "plugin": 1,
+   "skill": 1
+  },
+  "licenses": {
+   "MIT": 2
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 2,
+  "indexable_pages": 2,
+  "platforms": {
+   "claude-code": 2,
+   "claude": 1,
+   "codex": 1,
+   "chatgpt": 1,
+   "gemini-cli": 1,
+   "cursor": 1,
+   "copilot": 1,
+   "opencode": 1,
+   "amp": 1,
+   "roo": 1,
+   "kiro": 1,
+   "goose": 1,
+   "junie": 1,
+   "trae": 1,
+   "cline": 1,
+   "continue": 1,
+   "antigravity": 1,
+   "windsurf": 1,
+   "augment": 1,
+   "qwen-code": 1
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "125",
+  "name": "Arabic AI Atlas",
+  "website": null,
+  "repo": "h9-tec/arabic-ai-atlas",
+  "repos": null,
+  "trust": "community",
+  "note": "An atlas of Arabic AI models; its own skills and plugin are imported, the listed models are not counted as items.",
+  "adapters": [
+   "repo_card",
+   "skill_md",
+   "claude_plugins",
+   "claude_agents",
+   "claude_commands"
+  ],
+  "enabled": true,
+  "publisher": "h9-tec",
+  "group": "I · Arabic & MENA",
+  "kind": null,
+  "alias_of": null,
+  "added": "2026-12-02",
+  "classification": "DISCOVERY_INDEX",
+  "policy": "FULL_IMPORT",
+  "status": "ok",
+  "errors": [],
+  "excluded_reasons": {},
+  "commit_date": "2026-12-02T03:06:31Z",
+  "license": "MIT",
+  "commit": "4ee183f119e4d3af4ef032bb2818ba1d8f4ced01",
+  "changed": false,
+  "adapter_version": "5",
+  "last_success": 1796203337,
+  "failures": 0,
+  "discovered": 7,
+  "repo_meta": {
+   "full_name": "h9-tec/arabic-ai-atlas",
+   "moved": false,
+   "archived": false,
+   "pushed_at": "2026-12-02T03:06:33Z",
+   "homepage": "",
+   "license": "MIT",
+   "owner_type": "User",
+   "description": "The Arabic AI ecosystem as a map, a list, and a skill your agent can install.",
+   "stars": 52,
+   "rate_remaining": "4865"
+  },
+  "synced": 1796203337,
+  "seconds": 1.1,
+  "found": 7,
+  "indexed": 7,
+  "imported_with_content": 7,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 5,
+   "tool": 1,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 7
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 7,
+  "indexable_pages": 7,
+  "platforms": {
+   "claude-code": 6,
+   "claude": 5,
+   "codex": 5,
+   "chatgpt": 5,
+   "gemini-cli": 5,
+   "cursor": 5,
+   "copilot": 5,
+   "opencode": 5,
+   "amp": 5,
+   "roo": 5,
+   "kiro": 5,
+   "goose": 5,
+   "junie": 5,
+   "trae": 5,
+   "cline": 5,
+   "continue": 5,
+   "antigravity": 5,
+   "windsurf": 5,
+   "augment": 5,
+   "qwen-code": 5
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "126",
+  "name": "126",
+  "status": "ok",
+  "errors": [],
+  "indexed": 12,
+  "imported_with_content": 12,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 11,
+   "plugin": 1
+  },
+  "licenses": {
+   "Apache-2.0": 12
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 12,
+  "indexable_pages": 12,
+  "platforms": {
+   "claude-code": 12,
+   "claude": 11,
+   "codex": 11,
+   "chatgpt": 11,
+   "gemini-cli": 11,
+   "cursor": 11,
+   "copilot": 11,
+   "opencode": 11,
+   "amp": 11,
+   "roo": 11,
+   "kiro": 11,
+   "goose": 11,
+   "junie": 11,
+   "trae": 11,
+   "cline": 11,
+   "continue": 11,
+   "antigravity": 11,
+   "windsurf": 11,
+   "augment": 11,
+   "qwen-code": 11
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "127",
+  "name": "127",
+  "status": "ok",
+  "errors": [],
+  "indexed": 37,
+  "imported_with_content": 37,
+  "link_only": 0,
+  "duplicates": 3,
+  "by_type": {
+   "skill": 35,
+   "plugin": 2
+  },
+  "licenses": {
+   "Apache-2.0": 37
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 40,
+  "indexable_pages": 37,
+  "platforms": {
+   "claude-code": 37,
+   "claude": 35,
+   "codex": 35,
+   "chatgpt": 35,
+   "gemini-cli": 35,
+   "cursor": 35,
+   "copilot": 35,
+   "opencode": 35,
+   "amp": 35,
+   "roo": 35,
+   "kiro": 35,
+   "goose": 35,
+   "junie": 35,
+   "trae": 35,
+   "cline": 35,
+   "continue": 35,
+   "antigravity": 35,
+   "windsurf": 35,
+   "augment": 35,
+   "qwen-code": 35
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "128",
+  "name": "128",
+  "status": "ok",
+  "errors": [],
+  "indexed": 2,
+  "imported_with_content": 2,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 1,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 2
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 2,
+  "indexable_pages": 2,
+  "platforms": {
+   "claude-code": 2,
+   "claude": 1,
+   "codex": 1,
+   "chatgpt": 1,
+   "gemini-cli": 1,
+   "cursor": 1,
+   "copilot": 1,
+   "opencode": 1,
+   "amp": 1,
+   "roo": 1,
+   "kiro": 1,
+   "goose": 1,
+   "junie": 1,
+   "trae": 1,
+   "cline": 1,
+   "continue": 1,
+   "antigravity": 1,
+   "windsurf": 1,
+   "augment": 1,
+   "qwen-code": 1
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "129",
+  "name": "129",
+  "status": "ok",
+  "errors": [],
+  "indexed": 17,
+  "imported_with_content": 17,
+  "link_only": 0,
+  "duplicates": 32,
+  "by_type": {
+   "skill": 16,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 17
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 49,
+  "indexable_pages": 17,
+  "platforms": {
+   "claude-code": 17,
+   "claude": 16,
+   "codex": 16,
+   "chatgpt": 16,
+   "gemini-cli": 16,
+   "cursor": 16,
+   "copilot": 16,
+   "opencode": 16,
+   "amp": 16,
+   "roo": 16,
+   "kiro": 16,
+   "goose": 16,
+   "junie": 16,
+   "trae": 16,
+   "cline": 16,
+   "continue": 16,
+   "antigravity": 16,
+   "windsurf": 16,
+   "augment": 16,
+   "qwen-code": 16
+  },
+  "translations_folded": 0
  },
  {
   "id": "13",
@@ -1115,23 +3557,23 @@
   "seconds": 21.7,
   "found": 6207,
   "indexed": 1962,
-  "imported_with_content": 1589,
-  "link_only": 373,
-  "duplicates": 4245,
+  "imported_with_content": 1582,
+  "link_only": 380,
+  "duplicates": 0,
   "by_type": {
    "skill": 1962
   },
   "licenses": {
    "CC-BY-4.0": 1515,
-   "Apache-2.0 (upstream)": 54,
    "MIT (upstream)": 20,
+   "Apache-2.0 (upstream)": 54,
    "Upstream license": 373
   },
-  "needs_review": 9,
+  "needs_review": 16,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 6207,
-  "indexable_pages": 1934,
+  "eligible": 1962,
+  "indexable_pages": 1927,
   "platforms": {
    "claude-code": 1962,
    "claude": 1962,
@@ -1153,7 +3595,414 @@
    "windsurf": 1962,
    "augment": 1962,
    "qwen-code": 1962
-  }
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "130",
+  "name": "130",
+  "status": "ok",
+  "errors": [],
+  "indexed": 176,
+  "imported_with_content": 176,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 95,
+   "plugin": 45,
+   "agent": 30,
+   "command": 6
+  },
+  "licenses": {
+   "CC-BY-SA-4.0": 176
+  },
+  "needs_review": 2,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 176,
+  "indexable_pages": 174,
+  "platforms": {
+   "claude-code": 176,
+   "claude": 95,
+   "codex": 95,
+   "chatgpt": 95,
+   "gemini-cli": 95,
+   "cursor": 95,
+   "copilot": 95,
+   "opencode": 95,
+   "amp": 95,
+   "roo": 95,
+   "kiro": 95,
+   "goose": 95,
+   "junie": 95,
+   "trae": 95,
+   "cline": 95,
+   "continue": 95,
+   "antigravity": 95,
+   "windsurf": 95,
+   "augment": 95,
+   "qwen-code": 95
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "131",
+  "name": "131",
+  "status": "ok",
+  "errors": [],
+  "indexed": 6,
+  "imported_with_content": 6,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 5,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 6
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 6,
+  "indexable_pages": 6,
+  "platforms": {
+   "claude-code": 6,
+   "claude": 5,
+   "codex": 5,
+   "chatgpt": 5,
+   "gemini-cli": 5,
+   "cursor": 5,
+   "copilot": 5,
+   "opencode": 5,
+   "amp": 5,
+   "roo": 5,
+   "kiro": 5,
+   "goose": 5,
+   "junie": 5,
+   "trae": 5,
+   "cline": 5,
+   "continue": 5,
+   "antigravity": 5,
+   "windsurf": 5,
+   "augment": 5,
+   "qwen-code": 5
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "132",
+  "name": "132",
+  "status": "ok",
+  "errors": [],
+  "indexed": 6,
+  "imported_with_content": 6,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 5,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 6
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 6,
+  "indexable_pages": 6,
+  "platforms": {
+   "claude-code": 6,
+   "claude": 5,
+   "codex": 5,
+   "chatgpt": 5,
+   "gemini-cli": 5,
+   "cursor": 5,
+   "copilot": 5,
+   "opencode": 5,
+   "amp": 5,
+   "roo": 5,
+   "kiro": 5,
+   "goose": 5,
+   "junie": 5,
+   "trae": 5,
+   "cline": 5,
+   "continue": 5,
+   "antigravity": 5,
+   "windsurf": 5,
+   "augment": 5,
+   "qwen-code": 5
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "133",
+  "name": "133",
+  "status": "ok",
+  "errors": [],
+  "indexed": 2,
+  "imported_with_content": 0,
+  "link_only": 2,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 2
+  },
+  "licenses": {
+   "MIT": 2
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 2,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 2,
+   "claude": 2,
+   "codex": 2,
+   "chatgpt": 2,
+   "gemini-cli": 2,
+   "cursor": 2,
+   "copilot": 2,
+   "opencode": 2,
+   "amp": 2,
+   "roo": 2,
+   "kiro": 2,
+   "goose": 2,
+   "junie": 2,
+   "trae": 2,
+   "cline": 2,
+   "continue": 2,
+   "antigravity": 2,
+   "windsurf": 2,
+   "augment": 2,
+   "qwen-code": 2
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "134",
+  "name": "134",
+  "status": "ok",
+  "errors": [],
+  "indexed": 9,
+  "imported_with_content": 0,
+  "link_only": 9,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 6,
+   "plugin": 1,
+   "command": 2
+  },
+  "licenses": {
+   "Unknown": 9
+  },
+  "needs_review": 9,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 9,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 9,
+   "claude": 6,
+   "codex": 6,
+   "chatgpt": 6,
+   "gemini-cli": 6,
+   "cursor": 6,
+   "copilot": 6,
+   "opencode": 6,
+   "amp": 6,
+   "roo": 6,
+   "kiro": 6,
+   "goose": 6,
+   "junie": 6,
+   "trae": 6,
+   "cline": 6,
+   "continue": 6,
+   "antigravity": 6,
+   "windsurf": 6,
+   "augment": 6,
+   "qwen-code": 6
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "135",
+  "name": "135",
+  "status": "ok",
+  "errors": [],
+  "indexed": 4,
+  "imported_with_content": 0,
+  "link_only": 4,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 4
+  },
+  "licenses": {
+   "Unknown": 4
+  },
+  "needs_review": 4,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 4,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 4,
+   "claude": 4,
+   "codex": 4,
+   "chatgpt": 4,
+   "gemini-cli": 4,
+   "cursor": 4,
+   "copilot": 4,
+   "opencode": 4,
+   "amp": 4,
+   "roo": 4,
+   "kiro": 4,
+   "goose": 4,
+   "junie": 4,
+   "trae": 4,
+   "cline": 4,
+   "continue": 4,
+   "antigravity": 4,
+   "windsurf": 4,
+   "augment": 4,
+   "qwen-code": 4
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "136",
+  "name": "136",
+  "status": "ok",
+  "errors": [],
+  "indexed": 8,
+  "imported_with_content": 8,
+  "link_only": 0,
+  "duplicates": 7,
+  "by_type": {
+   "skill": 7,
+   "plugin": 1
+  },
+  "licenses": {
+   "Apache-2.0": 8
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 15,
+  "indexable_pages": 8,
+  "platforms": {
+   "claude-code": 8,
+   "claude": 7,
+   "codex": 7,
+   "chatgpt": 7,
+   "gemini-cli": 7,
+   "cursor": 7,
+   "copilot": 7,
+   "opencode": 7,
+   "amp": 7,
+   "roo": 7,
+   "kiro": 7,
+   "goose": 7,
+   "junie": 7,
+   "trae": 7,
+   "cline": 7,
+   "continue": 7,
+   "antigravity": 7,
+   "windsurf": 7,
+   "augment": 7,
+   "qwen-code": 7
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "137",
+  "name": "137",
+  "status": "ok",
+  "errors": [],
+  "indexed": 12,
+  "imported_with_content": 12,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 11,
+   "plugin": 1
+  },
+  "licenses": {
+   "Apache-2.0": 12
+  },
+  "needs_review": 3,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 12,
+  "indexable_pages": 9,
+  "platforms": {
+   "claude-code": 12,
+   "claude": 11,
+   "codex": 11,
+   "chatgpt": 11,
+   "gemini-cli": 11,
+   "cursor": 11,
+   "copilot": 11,
+   "opencode": 11,
+   "amp": 11,
+   "roo": 11,
+   "kiro": 11,
+   "goose": 11,
+   "junie": 11,
+   "trae": 11,
+   "cline": 11,
+   "continue": 11,
+   "antigravity": 11,
+   "windsurf": 11,
+   "augment": 11,
+   "qwen-code": 11
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "138",
+  "name": "138",
+  "status": "ok",
+  "errors": [],
+  "indexed": 15,
+  "imported_with_content": 15,
+  "link_only": 0,
+  "duplicates": 14,
+  "by_type": {
+   "skill": 14,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 15
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 29,
+  "indexable_pages": 15,
+  "platforms": {
+   "claude-code": 15,
+   "claude": 14,
+   "codex": 14,
+   "chatgpt": 14,
+   "gemini-cli": 14,
+   "cursor": 14,
+   "copilot": 14,
+   "opencode": 14,
+   "amp": 14,
+   "roo": 14,
+   "kiro": 14,
+   "goose": 14,
+   "junie": 14,
+   "trae": 14,
+   "cline": 14,
+   "continue": 14,
+   "antigravity": 14,
+   "windsurf": 14,
+   "augment": 14,
+   "qwen-code": 14
+  },
+  "translations_folded": 0
  },
  {
   "id": "14",
@@ -1239,7 +4088,459 @@
    "windsurf": 858,
    "augment": 858,
    "qwen-code": 858
-  }
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "140",
+  "name": "140",
+  "status": "ok",
+  "errors": [],
+  "indexed": 1,
+  "imported_with_content": 1,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 1
+  },
+  "licenses": {
+   "MIT": 1
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 1,
+  "indexable_pages": 1,
+  "platforms": {
+   "claude-code": 1,
+   "claude": 1,
+   "codex": 1,
+   "chatgpt": 1,
+   "gemini-cli": 1,
+   "cursor": 1,
+   "copilot": 1,
+   "opencode": 1,
+   "amp": 1,
+   "roo": 1,
+   "kiro": 1,
+   "goose": 1,
+   "junie": 1,
+   "trae": 1,
+   "cline": 1,
+   "continue": 1,
+   "antigravity": 1,
+   "windsurf": 1,
+   "augment": 1,
+   "qwen-code": 1
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "141",
+  "name": "141",
+  "status": "ok",
+  "errors": [],
+  "indexed": 9,
+  "imported_with_content": 9,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 8,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 9
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 9,
+  "indexable_pages": 9,
+  "platforms": {
+   "claude-code": 9,
+   "claude": 8,
+   "codex": 8,
+   "chatgpt": 8,
+   "gemini-cli": 8,
+   "cursor": 8,
+   "copilot": 8,
+   "opencode": 8,
+   "amp": 8,
+   "roo": 8,
+   "kiro": 8,
+   "goose": 8,
+   "junie": 8,
+   "trae": 8,
+   "cline": 8,
+   "continue": 8,
+   "antigravity": 8,
+   "windsurf": 8,
+   "augment": 8,
+   "qwen-code": 8
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "142",
+  "name": "142",
+  "status": "ok",
+  "errors": [],
+  "indexed": 22,
+  "imported_with_content": 0,
+  "link_only": 22,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 21,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 21,
+   "Unknown": 1
+  },
+  "needs_review": 2,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 22,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 22,
+   "claude": 21,
+   "codex": 21,
+   "chatgpt": 21,
+   "gemini-cli": 21,
+   "cursor": 21,
+   "copilot": 21,
+   "opencode": 21,
+   "amp": 21,
+   "roo": 21,
+   "kiro": 21,
+   "goose": 21,
+   "junie": 21,
+   "trae": 21,
+   "cline": 21,
+   "continue": 21,
+   "antigravity": 21,
+   "windsurf": 21,
+   "augment": 21,
+   "qwen-code": 21
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "143",
+  "name": "143",
+  "status": "ok",
+  "errors": [],
+  "indexed": 31,
+  "imported_with_content": 31,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 31
+  },
+  "licenses": {
+   "Apache-2.0": 31
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 31,
+  "indexable_pages": 31,
+  "platforms": {
+   "claude-code": 31,
+   "claude": 31,
+   "codex": 31,
+   "chatgpt": 31,
+   "gemini-cli": 31,
+   "cursor": 31,
+   "copilot": 31,
+   "opencode": 31,
+   "amp": 31,
+   "roo": 31,
+   "kiro": 31,
+   "goose": 31,
+   "junie": 31,
+   "trae": 31,
+   "cline": 31,
+   "continue": 31,
+   "antigravity": 31,
+   "windsurf": 31,
+   "augment": 31,
+   "qwen-code": 31
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "144",
+  "name": "144",
+  "status": "ok",
+  "errors": [],
+  "indexed": 25,
+  "imported_with_content": 25,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 20,
+   "plugin": 5
+  },
+  "licenses": {
+   "Apache-2.0": 25
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 25,
+  "indexable_pages": 25,
+  "platforms": {
+   "claude-code": 25,
+   "claude": 20,
+   "codex": 20,
+   "chatgpt": 20,
+   "gemini-cli": 20,
+   "cursor": 20,
+   "copilot": 20,
+   "opencode": 20,
+   "amp": 20,
+   "roo": 20,
+   "kiro": 20,
+   "goose": 20,
+   "junie": 20,
+   "trae": 20,
+   "cline": 20,
+   "continue": 20,
+   "antigravity": 20,
+   "windsurf": 20,
+   "augment": 20,
+   "qwen-code": 20
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "145",
+  "name": "145",
+  "status": "ok",
+  "errors": [],
+  "indexed": 54,
+  "imported_with_content": 54,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 54
+  },
+  "licenses": {
+   "Apache-2.0": 54
+  },
+  "needs_review": 1,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 54,
+  "indexable_pages": 53,
+  "platforms": {
+   "claude-code": 54,
+   "claude": 54,
+   "codex": 54,
+   "chatgpt": 54,
+   "gemini-cli": 54,
+   "cursor": 54,
+   "copilot": 54,
+   "opencode": 54,
+   "amp": 54,
+   "roo": 54,
+   "kiro": 54,
+   "goose": 54,
+   "junie": 54,
+   "trae": 54,
+   "cline": 54,
+   "continue": 54,
+   "antigravity": 54,
+   "windsurf": 54,
+   "augment": 54,
+   "qwen-code": 54
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "146",
+  "name": "146",
+  "status": "ok",
+  "errors": [],
+  "indexed": 34,
+  "imported_with_content": 33,
+  "link_only": 1,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 31,
+   "plugin": 1,
+   "agent": 2
+  },
+  "licenses": {
+   "Apache-2.0": 32,
+   "CC-BY-SA-4.0": 1,
+   "Unknown": 1
+  },
+  "needs_review": 1,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 34,
+  "indexable_pages": 34,
+  "platforms": {
+   "claude-code": 34,
+   "claude": 31,
+   "codex": 31,
+   "chatgpt": 31,
+   "gemini-cli": 31,
+   "cursor": 31,
+   "copilot": 31,
+   "opencode": 31,
+   "amp": 31,
+   "roo": 31,
+   "kiro": 31,
+   "goose": 31,
+   "junie": 31,
+   "trae": 31,
+   "cline": 31,
+   "continue": 31,
+   "antigravity": 31,
+   "windsurf": 31,
+   "augment": 31,
+   "qwen-code": 31
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "147",
+  "name": "147",
+  "status": "ok",
+  "errors": [],
+  "indexed": 89,
+  "imported_with_content": 0,
+  "link_only": 89,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 88,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 89
+  },
+  "needs_review": 11,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 89,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 89,
+   "claude": 88,
+   "codex": 88,
+   "chatgpt": 88,
+   "gemini-cli": 88,
+   "cursor": 88,
+   "copilot": 88,
+   "opencode": 88,
+   "amp": 88,
+   "roo": 88,
+   "kiro": 88,
+   "goose": 88,
+   "junie": 88,
+   "trae": 88,
+   "cline": 88,
+   "continue": 88,
+   "antigravity": 88,
+   "windsurf": 88,
+   "augment": 88,
+   "qwen-code": 88
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "148",
+  "name": "148",
+  "status": "ok",
+  "errors": [],
+  "indexed": 38,
+  "imported_with_content": 38,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 36,
+   "plugin": 2
+  },
+  "licenses": {
+   "MIT": 38
+  },
+  "needs_review": 1,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 38,
+  "indexable_pages": 37,
+  "platforms": {
+   "claude-code": 38,
+   "claude": 36,
+   "codex": 36,
+   "chatgpt": 36,
+   "gemini-cli": 36,
+   "cursor": 36,
+   "copilot": 36,
+   "opencode": 36,
+   "amp": 36,
+   "roo": 36,
+   "kiro": 36,
+   "goose": 36,
+   "junie": 36,
+   "trae": 36,
+   "cline": 36,
+   "continue": 36,
+   "antigravity": 36,
+   "windsurf": 36,
+   "augment": 36,
+   "qwen-code": 36
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "149",
+  "name": "149",
+  "status": "ok",
+  "errors": [],
+  "indexed": 2,
+  "imported_with_content": 0,
+  "link_only": 2,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 1,
+   "plugin": 1
+  },
+  "licenses": {
+   "Unknown": 2
+  },
+  "needs_review": 2,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 2,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 2,
+   "claude": 1,
+   "codex": 1,
+   "chatgpt": 1,
+   "gemini-cli": 1,
+   "cursor": 1,
+   "copilot": 1,
+   "opencode": 1,
+   "amp": 1,
+   "roo": 1,
+   "kiro": 1,
+   "goose": 1,
+   "junie": 1,
+   "trae": 1,
+   "cline": 1,
+   "continue": 1,
+   "antigravity": 1,
+   "windsurf": 1,
+   "augment": 1,
+   "qwen-code": 1
+  },
+  "translations_folded": 0
  },
  {
   "id": "15",
@@ -1322,7 +4623,307 @@
    "windsurf": 15,
    "augment": 15,
    "qwen-code": 15
-  }
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "150",
+  "name": "150",
+  "status": "ok",
+  "errors": [],
+  "indexed": 8,
+  "imported_with_content": 8,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 7,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 8
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 8,
+  "indexable_pages": 8,
+  "platforms": {
+   "claude-code": 8,
+   "claude": 7,
+   "codex": 7,
+   "chatgpt": 7,
+   "gemini-cli": 7,
+   "cursor": 7,
+   "copilot": 7,
+   "opencode": 7,
+   "amp": 7,
+   "roo": 7,
+   "kiro": 7,
+   "goose": 7,
+   "junie": 7,
+   "trae": 7,
+   "cline": 7,
+   "continue": 7,
+   "antigravity": 7,
+   "windsurf": 7,
+   "augment": 7,
+   "qwen-code": 7
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "151",
+  "name": "151",
+  "status": "ok",
+  "errors": [],
+  "indexed": 1,
+  "imported_with_content": 0,
+  "link_only": 1,
+  "duplicates": 0,
+  "by_type": {
+   "tool": 1
+  },
+  "licenses": {
+   "Proprietary": 1
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 1,
+  "indexable_pages": 0,
+  "platforms": {},
+  "translations_folded": 0
+ },
+ {
+  "id": "152",
+  "name": "152",
+  "status": "ok",
+  "errors": [],
+  "indexed": 1,
+  "imported_with_content": 0,
+  "link_only": 1,
+  "duplicates": 0,
+  "by_type": {
+   "tool": 1
+  },
+  "licenses": {
+   "MIT": 1
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 1,
+  "indexable_pages": 0,
+  "platforms": {},
+  "translations_folded": 0
+ },
+ {
+  "id": "154",
+  "name": "154",
+  "status": "ok",
+  "errors": [],
+  "indexed": 1,
+  "imported_with_content": 0,
+  "link_only": 1,
+  "duplicates": 0,
+  "by_type": {
+   "template": 1
+  },
+  "licenses": {
+   "Unknown": 1
+  },
+  "needs_review": 1,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 1,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 1
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "155",
+  "name": "155",
+  "status": "ok",
+  "errors": [],
+  "indexed": 31,
+  "imported_with_content": 31,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "example": 31
+  },
+  "licenses": {
+   "Apache-2.0": 31
+  },
+  "needs_review": 1,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 31,
+  "indexable_pages": 30,
+  "platforms": {},
+  "translations_folded": 0
+ },
+ {
+  "id": "156",
+  "name": "156",
+  "status": "ok",
+  "errors": [],
+  "indexed": 5,
+  "imported_with_content": 0,
+  "link_only": 5,
+  "duplicates": 0,
+  "by_type": {
+   "example": 5
+  },
+  "licenses": {
+   "Unknown": 4,
+   "MIT": 1
+  },
+  "needs_review": 5,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 5,
+  "indexable_pages": 0,
+  "platforms": {},
+  "translations_folded": 0
+ },
+ {
+  "id": "157",
+  "name": "157",
+  "status": "ok",
+  "errors": [],
+  "indexed": 28,
+  "imported_with_content": 28,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 27,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 28
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 28,
+  "indexable_pages": 28,
+  "platforms": {
+   "claude-code": 28,
+   "claude": 27,
+   "codex": 27,
+   "chatgpt": 27,
+   "gemini-cli": 27,
+   "cursor": 27,
+   "copilot": 27,
+   "opencode": 27,
+   "amp": 27,
+   "roo": 27,
+   "kiro": 27,
+   "goose": 27,
+   "junie": 27,
+   "trae": 27,
+   "cline": 27,
+   "continue": 27,
+   "antigravity": 27,
+   "windsurf": 27,
+   "augment": 27,
+   "qwen-code": 27
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "158",
+  "name": "158",
+  "status": "ok",
+  "errors": [],
+  "indexed": 10,
+  "imported_with_content": 0,
+  "link_only": 10,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 9,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 10
+  },
+  "needs_review": 1,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 10,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 10,
+   "claude": 9,
+   "codex": 9,
+   "chatgpt": 9,
+   "gemini-cli": 9,
+   "cursor": 9,
+   "copilot": 9,
+   "opencode": 9,
+   "amp": 9,
+   "roo": 9,
+   "kiro": 9,
+   "goose": 9,
+   "junie": 9,
+   "trae": 9,
+   "cline": 9,
+   "continue": 9,
+   "antigravity": 9,
+   "windsurf": 9,
+   "augment": 9,
+   "qwen-code": 9
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "159",
+  "name": "159",
+  "status": "ok",
+  "errors": [],
+  "indexed": 29,
+  "imported_with_content": 29,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 22,
+   "plugin": 2,
+   "agent": 5
+  },
+  "licenses": {
+   "MIT": 29
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 29,
+  "indexable_pages": 29,
+  "platforms": {
+   "claude-code": 29,
+   "claude": 22,
+   "codex": 22,
+   "chatgpt": 22,
+   "gemini-cli": 22,
+   "cursor": 22,
+   "copilot": 22,
+   "opencode": 22,
+   "amp": 22,
+   "roo": 22,
+   "kiro": 22,
+   "goose": 22,
+   "junie": 22,
+   "trae": 22,
+   "cline": 22,
+   "continue": 22,
+   "antigravity": 22,
+   "windsurf": 22,
+   "augment": 22,
+   "qwen-code": 22
+  },
+  "translations_folded": 0
  },
  {
   "id": "16",
@@ -1372,7 +4973,7 @@
   "indexed": 7,
   "imported_with_content": 7,
   "link_only": 0,
-  "duplicates": 6,
+  "duplicates": 0,
   "by_type": {
    "skill": 7
   },
@@ -1383,7 +4984,7 @@
   "needs_review": 0,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 13,
+  "eligible": 7,
   "indexable_pages": 7,
   "platforms": {
    "claude-code": 7,
@@ -1406,7 +5007,461 @@
    "windsurf": 7,
    "augment": 7,
    "qwen-code": 7
-  }
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "160",
+  "name": "160",
+  "status": "ok",
+  "errors": [],
+  "indexed": 91,
+  "imported_with_content": 91,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 91
+  },
+  "licenses": {
+   "MIT": 91
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 91,
+  "indexable_pages": 91,
+  "platforms": {
+   "claude-code": 91,
+   "claude": 91,
+   "codex": 91,
+   "chatgpt": 91,
+   "gemini-cli": 91,
+   "cursor": 91,
+   "copilot": 91,
+   "opencode": 91,
+   "amp": 91,
+   "roo": 91,
+   "kiro": 91,
+   "goose": 91,
+   "junie": 91,
+   "trae": 91,
+   "cline": 91,
+   "continue": 91,
+   "antigravity": 91,
+   "windsurf": 91,
+   "augment": 91,
+   "qwen-code": 91
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "161",
+  "name": "161",
+  "status": "ok",
+  "errors": [],
+  "indexed": 9,
+  "imported_with_content": 0,
+  "link_only": 9,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 8,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 9
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 9,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 9,
+   "claude": 8,
+   "codex": 8,
+   "chatgpt": 8,
+   "gemini-cli": 8,
+   "cursor": 8,
+   "copilot": 8,
+   "opencode": 8,
+   "amp": 8,
+   "roo": 8,
+   "kiro": 8,
+   "goose": 8,
+   "junie": 8,
+   "trae": 8,
+   "cline": 8,
+   "continue": 8,
+   "antigravity": 8,
+   "windsurf": 8,
+   "augment": 8,
+   "qwen-code": 8
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "162",
+  "name": "162",
+  "status": "ok",
+  "errors": [],
+  "indexed": 11,
+  "imported_with_content": 11,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 6,
+   "plugin": 1,
+   "command": 4
+  },
+  "licenses": {
+   "MIT": 11
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 11,
+  "indexable_pages": 11,
+  "platforms": {
+   "claude-code": 11,
+   "claude": 6,
+   "codex": 6,
+   "chatgpt": 6,
+   "gemini-cli": 6,
+   "cursor": 6,
+   "copilot": 6,
+   "opencode": 6,
+   "amp": 6,
+   "roo": 6,
+   "kiro": 6,
+   "goose": 6,
+   "junie": 6,
+   "trae": 6,
+   "cline": 6,
+   "continue": 6,
+   "antigravity": 6,
+   "windsurf": 6,
+   "augment": 6,
+   "qwen-code": 6
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "163",
+  "name": "163",
+  "status": "ok",
+  "errors": [],
+  "indexed": 33,
+  "imported_with_content": 0,
+  "link_only": 33,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 26,
+   "plugin": 7
+  },
+  "licenses": {
+   "Unknown": 23,
+   "MIT": 7,
+   "Declared: Proprietary": 3
+  },
+  "needs_review": 23,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 33,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 33,
+   "claude": 26,
+   "codex": 26,
+   "chatgpt": 26,
+   "gemini-cli": 26,
+   "cursor": 26,
+   "copilot": 26,
+   "opencode": 26,
+   "amp": 26,
+   "roo": 26,
+   "kiro": 26,
+   "goose": 26,
+   "junie": 26,
+   "trae": 26,
+   "cline": 26,
+   "continue": 26,
+   "antigravity": 26,
+   "windsurf": 26,
+   "augment": 26,
+   "qwen-code": 26
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "164",
+  "name": "164",
+  "status": "ok",
+  "errors": [],
+  "indexed": 2,
+  "imported_with_content": 2,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 2
+  },
+  "licenses": {
+   "MIT": 2
+  },
+  "needs_review": 2,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 2,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 2,
+   "claude": 2,
+   "codex": 2,
+   "chatgpt": 2,
+   "gemini-cli": 2,
+   "cursor": 2,
+   "copilot": 2,
+   "opencode": 2,
+   "amp": 2,
+   "roo": 2,
+   "kiro": 2,
+   "goose": 2,
+   "junie": 2,
+   "trae": 2,
+   "cline": 2,
+   "continue": 2,
+   "antigravity": 2,
+   "windsurf": 2,
+   "augment": 2,
+   "qwen-code": 2
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "165",
+  "name": "165",
+  "status": "ok",
+  "errors": [],
+  "indexed": 16,
+  "imported_with_content": 16,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 14,
+   "plugin": 1,
+   "agent": 1
+  },
+  "licenses": {
+   "Apache-2.0": 16
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 16,
+  "indexable_pages": 16,
+  "platforms": {
+   "claude-code": 16,
+   "claude": 14,
+   "codex": 14,
+   "chatgpt": 14,
+   "gemini-cli": 14,
+   "cursor": 14,
+   "copilot": 14,
+   "opencode": 14,
+   "amp": 14,
+   "roo": 14,
+   "kiro": 14,
+   "goose": 14,
+   "junie": 14,
+   "trae": 14,
+   "cline": 14,
+   "continue": 14,
+   "antigravity": 14,
+   "windsurf": 14,
+   "augment": 14,
+   "qwen-code": 14
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "166",
+  "name": "166",
+  "status": "ok",
+  "errors": [],
+  "indexed": 42,
+  "imported_with_content": 42,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 34,
+   "plugin": 8
+  },
+  "licenses": {
+   "Apache-2.0": 42
+  },
+  "needs_review": 1,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 42,
+  "indexable_pages": 41,
+  "platforms": {
+   "claude-code": 42,
+   "claude": 34,
+   "codex": 34,
+   "chatgpt": 34,
+   "gemini-cli": 34,
+   "cursor": 34,
+   "copilot": 34,
+   "opencode": 34,
+   "amp": 34,
+   "roo": 34,
+   "kiro": 34,
+   "goose": 34,
+   "junie": 34,
+   "trae": 34,
+   "cline": 34,
+   "continue": 34,
+   "antigravity": 34,
+   "windsurf": 34,
+   "augment": 34,
+   "qwen-code": 34
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "167",
+  "name": "167",
+  "status": "ok",
+  "errors": [],
+  "indexed": 213,
+  "imported_with_content": 213,
+  "link_only": 0,
+  "duplicates": 50,
+  "by_type": {
+   "skill": 183,
+   "plugin": 7,
+   "agent": 7,
+   "command": 16
+  },
+  "licenses": {
+   "Apache-2.0": 213
+  },
+  "needs_review": 10,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 263,
+  "indexable_pages": 203,
+  "platforms": {
+   "claude-code": 213,
+   "claude": 183,
+   "codex": 183,
+   "chatgpt": 183,
+   "gemini-cli": 183,
+   "cursor": 183,
+   "copilot": 183,
+   "opencode": 183,
+   "amp": 183,
+   "roo": 183,
+   "kiro": 183,
+   "goose": 183,
+   "junie": 183,
+   "trae": 183,
+   "cline": 183,
+   "continue": 183,
+   "antigravity": 183,
+   "windsurf": 183,
+   "augment": 183,
+   "qwen-code": 183
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "168",
+  "name": "168",
+  "status": "ok",
+  "errors": [],
+  "indexed": 18,
+  "imported_with_content": 18,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 18
+  },
+  "licenses": {
+   "MIT": 18
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 18,
+  "indexable_pages": 18,
+  "platforms": {
+   "claude-code": 18,
+   "claude": 18,
+   "codex": 18,
+   "chatgpt": 18,
+   "gemini-cli": 18,
+   "cursor": 18,
+   "copilot": 18,
+   "opencode": 18,
+   "amp": 18,
+   "roo": 18,
+   "kiro": 18,
+   "goose": 18,
+   "junie": 18,
+   "trae": 18,
+   "cline": 18,
+   "continue": 18,
+   "antigravity": 18,
+   "windsurf": 18,
+   "augment": 18,
+   "qwen-code": 18
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "169",
+  "name": "169",
+  "status": "ok",
+  "errors": [],
+  "indexed": 12,
+  "imported_with_content": 12,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 9,
+   "plugin": 3
+  },
+  "licenses": {
+   "MIT": 12
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 12,
+  "indexable_pages": 12,
+  "platforms": {
+   "claude-code": 12,
+   "claude": 9,
+   "codex": 9,
+   "chatgpt": 9,
+   "gemini-cli": 9,
+   "cursor": 9,
+   "copilot": 9,
+   "opencode": 9,
+   "amp": 9,
+   "roo": 9,
+   "kiro": 9,
+   "goose": 9,
+   "junie": 9,
+   "trae": 9,
+   "cline": 9,
+   "continue": 9,
+   "antigravity": 9,
+   "windsurf": 9,
+   "augment": 9,
+   "qwen-code": 9
+  },
+  "translations_folded": 0
  },
  {
   "id": "17",
@@ -1457,46 +5512,493 @@
   "synced": 1796203049,
   "seconds": 6.2,
   "found": 1750,
-  "indexed": 1581,
-  "imported_with_content": 1581,
+  "indexed": 616,
+  "imported_with_content": 616,
   "link_only": 0,
   "duplicates": 169,
   "by_type": {
-   "skill": 912,
-   "agent": 278,
-   "command": 391
+   "skill": 428,
+   "agent": 77,
+   "command": 111
   },
   "licenses": {
-   "MIT": 1580,
+   "MIT": 615,
    "CC-BY-SA-4.0": 1
   },
-  "needs_review": 8,
+  "needs_review": 6,
   "reviewed": 0,
   "excluded": 32,
-  "eligible": 1750,
-  "indexable_pages": 1573,
+  "eligible": 785,
+  "indexable_pages": 610,
   "platforms": {
-   "claude-code": 1581,
-   "claude": 912,
-   "codex": 912,
-   "chatgpt": 912,
-   "gemini-cli": 912,
-   "cursor": 912,
-   "copilot": 912,
-   "opencode": 912,
-   "amp": 912,
-   "roo": 912,
-   "kiro": 912,
-   "goose": 912,
-   "junie": 912,
-   "trae": 912,
-   "cline": 912,
-   "continue": 912,
-   "antigravity": 912,
-   "windsurf": 912,
-   "augment": 912,
-   "qwen-code": 912
-  }
+   "claude-code": 616,
+   "claude": 428,
+   "codex": 428,
+   "chatgpt": 428,
+   "gemini-cli": 428,
+   "cursor": 428,
+   "copilot": 428,
+   "opencode": 428,
+   "amp": 428,
+   "roo": 428,
+   "kiro": 428,
+   "goose": 428,
+   "junie": 428,
+   "trae": 428,
+   "cline": 428,
+   "continue": 428,
+   "antigravity": 428,
+   "windsurf": 428,
+   "augment": 428,
+   "qwen-code": 428
+  },
+  "translations_folded": 965
+ },
+ {
+  "id": "170",
+  "name": "170",
+  "status": "ok",
+  "errors": [],
+  "indexed": 12,
+  "imported_with_content": 12,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 6,
+   "plugin": 1,
+   "agent": 5
+  },
+  "licenses": {
+   "MIT": 12
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 12,
+  "indexable_pages": 12,
+  "platforms": {
+   "claude-code": 12,
+   "claude": 6,
+   "codex": 6,
+   "chatgpt": 6,
+   "gemini-cli": 6,
+   "cursor": 6,
+   "copilot": 6,
+   "opencode": 6,
+   "amp": 6,
+   "roo": 6,
+   "kiro": 6,
+   "goose": 6,
+   "junie": 6,
+   "trae": 6,
+   "cline": 6,
+   "continue": 6,
+   "antigravity": 6,
+   "windsurf": 6,
+   "augment": 6,
+   "qwen-code": 6
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "171",
+  "name": "171",
+  "status": "ok",
+  "errors": [],
+  "indexed": 4,
+  "imported_with_content": 4,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 4
+  },
+  "licenses": {
+   "MIT": 4
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 4,
+  "indexable_pages": 4,
+  "platforms": {
+   "claude-code": 4,
+   "claude": 4,
+   "codex": 4,
+   "chatgpt": 4,
+   "gemini-cli": 4,
+   "cursor": 4,
+   "copilot": 4,
+   "opencode": 4,
+   "amp": 4,
+   "roo": 4,
+   "kiro": 4,
+   "goose": 4,
+   "junie": 4,
+   "trae": 4,
+   "cline": 4,
+   "continue": 4,
+   "antigravity": 4,
+   "windsurf": 4,
+   "augment": 4,
+   "qwen-code": 4
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "172",
+  "name": "172",
+  "status": "ok",
+  "errors": [],
+  "indexed": 16,
+  "imported_with_content": 0,
+  "link_only": 16,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 15,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 16
+  },
+  "needs_review": 3,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 16,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 16,
+   "claude": 15,
+   "codex": 15,
+   "chatgpt": 15,
+   "gemini-cli": 15,
+   "cursor": 15,
+   "copilot": 15,
+   "opencode": 15,
+   "amp": 15,
+   "roo": 15,
+   "kiro": 15,
+   "goose": 15,
+   "junie": 15,
+   "trae": 15,
+   "cline": 15,
+   "continue": 15,
+   "antigravity": 15,
+   "windsurf": 15,
+   "augment": 15,
+   "qwen-code": 15
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "173",
+  "name": "173",
+  "status": "ok",
+  "errors": [],
+  "indexed": 3,
+  "imported_with_content": 3,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 2,
+   "plugin": 1
+  },
+  "licenses": {
+   "MIT": 3
+  },
+  "needs_review": 1,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 3,
+  "indexable_pages": 2,
+  "platforms": {
+   "claude-code": 3,
+   "claude": 2,
+   "codex": 2,
+   "chatgpt": 2,
+   "gemini-cli": 2,
+   "cursor": 2,
+   "copilot": 2,
+   "opencode": 2,
+   "amp": 2,
+   "roo": 2,
+   "kiro": 2,
+   "goose": 2,
+   "junie": 2,
+   "trae": 2,
+   "cline": 2,
+   "continue": 2,
+   "antigravity": 2,
+   "windsurf": 2,
+   "augment": 2,
+   "qwen-code": 2
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "174",
+  "name": "174",
+  "status": "ok",
+  "errors": [],
+  "indexed": 15,
+  "imported_with_content": 0,
+  "link_only": 15,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 14,
+   "plugin": 1
+  },
+  "licenses": {
+   "Unknown": 15
+  },
+  "needs_review": 15,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 15,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 15,
+   "claude": 14,
+   "codex": 14,
+   "chatgpt": 14,
+   "gemini-cli": 14,
+   "cursor": 14,
+   "copilot": 14,
+   "opencode": 14,
+   "amp": 14,
+   "roo": 14,
+   "kiro": 14,
+   "goose": 14,
+   "junie": 14,
+   "trae": 14,
+   "cline": 14,
+   "continue": 14,
+   "antigravity": 14,
+   "windsurf": 14,
+   "augment": 14,
+   "qwen-code": 14
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "175",
+  "name": "175",
+  "status": "ok",
+  "errors": [],
+  "indexed": 202,
+  "imported_with_content": 202,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 201,
+   "plugin": 1
+  },
+  "licenses": {
+   "CC-BY-4.0": 202
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 202,
+  "indexable_pages": 202,
+  "platforms": {
+   "claude-code": 202,
+   "claude": 201,
+   "codex": 201,
+   "chatgpt": 201,
+   "gemini-cli": 201,
+   "cursor": 201,
+   "copilot": 201,
+   "opencode": 201,
+   "amp": 201,
+   "roo": 201,
+   "kiro": 201,
+   "goose": 201,
+   "junie": 201,
+   "trae": 201,
+   "cline": 201,
+   "continue": 201,
+   "antigravity": 201,
+   "windsurf": 201,
+   "augment": 201,
+   "qwen-code": 201
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "176",
+  "name": "176",
+  "status": "ok",
+  "errors": [],
+  "indexed": 9,
+  "imported_with_content": 9,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 9
+  },
+  "licenses": {
+   "MIT": 9
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 9,
+  "indexable_pages": 9,
+  "platforms": {
+   "claude-code": 9,
+   "claude": 9,
+   "codex": 9,
+   "chatgpt": 9,
+   "gemini-cli": 9,
+   "cursor": 9,
+   "copilot": 9,
+   "opencode": 9,
+   "amp": 9,
+   "roo": 9,
+   "kiro": 9,
+   "goose": 9,
+   "junie": 9,
+   "trae": 9,
+   "cline": 9,
+   "continue": 9,
+   "antigravity": 9,
+   "windsurf": 9,
+   "augment": 9,
+   "qwen-code": 9
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "177",
+  "name": "177",
+  "status": "ok",
+  "errors": [],
+  "indexed": 311,
+  "imported_with_content": 311,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 311
+  },
+  "licenses": {
+   "MIT": 311
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 311,
+  "indexable_pages": 311,
+  "platforms": {
+   "claude-code": 311,
+   "claude": 311,
+   "codex": 311,
+   "chatgpt": 311,
+   "gemini-cli": 311,
+   "cursor": 311,
+   "copilot": 311,
+   "opencode": 311,
+   "amp": 311,
+   "roo": 311,
+   "kiro": 311,
+   "goose": 311,
+   "junie": 311,
+   "trae": 311,
+   "cline": 311,
+   "continue": 311,
+   "antigravity": 311,
+   "windsurf": 311,
+   "augment": 311,
+   "qwen-code": 311
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "178",
+  "name": "178",
+  "status": "ok",
+  "errors": [],
+  "indexed": 1,
+  "imported_with_content": 1,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 1
+  },
+  "licenses": {
+   "MIT": 1
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 1,
+  "indexable_pages": 1,
+  "platforms": {
+   "claude-code": 1,
+   "claude": 1,
+   "codex": 1,
+   "chatgpt": 1,
+   "gemini-cli": 1,
+   "cursor": 1,
+   "copilot": 1,
+   "opencode": 1,
+   "amp": 1,
+   "roo": 1,
+   "kiro": 1,
+   "goose": 1,
+   "junie": 1,
+   "trae": 1,
+   "cline": 1,
+   "continue": 1,
+   "antigravity": 1,
+   "windsurf": 1,
+   "augment": 1,
+   "qwen-code": 1
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "179",
+  "name": "179",
+  "status": "ok",
+  "errors": [],
+  "indexed": 35,
+  "imported_with_content": 35,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 35
+  },
+  "licenses": {
+   "MIT": 35
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 35,
+  "indexable_pages": 35,
+  "platforms": {
+   "claude-code": 35,
+   "claude": 35,
+   "codex": 35,
+   "chatgpt": 35,
+   "gemini-cli": 35,
+   "cursor": 35,
+   "copilot": 35,
+   "opencode": 35,
+   "amp": 35,
+   "roo": 35,
+   "kiro": 35,
+   "goose": 35,
+   "junie": 35,
+   "trae": 35,
+   "cline": 35,
+   "continue": 35,
+   "antigravity": 35,
+   "windsurf": 35,
+   "augment": 35,
+   "qwen-code": 35
+  },
+  "translations_folded": 0
  },
  {
   "id": "18",
@@ -1544,9 +6046,9 @@
   "seconds": 7.0,
   "found": 3259,
   "indexed": 3250,
-  "imported_with_content": 3250,
-  "link_only": 0,
-  "duplicates": 9,
+  "imported_with_content": 3248,
+  "link_only": 2,
+  "duplicates": 0,
   "by_type": {
    "prompt": 3250
   },
@@ -1556,7 +6058,7 @@
   "needs_review": 10,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 3259,
+  "eligible": 3250,
   "indexable_pages": 3240,
   "platforms": {
    "claude-code": 3250,
@@ -1580,7 +6082,186 @@
    "augment": 3250,
    "qwen-code": 3250,
    "aider": 3250
-  }
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "180",
+  "name": "180",
+  "status": "ok",
+  "errors": [],
+  "indexed": 32,
+  "imported_with_content": 32,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 26,
+   "plugin": 1,
+   "agent": 5
+  },
+  "licenses": {
+   "MIT": 32
+  },
+  "needs_review": 2,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 32,
+  "indexable_pages": 30,
+  "platforms": {
+   "claude-code": 32,
+   "claude": 26,
+   "codex": 26,
+   "chatgpt": 26,
+   "gemini-cli": 26,
+   "cursor": 26,
+   "copilot": 26,
+   "opencode": 26,
+   "amp": 26,
+   "roo": 26,
+   "kiro": 26,
+   "goose": 26,
+   "junie": 26,
+   "trae": 26,
+   "cline": 26,
+   "continue": 26,
+   "antigravity": 26,
+   "windsurf": 26,
+   "augment": 26,
+   "qwen-code": 26
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "181",
+  "name": "181",
+  "status": "ok",
+  "errors": [],
+  "indexed": 4,
+  "imported_with_content": 4,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 4
+  },
+  "licenses": {
+   "MIT": 4
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 4,
+  "indexable_pages": 4,
+  "platforms": {
+   "claude-code": 4,
+   "claude": 4,
+   "codex": 4,
+   "chatgpt": 4,
+   "gemini-cli": 4,
+   "cursor": 4,
+   "copilot": 4,
+   "opencode": 4,
+   "amp": 4,
+   "roo": 4,
+   "kiro": 4,
+   "goose": 4,
+   "junie": 4,
+   "trae": 4,
+   "cline": 4,
+   "continue": 4,
+   "antigravity": 4,
+   "windsurf": 4,
+   "augment": 4,
+   "qwen-code": 4
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "182",
+  "name": "182",
+  "status": "ok",
+  "errors": [],
+  "indexed": 1,
+  "imported_with_content": 0,
+  "link_only": 1,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 1
+  },
+  "licenses": {
+   "MIT": 1
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 1,
+  "indexable_pages": 0,
+  "platforms": {
+   "claude-code": 1,
+   "claude": 1,
+   "codex": 1,
+   "chatgpt": 1,
+   "gemini-cli": 1,
+   "cursor": 1,
+   "copilot": 1,
+   "opencode": 1,
+   "amp": 1,
+   "roo": 1,
+   "kiro": 1,
+   "goose": 1,
+   "junie": 1,
+   "trae": 1,
+   "cline": 1,
+   "continue": 1,
+   "antigravity": 1,
+   "windsurf": 1,
+   "augment": 1,
+   "qwen-code": 1
+  },
+  "translations_folded": 0
+ },
+ {
+  "id": "183",
+  "name": "183",
+  "status": "ok",
+  "errors": [],
+  "indexed": 13,
+  "imported_with_content": 13,
+  "link_only": 0,
+  "duplicates": 0,
+  "by_type": {
+   "skill": 13
+  },
+  "licenses": {
+   "MIT": 13
+  },
+  "needs_review": 0,
+  "reviewed": 0,
+  "excluded": 0,
+  "eligible": 13,
+  "indexable_pages": 13,
+  "platforms": {
+   "claude-code": 13,
+   "claude": 13,
+   "codex": 13,
+   "chatgpt": 13,
+   "gemini-cli": 13,
+   "cursor": 13,
+   "copilot": 13,
+   "opencode": 13,
+   "amp": 13,
+   "roo": 13,
+   "kiro": 13,
+   "goose": 13,
+   "junie": 13,
+   "trae": 13,
+   "cline": 13,
+   "continue": 13,
+   "antigravity": 13,
+   "windsurf": 13,
+   "augment": 13,
+   "qwen-code": 13
+  },
+  "translations_folded": 0
  },
  {
   "id": "19",
@@ -1638,7 +6319,8 @@
   "excluded": 0,
   "eligible": 0,
   "indexable_pages": 0,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "20",
@@ -1688,7 +6370,7 @@
   "indexed": 265,
   "imported_with_content": 265,
   "link_only": 0,
-  "duplicates": 2,
+  "duplicates": 0,
   "by_type": {
    "prompt": 265
   },
@@ -1698,7 +6380,7 @@
   "needs_review": 0,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 267,
+  "eligible": 265,
   "indexable_pages": 265,
   "platforms": {
    "claude-code": 265,
@@ -1722,7 +6404,8 @@
    "augment": 265,
    "qwen-code": 265,
    "aider": 265
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "21",
@@ -1805,7 +6488,8 @@
    "windsurf": 3,
    "augment": 3,
    "qwen-code": 3
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "22",
@@ -1888,7 +6572,8 @@
    "windsurf": 2,
    "augment": 2,
    "qwen-code": 2
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "23",
@@ -1939,7 +6624,7 @@
   "indexed": 1834,
   "imported_with_content": 0,
   "link_only": 1834,
-  "duplicates": 79,
+  "duplicates": 0,
   "by_type": {
    "mcp": 1834
   },
@@ -1949,7 +6634,7 @@
   "needs_review": 3,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 1913,
+  "eligible": 1834,
   "indexable_pages": 1702,
   "platforms": {
    "claude-code": 1834,
@@ -1972,7 +6657,8 @@
    "windsurf": 1834,
    "augment": 1834,
    "qwen-code": 1834
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "24",
@@ -2022,7 +6708,7 @@
   "indexed": 4991,
   "imported_with_content": 0,
   "link_only": 4991,
-  "duplicates": 54,
+  "duplicates": 0,
   "by_type": {
    "mcp": 4991
   },
@@ -2032,7 +6718,7 @@
   "needs_review": 3,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 5045,
+  "eligible": 4991,
   "indexable_pages": 4725,
   "platforms": {
    "claude-code": 4991,
@@ -2055,7 +6741,8 @@
    "windsurf": 4991,
    "augment": 4991,
    "qwen-code": 4991
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "25",
@@ -2113,7 +6800,8 @@
   "excluded": 0,
   "eligible": 0,
   "indexable_pages": 0,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "26",
@@ -2177,7 +6865,8 @@
   "indexable_pages": 0,
   "platforms": {
    "crewai": 22
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "27",
@@ -2235,7 +6924,8 @@
   "excluded": 0,
   "eligible": 0,
   "indexable_pages": 0,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "28",
@@ -2300,7 +6990,8 @@
   "indexable_pages": 63,
   "platforms": {
    "flowise": 64
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "29",
@@ -2391,7 +7082,8 @@
    "windsurf": 590,
    "augment": 590,
    "qwen-code": 590
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "30",
@@ -2442,21 +7134,21 @@
   "seconds": 1.1,
   "found": 21,
   "indexed": 21,
-  "imported_with_content": 21,
-  "link_only": 0,
+  "imported_with_content": 20,
+  "link_only": 1,
   "duplicates": 0,
   "by_type": {
-   "skill": 20,
-   "plugin": 1
+   "plugin": 1,
+   "skill": 20
   },
   "licenses": {
    "Apache-2.0": 21
   },
-  "needs_review": 1,
+  "needs_review": 2,
   "reviewed": 0,
   "excluded": 0,
   "eligible": 21,
-  "indexable_pages": 20,
+  "indexable_pages": 19,
   "platforms": {
    "claude-code": 21,
    "claude": 20,
@@ -2478,7 +7170,8 @@
    "windsurf": 20,
    "augment": 20,
    "qwen-code": 20
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "31",
@@ -2529,9 +7222,9 @@
   "seconds": 2.1,
   "found": 232,
   "indexed": 225,
-  "imported_with_content": 225,
-  "link_only": 0,
-  "duplicates": 7,
+  "imported_with_content": 221,
+  "link_only": 4,
+  "duplicates": 0,
   "by_type": {
    "skill": 222,
    "plugin": 3
@@ -2539,11 +7232,11 @@
   "licenses": {
    "Apache-2.0": 225
   },
-  "needs_review": 4,
+  "needs_review": 8,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 232,
-  "indexable_pages": 221,
+  "eligible": 225,
+  "indexable_pages": 217,
   "platforms": {
    "claude-code": 225,
    "claude": 222,
@@ -2565,7 +7258,8 @@
    "windsurf": 222,
    "augment": 222,
    "qwen-code": 222
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "32",
@@ -2616,8 +7310,8 @@
   "seconds": 1.1,
   "found": 25,
   "indexed": 25,
-  "imported_with_content": 25,
-  "link_only": 0,
+  "imported_with_content": 24,
+  "link_only": 1,
   "duplicates": 0,
   "by_type": {
    "skill": 24,
@@ -2626,11 +7320,11 @@
   "licenses": {
    "Apache-2.0": 25
   },
-  "needs_review": 0,
+  "needs_review": 1,
   "reviewed": 0,
   "excluded": 0,
   "eligible": 25,
-  "indexable_pages": 25,
+  "indexable_pages": 24,
   "platforms": {
    "claude-code": 25,
    "claude": 24,
@@ -2652,7 +7346,8 @@
    "windsurf": 24,
    "augment": 24,
    "qwen-code": 24
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "33",
@@ -2735,7 +7430,8 @@
    "windsurf": 14,
    "augment": 14,
    "qwen-code": 14
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "34",
@@ -2824,7 +7520,8 @@
    "windsurf": 25,
    "augment": 25,
    "qwen-code": 25
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "35",
@@ -2910,7 +7607,8 @@
    "windsurf": 2,
    "augment": 2,
    "qwen-code": 2
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "36",
@@ -3002,7 +7700,8 @@
    "windsurf": 202,
    "augment": 202,
    "qwen-code": 202
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "37",
@@ -3090,7 +7789,8 @@
    "windsurf": 11,
    "augment": 11,
    "qwen-code": 11
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "38",
@@ -3154,7 +7854,8 @@
   "excluded": 1,
   "eligible": 11,
   "indexable_pages": 8,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "39",
@@ -3211,8 +7912,8 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "tool": 1,
    "example": 60,
+   "tool": 1,
    "skill": 2
   },
   "licenses": {
@@ -3244,7 +7945,8 @@
    "windsurf": 2,
    "augment": 2,
    "qwen-code": 2
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "40",
@@ -3306,7 +8008,8 @@
   "excluded": 0,
   "eligible": 16,
   "indexable_pages": 16,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "41",
@@ -3368,7 +8071,8 @@
   "excluded": 0,
   "eligible": 19,
   "indexable_pages": 17,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "42",
@@ -3421,8 +8125,8 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "tool": 1,
-   "example": 70
+   "example": 70,
+   "tool": 1
   },
   "licenses": {
    "MIT": 71
@@ -3432,7 +8136,8 @@
   "excluded": 0,
   "eligible": 71,
   "indexable_pages": 71,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "43",
@@ -3520,7 +8225,8 @@
    "windsurf": 2,
    "augment": 2,
    "qwen-code": 2
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "44",
@@ -3573,8 +8279,8 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "tool": 1,
-   "example": 26
+   "example": 26,
+   "tool": 1
   },
   "licenses": {
    "MIT": 27
@@ -3584,7 +8290,8 @@
   "excluded": 0,
   "eligible": 27,
   "indexable_pages": 26,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "45",
@@ -3648,7 +8355,8 @@
   "excluded": 0,
   "eligible": 5,
   "indexable_pages": 5,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "46",
@@ -3715,7 +8423,8 @@
   "excluded": 1,
   "eligible": 4,
   "indexable_pages": 4,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "47",
@@ -3801,7 +8510,8 @@
    "windsurf": 6,
    "augment": 6,
    "qwen-code": 6
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "48",
@@ -3854,8 +8564,8 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "tool": 1,
-   "example": 2
+   "example": 2,
+   "tool": 1
   },
   "licenses": {
    "Apache-2.0": 3
@@ -3865,7 +8575,8 @@
   "excluded": 0,
   "eligible": 3,
   "indexable_pages": 3,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "49",
@@ -3918,8 +8629,8 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "tool": 1,
-   "example": 1
+   "example": 1,
+   "tool": 1
   },
   "licenses": {
    "MIT": 2
@@ -3929,7 +8640,8 @@
   "excluded": 0,
   "eligible": 2,
   "indexable_pages": 2,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "50",
@@ -3993,7 +8705,8 @@
   "excluded": 0,
   "eligible": 67,
   "indexable_pages": 62,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "51",
@@ -4042,22 +8755,23 @@
   "seconds": 2.0,
   "found": 319,
   "indexed": 319,
-  "imported_with_content": 319,
-  "link_only": 0,
+  "imported_with_content": 318,
+  "link_only": 1,
   "duplicates": 0,
   "by_type": {
-   "tool": 1,
-   "example": 318
+   "example": 318,
+   "tool": 1
   },
   "licenses": {
    "Apache-2.0": 319
   },
-  "needs_review": 3,
+  "needs_review": 4,
   "reviewed": 0,
   "excluded": 0,
   "eligible": 319,
-  "indexable_pages": 316,
-  "platforms": {}
+  "indexable_pages": 315,
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "52",
@@ -4119,7 +8833,8 @@
   "excluded": 0,
   "eligible": 1,
   "indexable_pages": 1,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "53",
@@ -4172,8 +8887,8 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "tool": 1,
-   "example": 3
+   "example": 3,
+   "tool": 1
   },
   "licenses": {
    "MIT": 4
@@ -4183,7 +8898,8 @@
   "excluded": 0,
   "eligible": 4,
   "indexable_pages": 4,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "54",
@@ -4236,8 +8952,8 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "tool": 1,
-   "example": 18
+   "example": 18,
+   "tool": 1
   },
   "licenses": {
    "CC-BY-4.0": 18,
@@ -4248,7 +8964,8 @@
   "excluded": 0,
   "eligible": 19,
   "indexable_pages": 18,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "55",
@@ -4305,9 +9022,9 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "skill": 1,
    "plugin": 1,
-   "agent": 5
+   "agent": 5,
+   "skill": 1
   },
   "licenses": {
    "Apache-2.0": 7
@@ -4338,7 +9055,8 @@
    "windsurf": 1,
    "augment": 1,
    "qwen-code": 1
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "56",
@@ -4391,10 +9109,10 @@
   "indexed": 9,
   "imported_with_content": 0,
   "link_only": 9,
-  "duplicates": 6,
+  "duplicates": 0,
   "by_type": {
-   "tool": 1,
-   "skill": 8
+   "skill": 8,
+   "tool": 1
   },
   "licenses": {
    "Remotion-License": 9
@@ -4402,7 +9120,7 @@
   "needs_review": 0,
   "reviewed": 0,
   "excluded": 69,
-  "eligible": 15,
+  "eligible": 9,
   "indexable_pages": 3,
   "platforms": {
    "claude-code": 8,
@@ -4425,7 +9143,8 @@
    "windsurf": 8,
    "augment": 8,
    "qwen-code": 8
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "57",
@@ -4487,7 +9206,8 @@
   "excluded": 0,
   "eligible": 1,
   "indexable_pages": 1,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "58",
@@ -4549,7 +9269,8 @@
   "excluded": 0,
   "eligible": 1,
   "indexable_pages": 1,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "59",
@@ -4613,7 +9334,8 @@
   "indexable_pages": 1,
   "platforms": {
    "claude-code": 1
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "60",
@@ -4663,15 +9385,16 @@
   "indexed": 0,
   "imported_with_content": 0,
   "link_only": 0,
-  "duplicates": 1,
+  "duplicates": 0,
   "by_type": {},
   "licenses": {},
   "needs_review": 0,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 1,
+  "eligible": 0,
   "indexable_pages": 0,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "61",
@@ -4754,7 +9477,8 @@
    "windsurf": 1,
    "augment": 1,
    "qwen-code": 1
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "62",
@@ -4816,7 +9540,8 @@
   "excluded": 0,
   "eligible": 1,
   "indexable_pages": 1,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "63",
@@ -4872,8 +9597,8 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "tool": 1,
-   "example": 56
+   "example": 56,
+   "tool": 1
   },
   "licenses": {
    "Apache-2.0": 57
@@ -4883,7 +9608,8 @@
   "excluded": 1,
   "eligible": 57,
   "indexable_pages": 55,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "64",
@@ -4938,8 +9664,8 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "mcp": 3,
-   "skill": 2
+   "skill": 2,
+   "mcp": 3
   },
   "licenses": {
    "MIT": 5
@@ -4970,7 +9696,8 @@
    "windsurf": 5,
    "augment": 5,
    "qwen-code": 5
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "65",
@@ -5053,7 +9780,8 @@
    "windsurf": 1,
    "augment": 1,
    "qwen-code": 1
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "66",
@@ -5106,8 +9834,8 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "mcp": 1,
-   "skill": 18
+   "skill": 18,
+   "mcp": 1
   },
   "licenses": {
    "MIT": 19
@@ -5138,7 +9866,8 @@
    "windsurf": 19,
    "augment": 19,
    "qwen-code": 19
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "67",
@@ -5223,7 +9952,8 @@
    "windsurf": 71,
    "augment": 71,
    "qwen-code": 71
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "68",
@@ -5306,7 +10036,8 @@
    "windsurf": 17,
    "augment": 17,
    "qwen-code": 17
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "69",
@@ -5392,7 +10123,8 @@
    "windsurf": 1,
    "augment": 1,
    "qwen-code": 1
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "70",
@@ -5481,7 +10213,8 @@
    "windsurf": 9,
    "augment": 9,
    "qwen-code": 9
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "71",
@@ -5539,9 +10272,9 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "mcp": 1,
    "skill": 5,
-   "plugin": 1
+   "plugin": 1,
+   "mcp": 1
   },
   "licenses": {
    "MIT": 7
@@ -5572,7 +10305,8 @@
    "windsurf": 6,
    "augment": 6,
    "qwen-code": 6
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "72",
@@ -5655,7 +10389,8 @@
    "windsurf": 1,
    "augment": 1,
    "qwen-code": 1
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "73",
@@ -5738,7 +10473,8 @@
    "windsurf": 1,
    "augment": 1,
    "qwen-code": 1
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "74",
@@ -5821,7 +10557,8 @@
    "windsurf": 1,
    "augment": 1,
    "qwen-code": 1
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "75",
@@ -5904,7 +10641,8 @@
    "windsurf": 1,
    "augment": 1,
    "qwen-code": 1
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "76",
@@ -5966,7 +10704,8 @@
   "excluded": 0,
   "eligible": 22,
   "indexable_pages": 22,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "77",
@@ -6029,7 +10768,8 @@
   "excluded": 0,
   "eligible": 41,
   "indexable_pages": 38,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "78",
@@ -6093,7 +10833,8 @@
   "excluded": 10,
   "eligible": 30,
   "indexable_pages": 30,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "79",
@@ -6155,7 +10896,8 @@
   "excluded": 0,
   "eligible": 71,
   "indexable_pages": 68,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "80",
@@ -6214,10 +10956,10 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "tool": 1,
    "example": 236,
    "skill": 4,
-   "plugin": 1
+   "plugin": 1,
+   "tool": 1
   },
   "licenses": {
    "MIT": 242
@@ -6248,7 +10990,8 @@
    "windsurf": 4,
    "augment": 4,
    "qwen-code": 4
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "81",
@@ -6301,8 +11044,8 @@
   "link_only": 18,
   "duplicates": 0,
   "by_type": {
-   "tool": 1,
-   "tutorial": 43
+   "tutorial": 43,
+   "tool": 1
   },
   "licenses": {
    "MIT": 44
@@ -6312,7 +11055,8 @@
   "excluded": 0,
   "eligible": 44,
   "indexable_pages": 42,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "82",
@@ -6374,7 +11118,8 @@
   "excluded": 0,
   "eligible": 166,
   "indexable_pages": 166,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "83",
@@ -6436,7 +11181,8 @@
   "excluded": 0,
   "eligible": 29,
   "indexable_pages": 29,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "84",
@@ -6521,7 +11267,8 @@
    "windsurf": 4,
    "augment": 4,
    "qwen-code": 4
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "85",
@@ -6583,7 +11330,8 @@
   "excluded": 0,
   "eligible": 1,
   "indexable_pages": 1,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "86",
@@ -6636,8 +11384,8 @@
   "link_only": 0,
   "duplicates": 0,
   "by_type": {
-   "tool": 1,
-   "tutorial": 27
+   "tutorial": 27,
+   "tool": 1
   },
   "licenses": {
    "MIT": 28
@@ -6647,7 +11395,8 @@
   "excluded": 0,
   "eligible": 28,
   "indexable_pages": 22,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "87",
@@ -6703,9 +11452,9 @@
   "duplicates": 0,
   "by_type": {
    "skill": 252,
-   "plugin": 22,
+   "command": 15,
    "agent": 5,
-   "command": 15
+   "plugin": 22
   },
   "licenses": {
    "Apache-2.0": 284,
@@ -6737,7 +11486,8 @@
    "windsurf": 252,
    "augment": 252,
    "qwen-code": 252
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "88",
@@ -6792,12 +11542,12 @@
   "indexed": 142,
   "imported_with_content": 142,
   "link_only": 0,
-  "duplicates": 48,
+  "duplicates": 0,
   "by_type": {
    "skill": 63,
+   "command": 50,
    "plugin": 19,
-   "agent": 10,
-   "command": 50
+   "agent": 10
   },
   "licenses": {
    "Apache-2.0": 142
@@ -6805,7 +11555,7 @@
   "needs_review": 0,
   "reviewed": 0,
   "excluded": 1,
-  "eligible": 190,
+  "eligible": 142,
   "indexable_pages": 142,
   "platforms": {
    "claude-code": 142,
@@ -6828,7 +11578,8 @@
    "windsurf": 63,
    "augment": 63,
    "qwen-code": 63
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "89",
@@ -6915,7 +11666,8 @@
    "windsurf": 32,
    "augment": 32,
    "qwen-code": 32
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "90",
@@ -7001,7 +11753,8 @@
    "windsurf": 16,
    "augment": 16,
    "qwen-code": 16
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "91",
@@ -7056,7 +11809,7 @@
   "indexed": 130,
   "imported_with_content": 8,
   "link_only": 122,
-  "duplicates": 1,
+  "duplicates": 0,
   "by_type": {
    "skill": 115,
    "agent": 14,
@@ -7069,7 +11822,7 @@
   "needs_review": 122,
   "reviewed": 0,
   "excluded": 62,
-  "eligible": 131,
+  "eligible": 130,
   "indexable_pages": 127,
   "platforms": {
    "claude-code": 130,
@@ -7092,7 +11845,8 @@
    "windsurf": 115,
    "augment": 115,
    "qwen-code": 115
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "92",
@@ -7157,7 +11911,8 @@
   "indexable_pages": 6,
   "platforms": {
    "windsurf": 7
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "93",
@@ -7210,11 +11965,11 @@
   "indexed": 47,
   "imported_with_content": 0,
   "link_only": 47,
-  "duplicates": 185,
+  "duplicates": 0,
   "by_type": {
    "skill": 40,
-   "plugin": 1,
-   "command": 6
+   "command": 6,
+   "plugin": 1
   },
   "licenses": {
    "Databricks-License": 47
@@ -7222,7 +11977,7 @@
   "needs_review": 0,
   "reviewed": 0,
   "excluded": 0,
-  "eligible": 232,
+  "eligible": 47,
   "indexable_pages": 0,
   "platforms": {
    "claude-code": 47,
@@ -7245,7 +12000,8 @@
    "windsurf": 40,
    "augment": 40,
    "qwen-code": 40
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "94",
@@ -7332,7 +12088,8 @@
    "windsurf": 42,
    "augment": 42,
    "qwen-code": 42
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "95",
@@ -7383,22 +12140,22 @@
   "seconds": 2.4,
   "found": 231,
   "indexed": 231,
-  "imported_with_content": 231,
-  "link_only": 0,
+  "imported_with_content": 221,
+  "link_only": 10,
   "duplicates": 0,
   "by_type": {
    "skill": 205,
-   "plugin": 20,
-   "agent": 6
+   "agent": 6,
+   "plugin": 20
   },
   "licenses": {
    "Apache-2.0": 231
   },
-  "needs_review": 1,
+  "needs_review": 11,
   "reviewed": 0,
   "excluded": 0,
   "eligible": 231,
-  "indexable_pages": 230,
+  "indexable_pages": 220,
   "platforms": {
    "claude-code": 231,
    "claude": 205,
@@ -7420,7 +12177,8 @@
    "windsurf": 205,
    "augment": 205,
    "qwen-code": 205
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "96",
@@ -7507,7 +12265,8 @@
    "windsurf": 20,
    "augment": 20,
    "qwen-code": 20
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "97",
@@ -7599,7 +12358,8 @@
    "windsurf": 20,
    "augment": 20,
    "qwen-code": 20
-  }
+  },
+  "translations_folded": 0
  },
  {
   "id": "98",
@@ -7657,7 +12417,8 @@
   "excluded": 0,
   "eligible": 0,
   "indexable_pages": 0,
-  "platforms": {}
+  "platforms": {},
+  "translations_folded": 0
  },
  {
   "id": "99",
@@ -7748,2229 +12509,7 @@
    "windsurf": 45,
    "augment": 45,
    "qwen-code": 45
-  }
- },
- {
-  "id": "100",
-  "name": "Zapier MCP",
-  "website": "https://docs.zapier.com/mcp",
-  "repo": "zapier/mcp",
-  "repos": null,
-  "trust": "official",
-  "note": null,
-  "adapters": [
-   "repo_card",
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands",
-   "docs"
-  ],
-  "enabled": true,
-  "publisher": "Zapier",
-  "group": "G · Official publishers & marketplaces",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {
-   "contributor-only (hidden folder)": 1
   },
-  "commit_date": "2026-11-20T08:24:10-08:00",
-  "license": "MIT",
-  "commit": "3be430ac82b080c1719b1c36d6cc34d61a94f61d",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203206,
-  "failures": 0,
-  "discovered": 8,
-  "repo_meta": {
-   "full_name": "zapier/mcp",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-11-20T16:24:10Z",
-   "homepage": "https://docs.zapier.com/mcp",
-   "license": "MIT",
-   "owner_type": "Organization",
-   "description": "Official plugin distribution for the hosted Zapier MCP server. Install it in your AI client and connect to thousands of apps.",
-   "stars": 467,
-   "rate_remaining": "4890"
-  },
-  "synced": 1796203206,
-  "seconds": 1.0,
-  "found": 7,
-  "indexed": 7,
-  "imported_with_content": 7,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "mcp": 1,
-   "skill": 4,
-   "plugin": 1,
-   "power": 1
-  },
-  "licenses": {
-   "MIT": 7
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 1,
-  "eligible": 7,
-  "indexable_pages": 7,
-  "platforms": {
-   "claude-code": 6,
-   "claude": 5,
-   "codex": 5,
-   "chatgpt": 5,
-   "gemini-cli": 5,
-   "cursor": 5,
-   "copilot": 5,
-   "opencode": 5,
-   "amp": 5,
-   "roo": 5,
-   "kiro": 6,
-   "goose": 5,
-   "junie": 5,
-   "trae": 5,
-   "cline": 5,
-   "continue": 5,
-   "antigravity": 5,
-   "windsurf": 5,
-   "augment": 5,
-   "qwen-code": 5
-  }
- },
- {
-  "id": "101",
-  "name": "Make Skills",
-  "website": null,
-  "repo": "integromat/make-skills",
-  "repos": null,
-  "trust": "official",
-  "note": null,
-  "adapters": [
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "Make (Celonis)",
-  "group": "G · Official publishers & marketplaces",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-12-01T16:12:38+01:00",
-  "license": "MIT",
-  "commit": "67e01780b23d10b1492d281bb58835f5f658a272",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203207,
-  "failures": 0,
-  "discovered": 57,
-  "repo_meta": {
-   "full_name": "integromat/make-skills",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-01T15:12:41Z",
-   "homepage": "https://integromat.github.io/make-skills/",
-   "license": "MIT",
-   "owner_type": "Organization",
-   "description": "Make Skills",
-   "stars": 179,
-   "rate_remaining": "4889"
-  },
-  "synced": 1796203207,
-  "seconds": 1.4,
-  "found": 57,
-  "indexed": 8,
-  "imported_with_content": 8,
-  "link_only": 0,
-  "duplicates": 49,
-  "by_type": {
-   "skill": 7,
-   "plugin": 1
-  },
-  "licenses": {
-   "MIT": 8
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 57,
-  "indexable_pages": 8,
-  "platforms": {
-   "claude-code": 8,
-   "claude": 7,
-   "codex": 7,
-   "chatgpt": 7,
-   "gemini-cli": 7,
-   "cursor": 7,
-   "copilot": 7,
-   "opencode": 7,
-   "amp": 7,
-   "roo": 7,
-   "kiro": 7,
-   "goose": 7,
-   "junie": 7,
-   "trae": 7,
-   "cline": 7,
-   "continue": 7,
-   "antigravity": 7,
-   "windsurf": 7,
-   "augment": 7,
-   "qwen-code": 7
-  }
- },
- {
-  "id": "102",
-  "name": "Shopify Plugins",
-  "website": null,
-  "repo": "Shopify/shopify-plugins",
-  "repos": null,
-  "trust": "official",
-  "note": null,
-  "adapters": [
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "Shopify",
-  "group": "G · Official publishers & marketplaces",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_MARKETPLACE",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-04-07T13:39:43-04:00",
-  "license": "MIT",
-  "commit": "5631b93b88759561fec321192b6b083dbf0a2fd2",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203208,
-  "failures": 0,
-  "discovered": 1,
-  "repo_meta": {
-   "full_name": "Shopify/shopify-plugins",
-   "moved": false,
-   "archived": true,
-   "pushed_at": "2026-04-07T17:39:56Z",
-   "homepage": null,
-   "license": "MIT",
-   "owner_type": "Organization",
-   "description": "Agent plugins/extensions for CLIs and IDEs",
-   "stars": 9,
-   "rate_remaining": "4888"
-  },
-  "synced": 1796203208,
-  "seconds": 0.9,
-  "found": 1,
-  "indexed": 1,
-  "imported_with_content": 1,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "plugin": 1
-  },
-  "licenses": {
-   "MIT": 1
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 1,
-  "indexable_pages": 1,
-  "platforms": {
-   "claude-code": 1
-  }
- },
- {
-  "id": "103",
-  "name": "Atlassian MCP Server",
-  "website": "https://www.atlassian.com/platform/remote-mcp-server",
-  "repo": "atlassian/atlassian-mcp-server",
-  "repos": null,
-  "trust": "official",
-  "note": null,
-  "adapters": [
-   "repo_card",
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "Atlassian",
-  "group": "G · Official publishers & marketplaces",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-11-30T13:40:05-08:00",
-  "license": "Apache-2.0",
-  "commit": "e7b96a35085bcfcf1f7e62368b2069caee492fa4",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203209,
-  "failures": 0,
-  "discovered": 23,
-  "repo_meta": {
-   "full_name": "atlassian/atlassian-mcp-server",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-01T23:49:43Z",
-   "homepage": "https://atlassian.com/platform/rovo-mcp",
-   "license": "Apache-2.0",
-   "owner_type": "Organization",
-   "description": "Official remote MCP server for Atlassian. Securely connect Jira, Confluence, Jira Service Management, Bitbucket, and Compass to Claude, ChatGPT, Cursor, VS Code, and other AI tools using OAuth 2.1 or API tokens.",
-   "stars": 1204,
-   "rate_remaining": "4887"
-  },
-  "synced": 1796203209,
-  "seconds": 1.1,
-  "found": 23,
-  "indexed": 23,
-  "imported_with_content": 23,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "mcp": 1,
-   "skill": 21,
-   "plugin": 1
-  },
-  "licenses": {
-   "Apache-2.0": 23
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 23,
-  "indexable_pages": 23,
-  "platforms": {
-   "claude-code": 23,
-   "claude": 22,
-   "codex": 22,
-   "chatgpt": 22,
-   "gemini-cli": 22,
-   "cursor": 22,
-   "copilot": 22,
-   "opencode": 22,
-   "amp": 22,
-   "roo": 22,
-   "kiro": 22,
-   "goose": 22,
-   "junie": 22,
-   "trae": 22,
-   "cline": 22,
-   "continue": 22,
-   "antigravity": 22,
-   "windsurf": 22,
-   "augment": 22,
-   "qwen-code": 22
-  }
- },
- {
-  "id": "104",
-  "name": "Sentry Toolkit (Sentry MCP)",
-  "website": null,
-  "repo": "getsentry/toolkit",
-  "repos": null,
-  "trust": "official",
-  "note": null,
-  "adapters": [
-   "repo_card",
-   "skill_md"
-  ],
-  "enabled": true,
-  "publisher": "Sentry",
-  "group": "G · Official publishers & marketplaces",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {
-   "outside the published folders": 9
-  },
-  "commit_date": "2026-12-02T03:59:40Z",
-  "license": "Apache-2.0",
-  "commit": "2084bfde5030465e118796e4b332d20bc690b319",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203211,
-  "failures": 0,
-  "discovered": 11,
-  "repo_meta": {
-   "full_name": "getsentry/toolkit",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-02T09:06:42Z",
-   "homepage": "https://mcp.sentry.dev",
-   "license": "NOASSERTION",
-   "owner_type": "Organization",
-   "description": "Agentic tooling for Sentry",
-   "stars": 983,
-   "rate_remaining": "4886"
-  },
-  "synced": 1796203211,
-  "seconds": 1.3,
-  "found": 2,
-  "indexed": 2,
-  "imported_with_content": 2,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "mcp": 1,
-   "skill": 1
-  },
-  "licenses": {
-   "Apache-2.0": 2
-  },
-  "needs_review": 2,
-  "reviewed": 0,
-  "excluded": 9,
-  "eligible": 2,
-  "indexable_pages": 0,
-  "platforms": {
-   "claude-code": 2,
-   "claude": 2,
-   "codex": 2,
-   "chatgpt": 2,
-   "gemini-cli": 2,
-   "cursor": 2,
-   "copilot": 2,
-   "opencode": 2,
-   "amp": 2,
-   "roo": 2,
-   "kiro": 2,
-   "goose": 2,
-   "junie": 2,
-   "trae": 2,
-   "cline": 2,
-   "continue": 2,
-   "antigravity": 2,
-   "windsurf": 2,
-   "augment": 2,
-   "qwen-code": 2
-  }
- },
- {
-  "id": "105",
-  "name": "Taskade MCP",
-  "website": "https://www.taskade.com/mcp",
-  "repo": "taskade/mcp",
-  "repos": null,
-  "trust": "official",
-  "note": null,
-  "adapters": [
-   "repo_card",
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "Taskade",
-  "group": "G · Official publishers & marketplaces",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-11-25T10:37:02-08:00",
-  "license": "MIT",
-  "commit": "d38e36b56101db8feb2cbf79ba1b61d0ad315ebc",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203212,
-  "failures": 0,
-  "discovered": 31,
-  "repo_meta": {
-   "full_name": "taskade/mcp",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-11-26T00:50:51Z",
-   "homepage": "https://www.taskade.com/docs/mcp",
-   "license": "MIT",
-   "owner_type": "Organization",
-   "description": "🤖 Official Taskade MCP server and agent plugin. Connect Claude, Cursor, Codex and other MCP clients to your Taskade workspace. Plus OpenAPI-to-MCP codegen.",
-   "stars": 170,
-   "rate_remaining": "4885"
-  },
-  "synced": 1796203212,
-  "seconds": 1.2,
-  "found": 31,
-  "indexed": 17,
-  "imported_with_content": 17,
-  "link_only": 0,
-  "duplicates": 14,
-  "by_type": {
-   "mcp": 1,
-   "skill": 14,
-   "plugin": 2
-  },
-  "licenses": {
-   "MIT": 17
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 31,
-  "indexable_pages": 17,
-  "platforms": {
-   "claude-code": 17,
-   "claude": 15,
-   "codex": 15,
-   "chatgpt": 15,
-   "gemini-cli": 15,
-   "cursor": 15,
-   "copilot": 15,
-   "opencode": 15,
-   "amp": 15,
-   "roo": 15,
-   "kiro": 15,
-   "goose": 15,
-   "junie": 15,
-   "trae": 15,
-   "cline": 15,
-   "continue": 15,
-   "antigravity": 15,
-   "windsurf": 15,
-   "augment": 15,
-   "qwen-code": 15
-  }
- },
- {
-  "id": "106",
-  "name": "HashiCorp Agent Skills",
-  "website": null,
-  "repo": "hashicorp/agent-skills",
-  "repos": null,
-  "trust": "official",
-  "note": "MPL-2.0 (file-level copyleft): skills are linked, not copied.",
-  "adapters": [
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "HashiCorp",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-11-03T20:26:36-05:00",
-  "license": "MPL-2.0",
-  "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203213,
-  "failures": 0,
-  "discovered": 22,
-  "repo_meta": {
-   "full_name": "hashicorp/agent-skills",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-11-04T01:26:37Z",
-   "homepage": "",
-   "license": "MPL-2.0",
-   "owner_type": "Organization",
-   "description": "A collection of Agent skills and Claude Code plugins for HashiCorp products.",
-   "stars": 949,
-   "rate_remaining": "4884"
-  },
-  "synced": 1796203213,
-  "seconds": 1.1,
-  "found": 22,
-  "indexed": 22,
-  "imported_with_content": 0,
-  "link_only": 22,
-  "duplicates": 0,
-  "by_type": {
-   "skill": 20,
-   "plugin": 2
-  },
-  "licenses": {
-   "MPL-2.0": 22
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 22,
-  "indexable_pages": 22,
-  "platforms": {
-   "claude-code": 22,
-   "claude": 20,
-   "codex": 20,
-   "chatgpt": 20,
-   "gemini-cli": 20,
-   "cursor": 20,
-   "copilot": 20,
-   "opencode": 20,
-   "amp": 20,
-   "roo": 20,
-   "kiro": 20,
-   "goose": 20,
-   "junie": 20,
-   "trae": 20,
-   "cline": 20,
-   "continue": 20,
-   "antigravity": 20,
-   "windsurf": 20,
-   "augment": 20,
-   "qwen-code": 20
-  }
- },
- {
-  "id": "107",
-  "name": "MongoDB Agent Skills",
-  "website": null,
-  "repo": "mongodb/agent-skills",
-  "repos": null,
-  "trust": "official",
-  "note": null,
-  "adapters": [
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "MongoDB",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-11-25T10:22:13-05:00",
-  "license": "Apache-2.0",
-  "commit": "967cbea1a51e6b9387304e1e88ebf57151207c70",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203214,
-  "failures": 0,
-  "discovered": 27,
-  "repo_meta": {
-   "full_name": "mongodb/agent-skills",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-01T21:52:45Z",
-   "homepage": "",
-   "license": "Apache-2.0",
-   "owner_type": "Organization",
-   "description": "Use the official MongoDB Skills with your favorite coding agent to build faster.",
-   "stars": 211,
-   "rate_remaining": "4883"
-  },
-  "synced": 1796203214,
-  "seconds": 1.3,
-  "found": 27,
-  "indexed": 12,
-  "imported_with_content": 12,
-  "link_only": 0,
-  "duplicates": 15,
-  "by_type": {
-   "skill": 10,
-   "plugin": 2
-  },
-  "licenses": {
-   "Apache-2.0": 12
-  },
-  "needs_review": 1,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 27,
-  "indexable_pages": 11,
-  "platforms": {
-   "claude-code": 12,
-   "claude": 10,
-   "codex": 10,
-   "chatgpt": 10,
-   "gemini-cli": 10,
-   "cursor": 10,
-   "copilot": 10,
-   "opencode": 10,
-   "amp": 10,
-   "roo": 10,
-   "kiro": 10,
-   "goose": 10,
-   "junie": 10,
-   "trae": 10,
-   "cline": 10,
-   "continue": 10,
-   "antigravity": 10,
-   "windsurf": 10,
-   "augment": 10,
-   "qwen-code": 10
-  }
- },
- {
-  "id": "108",
-  "name": "Elastic Agent Skills",
-  "website": null,
-  "repo": "elastic/agent-skills",
-  "repos": null,
-  "trust": "official",
-  "note": "Elastic marks parts of this as a technical preview; behaviour may change.",
-  "adapters": [
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "Elastic",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-11-25T13:11:08+01:00",
-  "license": "Apache-2.0",
-  "commit": "c0a85e3f7d409db057fece802660627cecf7022c",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203215,
-  "failures": 0,
-  "discovered": 69,
-  "repo_meta": {
-   "full_name": "elastic/agent-skills",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-01T14:25:57Z",
-   "homepage": null,
-   "license": "Apache-2.0",
-   "owner_type": "Organization",
-   "description": "Official Elastic Skills",
-   "stars": 616,
-   "rate_remaining": "4882"
-  },
-  "synced": 1796203215,
-  "seconds": 1.3,
-  "found": 69,
-  "indexed": 37,
-  "imported_with_content": 37,
-  "link_only": 0,
-  "duplicates": 32,
-  "by_type": {
-   "skill": 32,
-   "plugin": 5
-  },
-  "licenses": {
-   "Apache-2.0": 37
-  },
-  "needs_review": 2,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 69,
-  "indexable_pages": 35,
-  "platforms": {
-   "claude-code": 37,
-   "claude": 32,
-   "codex": 32,
-   "chatgpt": 32,
-   "gemini-cli": 32,
-   "cursor": 32,
-   "copilot": 32,
-   "opencode": 32,
-   "amp": 32,
-   "roo": 32,
-   "kiro": 32,
-   "goose": 32,
-   "junie": 32,
-   "trae": 32,
-   "cline": 32,
-   "continue": 32,
-   "antigravity": 32,
-   "windsurf": 32,
-   "augment": 32,
-   "qwen-code": 32
-  }
- },
- {
-  "id": "109",
-  "name": "Qt Agent Skills",
-  "website": null,
-  "repo": "TheQtCompanyRnD/agent-skills",
-  "repos": null,
-  "trust": "official",
-  "note": null,
-  "adapters": [
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "The Qt Company",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-12-01T11:39:31Z",
-  "license": "BSD",
-  "commit": "6b14b705c2cda548cf7d40d0473320ffea5bb642",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203216,
-  "failures": 0,
-  "discovered": 17,
-  "repo_meta": {
-   "full_name": "TheQtCompanyRnD/agent-skills",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-01T12:26:55Z",
-   "homepage": "",
-   "license": "NOASSERTION",
-   "owner_type": "Organization",
-   "description": "Official Qt AI engineering skills for Claude Code, Codex, Copilot, Gemini,and other AI coding tools",
-   "stars": 581,
-   "rate_remaining": "4881"
-  },
-  "synced": 1796203216,
-  "seconds": 1.1,
-  "found": 17,
-  "indexed": 17,
-  "imported_with_content": 17,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "skill": 14,
-   "plugin": 1,
-   "agent": 2
-  },
-  "licenses": {
-   "BSD": 17
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 17,
-  "indexable_pages": 17,
-  "platforms": {
-   "claude-code": 17,
-   "claude": 14,
-   "codex": 14,
-   "chatgpt": 14,
-   "gemini-cli": 14,
-   "cursor": 14,
-   "copilot": 14,
-   "opencode": 14,
-   "amp": 14,
-   "roo": 14,
-   "kiro": 14,
-   "goose": 14,
-   "junie": 14,
-   "trae": 14,
-   "cline": 14,
-   "continue": 14,
-   "antigravity": 14,
-   "windsurf": 14,
-   "augment": 14,
-   "qwen-code": 14
-  }
- },
- {
-  "id": "110",
-  "name": "WordPress Agent Skills",
-  "website": null,
-  "repo": "WordPress/agent-skills",
-  "repos": null,
-  "trust": "official",
-  "note": "GPL-2.0-or-later: skills are linked, not copied.",
-  "adapters": [
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "WordPress",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-11-30T12:54:35-06:00",
-  "license": "GPL-2.0-or-later",
-  "commit": "2410a9f553542c213f1605db8e02e70acae8e43a",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203218,
-  "failures": 0,
-  "discovered": 20,
-  "repo_meta": {
-   "full_name": "WordPress/agent-skills",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-11-30T18:54:37Z",
-   "homepage": null,
-   "license": "NOASSERTION",
-   "owner_type": "Organization",
-   "description": "Expert-level WordPress knowledge for AI coding assistants - blocks, themes, plugins, and best practices",
-   "stars": 2420,
-   "rate_remaining": "4880"
-  },
-  "synced": 1796203218,
-  "seconds": 1.1,
-  "found": 20,
-  "indexed": 20,
-  "imported_with_content": 0,
-  "link_only": 20,
-  "duplicates": 0,
-  "by_type": {
-   "skill": 20
-  },
-  "licenses": {
-   "GPL-2.0-or-later": 20
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 20,
-  "indexable_pages": 20,
-  "platforms": {
-   "claude-code": 20,
-   "claude": 20,
-   "codex": 20,
-   "chatgpt": 20,
-   "gemini-cli": 20,
-   "cursor": 20,
-   "copilot": 20,
-   "opencode": 20,
-   "amp": 20,
-   "roo": 20,
-   "kiro": 20,
-   "goose": 20,
-   "junie": 20,
-   "trae": 20,
-   "cline": 20,
-   "continue": 20,
-   "antigravity": 20,
-   "windsurf": 20,
-   "augment": 20,
-   "qwen-code": 20
-  }
- },
- {
-  "id": "111",
-  "name": "Laravel Agent Skills",
-  "website": "https://skills.laravel.cloud/",
-  "repo": "laravel/agent-skills",
-  "repos": null,
-  "trust": "official",
-  "note": null,
-  "adapters": [
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "Laravel",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-12-01T00:27:42Z",
-  "license": "No root license",
-  "commit": "2542656831cc3ad0fc84deb5e2cf22cec795e904",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203219,
-  "failures": 0,
-  "discovered": 8,
-  "repo_meta": {
-   "full_name": "laravel/agent-skills",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-01T00:27:43Z",
-   "homepage": "https://skills.laravel.cloud/",
-   "license": null,
-   "owner_type": "Organization",
-   "description": "Laravel official collection of agent skills",
-   "stars": 747,
-   "rate_remaining": "4879"
-  },
-  "synced": 1796203219,
-  "seconds": 1.1,
-  "found": 8,
-  "indexed": 8,
-  "imported_with_content": 2,
-  "link_only": 6,
-  "duplicates": 0,
-  "by_type": {
-   "skill": 3,
-   "plugin": 4,
-   "agent": 1
-  },
-  "licenses": {
-   "MIT": 2,
-   "Unknown": 6
-  },
-  "needs_review": 6,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 8,
-  "indexable_pages": 5,
-  "platforms": {
-   "claude-code": 8,
-   "claude": 3,
-   "codex": 3,
-   "chatgpt": 3,
-   "gemini-cli": 3,
-   "cursor": 3,
-   "copilot": 3,
-   "opencode": 3,
-   "amp": 3,
-   "roo": 3,
-   "kiro": 3,
-   "goose": 3,
-   "junie": 3,
-   "trae": 3,
-   "cline": 3,
-   "continue": 3,
-   "antigravity": 3,
-   "windsurf": 3,
-   "augment": 3,
-   "qwen-code": 3
-  }
- },
- {
-  "id": "112",
-  "name": "Prisma Skills",
-  "website": null,
-  "repo": "prisma/skills",
-  "repos": null,
-  "trust": "official",
-  "note": null,
-  "adapters": [
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "Prisma",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-12-01T22:26:06+09:00",
-  "license": "MIT",
-  "commit": "6d56d7def81044e9b02dd2eefcd1edaf833cbe6d",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203220,
-  "failures": 0,
-  "discovered": 11,
-  "repo_meta": {
-   "full_name": "prisma/skills",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-01T13:26:56Z",
-   "homepage": null,
-   "license": "MIT",
-   "owner_type": "Organization",
-   "description": null,
-   "stars": 80,
-   "rate_remaining": "4878"
-  },
-  "synced": 1796203220,
-  "seconds": 1.0,
-  "found": 11,
-  "indexed": 11,
-  "imported_with_content": 11,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "skill": 11
-  },
-  "licenses": {
-   "MIT": 11
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 11,
-  "indexable_pages": 11,
-  "platforms": {
-   "claude-code": 11,
-   "claude": 11,
-   "codex": 11,
-   "chatgpt": 11,
-   "gemini-cli": 11,
-   "cursor": 11,
-   "copilot": 11,
-   "opencode": 11,
-   "amp": 11,
-   "roo": 11,
-   "kiro": 11,
-   "goose": 11,
-   "junie": 11,
-   "trae": 11,
-   "cline": 11,
-   "continue": 11,
-   "antigravity": 11,
-   "windsurf": 11,
-   "augment": 11,
-   "qwen-code": 11
-  }
- },
- {
-  "id": "113",
-  "name": "JetBrains Skills Catalog",
-  "website": null,
-  "repo": "JetBrains/skills",
-  "repos": null,
-  "trust": "official",
-  "note": "A catalog: each skill keeps its own license file and upstream.",
-  "adapters": [
-   "skill_md"
-  ],
-  "enabled": true,
-  "publisher": "JetBrains",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_COMMUNITY_INDEX",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-10-21T21:05:25+02:00",
-  "license": "No root license",
-  "commit": "3f53782dec7b5424bf6e8efbb90a46ee26f31798",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203221,
-  "failures": 0,
-  "discovered": 130,
-  "repo_meta": {
-   "full_name": "JetBrains/skills",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-10-21T19:05:26Z",
-   "homepage": "",
-   "license": null,
-   "owner_type": "Organization",
-   "description": "Curated agent skills collection verified by JetBrains",
-   "stars": 405,
-   "rate_remaining": "4877"
-  },
-  "synced": 1796203221,
-  "seconds": 1.5,
-  "found": 130,
-  "indexed": 130,
-  "imported_with_content": 57,
-  "link_only": 73,
-  "duplicates": 0,
-  "by_type": {
-   "skill": 130
-  },
-  "licenses": {
-   "Apache-2.0": 39,
-   "MIT": 18,
-   "Unknown": 73
-  },
-  "needs_review": 74,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 130,
-  "indexable_pages": 113,
-  "platforms": {
-   "claude-code": 130,
-   "claude": 130,
-   "codex": 130,
-   "chatgpt": 130,
-   "gemini-cli": 130,
-   "cursor": 130,
-   "copilot": 130,
-   "opencode": 130,
-   "amp": 130,
-   "roo": 130,
-   "kiro": 130,
-   "goose": 130,
-   "junie": 130,
-   "trae": 130,
-   "cline": 130,
-   "continue": 130,
-   "antigravity": 130,
-   "windsurf": 130,
-   "augment": 130,
-   "qwen-code": 130
-  }
- },
- {
-  "id": "114",
-  "name": "JetBrains Junie Guidelines",
-  "website": null,
-  "repo": "JetBrains/junie-guidelines",
-  "repos": null,
-  "trust": "official",
-  "note": "Guidelines are rules for Junie (.junie/guidelines.md), not skills. No license file: linked, not copied.",
-  "adapters": [
-   "docs"
-  ],
-  "enabled": true,
-  "publisher": "JetBrains",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-03-04T17:12:16+05:30",
-  "license": "No root license",
-  "commit": "ce1ce3ee5fdaaeb2edc1df95401258278f89f3a0",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203222,
-  "failures": 0,
-  "discovered": 5,
-  "repo_meta": {
-   "full_name": "JetBrains/junie-guidelines",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-03-04T11:42:16Z",
-   "homepage": null,
-   "license": null,
-   "owner_type": "Organization",
-   "description": null,
-   "stars": 429,
-   "rate_remaining": "4876"
-  },
-  "synced": 1796203222,
-  "seconds": 0.9,
-  "found": 5,
-  "indexed": 5,
-  "imported_with_content": 0,
-  "link_only": 5,
-  "duplicates": 0,
-  "by_type": {
-   "instruction": 5
-  },
-  "licenses": {
-   "Unknown": 5
-  },
-  "needs_review": 5,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 5,
-  "indexable_pages": 3,
-  "platforms": {
-   "junie": 5
-  }
- },
- {
-  "id": "115",
-  "name": "Kiro Powers",
-  "website": "https://kiro.dev/powers",
-  "repo": "kirodotdev/powers",
-  "repos": null,
-  "trust": "official",
-  "note": "Powers are Kiro bundles (POWER.md + MCP + steering), kept as their own type, not turned into skills.",
-  "adapters": [
-   "docs",
-   "skill_md"
-  ],
-  "enabled": true,
-  "publisher": "Kiro (AWS)",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_MARKETPLACE",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-11-30T19:30:05-08:00",
-  "license": "No root license",
-  "commit": "ae956ee82200e4d448bb1625e2b36f30b524f73f",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203223,
-  "failures": 0,
-  "discovered": 33,
-  "repo_meta": {
-   "full_name": "kirodotdev/powers",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-01T03:30:06Z",
-   "homepage": "https://kiro.dev/powers",
-   "license": null,
-   "owner_type": "Organization",
-   "description": "Powers add specialized context and tools to the Kiro agents on-demand. No more MCP context overload.",
-   "stars": 403,
-   "rate_remaining": "4875"
-  },
-  "synced": 1796203223,
-  "seconds": 1.3,
-  "found": 33,
-  "indexed": 33,
-  "imported_with_content": 4,
-  "link_only": 29,
-  "duplicates": 0,
-  "by_type": {
-   "skill": 6,
-   "power": 27
-  },
-  "licenses": {
-   "Apache-2.0": 1,
-   "MIT": 3,
-   "Unknown": 29
-  },
-  "needs_review": 29,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 33,
-  "indexable_pages": 31,
-  "platforms": {
-   "claude-code": 6,
-   "claude": 6,
-   "codex": 6,
-   "chatgpt": 6,
-   "gemini-cli": 6,
-   "cursor": 6,
-   "copilot": 6,
-   "opencode": 6,
-   "amp": 6,
-   "roo": 6,
-   "kiro": 33,
-   "goose": 6,
-   "junie": 6,
-   "trae": 6,
-   "cline": 6,
-   "continue": 6,
-   "antigravity": 6,
-   "windsurf": 6,
-   "augment": 6,
-   "qwen-code": 6
-  }
- },
- {
-  "id": "116",
-  "name": "Microsoft Learn MCP & Agent Skills",
-  "website": "https://learn.microsoft.com/api/mcp",
-  "repo": "MicrosoftDocs/mcp",
-  "repos": null,
-  "trust": "official",
-  "note": null,
-  "adapters": [
-   "repo_card",
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "Microsoft",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-10-30T12:02:36+08:00",
-  "license": "CC-BY-4.0",
-  "commit": "f0a9478a954c9b3a7c6525a5183466902ca60731",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203225,
-  "failures": 0,
-  "discovered": 6,
-  "repo_meta": {
-   "full_name": "MicrosoftDocs/mcp",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-11-13T13:11:55Z",
-   "homepage": "https://learn.microsoft.com",
-   "license": "CC-BY-4.0",
-   "owner_type": "Organization",
-   "description": "Official Microsoft Learn MCP Server and CLI tool – powering LLMs and AI agents with real-time, trusted Microsoft docs & code samples.",
-   "stars": 2029,
-   "rate_remaining": "4874"
-  },
-  "synced": 1796203225,
-  "seconds": 1.1,
-  "found": 6,
-  "indexed": 6,
-  "imported_with_content": 6,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "mcp": 1,
-   "skill": 4,
-   "plugin": 1
-  },
-  "licenses": {
-   "CC-BY-4.0": 6
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 6,
-  "indexable_pages": 6,
-  "platforms": {
-   "claude-code": 6,
-   "claude": 5,
-   "codex": 5,
-   "chatgpt": 5,
-   "gemini-cli": 5,
-   "cursor": 5,
-   "copilot": 5,
-   "opencode": 5,
-   "amp": 5,
-   "roo": 5,
-   "kiro": 5,
-   "goose": 5,
-   "junie": 5,
-   "trae": 5,
-   "cline": 5,
-   "continue": 5,
-   "antigravity": 5,
-   "windsurf": 5,
-   "augment": 5,
-   "qwen-code": 5
-  }
- },
- {
-  "id": "117",
-  "name": "OpenClaw",
-  "website": null,
-  "repo": "openclaw/openclaw",
-  "repos": null,
-  "trust": "community",
-  "note": "Only the skills shipped in skills/ are taken; the app and community add-ons are not imported.",
-  "adapters": [
-   "repo_card",
-   "skill_md"
-  ],
-  "enabled": true,
-  "publisher": "OpenClaw",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {
-   "outside the published folders": 85
-  },
-  "commit_date": "2026-12-02T06:17:46-03:00",
-  "license": "MIT",
-  "commit": "65c6ae053ce0be83177134e38482f850a8bbaf5e",
-  "changed": true,
-  "adapter_version": "5",
-  "last_success": 1796203227,
-  "failures": 0,
-  "discovered": 138,
-  "repo_meta": {
-   "full_name": "openclaw/openclaw",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-02T09:20:24Z",
-   "homepage": "https://openclaw.ai",
-   "license": "MIT",
-   "owner_type": "Organization",
-   "description": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
-   "stars": 395549,
-   "rate_remaining": "4873"
-  },
-  "synced": 1796203227,
-  "seconds": 2.7,
-  "found": 53,
-  "indexed": 53,
-  "imported_with_content": 53,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "tool": 1,
-   "skill": 52
-  },
-  "licenses": {
-   "MIT": 53
-  },
-  "needs_review": 2,
-  "reviewed": 0,
-  "excluded": 85,
-  "eligible": 53,
-  "indexable_pages": 51,
-  "platforms": {
-   "claude-code": 52,
-   "claude": 52,
-   "codex": 52,
-   "chatgpt": 52,
-   "gemini-cli": 52,
-   "cursor": 52,
-   "copilot": 52,
-   "opencode": 52,
-   "amp": 52,
-   "roo": 52,
-   "kiro": 52,
-   "goose": 52,
-   "junie": 52,
-   "trae": 52,
-   "cline": 52,
-   "continue": 52,
-   "antigravity": 52,
-   "windsurf": 52,
-   "augment": 52,
-   "qwen-code": 52
-  }
- },
- {
-  "id": "118",
-  "name": "Hermes Agent",
-  "website": null,
-  "repo": "NousResearch/hermes-agent",
-  "repos": null,
-  "trust": "community",
-  "note": null,
-  "adapters": [
-   "repo_card",
-   "skill_md"
-  ],
-  "enabled": true,
-  "publisher": "Nous Research",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "OFFICIAL_VENDOR",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-12-02T00:31:12-08:00",
-  "license": "MIT",
-  "commit": "c93b0ae4e075bc6996e5bf714f97b6254edbb106",
-  "changed": true,
-  "adapter_version": "5",
-  "last_success": 1796203322,
-  "failures": 0,
-  "discovered": 186,
-  "repo_meta": {
-   "full_name": "NousResearch/hermes-agent",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-02T09:17:30Z",
-   "homepage": "https://hermes-agent.nousresearch.com",
-   "license": "MIT",
-   "owner_type": "Organization",
-   "description": "The agent that grows with you",
-   "stars": 267629,
-   "rate_remaining": "4872"
-  },
-  "synced": 1796203322,
-  "seconds": 94.8,
-  "found": 186,
-  "indexed": 186,
-  "imported_with_content": 186,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "tool": 1,
-   "skill": 185
-  },
-  "licenses": {
-   "MIT": 186
-  },
-  "needs_review": 12,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 186,
-  "indexable_pages": 174,
-  "platforms": {
-   "claude-code": 185,
-   "claude": 185,
-   "codex": 185,
-   "chatgpt": 185,
-   "gemini-cli": 185,
-   "cursor": 185,
-   "copilot": 185,
-   "opencode": 185,
-   "amp": 185,
-   "roo": 185,
-   "kiro": 185,
-   "goose": 185,
-   "junie": 185,
-   "trae": 185,
-   "cline": 185,
-   "continue": 185,
-   "antigravity": 185,
-   "windsurf": 185,
-   "augment": 185,
-   "qwen-code": 185
-  }
- },
- {
-  "id": "119",
-  "name": "Agent Skill Exchange",
-  "website": null,
-  "repo": "agentskillexchange/skills",
-  "repos": null,
-  "trust": "community",
-  "note": "A discovery index of generated wrapper skills about upstream projects. Imported as metadata with links; each entry keeps its upstream. Not counted as indexable pages.",
-  "adapters": [
-   "skill_md"
-  ],
-  "enabled": true,
-  "publisher": "Agent Skill Exchange",
-  "group": "H · Engineering & infrastructure",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "DISCOVERY_INDEX",
-  "policy": "METADATA_ONLY",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {
-   "outside the published folders": 4
-  },
-  "commit_date": "2026-12-02T07:28:01Z",
-  "license": "MIT",
-  "commit": "ee3fb480bf99954b3f27f922318429a4d74795a2",
-  "changed": true,
-  "adapter_version": "5",
-  "last_success": 1796203330,
-  "failures": 0,
-  "discovered": 3330,
-  "repo_meta": {
-   "full_name": "agentskillexchange/skills",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-02T07:28:03Z",
-   "homepage": "https://agentskillexchange.com",
-   "license": "MIT",
-   "owner_type": "Organization",
-   "description": "Curated, trusted open catalog of AI agent skills for OpenClaw, Claude Code, Codex, GitHub Copilot, Gemini, Cursor, MCP, LangChain, and more. Browse, install, and verify reusable agent workflows.",
-   "stars": 66,
-   "rate_remaining": "4871"
-  },
-  "synced": 1796203330,
-  "seconds": 7.9,
-  "found": 3326,
-  "indexed": 3326,
-  "imported_with_content": 0,
-  "link_only": 3326,
-  "duplicates": 0,
-  "by_type": {
-   "skill": 3326
-  },
-  "licenses": {
-   "MIT": 3325,
-   "Apache-2.0": 1
-  },
-  "needs_review": 3,
-  "reviewed": 0,
-  "excluded": 4,
-  "eligible": 3326,
-  "indexable_pages": 0,
-  "platforms": {
-   "claude-code": 3326,
-   "claude": 3326,
-   "codex": 3326,
-   "chatgpt": 3326,
-   "gemini-cli": 3326,
-   "cursor": 3326,
-   "copilot": 3326,
-   "opencode": 3326,
-   "amp": 3326,
-   "roo": 3326,
-   "kiro": 3326,
-   "goose": 3326,
-   "junie": 3326,
-   "trae": 3326,
-   "cline": 3326,
-   "continue": 3326,
-   "antigravity": 3326,
-   "windsurf": 3326,
-   "augment": 3326,
-   "qwen-code": 3326
-  }
- },
- {
-  "id": "120",
-  "name": "Arab Agent Skills",
-  "website": "https://ArabSkills.info",
-  "repo": "ArabAgentSkills/Skills",
-  "repos": null,
-  "trust": "community",
-  "note": null,
-  "adapters": [
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "Arab Agent Skills",
-  "group": "I · Arabic & MENA",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "COMMUNITY_CURATED",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-08-10T09:25:05+03:00",
-  "license": "MIT",
-  "commit": "8b97dcffb648a2e9fa7b36837d76f0d1a0d08b9a",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203331,
-  "failures": 0,
-  "discovered": 22,
-  "repo_meta": {
-   "full_name": "ArabAgentSkills/Skills",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-08-10T06:25:09Z",
-   "homepage": "https://arabskills.info",
-   "license": "MIT",
-   "owner_type": "Organization",
-   "description": "Public source-backed Arab-world agent skills: APIs, marketing, sales, support, localization, Arabic NLP, open data, and MENA workflows.",
-   "stars": 12,
-   "rate_remaining": "4870"
-  },
-  "synced": 1796203331,
-  "seconds": 1.2,
-  "found": 22,
-  "indexed": 22,
-  "imported_with_content": 22,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "skill": 22
-  },
-  "licenses": {
-   "MIT": 22
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 22,
-  "indexable_pages": 22,
-  "platforms": {
-   "claude-code": 22,
-   "claude": 22,
-   "codex": 22,
-   "chatgpt": 22,
-   "gemini-cli": 22,
-   "cursor": 22,
-   "copilot": 22,
-   "opencode": 22,
-   "amp": 22,
-   "roo": 22,
-   "kiro": 22,
-   "goose": 22,
-   "junie": 22,
-   "trae": 22,
-   "cline": 22,
-   "continue": 22,
-   "antigravity": 22,
-   "windsurf": 22,
-   "augment": 22,
-   "qwen-code": 22
-  }
- },
- {
-  "id": "121",
-  "name": "Hurmoz Arabic Agent Skills",
-  "website": null,
-  "repo": "Moshe-ship/hurmoz",
-  "repos": null,
-  "trust": "community",
-  "note": null,
-  "adapters": [
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "Moshe-ship",
-  "group": "I · Arabic & MENA",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "COMMUNITY_CURATED",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-05-30T19:18:22-04:00",
-  "license": "MIT",
-  "commit": "e053ba8a324984b326710769151d4ae155e40041",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203333,
-  "failures": 0,
-  "discovered": 63,
-  "repo_meta": {
-   "full_name": "Moshe-ship/hurmoz",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-05-30T23:18:23Z",
-   "homepage": null,
-   "license": "MIT",
-   "owner_type": "User",
-   "description": "63 Arabic AI skills for Hermes Agent — the first and largest Arabic skills collection for any AI agent platform",
-   "stars": 21,
-   "rate_remaining": "4869"
-  },
-  "synced": 1796203333,
-  "seconds": 1.4,
-  "found": 63,
-  "indexed": 63,
-  "imported_with_content": 63,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "skill": 63
-  },
-  "licenses": {
-   "MIT": 63
-  },
-  "needs_review": 1,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 63,
-  "indexable_pages": 62,
-  "platforms": {
-   "claude-code": 63,
-   "claude": 63,
-   "codex": 63,
-   "chatgpt": 63,
-   "gemini-cli": 63,
-   "cursor": 63,
-   "copilot": 63,
-   "opencode": 63,
-   "amp": 63,
-   "roo": 63,
-   "kiro": 63,
-   "goose": 63,
-   "junie": 63,
-   "trae": 63,
-   "cline": 63,
-   "continue": 63,
-   "antigravity": 63,
-   "windsurf": 63,
-   "augment": 63,
-   "qwen-code": 63
-  }
- },
- {
-  "id": "122",
-  "name": "Prompt Stash",
-  "website": null,
-  "repo": "Ziadtareks/prompt-stash",
-  "repos": null,
-  "trust": "community",
-  "note": null,
-  "adapters": [
-   "docs"
-  ],
-  "enabled": true,
-  "publisher": "Ziad Tarek",
-  "group": "I · Arabic & MENA",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "COMMUNITY_CURATED",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {
-   "index page": 1
-  },
-  "commit_date": "2026-10-05T05:17:09+03:00",
-  "license": "MIT",
-  "commit": "93f7fd78b457fb5425cbf70af9f5fcfb66ddda71",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203334,
-  "failures": 0,
-  "discovered": 37,
-  "repo_meta": {
-   "full_name": "Ziadtareks/prompt-stash",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-10-05T02:17:13Z",
-   "homepage": null,
-   "license": "MIT",
-   "owner_type": "User",
-   "description": "135 free copy-paste AI prompts in plain .txt — zero setup, no API keys. Debugging, career, business, study + a full Arabic/Egyptian-dialect section. MIT prompt library for ChatGPT, Claude & Gemini.",
-   "stars": 1,
-   "rate_remaining": "4868"
-  },
-  "synced": 1796203334,
-  "seconds": 1.4,
-  "found": 36,
-  "indexed": 36,
-  "imported_with_content": 36,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "prompt": 36
-  },
-  "licenses": {
-   "MIT": 36
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 1,
-  "eligible": 36,
-  "indexable_pages": 36,
-  "platforms": {
-   "claude-code": 36,
-   "claude": 36,
-   "codex": 36,
-   "chatgpt": 36,
-   "gemini-cli": 36,
-   "cursor": 36,
-   "copilot": 36,
-   "opencode": 36,
-   "amp": 36,
-   "roo": 36,
-   "kiro": 36,
-   "goose": 36,
-   "junie": 36,
-   "trae": 36,
-   "cline": 36,
-   "continue": 36,
-   "antigravity": 36,
-   "windsurf": 36,
-   "augment": 36,
-   "qwen-code": 36,
-   "aider": 36
-  }
- },
- {
-  "id": "123",
-  "name": "Enterprise AI Prompts",
-  "website": null,
-  "repo": "m0shaban/enterprise-ai-prompts",
-  "repos": null,
-  "trust": "community",
-  "note": null,
-  "adapters": [
-   "docs"
-  ],
-  "enabled": true,
-  "publisher": "m0shaban",
-  "group": "I · Arabic & MENA",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "COMMUNITY_CURATED",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-06-08T00:03:05+03:00",
-  "license": "MIT",
-  "commit": "5e63168f036d7edd2678a296363716de99cebe06",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203335,
-  "failures": 0,
-  "discovered": 13,
-  "repo_meta": {
-   "full_name": "m0shaban/enterprise-ai-prompts",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-06-07T21:03:22Z",
-   "homepage": null,
-   "license": "MIT",
-   "owner_type": "User",
-   "description": "Production-grade prompts & system prompts for Claude Code, Cursor, Gemini/Antigravity, and n8n. Arabic & English. Enterprise-ready.",
-   "stars": 0,
-   "rate_remaining": "4867"
-  },
-  "synced": 1796203335,
-  "seconds": 1.0,
-  "found": 13,
-  "indexed": 13,
-  "imported_with_content": 13,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "prompt": 13
-  },
-  "licenses": {
-   "MIT": 13
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 13,
-  "indexable_pages": 13,
-  "platforms": {
-   "claude-code": 13,
-   "claude": 13,
-   "codex": 13,
-   "chatgpt": 13,
-   "gemini-cli": 13,
-   "cursor": 13,
-   "copilot": 13,
-   "opencode": 13,
-   "amp": 13,
-   "roo": 13,
-   "kiro": 13,
-   "goose": 13,
-   "junie": 13,
-   "trae": 13,
-   "cline": 13,
-   "continue": 13,
-   "antigravity": 13,
-   "windsurf": 13,
-   "augment": 13,
-   "qwen-code": 13,
-   "aider": 13
-  }
- },
- {
-  "id": "124",
-  "name": "Arabic Writing Skill",
-  "website": null,
-  "repo": "a-khalid/arabic-writing-skill",
-  "repos": null,
-  "trust": "community",
-  "note": null,
-  "adapters": [
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "a-khalid",
-  "group": "I · Arabic & MENA",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "COMMUNITY_CURATED",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-11-18T22:18:39+03:00",
-  "license": "MIT",
-  "commit": "8df4082f5c0f676253dc83778d9cbda8e6036465",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203336,
-  "failures": 0,
-  "discovered": 2,
-  "repo_meta": {
-   "full_name": "a-khalid/arabic-writing-skill",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-11-18T19:18:39Z",
-   "homepage": null,
-   "license": "MIT",
-   "owner_type": "User",
-   "description": "مدقق لغوي عربي لوكلاء الذكاء الاصطناعي: إملاء، نحو، ترقيم، مراجعة تركيب، وصياغة بلاغية — Arabic proofreading Agent Skill (SKILL.md)",
-   "stars": 2,
-   "rate_remaining": "4866"
-  },
-  "synced": 1796203336,
-  "seconds": 1.0,
-  "found": 2,
-  "indexed": 2,
-  "imported_with_content": 2,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "skill": 1,
-   "plugin": 1
-  },
-  "licenses": {
-   "MIT": 2
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 2,
-  "indexable_pages": 2,
-  "platforms": {
-   "claude-code": 2,
-   "claude": 1,
-   "codex": 1,
-   "chatgpt": 1,
-   "gemini-cli": 1,
-   "cursor": 1,
-   "copilot": 1,
-   "opencode": 1,
-   "amp": 1,
-   "roo": 1,
-   "kiro": 1,
-   "goose": 1,
-   "junie": 1,
-   "trae": 1,
-   "cline": 1,
-   "continue": 1,
-   "antigravity": 1,
-   "windsurf": 1,
-   "augment": 1,
-   "qwen-code": 1
-  }
- },
- {
-  "id": "125",
-  "name": "Arabic AI Atlas",
-  "website": null,
-  "repo": "h9-tec/arabic-ai-atlas",
-  "repos": null,
-  "trust": "community",
-  "note": "An atlas of Arabic AI models; its own skills and plugin are imported, the listed models are not counted as items.",
-  "adapters": [
-   "repo_card",
-   "skill_md",
-   "claude_plugins",
-   "claude_agents",
-   "claude_commands"
-  ],
-  "enabled": true,
-  "publisher": "h9-tec",
-  "group": "I · Arabic & MENA",
-  "kind": null,
-  "alias_of": null,
-  "added": "2026-12-02",
-  "classification": "DISCOVERY_INDEX",
-  "policy": "FULL_IMPORT",
-  "status": "ok",
-  "errors": [],
-  "excluded_reasons": {},
-  "commit_date": "2026-12-02T03:06:31Z",
-  "license": "MIT",
-  "commit": "4ee183f119e4d3af4ef032bb2818ba1d8f4ced01",
-  "changed": false,
-  "adapter_version": "5",
-  "last_success": 1796203337,
-  "failures": 0,
-  "discovered": 7,
-  "repo_meta": {
-   "full_name": "h9-tec/arabic-ai-atlas",
-   "moved": false,
-   "archived": false,
-   "pushed_at": "2026-12-02T03:06:33Z",
-   "homepage": "",
-   "license": "MIT",
-   "owner_type": "User",
-   "description": "The Arabic AI ecosystem as a map, a list, and a skill your agent can install.",
-   "stars": 52,
-   "rate_remaining": "4865"
-  },
-  "synced": 1796203337,
-  "seconds": 1.1,
-  "found": 7,
-  "indexed": 7,
-  "imported_with_content": 7,
-  "link_only": 0,
-  "duplicates": 0,
-  "by_type": {
-   "tool": 1,
-   "skill": 5,
-   "plugin": 1
-  },
-  "licenses": {
-   "MIT": 7
-  },
-  "needs_review": 0,
-  "reviewed": 0,
-  "excluded": 0,
-  "eligible": 7,
-  "indexable_pages": 7,
-  "platforms": {
-   "claude-code": 6,
-   "claude": 5,
-   "codex": 5,
-   "chatgpt": 5,
-   "gemini-cli": 5,
-   "cursor": 5,
-   "copilot": 5,
-   "opencode": 5,
-   "amp": 5,
-   "roo": 5,
-   "kiro": 5,
-   "goose": 5,
-   "junie": 5,
-   "trae": 5,
-   "cline": 5,
-   "continue": 5,
-   "antigravity": 5,
-   "windsurf": 5,
-   "augment": 5,
-   "qwen-code": 5
-  }
+  "translations_folded": 0
  }
 ]

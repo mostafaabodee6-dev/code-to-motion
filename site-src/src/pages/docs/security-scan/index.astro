@@ -1,0 +1,33 @@
+---
+import HubPage from '../../../components/HubPage.astro';
+export const prerender = true;
+const rules: [string, string, string, string][] = [
+  ['pipe-shell', 'warn', 'Downloads a script and runs it in a shell (curl … | sh)', 'ينزّل سكربت ويشغله مباشرة'],
+  ['decode-exec', 'block', 'Runs hidden base64-decoded commands', 'يشغل أوامر مخفية بترميز base64'],
+  ['rm-root', 'warn', 'Deletes the home or root folder', 'يحذف مجلد المستخدم أو الجذر'],
+  ['injection', 'warn', 'Prompt-injection phrases ("ignore previous instructions")', 'عبارات حقن برومبت'],
+  ['hide-from-user', 'warn', 'Asks the AI to hide something from the user', 'يطلب من الذكاء الاصطناعي يخفي شي عن المستخدم'],
+  ['secret-literal', 'warn', 'Contains what looks like a secret key', 'فيه شي يشبه مفتاح سري'],
+  ['exfiltrate', 'block', 'Sends private keys or credential files to a web address', 'يرسل مفاتيح خاصة أو ملفات اعتماد لعنوان ويب'],
+  ['ssh-keys', 'warn', 'Reads SSH keys', 'يقرأ مفاتيح SSH'],
+  ['skip-perms', 'warn', 'Turns off permission prompts', 'يطفي أسئلة الصلاحيات'],
+  ['chmod-777', 'warn', 'Makes files writable by everyone', 'يخلي الملفات قابلة للكتابة من الكل'],
+  ['hidden-unicode', 'warn', 'Direction-override characters that can hide text', 'رموز عكس الاتجاه اللي تخفي النص'],
+];
+---
+<HubPage title="How Skilo scans items — security scan rules" description="What Skilo's static security scan checks, what each result means, and what it does not cover."
+  en="Security scan" ar="فحص الأمان"
+  introEn="Every item whose text Skilo copies is checked with the rules below on each daily sync (rules version 2026.12-1). Nothing is ever run."
+  introAr="كل عنصر ينسخ Skilo نصه ينفحص بالقواعد اللي تحت في كل مزامنة يومية (إصدار القواعد 2026.12-1). ما نشغل أي شي أبدًا.">
+  <section class="hub-col"><header><h2><span class="ctm-en">Results</span><span class="ctm-ar">النتائج</span></h2></header>
+    <ul class="hub-list">
+      <li><b><span class="ctm-en">No risks found by these checks</span><span class="ctm-ar">لم تُكتشف مخاطر في هذا الفحص</span></b> — <span class="ctm-en">not a guarantee.</span><span class="ctm-ar">وهذا مو ضمان.</span></li>
+      <li><b><span class="ctm-en">Caution</span><span class="ctm-ar">انتبه</span></b> — <span class="ctm-en">a rule matched; the page lists which. Read the file first.</span><span class="ctm-ar">قاعدة انطبقت، والصفحة تذكر أي وحدة. اقرأ الملف قبل.</span></li>
+      <li><b><span class="ctm-en">Not scanned</span><span class="ctm-ar">لم يُفحص</span></b> — <span class="ctm-en">Skilo does not copy this text (license or source policy). Check it at the source.</span><span class="ctm-ar">Skilo ما ينسخ نصه (بسبب الترخيص أو سياسة المصدر)، فافحصه من مصدره.</span></li>
+      <li><b><span class="ctm-en">Blocked</span><span class="ctm-ar">محظور</span></b> — <span class="ctm-en">a high-risk rule matched: the text is hidden, there is no install command and the page is not indexed.</span><span class="ctm-ar">انطبقت قاعدة عالية الخطورة: النص مخفي، وما فيه أمر تثبيت، والصفحة ما تنأرشف.</span></li>
+    </ul></section>
+  <section class="hub-col"><header><h2><span class="ctm-en">Rules</span><span class="ctm-ar">القواعد</span></h2></header>
+    <table class="hub-table"><tbody>{rules.map(([c, s, en, ar]) => <tr><td dir="ltr" data-no-i18n><code>{c}</code></td><td data-no-i18n>{s}</td><td><span class="ctm-en">{en}</span><span class="ctm-ar">{ar}</span></td></tr>)}</tbody></table></section>
+  <p class="hub-note"><span class="ctm-en">Static text checks miss many risks (logic inside scripts, linked files, remote content, packages). The publisher badge, the license and the scan result are separate facts. Found a problem? <a href="/report/">Report it</a>.</span>
+    <span class="ctm-ar">الفحص النصي يفوّت مخاطر كثيرة (منطق داخل السكربتات، ملفات مرتبطة، محتوى عن بعد، حزم). شارة الناشر والترخيص ونتيجة الفحص معلومات منفصلة. لقيت مشكلة؟ <a href="/report/">بلّغنا</a>.</span></p>
+</HubPage>

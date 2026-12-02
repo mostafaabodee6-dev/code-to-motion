@@ -10,23 +10,17 @@
 //      of the item, so search engines get real HTML without a static file per item (Cloudflare's free
 //      plan allows 20,000 static files per deployment; the hub has more items than that);
 //   4. caches rendered item pages (Cache API, keyed by the template and shard versions);
-//   5. sets cache and security headers.
+//   5. serves the read-only Skilo MCP server on /mcp (cloudflare/mcp.js);
+//   6. sets security headers on the pages it renders (static files get theirs from _headers).
 // Imported content is untrusted: everything is HTML-escaped before it goes into the page, and the
 // small Markdown renderer below only produces its own tags.
 
 const PREFIX = '/code-to-motion';
 const SITE = 'https://skilo.site';
-const SHARDS = 1024;
+import { shardOf, SHARDS } from './shard.js';
+import { handleMcp } from './mcp.js';
+export { shardOf };
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
-
-export function shardOf(id) {
-  let h = 0x811c9dc5;
-  for (const b of new TextEncoder().encode(id)) {
-    h ^= b;
-    h = Math.imul(h, 0x01000193) >>> 0;
-  }
-  return h % SHARDS;
-}
 
 export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -213,6 +207,7 @@ export default {
       url.pathname = p.slice(PREFIX.length) || '/';
       return Response.redirect(url.toString(), 301);
     }
+    if (p === '/mcp' || p === '/mcp/') return handleMcp(request, env);
     if ((p === '/item/' || p === '/item') && url.searchParams.get('id')) {
       const id = url.searchParams.get('id').toLowerCase();
       if (ID_RE.test(id)) return Response.redirect(`${url.origin}/i/${id}/`, 301);

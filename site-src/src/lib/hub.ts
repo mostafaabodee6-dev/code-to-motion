@@ -7,6 +7,7 @@ import { FilterXSS } from 'xss';
 export type Entry = {
   id: string; n: string; k: string; d: string; c: string | null; g: string[]; s: string; l: string; r: string;
   x: string[]; h: number; u: string | null; o: 0 | 1; f: 0 | 1; t?: string; p?: 0 | 1; a?: string;
+  w?: 0 | 1; /* weak entry: hidden from default results */ k?: 0 | 1; /* scan found nothing */ q?: number; /* quality 0-100 */
   fs?: number; /* first seen by Skilo, days since 1970-01-01 */ up?: number; /* last change seen by Skilo */
   v?: 0 | 1; /* reviewed by Skilo */ z?: 0 | 1; /* deprecated at the source */ g?: 0 | 1; /* written in Arabic */
 };
@@ -52,7 +53,8 @@ function decode(f: SearchFile): Entry[] {
     f.x.forEach((tool, i) => { if (r[9] & (1 << i)) x.push(tool); });
     return { id: r[0], n: r[1], k: r[2] || r[1], d: r[3], t: f.t[r[4]], c: r[5] >= 0 ? f.c[r[5]] : null, g: [], s: f.s[r[6]], l: f.l[r[7]],
       r: f.r[r[8]], x, h: r[10], o: (r[11] & 1) as 0 | 1, f: ((r[11] >> 1) & 1) as 0 | 1, p: ((r[11] >> 2) & 1) as 0 | 1,
-      v: ((r[11] >> 3) & 1) as 0 | 1, z: ((r[11] >> 4) & 1) as 0 | 1, g: ((r[11] >> 5) & 1) as 0 | 1, u: r[12] || null, a: r[13] || undefined, fs: r[14] || 0, up: r[15] || 0 };
+      v: ((r[11] >> 3) & 1) as 0 | 1, z: ((r[11] >> 4) & 1) as 0 | 1, g: ((r[11] >> 5) & 1) as 0 | 1, u: r[12] || null, a: r[13] || undefined, fs: r[14] || 0, up: r[15] || 0,
+      w: ((r[11] >> 6) & 1) as 0 | 1, k: ((r[11] >> 7) & 1) as 0 | 1, q: r[16] || 0 };
   });
 }
 export async function getIndex(types: string[] = TYPES): Promise<Entry[]> {

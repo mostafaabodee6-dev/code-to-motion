@@ -3,6 +3,7 @@ import { getItem, getMeta, isAr, L, TYPE_LABEL, REVIEW_LABEL, STATUS_LABEL, rend
   preferredTool, setPreferredTool, copy, itemUrl, INSTALLABLE, type Item, type Meta } from '../lib/hub';
 import { TypeMark } from './HubExplorer';
 import ToolLogo from './ToolLogo';
+import ItemFeedback from './ItemFeedback';
 
 function CopyBtn({ text, ar, label }: { text: string; ar: boolean; label?: string }) {
   const [ok, setOk] = useState(false);
@@ -76,7 +77,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
   const toolObj = meta?.tools.find((t) => t.id === tool) || meta?.tools[0];
   const status = item.compat[tool] || 'unknown';
   const steps = toolObj ? installFor(item, toolObj) : [];
-  const cat = meta?.categories.find((c) => c.id === item.category);
+  const cat = meta?.categories?.find((c) => c.id === item.category);
   const fileName = item.type === 'skill' ? 'SKILL.md' : `${(item.name || 'item').replace(/[^\w.-]+/g, '-')}.md`;
 
   return (
@@ -212,6 +213,38 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
           {' '}<a href={`/report/?item=${encodeURIComponent(item.id)}`}>{ar ? 'بلّغ عن مشكلة' : 'Report a problem'}</a>
         </p>
       </section>
+      {(() => {
+        const sc = (item as any).scan || { s: 'unscanned', f: [] };
+        const T: Record<string, [string, string]> = {
+          clean: ['لم تُكتشف مخاطر في الفحص المحدد', 'No risks found by the listed checks'], warn: ['انتبه', 'Caution'],
+          unscanned: ['لم يُفحص', 'Not scanned'], blocked: ['محظور', 'Blocked'] };
+        const D: Record<string, [string, string]> = {
+          clean: ['فحص نصي ثابت للملف المنسوخ. هذا مو ضمان أمان.', 'A static text check of the copied file. Not a safety guarantee.'],
+          warn: ['انطبقت قاعدة أو أكثر، اقرأ الملف قبل ما تستخدمه.', 'One or more rules matched: read the file before using it.'],
+          unscanned: ['ما ننسخ نص هذا العنصر (ترخيص أو سياسة المصدر)، فافحصه من مصدره.', 'Skilo does not copy this text (license or source policy), so check it at the source.'],
+          blocked: ['انطبقت قاعدة عالية الخطورة: أخفينا النص وما فيه أمر تثبيت.', 'A high-risk rule matched: the text is hidden and there is no install command.'] };
+        return (
+          <section className="hub-panel hub-facts" aria-labelledby="scan-h">
+            <h2 id="scan-h">{ar ? 'فحص الأمان' : 'Security scan'}</h2>
+            <p><span className={`hub-scan hub-scan-${sc.s}`}>{(T[sc.s] || T.unscanned)[ar ? 0 : 1]}</span></p>
+            <p className="hub-small">{(D[sc.s] || D.unscanned)[ar ? 0 : 1]}</p>
+            <dl>
+              {sc.f && sc.f.length > 0 && <><dt>{ar ? 'القواعد اللي انطبقت' : 'Rules matched'}</dt><dd dir="ltr">{sc.f.join(', ')}</dd></>}
+              {sc.d && <><dt>{ar ? 'التاريخ' : 'Date'}</dt><dd className="font-ui-mono">{sc.d}</dd></>}
+              {sc.v && <><dt>{ar ? 'إصدار القواعد' : 'Rules version'}</dt><dd className="font-ui-mono">{sc.v}</dd></>}
+              {sc.h && <><dt>{ar ? 'بصمة الملف' : 'File hash'}</dt><dd className="font-ui-mono" dir="ltr">sha256 {sc.h}…</dd></>}
+            </dl>
+            <p className="hub-small"><a href="/docs/security-scan/">{ar ? 'وش نفحص ووش ما نفحص' : 'What is and is not checked'}</a></p>
+          </section>
+        );
+      })()}
+      {(item as any).translations && (item as any).translations.length > 0 && (
+        <section className="hub-panel" aria-labelledby="tr-h">
+          <h2 id="tr-h">{ar ? 'ترجمات من المصدر' : 'Translations at the source'}</h2>
+          <p className="hub-small">{(item as any).translations.map((x: any, n: number) => <span key={n}>{n ? ' · ' : ''}<a href={x.url} target="_blank" rel="noopener noreferrer" dir="ltr">{x.lang}</a></span>)}</p>
+        </section>
+      )}
+      <ItemFeedback id={item.id} ar={ar} tools={(meta?.tools || []).map((t: any) => ({ id: t.id, name: t.name }))} />
       <p className="hub-small"><a href={itemUrl(item.id)} dir="ltr">{ar ? 'رابط دائم' : 'Permalink'}</a></p>
     </div>
   );

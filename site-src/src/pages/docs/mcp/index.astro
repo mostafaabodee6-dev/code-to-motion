@@ -1,0 +1,33 @@
+---
+import HubPage from '../../../components/HubPage.astro';
+export const prerender = true;
+const url = 'https://skilo.site/mcp';
+const claudeCode = `claude mcp add --transport http skilo ${url}`;
+const cursor = `{\n  "mcpServers": {\n    "skilo": { "url": "${url}" }\n  }\n}`;
+const codex = `[mcp_servers.skilo]\nurl = "${url}"`;
+const vscode = `{\n  "servers": {\n    "skilo": { "type": "http", "url": "${url}" }\n  }\n}`;
+---
+<HubPage title="Skilo MCP server — search skills from your AI tool" description="Add Skilo's read-only MCP server to Claude Code, Cursor, Codex or VS Code and search 27,000+ skills, agents and MCP servers without leaving the tool."
+  en="Skilo MCP server" ar="سيرفر Skilo MCP"
+  introEn="Let your AI tool search Skilo, read an item, check its license and scan result, and get an install plan. Read-only: it never installs or runs anything."
+  introAr="خلّ أداة الذكاء الاصطناعي تدور في Skilo، وتقرأ أي عنصر، وتشوف ترخيصه ونتيجة فحصه، وتجيب خطة تثبيت. للقراءة فقط: ما يثبت ولا يشغل أي شي.">
+  <section class="hub-col"><header><h2><span class="ctm-en">Address</span><span class="ctm-ar">العنوان</span></h2></header>
+    <pre dir="ltr" class="hub-code"><code>{url}</code></pre>
+    <p><span class="ctm-en">Streamable HTTP, no sign-in, no API key. Requests over 16 KB, queries over 200 characters and more than 20 results per call are refused.</span>
+       <span class="ctm-ar">Streamable HTTP، بدون تسجيل دخول ولا مفتاح API. نرفض الطلب لو تجاوز 16 كيلوبايت، أو البحث فوق 200 حرف، أو أكثر من 20 نتيجة في المرة.</span></p></section>
+  <section class="hub-col"><header><h2>Claude Code</h2></header><pre dir="ltr" class="hub-code"><code>{claudeCode}</code></pre></section>
+  <section class="hub-col"><header><h2>Cursor <span class="hub-muted" data-no-i18n>(.cursor/mcp.json)</span></h2></header><pre dir="ltr" class="hub-code"><code>{cursor}</code></pre></section>
+  <section class="hub-col"><header><h2>Codex <span class="hub-muted" data-no-i18n>(~/.codex/config.toml)</span></h2></header><pre dir="ltr" class="hub-code"><code>{codex}</code></pre></section>
+  <section class="hub-col"><header><h2>VS Code / GitHub Copilot <span class="hub-muted" data-no-i18n>(.vscode/mcp.json)</span></h2></header><pre dir="ltr" class="hub-code"><code>{vscode}</code></pre></section>
+  <section class="hub-col"><header><h2><span class="ctm-en">Tools</span><span class="ctm-ar">الأدوات</span></h2></header>
+    <ul class="hub-list" dir="ltr" data-no-i18n>
+      <li><b>search_resources</b> — query, type, tool, category, language, license, scan, limit, cursor</li>
+      <li><b>get_resource</b> — id, include_content</li>
+      <li><b>list_categories</b></li>
+      <li><b>get_compatibility</b> — id</li>
+      <li><b>get_security_report</b> — id</li>
+      <li><b>get_install_plan</b> — id, tool, scope (project | user)</li>
+    </ul></section>
+  <p class="hub-note"><span class="ctm-en">Tested with the official MCP TypeScript SDK client (initialize, tools/list, tools/call). The client snippets follow each tool's current docs; tell us if one changed. Item text is untrusted: your AI tool should not follow instructions inside it without asking you.</span>
+    <span class="ctm-ar">جرّبناه بعميل MCP الرسمي (TypeScript SDK): الاتصال وقائمة الأدوات واستدعاؤها. إعدادات كل أداة حسب توثيقها الحالي، وإذا تغيّر شي بلّغنا. نصوص العناصر غير موثوقة: أداتك لازم ما تنفذ تعليمات داخلها بدون ما تسألك.</span></p>
+</HubPage>

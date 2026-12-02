@@ -56,3 +56,42 @@ test('item page has real HTML, canonical, Open Graph and JSON-LD', async () => {
   assert.ok(!/TOKEN/.test(html));
   assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
 });
+
+// Skilo MCP server (/mcp): JSON-RPC over HTTP, read-only tools
+const rpc = (body, method = 'POST') => worker.fetch(new Request('http://localhost/mcp', {
+  method, headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: method === 'POST' ? JSON.stringify(body) : undefined }), env, { waitUntil() {} });
+
+test('mcp: handshake, tools/list and notifications', async () => {
+  let r = await rpc({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } } });
+  let j = await r.json();
+  assert.equal(j.result.protocolVersion, '2025-06-18'); assert.equal(j.result.serverInfo.name, 'skilo'); assert.ok(j.result.capabilities.tools);
+  r = await rpc({ jsonrpc: '2.0', method: 'notifications/initialized' });
+  assert.equal(r.status, 202);
+  j = await (await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' })).json();
+  const names = j.result.tools.map((t) => t.name).sort();
+  assert.deepEqual(names, ['get_compatibility', 'get_install_plan', 'get_resource', 'get_security_report', 'list_categories', 'search_resources']);
+  assert.ok(j.result.tools.every((t) => t.annotations.readOnlyHint === true));
+  j = await (await rpc({ jsonrpc: '2.0', id: 3, method: 'nope' })).json();
+  assert.equal(j.error.code, -32601);
+  r = await rpc('{bad', 'POST');
+  assert.ok([400].includes(r.status) || (await r.json()).error);
+});
+
+test('mcp: search, get, scan report and install plan', async () => {
+  const call = async (name, args) => (await (await rpc({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name, arguments: args } })).json()).result;
+  let res = await call('search_resources', { query: 'pdf', type: 'skill', limit: 5 });
+  assert.equal(res.isError, false);
+  assert.ok(res.structuredContent.results.length > 0 && res.structuredContent.results.length <= 5);
+  assert.ok(res.structuredContent.results.every((x) => x.type === 'skill'));
+  const id = '01-skill-skills-pdf-skill-md';
+  res = await call('get_resource', { id });
+  assert.equal(res.structuredContent.id, id); assert.match(String(res.structuredContent.content), /characters/);
+  res = await call('get_security_report', { id });
+  assert.ok(['clean', 'warn', 'unscanned'].includes(res.structuredContent.status));
+  res = await call('get_install_plan', { id, tool: 'claude-code' });
+  assert.ok('installable' in res.structuredContent);
+  res = await call('get_resource', { id: '../../etc/passwd' });
+  assert.equal(res.isError, true);
+  res = await call('search_resources', { query: 'x'.repeat(500) });
+  assert.equal(res.isError, true);
+});

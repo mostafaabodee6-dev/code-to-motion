@@ -1,0 +1,20 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import ItemCards from '../../components/ItemCards.astro';
+import BestCriteria from '../../components/BestCriteria.astro';
+import { hubJSON } from '../../lib/hub-build';
+import { CAT, type Best } from '../../lib/best';
+export const prerender = true;
+const b = hubJSON<Best>('best.json', { criteria_v: 1, date: '', all: [], cats: {}, tools: {} });
+---
+<HubPage wide title="Best of Skilo — top AI skills, agents and MCP servers" description="The 20 strongest items in Skilo by published criteria: scanned, licensed, compatible, from official publishers. Also by category and by AI tool."
+  en="Best of Skilo" ar="الأفضل في Skilo"
+  introEn="Twenty items that meet every quality and trust check, then lists by category and by the AI tool you use."
+  introAr="عشرين عنصر عدّت كل فحوص الجودة والثقة، وبعدها قوائم حسب المجال وحسب أداة الذكاء الاصطناعي اللي تستخدمها.">
+  <BestCriteria date={b.date} />
+  <section class="hub-col"><ItemCards items={b.all} /></section>
+  <section class="hub-col"><header><h2><span class="ctm-en">By category</span><span class="ctm-ar">حسب المجال</span></h2></header>
+    <nav class="hub-chips">{Object.keys(b.cats).map((c) => <a href={`/best/${c}/`}><span class="ctm-en">{CAT[c]?.[0] || c}</span><span class="ctm-ar">{CAT[c]?.[1] || c}</span></a>)}</nav></section>
+  <section class="hub-col"><header><h2><span class="ctm-en">By AI tool</span><span class="ctm-ar">حسب الأداة</span></h2></header>
+    <nav class="hub-chips" data-no-i18n>{Object.entries(b.tools).map(([id, t]) => <a href={`/best/tool/${id}/`}>{t.name}</a>)}</nav></section>
+</HubPage>

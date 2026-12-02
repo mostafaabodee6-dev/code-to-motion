@@ -1,0 +1,38 @@
+---
+import HubPage from '../../../components/HubPage.astro';
+import ItemCards from '../../../components/ItemCards.astro';
+import BestCriteria from '../../../components/BestCriteria.astro';
+import { hubJSON } from '../../../lib/hub-build';
+import { CAT, type Best } from '../../../lib/best';
+export const prerender = true;
+export function getStaticPaths() {
+  const b = hubJSON<Best>('best.json', { criteria_v: 1, date: '', all: [], cats: {}, tools: {} });
+  const out: any[] = [];
+  for (const [id, t] of Object.entries(b.tools)) {
+    out.push({ params: { slug: id }, props: { id, t, cat: null, items: t.top, date: b.date } });
+    for (const [c, items] of Object.entries(t.cats)) out.push({ params: { slug: `${id}/${c}` }, props: { id, t, cat: c, items, date: b.date } });
+  }
+  return out;
+}
+const { id, t, cat, items, date } = Astro.props as any;
+const [cen, car] = cat ? CAT[cat] || [cat, cat] : ['', ''];
+const en = cat ? `Best ${cen} skills for ${t.name}` : `Best skills, agents and MCP servers for ${t.name}`;
+const ar = cat ? `أفضل ${car} لـ ${t.name}` : `الأفضل لمستخدمي ${t.name}`;
+---
+<HubPage wide title={`${en} — Skilo`} description={`${items.length} items that work with ${t.name}, scanned and licensed${cat ? `, in ${cen}` : ''}. With the folder to install skills into.`}
+  en={en} ar={ar}
+  introEn={`${t.eligible} items in Skilo pass every check and work with ${t.name}; these are the top ${items.length}.`}
+  introAr={`${t.eligible} عنصر في Skilo عدّت كل الفحوص وتشتغل مع ${t.name}، وهذي أفضل ${items.length} منها.`}>
+  {t.skills_dir && (
+    <div class="hub-note" style="margin-top:12px">
+      <span class="ctm-en">{t.name} reads skills from </span><span class="ctm-ar">{t.name} يقرأ السكلز من مجلد </span>
+      <code dir="ltr" data-no-i18n>{t.skills_dir}/&lt;name&gt;/SKILL.md</code>.
+      <span class="ctm-en"> Install one with the <a href="/docs/cli/">Skilo CLI</a>:</span><span class="ctm-ar"> ثبّت أي سكل بأداة <a href="/docs/cli/">Skilo CLI</a>:</span>
+      <code dir="ltr" data-no-i18n>node skilo.mjs add &lt;id&gt; --tool {id}</code>
+    </div>
+  )}
+  <BestCriteria date={date} />
+  <section class="hub-col"><ItemCards items={items} /></section>
+  {!cat && Object.keys(t.cats).length > 0 && <nav class="hub-chips">{Object.keys(t.cats).map((c) => <a href={`/best/tool/${id}/${c}/`}><span class="ctm-en">{CAT[c]?.[0]}</span><span class="ctm-ar">{CAT[c]?.[1]}</span></a>)}</nav>}
+  <p class="hub-note"><a href="/best/"><span class="ctm-en">All best-of lists</span><span class="ctm-ar">كل قوائم الأفضل</span></a> · <a href={`/skills/?tool=${id}`}><span class="ctm-en">All skills for {t.name}</span><span class="ctm-ar">كل السكلز لـ {t.name}</span></a></p>
+</HubPage>

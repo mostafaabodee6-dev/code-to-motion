@@ -1,7 +1,8 @@
 name: Skilo source sync
 
-# Daily: sync all 86 sources → validate → run every test → commit hub data and sitemaps.
-# Item pages (/i/<id>/) and sitemaps come straight from the data, so no manual rebuild is needed.
+# Daily: sync all sources (sync/sources.json) → validate → rebuild the static pages from the new data
+# → run every test → commit data and pages. Item pages (/i/<id>/) are rendered by the Worker from the data;
+# list pages (best, goals, collections, publishers, Arabic…) are rebuilt here so they never point at removed items.
 # If any step fails, nothing is committed and the last good data stays published.
 on:
   schedule:
@@ -38,6 +39,13 @@ jobs:
       - name: Validate output before publishing
         run: python3 sync/validate_hub.py
 
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22.23.5"
+
+      - name: Rebuild static pages from the new data (npm --ignore-scripts; no imported code runs)
+        run: bash site-src/build-ci.sh "${{ runner.temp }}/skilo-build"
+
       - name: Install test tools (Playwright for Python + Chromium)
         run: |
           python3 -m pip install --quiet --break-system-packages "playwright>=1.55,<2" || python3 -m pip install --quiet "playwright>=1.55,<2"
@@ -48,7 +56,7 @@ jobs:
 
       - name: Commit if changed (triggers the Cloudflare deploy through site-check → production)
         run: |
-          git add hub sitemaps sitemap.xml sync/decisions.json sync/dates.json
+          git add -A -- . ':!site-src'
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name "skilo-sync[bot]"
           git config user.email "skilo-sync@users.noreply.github.com"

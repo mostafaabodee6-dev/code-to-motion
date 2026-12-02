@@ -1,0 +1,23 @@
+---
+import HubPage from '../../../components/HubPage.astro';
+export const prerender = true;
+const get = `curl -fsSLO https://skilo.site/cli/skilo.mjs`;
+const ex = `node skilo.mjs search pdf --tool cursor\nnode skilo.mjs info 01-skill-skills-pdf-skill-md\nnode skilo.mjs add 01-skill-skills-pdf-skill-md --tool cursor\nnode skilo.mjs list\nnode skilo.mjs update\nnode skilo.mjs remove 01-skill-skills-pdf-skill-md\nnode skilo.mjs doctor`;
+---
+<HubPage title="Skilo CLI — install skills into any AI tool" description="One file, no dependencies: search Skilo and install a skill into the right folder for Claude Code, Cursor, Codex, Copilot and 15 more tools, after you confirm."
+  en="Skilo CLI" ar="أداة Skilo CLI"
+  introEn="Search Skilo and install a skill into the folder your AI tool reads. It shows what it will write and asks first."
+  introAr="دوّر في Skilo وثبّت أي سكل في المجلد اللي تقرأ منه أداتك. يوريك وش بيكتب ويسألك قبل.">
+  <section class="hub-col"><header><h2><span class="ctm-en">Get it (Node 18+, Windows, macOS, Linux)</span><span class="ctm-ar">التحميل (Node 18 أو أحدث، ويندوز وماك ولينكس)</span></h2></header>
+    <pre dir="ltr" class="hub-code"><code>{get}</code></pre>
+    <p><span class="ctm-en">Or open <a href="/cli/skilo.mjs">skilo.mjs</a> and save it. Read it first: it is one short file.</span><span class="ctm-ar">أو افتح <a href="/cli/skilo.mjs">skilo.mjs</a> واحفظه. اقرأه أول، هو ملف واحد قصير.</span></p></section>
+  <section class="hub-col"><header><h2><span class="ctm-en">Commands</span><span class="ctm-ar">الأوامر</span></h2></header><pre dir="ltr" class="hub-code"><code>{ex}</code></pre>
+    <p><span class="ctm-en">Options: --tool, --user (home folder instead of the project), --dry-run, --yes, --force, --json.</span><span class="ctm-ar">الخيارات: ‎--tool و‎--user (مجلد المستخدم بدل المشروع) و‎--dry-run و‎--yes و‎--force و‎--json.</span></p></section>
+  <section class="hub-col"><header><h2><span class="ctm-en">What it will and will not do</span><span class="ctm-ar">وش يسوي ووش ما يسوي</span></h2></header>
+    <ul class="hub-list">
+      <li><span class="ctm-en">Writes one SKILL.md per skill into the tool's documented skills folder, and records it in skilo-lock.json with its hash.</span><span class="ctm-ar">يكتب ملف SKILL.md واحد لكل سكل في مجلد السكلز الموثق للأداة، ويسجله في skilo-lock.json مع الـhash.</span></li>
+      <li><span class="ctm-en">Checks the file against the hash Skilo published, refuses symlinks and paths outside the folder, and keeps a backup before replacing or removing.</span><span class="ctm-ar">يطابق الملف مع الـhash المنشور، ويرفض الروابط الرمزية والمسارات برا المجلد، ويحفظ نسخة احتياطية قبل الاستبدال أو الحذف.</span></li>
+      <li><span class="ctm-en">Never runs scripts, hooks or commands from a skill, never asks for admin rights, and installs only skills whose text Skilo may copy and that were not blocked by the scan.</span><span class="ctm-ar">ما يشغل أي سكربت أو أمر من السكل، وما يطلب صلاحيات مدير، وما يثبت إلا السكلز اللي يحق لـSkilo نسخ نصها وما انحظرت في الفحص.</span></li>
+      <li><span class="ctm-en">Not on npm yet: the name and publishing need the owner's approval.</span><span class="ctm-ar">مو منشور على npm حاليًا: الاسم والنشر يحتاجون موافقة المالك.</span></li>
+    </ul></section>
+</HubPage>

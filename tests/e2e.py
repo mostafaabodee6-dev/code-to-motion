@@ -14,7 +14,8 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8799"
 AXE = Path(sys.argv[2]) if len(sys.argv) > 2 else None
 VIEWPORTS = {"mobile": (390, 844), "tablet": (820, 1180), "desktop": (1366, 900)}
 PAGES = ["/", "/explore/", "/skills/", "/mcp-servers/", "/prompts/", "/tools/", "/sources/", "/sources/01/", "/goals/", "/goals/motion-video/",
-         "/i/01-skill-skills-pdf-skill-md/", "/design-system/", "/categories/", "/collections/", "/my-library/"]
+         "/i/01-skill-skills-pdf-skill-md/", "/design-system/", "/categories/", "/collections/", "/my-library/",
+         "/best/", "/best/tool/cursor/", "/new/", "/arabic/", "/publishers/", "/docs/mcp/", "/docs/cli/", "/docs/security-scan/"]
 fails, notes = [], []
 
 def check(cond, msg):

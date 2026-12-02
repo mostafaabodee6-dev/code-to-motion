@@ -1,0 +1,5 @@
+-- Applied 2026-12-02 (migration skilo_item_feedback): "works for me / didn't work" feedback per item.
+-- One row per signed-in user and item (primary key), 30 new rows per user per day, optional comment ≤ 500 chars,
+-- admins can hide rows. Public reads go through ctm_item_feedback_summary(item) which returns counts and
+-- the latest 10 visible comments without user ids or emails.
+-- See the migration in Supabase for the full SQL (table ctm_item_feedback, policies, triggers, function).

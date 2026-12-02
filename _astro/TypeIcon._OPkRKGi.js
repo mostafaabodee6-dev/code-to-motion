@@ -1,1 +1,0 @@
-import{t as e}from"./icons.Cs1W42iP.js";import{t}from"./jsx-runtime.CoNu3EF9.js";var n=t();function r({type:t,size:r=16,className:i=``}){let a=e[t];if(!a)return(0,n.jsx)(`span`,{className:i});let o=a.replace(/width="16"/,`width="${r}"`).replace(/height="16"/,`height="${r}"`);return(0,n.jsx)(`span`,{className:i,dangerouslySetInnerHTML:{__html:o}})}export{r as t};

@@ -96,6 +96,8 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [rev, setRev] = useState(preset.original ? 'skilo-original' : '');
   const [full, setFull] = useState(false);
+  const [weak, setWeak] = useState(false);
+  const [lang, setLang] = useState('');
   const [sort, setSort] = useState('');
   const [n, setN] = useState(PAGE);
   const [sources, setSources] = useState<{ id: string; name: string }[]>([]);
@@ -112,6 +114,8 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
     if (p.get('src')) setSrc(p.get('src')!);
     if (p.get('status') && STATUS[p.get('status')!]) setRev(p.get('status')!);
     if (p.get('sort') === 'new' || p.get('sort') === 'updated') setSort(p.get('sort')!);
+    if (p.get('lang') === 'ar' || p.get('lang') === 'en') setLang(p.get('lang')!);
+    if (p.get('all') === '1') setWeak(true);
     getMeta().then(setMeta).catch((e) => setErr(String(e)));
     getIndexProgressive(preset.types, (list, done) => { if (done) setAll(list); else setPartial(list.length); setLoading(!done); }, p.get('type') || preset.type).catch((e) => setErr(String(e)));
     fetch('/hub/sources.json').then((r) => r.json()).then((s) => setSources(s.filter((x: any) => x.indexed).map((x: any) => ({ id: x.id, name: `${x.id} · ${x.name}` })))).catch(() => {});
@@ -122,22 +126,23 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
     if (!all) return;
     const p = new URLSearchParams();
     if (q) p.set('q', q); if (type && !preset.type) p.set('type', type); if (cat && !preset.category) p.set('cat', cat);
-    if (tool) p.set('tool', tool); if (src && !preset.src) p.set('src', src); if (rev && !preset.original) p.set('status', rev); if (sort) p.set('sort', sort);
+    if (tool) p.set('tool', tool); if (src && !preset.src) p.set('src', src); if (rev && !preset.original) p.set('status', rev); if (sort) p.set('sort', sort); if (lang) p.set('lang', lang); if (weak) p.set('all', '1');
     const s = p.toString();
     history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
     setN(PAGE);
-  }, [q, type, cat, tool, src, rev, full, sort]);
+  }, [q, type, cat, tool, src, rev, full, sort, lang, weak]);
 
   const results = useMemo(() => {
     if (!all) return [];
     const pool = all.filter((e) => (!type || e.t === type) && (!cat || e.c === cat || (cat === 'none' && !e.c)) && (!tool || e.x.includes(tool))
-      && (!src || e.s === src) && statusOk(e, rev) && (!full || e.f) && (!lic || e.l === lic) && (!preset.arabic || e.g));
+      && (!src || e.s === src) && statusOk(e, rev) && (!full || e.f) && (!lic || e.l === lic) && (!preset.arabic || e.g)
+      && (weak || !e.w) && (!lang || (lang === 'ar' ? e.g : !e.g)));
     const hits = q.trim() ? search(pool, q, 100000) : pool;
     // newest first: stable sort keeps the relevance/rank order inside the same day
     if (sort === 'new') return [...hits].sort((a, b) => (b.fs || 0) - (a.fs || 0));
     if (sort === 'updated') return [...hits].sort((a, b) => (b.up || 0) - (a.up || 0));
     return hits;
-  }, [all, q, type, cat, tool, src, rev, full, lic, sort]);
+  }, [all, q, type, cat, tool, src, rev, full, lic, sort, lang, weak]);
   const licenses = useMemo(() => {
     const c: Record<string, number> = {};
     (all || []).forEach((e) => { c[e.l] = (c[e.l] || 0) + 1; });
@@ -153,7 +158,7 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
   }, [all]);
 
   if (err) return <p className="hub-empty" role="alert">{ar ? 'تعذر تحميل البيانات. حدّث الصفحة.' : 'Could not load the data. Refresh the page.'}</p>;
-  const reset = () => { setLic(''); setQ(''); if (!preset.type) setType(''); if (!preset.category) setCat(''); setTool(''); if (!preset.src) setSrc(''); setRev(preset.original ? 'skilo-original' : ''); setFull(false); };
+  const reset = () => { setLic(''); setQ(''); if (!preset.type) setType(''); if (!preset.category) setCat(''); setTool(''); if (!preset.src) setSrc(''); setRev(preset.original ? 'skilo-original' : ''); setFull(false); setWeak(false); setLang(''); };
   const pick = (t: string) => {
     setTool(t === '*' ? '' : t); setPicked(true);
     if (t !== '*') setPreferredTool(t);
@@ -236,6 +241,12 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
             <option value="updated">{ar ? 'آخر تحديث' : 'Recently updated'}</option>
           </select>
         </label>
+        <label><span>{ar ? 'اللغة' : 'Language'}</span>
+          <select value={lang} onChange={(e) => setLang(e.target.value)}>
+            <option value="">{ar ? 'الكل' : 'All'}</option><option value="ar">{ar ? 'عربي أصلي' : 'Arabic original'}</option><option value="en">{ar ? 'غير عربي' : 'Not Arabic'}</option>
+          </select>
+        </label>
+        <label className="hub-check" title={ar ? 'عناصر بدون نص أو بوصف قصير أو مكرر أو ترخيص غير معروف' : 'Entries without text, with a short or repeated description, or an unknown license'}><input type="checkbox" checked={weak} onChange={(e) => setWeak(e.target.checked)} /><span>{ar ? 'أظهر العناصر الأضعف' : 'Show weaker entries'}</span></label>
         <label className="hub-check"><input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} /><span>{ar ? 'المحتوى متاح هنا' : 'Content shown here'}</span></label>
         <button type="button" className="hub-reset" onClick={reset}>{ar ? 'مسح الفلاتر' : 'Clear filters'}</button>
         <div className="hub-viewtoggle" role="group" aria-label={ar ? 'طريقة العرض' : 'View'}>
