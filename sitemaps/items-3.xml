@@ -1,29 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-create-site-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-da-auth-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-da-content-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-figma-to-content-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-find-test-content-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-generate-import-html-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-identify-page-structure-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-migrate-header-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-page-decomposition-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-page-import-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-preview-import-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-scrape-webpage-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-slicc-handoff-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-snowflake-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-testing-blocks-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-ue-component-model-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-forms-edge-delivery-services-skills-create-custom-component-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-project-management-skills-auth-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-project-management-skills-handover-admin-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-project-management-skills-handover-author-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-project-management-skills-handover-developer-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-project-management-skills-handover-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-project-management-skills-ops-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-project-management-skills-whitepaper-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/95-skill-plugins-app-builder-skills-appbuilder-action-scaffolder-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/95-skill-plugins-app-builder-skills-appbuilder-cicd-pipeline-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/95-skill-plugins-app-builder-skills-appbuilder-e2e-testing-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -99,6 +75,7 @@
 <url><loc>https://skilo.site/i/95-skill-plugins-web-skills-site-scan-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/95-skill-plugins-workfront-skills-wf-planning-fusion-optimizer-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/95-skill-plugins-workfront-skills-workfront-planning-advisory-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/96-plugin-item/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-claude-skills-canva-instagram-post-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-inactive-skills-branded-presentation-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-inactive-skills-classroom-helper-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
@@ -119,6 +96,7 @@
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-resize-for-social-media-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-social-media-campaign-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-thumbnail-maker-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/97-plugin-item/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://skilo.site/i/97-power-figma-power/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://skilo.site/i/97-skill-skills-figma-3d-transforms-skill-md/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://skilo.site/i/97-skill-skills-figma-code-connect-skill-md/</loc><lastmod>2026-11-30</lastmod></url>
@@ -142,6 +120,7 @@
 <url><loc>https://skilo.site/i/97-skill-workflow-skills-video-interaction-mapper-skill-md/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://skilo.site/i/99-command-architect-commands-thermo-nuclear-agent-triage-burndown-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/99-mcp-plugin/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/99-plugin-item/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/99-skill-architect-skills-agent-simplification-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/99-skill-architect-skills-architect-agent-memory-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/99-skill-architect-skills-architect-branches-versions-merge-skill-md/</loc><lastmod>2026-12-01</lastmod></url>

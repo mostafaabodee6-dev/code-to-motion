@@ -1,7 +1,7 @@
 {
- "generated": 1796182968,
- "total": 26516,
- "raw": 31444,
+ "generated": 1796183313,
+ "total": 26494,
+ "raw": 31537,
  "by_type": {
   "agent": 1040,
   "command": 786,
@@ -9,78 +9,78 @@
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7103,
+  "mcp": 7104,
   "mod": 51,
-  "plugin": 181,
+  "plugin": 194,
   "power": 29,
   "prompt": 3598,
   "setting": 88,
-  "skill": 11773,
+  "skill": 11737,
   "template": 2,
   "tool": 103,
   "tutorial": 212,
   "workflow": 76
  },
  "by_category": {
-  "video-motion": 830,
-  "design": 1305,
-  "ai": 9580,
-  "data": 1526,
-  "security": 2293,
-  "automation": 2540,
-  "business": 1476,
-  "productivity": 2067,
+  "video-motion": 831,
+  "design": 1307,
+  "ai": 9587,
+  "data": 1523,
+  "security": 2286,
+  "automation": 2534,
+  "business": 1474,
+  "productivity": 2062,
   "education": 703,
-  "development": 4126
+  "development": 4117
  },
  "categories": [
   {
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 830
+   "count": 831
   },
   {
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1305
+   "count": 1307
   },
   {
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9580
+   "count": 9587
   },
   {
    "id": "data",
    "en": "Data & Analytics",
    "ar": "البيانات والتحليل",
-   "count": 1526
+   "count": 1523
   },
   {
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 2293
+   "count": 2286
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2540
+   "count": 2534
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1476
+   "count": 1474
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2067
+   "count": 2062
   },
   {
    "id": "education",
@@ -92,7 +92,7 @@
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 4126
+   "count": 4117
   }
  ],
  "tools": [
@@ -350,14 +350,14 @@
    "checked": "2026-12-02"
   }
  ],
- "review_queue": 1750,
+ "review_queue": 1716,
  "sources": 125,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 20184,
+ "indexable": 20163,
  "shards": 1024,
  "arabic": 626,
  "reviewed": 0,
- "sources_ok": 123,
- "sources_error": 1
+ "sources_ok": 124,
+ "sources_error": 0
 }
