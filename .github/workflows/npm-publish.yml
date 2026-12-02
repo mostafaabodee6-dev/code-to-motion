@@ -1,0 +1,38 @@
+name: Publish CLI to npm
+
+# Manual only. Publishes site-src/public/cli/skilo.mjs as the npm package "skilo" (npm/package.json),
+# after the CLI tests pass, with npm provenance. Needs the repository secret NPM_TOKEN
+# (an npm "Automation" or granular token that can publish the package "skilo").
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22.23.5"
+          registry-url: "https://registry.npmjs.org"
+      - name: Copy the CLI and check versions match
+        run: |
+          cp site-src/public/cli/skilo.mjs npm/skilo.mjs
+          cli=$(grep -oP "const VERSION = '\K[^']+" npm/skilo.mjs)
+          pkg=$(node -p "require('./npm/package.json').version")
+          echo "cli $cli, package $pkg"; test "$cli" = "$pkg"
+          if npm view "skilo@$pkg" version >/dev/null 2>&1; then echo "skilo@$pkg is already published: bump both versions"; exit 1; fi
+      - name: CLI tests against a local copy of the site
+        run: |
+          node tests/serve.mjs 8799 & sleep 2
+          SKILO_URL=http://localhost:8799 node --test tests/cli.test.mjs
+      - name: Publish
+        working-directory: npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public

@@ -98,15 +98,16 @@
     if (!code) return lock();
     if (vote) {
       vote.disabled = true;
-      const {error} = await sb.rpc('workshop_vote', {p_code: code, p_question: vote.dataset.vote, p_voter: voterKey()});
-      if (error && String(error.message).includes('invalid_code')) return lock();
+      const {data, error} = await sb.rpc('workshop_vote', {p_code: code, p_question: vote.dataset.vote, p_voter: voterKey()});
+      // A wrong code now returns null (older server versions raised 'invalid_code')
+      if ((!error && data === null) || (error && String(error.message).includes('invalid_code'))) return lock();
       loadQuestions().catch(() => {});
     }
     if (act) {
       if (!modCode) return;
       act.disabled = true;
-      const {error} = await sb.rpc('workshop_mod_action', {p_mod: modCode, p_question: act.dataset.id, p_action: act.dataset.act});
-      if (error) { setMsg($('mod-msg'), 'تعذّر تنفيذ الإجراء.', false); return; }
+      const {data, error} = await sb.rpc('workshop_mod_action', {p_mod: modCode, p_question: act.dataset.id, p_action: act.dataset.act});
+      if (error || data === false) { setMsg($('mod-msg'), String(error?.message || '').includes('too_many') ? 'محاولات كثيرة، انتظر ربع ساعة.' : 'تعذّر تنفيذ الإجراء.', false); return; }
       loadQuestions().catch(() => {});
     }
   });
@@ -125,7 +126,7 @@
     const code = $('mod-code').value.trim();
     const msg = $('mod-msg');
     const {data, error} = await sb.rpc('workshop_mod_check', {p_mod: code});
-    if (error) { setMsg(msg, 'تعذّر التحقق.', false); return; }
+    if (error) { setMsg(msg, String(error.message).includes('too_many') ? 'محاولات كثيرة، انتظر ربع ساعة.' : 'تعذّر التحقق.', false); return; }
     if (data === true) {
       modCode = code;
       sessionStorage.setItem(MOD_KEY, code);
@@ -196,7 +197,7 @@
     const msg = $('gate-msg');
     setMsg(msg, 'جارٍ التحقق…', true);
     const {data, error} = await sb.rpc('workshop_check_code', {p_code: code});
-    if (error) { setMsg(msg, 'تعذّر التحقق، حاول مرة ثانية.', false); return; }
+    if (error) { setMsg(msg, String(error.message).includes('too_many') ? 'محاولات كثيرة، انتظر ربع ساعة.' : 'تعذّر التحقق، حاول مرة ثانية.', false); return; }
     if (data === true) {
       sessionStorage.setItem(KEY, code);
       unlock();
@@ -247,7 +248,8 @@
         const up = await sb.storage.from(BUCKET).upload(imagePath, file, {contentType: file.type, upsert: false});
         if (up.error) throw up.error;
       }
-      const {error} = await sb.rpc('workshop_ask', {p_code: code, p_name: name, p_question: question, p_image_path: imagePath});
+      const {data: newId, error} = await sb.rpc('workshop_ask', {p_code: code, p_name: name, p_question: question, p_image_path: imagePath});
+      if (!error && !newId) { lock(); return; }
       if (error) {
         if (String(error.message).includes('invalid_code')) { lock(); return; }
         throw error;
