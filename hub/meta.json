@@ -1,7 +1,7 @@
 {
- "generated": 1796186169,
- "total": 26494,
- "raw": 26494,
+ "generated": 1796188056,
+ "total": 26460,
+ "raw": 31503,
  "by_type": {
   "agent": 1040,
   "command": 786,
@@ -9,90 +9,90 @@
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7104,
+  "mcp": 7102,
   "mod": 51,
   "plugin": 194,
   "power": 29,
   "prompt": 3598,
   "setting": 88,
-  "skill": 11737,
+  "skill": 11705,
   "template": 2,
   "tool": 103,
   "tutorial": 212,
   "workflow": 76
  },
  "by_category": {
-  "video-motion": 831,
-  "design": 1307,
-  "ai": 9587,
-  "data": 1523,
-  "security": 2286,
-  "automation": 2534,
-  "business": 1474,
-  "productivity": 2062,
-  "education": 703,
-  "development": 4117
+  "video-motion": 824,
+  "design": 1279,
+  "ai": 9524,
+  "data": 1509,
+  "security": 2275,
+  "automation": 2526,
+  "business": 1637,
+  "productivity": 2037,
+  "education": 701,
+  "development": 4104
  },
  "categories": [
   {
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 831
+   "count": 824
   },
   {
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1307
+   "count": 1279
   },
   {
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9587
+   "count": 9524
   },
   {
    "id": "data",
    "en": "Data & Analytics",
    "ar": "البيانات والتحليل",
-   "count": 1523
+   "count": 1509
   },
   {
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 2286
+   "count": 2275
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2534
+   "count": 2526
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1474
+   "count": 1637
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2062
+   "count": 2037
   },
   {
    "id": "education",
    "en": "Education & Research",
    "ar": "التعليم والأبحاث",
-   "count": 703
+   "count": 701
   },
   {
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 4117
+   "count": 4104
   }
  ],
  "tools": [
@@ -350,13 +350,13 @@
    "checked": "2026-12-02"
   }
  ],
- "review_queue": 1716,
+ "review_queue": 1340,
  "sources": 125,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 20163,
+ "indexable": 20127,
  "shards": 1024,
- "arabic": 626,
+ "arabic": 2161,
  "reviewed": 0,
  "sources_ok": 124,
  "sources_error": 0
