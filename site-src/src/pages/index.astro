@@ -3,7 +3,7 @@ import startHere from '../data/start-here.json';
 import picksData from '../data/picks.json';
 import { componentPath } from '../lib/component-url';
 import AsciiTitle from '../components/AsciiTitle.astro';
-import { buildMeta, hubJSON, CATEGORY_TEXT } from '../lib/hub-build';
+import { buildMeta, hubJSON, hubFiles, CATEGORY_TEXT } from '../lib/hub-build';
 import ToolLogo from '../components/ToolLogo.tsx';
 import DashboardLayout from '../layouts/DashboardLayout.astro';
 import TopBar from '../components/TopBar.astro';
@@ -36,6 +36,14 @@ try {
 } catch {}
 const total = counted ?? 2000;
 const hub = buildMeta();
+// Real catalog numbers for the hero boxes (from the synced data at build time)
+const hubMeta: any = hubJSON('meta.json', {});
+const arabicCount = hubFiles(/^search-.*\.json$/).reduce((n, f) => {
+  const d: any = hubJSON(f, []); const rows: any[] = Array.isArray(d) ? d : d.rows || [];
+  return n + rows.filter((r) => r[13]).length;
+}, 0);
+const scan = hubMeta.scan || {};
+const statsFixed = { items: hub.total, sources: hub.sources, scanned: (scan.clean || 0) + (scan.warn || 0) + (scan.blocked || 0), arabic: arabicCount, tools: hub.tools.length };
 const hubGoals = hubJSON<{ id: string; en: string; ar: string }[]>('goals.json', []);
 const hubCols = hubJSON<{ id: string; en: string; ar: string; den: string; dar: string; items: unknown[] }[]>('collections.json', []);
 const meta = homePageMeta(counted);
@@ -181,7 +189,7 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
               <a href="/start/" class="skilo-btn"><span class="ctm-en">New here? Start</span><span class="ctm-ar">جديد؟ ابدأ هنا</span></a>
               <a href="/originals/" class="skilo-btn"><span class="ctm-en">Skilo Originals</span><span class="ctm-ar">من صنع Skilo</span></a>
             </div>
-            <SkiloStats client:load />
+            <SkiloStats client:load fixed={statsFixed} />
           </div>
           <div class="skilo-hero-art" aria-hidden="true">
             <div class="skilo-orbit"><img src="/agentry-mascot.svg" alt="" width="132" height="104" class="agentry-mascot" fetchpriority="high" /></div>
