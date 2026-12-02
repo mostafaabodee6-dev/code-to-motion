@@ -74,6 +74,7 @@ export function Card({ e, meta, ar }: { e: Entry; meta: Meta | null; ar: boolean
         <span className="hub-dot" aria-hidden="true" />
         <span className="hub-muted">{e.l}</span>
         {!e.f && !e.u ? <><span className="hub-dot" aria-hidden="true" /><span className="hub-muted">{ar ? 'رابط للمصدر' : 'Link to source'}</span></> : null}
+        {e.f && e.t === 'skill' ? <span className="hub-file font-ui-mono" dir="ltr">SKILL.md</span> : null}
       </div>
     </article>
   );

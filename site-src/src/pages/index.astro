@@ -13,6 +13,7 @@ import SearchModal from '../components/SearchModal.tsx';
 import CartSidebar from '../components/CartSidebar.tsx';
 import HomeCard from '../components/HomeCard.astro';
 import SkiloStats from '../components/SkiloStats.tsx';
+import HomeTerminal from '../components/HomeTerminal.astro';
 import CompanyMark from '../components/CompanyMark.astro';
 import { parseCompanies, companyPath, compactNumber } from '../lib/companies';
 
@@ -193,7 +194,7 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
           <div class="skilo-hero-art" aria-hidden="true">
             <div class="skilo-orbit"><img src="/agentry-mascot.svg" alt="" width="132" height="104" class="agentry-mascot" fetchpriority="high" /></div>
             <AsciiTitle text="skilo" />
-            <div class="skilo-tracks"><i></i><i></i><i></i></div>
+            <HomeTerminal />
           </div>
         </div>
       </section>

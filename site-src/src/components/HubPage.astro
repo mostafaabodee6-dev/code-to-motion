@@ -2,13 +2,18 @@
 import DashboardLayout from '../layouts/DashboardLayout.astro';
 import TopBar from './TopBar.astro';
 import AsciiTitle from './AsciiTitle.astro';
+import TermLine from './TermLine.astro';
 interface Props { title: string; description: string; en: string; ar: string; introEn?: string; introAr?: string; ascii?: string; wide?: boolean; og?: string; canonical?: string; noindex?: boolean }
 const { title, description, en, ar, introEn, introAr, ascii, wide, og, canonical, noindex } = Astro.props;
+// code identity: `> skilo <page>` above the title, and the page word in pixel letters as a faint backdrop
+const segs = Astro.url.pathname.split('/').filter((x) => x && /^[a-z0-9-]+$/i.test(x)).slice(0, 3);
+const word = (ascii || segs[0] || 'skilo').replace(/[^a-z]/gi, '').slice(0, 10) || 'skilo';
 ---
 <DashboardLayout title={title} description={description} ogImage={og || '/og/site.png'} canonical={canonical} noindex={noindex}>
   <TopBar />
   <div class:list={['hub-page px-4 sm:px-6 pt-6 pb-16 mx-auto', wide ? 'max-w-7xl' : 'max-w-5xl']}>
-    {ascii && <AsciiTitle text={ascii} />}
+    {en && <AsciiTitle text={word} />}
+    {en && <TermLine cmd={`skilo ${segs.join(' ') || 'home'}`} />}
     {en && <h1 class="hub-h1"><span class="ctm-en">{en}</span><span class="ctm-ar">{ar}</span></h1>}
     {introEn && <p class="hub-intro"><span class="ctm-en">{introEn}</span><span class="ctm-ar">{introAr}</span></p>}
     <slot />

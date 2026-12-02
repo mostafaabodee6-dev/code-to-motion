@@ -1,0 +1,6 @@
+---
+// A one-line "terminal" above page titles: `> skilo explore`. Typed once with CSS; static with reduced motion.
+interface Props { cmd: string }
+const cmd = Astro.props.cmd.slice(0, 48);
+---
+<p class="hub-term font-ui-mono" dir="ltr" aria-hidden="true"><span class="hub-term-prompt">&gt;</span><span class="hub-term-cmd" style={`--n:${cmd.length}`}>{cmd}</span><span class="hub-term-caret"></span></p>

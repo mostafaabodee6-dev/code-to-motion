@@ -1480,7 +1480,7 @@ html[lang="ar"] .ctm-en, html:not([lang="ar"]) .ctm-ar { display: none; }
 
 /* Desktop: top navigation instead of the side menu */
 .skilo-nav { display: none; }
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   #sidebar, #sidebar-overlay { display: none !important; }
   #main-content, html[dir="rtl"] #main-content { margin-left: 0 !important; margin-right: 0 !important; }
   .skilo-nav {
@@ -1974,9 +1974,24 @@ html[lang="ar"] .hub-h1 { line-height: 1.4; }
 .hub-morefilters-body .hub-check { flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--color-text-secondary); padding-bottom: 8px; }
 .hub-filters .hub-reset, .hub-filters .hub-viewtoggle { order: 4; }
 .hub-tool-more select { padding: 9px 12px; border-radius: 10px; border: 1px dashed var(--color-border-strong); background: var(--color-surface-0); color: var(--color-text-secondary); font-size: 12.5px; height: 100%; }
-/* pixel banners only in the home hero */
-#main-content .ctm-ascii-wrap { display: none; }
-#main-content .skilo-hero-art .ctm-ascii-wrap { display: block; }
+/* pixel banners: a faint backdrop behind page titles (the home hero keeps the full banner) */
+.hub-page { position: relative; }
+.hub-page > .ctm-ascii-wrap { position: absolute; top: 14px; inset-inline-end: 24px; width: min(46%, 520px); opacity: .16; pointer-events: none; z-index: 0; padding: 0; display: block; }
+html[dir="rtl"] .hub-page > .ctm-ascii-wrap { justify-content: flex-start; }
+.hub-page > .ctm-ascii-wrap::after { display: none; }
+.hub-page > :not(.ctm-ascii-wrap) { position: relative; z-index: 1; }
+@media (max-width: 640px) { .hub-page > .ctm-ascii-wrap { width: 62%; opacity: .11; top: 8px; } }
+/* type pages (skills, agents…) keep their own header: same backdrop treatment */
+.relative.overflow-hidden.border-b .ctm-ascii-wrap { position: absolute; top: 10px; inset-inline-end: 24px; width: min(46%, 520px); opacity: .16; pointer-events: none; padding: 0; }
+.relative.overflow-hidden.border-b .ctm-ascii-wrap::after { display: none; }
+/* terminal line */
+.hub-term { width: fit-content; margin: 0 0 4px; font-size: 12.5px; color: var(--color-text-tertiary); display: flex; align-items: center; gap: 6px; }
+.hub-term-prompt { color: #ff2e9a; font-weight: 700; }
+.hub-term-cmd { display: inline-block; overflow: hidden; white-space: nowrap; width: calc(var(--n) * 1ch); animation: hub-type calc(var(--n) * 45ms) steps(var(--n)) .15s both; color: var(--color-text-secondary); }
+.hub-term-caret { width: 7px; height: 14px; background: #7b2cff; animation: hub-blink 1s steps(1) infinite; }
+@keyframes hub-type { from { width: 0; } }
+@keyframes hub-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hub-term-cmd, .hub-term-caret { animation: none; } }
 /* role packs */
 .hub-pack-grid { list-style: none; padding: 0; margin: 18px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .hub-pack-link { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-surface-1); text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
@@ -1984,3 +1999,50 @@ html[lang="ar"] .hub-h1 { line-height: 1.4; }
 .hub-pack-link h2 { margin: 0; font-size: 18px; }
 .hub-pack-link p { margin: 0; font-size: 13.5px; color: var(--color-text-secondary); }
 .hub-pack-count { margin-top: auto; font-size: 12px; font-weight: 700; color: #7b2cff; }
+
+/* phone drawer (Sidebar.astro) */
+.skilo-drawer { display: flex; flex-direction: column; height: 100%; width: 100%; }
+.skilo-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--color-border); }
+.skilo-drawer-close { padding: 8px; border-radius: 10px; border: 1px solid var(--color-border); color: var(--color-text-secondary); background: transparent; }
+.skilo-drawer-nav { flex: 1; overflow-y: auto; padding: 10px 10px 16px; display: flex; flex-direction: column; gap: 2px; }
+.skilo-drawer-term { font-size: 11.5px; color: #ff2e9a; padding: 4px 10px 8px; }
+.skilo-drawer-link { display: block; padding: 9px 12px; border-radius: 10px; font-size: 14.5px; color: var(--color-text-secondary); text-decoration: none; }
+.skilo-drawer-link:hover { background: var(--color-surface-2); color: var(--color-text-primary); }
+.skilo-drawer-link.is-on { color: #fff; background: var(--agentry-grad); }
+.skilo-drawer-group { margin-top: 6px; border-top: 1px solid var(--color-border); padding-top: 6px; }
+.skilo-drawer-group > summary { cursor: pointer; list-style: none; padding: 8px 12px; font-size: 12px; letter-spacing: .04em; color: var(--color-text-tertiary); }
+.skilo-drawer-group > summary::-webkit-details-marker { display: none; }
+.skilo-drawer-group > summary::after { content: ' +'; }
+.skilo-drawer-group[open] > summary::after { content: ' −'; }
+.skilo-drawer-foot { border-top: 1px solid var(--color-border); padding: 10px 12px; }
+#sidebar { width: min(300px, 86vw) !important; }
+/* tablets: the top bar must fit; long labels shrink and the search shows only its icon */
+@media (min-width: 768px) and (max-width: 1180px) {
+  .skilo-nav { gap: 10px; padding: 8px 14px; }
+  .skilo-nav-link { padding: 6px 8px; font-size: 13px; }
+  .skilo-nav-search span, .skilo-nav-search kbd { display: none; }
+  .skilo-nav-brand .agentry-wordmark { display: none; }
+}
+
+/* home terminal */
+.skilo-term { width: min(100%, 440px); border-radius: 14px; border: 1px solid var(--color-border-strong); background: #0b0720; box-shadow: 0 12px 40px #7b2cff33; overflow: hidden; text-align: left; }
+.skilo-term-bar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #150d33; border-bottom: 1px solid #2a1d5a; }
+.skilo-term-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff2e9a; } .skilo-term-bar i:nth-child(2) { background: #ffb020; } .skilo-term-bar i:nth-child(3) { background: #22c55e; }
+.skilo-term-bar span { margin-left: 6px; font: 11px var(--font-ui-mono, monospace); color: #8b80b8; }
+.skilo-term-body { margin: 0; padding: 12px 14px; height: 7.6em; overflow: hidden; font: 12px/1.6 'JetBrains Mono', var(--font-ui-mono, monospace); color: #e6e0ff; white-space: pre-wrap; word-break: break-word; }
+.skilo-term-p { color: #ff2e9a; font-weight: 700; }
+.skilo-term-out { color: #9ef0c0; }
+.skilo-term-caret { display: inline-block; width: 7px; height: 13px; margin-left: 2px; vertical-align: -2px; background: #7b2cff; animation: hub-blink 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .skilo-term-caret { animation: none; } }
+/* code touches */
+.hub-file { margin-inline-start: auto; font-size: 10.5px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--color-border); color: var(--color-text-tertiary); background: var(--color-surface-0); }
+#main-content { background-image: radial-gradient(color-mix(in oklab, var(--color-text-tertiary) 18%, transparent) 1px, transparent 1.3px); background-size: 22px 22px; }
+/* entrance: cards rise in once (transform only, so they are visible and nothing shifts the layout) */
+@keyframes skilo-rise { from { transform: translateY(10px); } }
+.hub-grid > .hub-card, .hub-pack-grid > li, .hub-goal-list > li, .skilo-stat { animation: skilo-rise .45s cubic-bezier(.2,.7,.2,1) both; }
+.hub-grid > .hub-card:nth-child(2), .hub-pack-grid > li:nth-child(2), .hub-goal-list > li:nth-child(2), .skilo-stat:nth-child(2) { animation-delay: .04s; }
+.hub-grid > .hub-card:nth-child(3), .hub-pack-grid > li:nth-child(3), .hub-goal-list > li:nth-child(3), .skilo-stat:nth-child(3) { animation-delay: .08s; }
+.hub-grid > .hub-card:nth-child(4), .hub-pack-grid > li:nth-child(4), .hub-goal-list > li:nth-child(4), .skilo-stat:nth-child(4) { animation-delay: .12s; }
+.hub-grid > .hub-card:nth-child(n+5), .hub-pack-grid > li:nth-child(n+5), .hub-goal-list > li:nth-child(n+5), .skilo-stat:nth-child(n+5) { animation-delay: .16s; }
+@media (prefers-reduced-motion: reduce) { .hub-grid > .hub-card, .hub-pack-grid > li, .hub-goal-list > li, .skilo-stat { animation: none; } }
+html[dir="rtl"] .skilo-drawer-term { text-align: right; }

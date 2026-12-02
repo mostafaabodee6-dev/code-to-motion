@@ -1,60 +1,9 @@
 ---
 import ThemeToggle from './ThemeToggle.tsx';
+import { MAIN_NAV, MORE_NAV } from '../lib/nav';
 // Desktop top navigation (from 1024px up). Smaller screens use the side drawer (Sidebar.astro).
 const path = Astro.url.pathname.replace(/^\/code-to-motion/, '') || '/';
-const main: Array<{ href: string; en: string; ar: string }> = [
-  { href: '/explore/', en: 'Explore', ar: 'استكشف' },
-  { href: '/goals/', en: 'By goal', ar: 'حسب هدفك' },
-  { href: '/best/', en: 'Best', ar: 'الأفضل' },
-  { href: '/new/', en: "What's new", ar: 'الجديد' },
-  { href: '/categories/', en: 'Categories', ar: 'التصنيفات' },
-  { href: '/packs/', en: 'Packs', ar: 'حزم جاهزة' },
-  { href: '/my-library/', en: 'My Library', ar: 'مكتبتي' },
-];
-const more: Array<[string, Array<{ href: string; en: string; ar: string }>]> = [
-  ['Components|المكونات', [
-    { href: '/skills/', en: 'Skills', ar: 'السكلز' },
-    { href: '/agents/', en: 'Agents', ar: 'الإيجنتس' },
-    { href: '/commands/', en: 'Commands', ar: 'الأوامر' },
-    { href: '/mcp-servers/', en: 'MCP servers', ar: 'خوادم MCP' },
-    { href: '/plugins/', en: 'Plugins', ar: 'البلقنز' },
-    { href: '/hooks/', en: 'Hooks', ar: 'الهوكس' },
-    { href: '/settings/', en: 'Settings', ar: 'الإعدادات' },
-    { href: '/instructions/', en: 'Instructions & rules', ar: 'التعليمات والقواعد' },
-    { href: '/extensions/', en: 'Extensions', ar: 'الإضافات' },
-    { href: '/powers/', en: 'Kiro Powers', ar: 'باورز Kiro' },
-  ]],
-  ['Browse|تصفح', [
-    { href: '/originals/', en: 'Skilo Originals', ar: 'من Skilo' },
-    { href: '/collections/', en: 'Collections', ar: 'المجموعات' },
-    { href: '/prompts/', en: 'Prompts', ar: 'البرومبتات' },
-    { href: '/prompt-builder/', en: 'Prompt Builder', ar: 'منشئ البرومبت' },
-    { href: '/workflows/', en: 'Workflows', ar: 'سير العمل' },
-    { href: '/templates/', en: 'Templates', ar: 'القوالب' },
-    { href: '/tools/', en: 'Tools & libraries', ar: 'الأدوات والمكتبات' },
-    { href: '/examples/', en: 'Examples', ar: 'الأمثلة' },
-    { href: '/tutorials/', en: 'Tutorials', ar: 'الدروس' },
-    { href: '/arabic/', en: 'Arabic content', ar: 'محتوى عربي أصلي' },
-  ]],
-  ['Learn|تعلّم', [
-    { href: '/start/', en: 'Getting started', ar: 'ابدأ هنا' },
-    { href: '/docs/', en: 'Documentation', ar: 'التوثيق' },
-    { href: '/faq/', en: 'FAQ', ar: 'الأسئلة الشائعة' },
-    { href: '/changelog/', en: 'Changelog', ar: 'سجل التغييرات' },
-    { href: '/library.html', en: 'CODE TO MOTION workshop', ar: 'ورشة CODE TO MOTION' },
-  ]],
-  ['Skilo|Skilo', [
-    { href: '/sources/', en: 'Sources', ar: 'المصادر' },
-    { href: '/design-system/', en: 'Design system', ar: 'نظام التصميم' },
-    { href: '/about', en: 'About', ar: 'عن Skilo' },
-    { href: '/submit/', en: 'Submit your skill', ar: 'ارفع السكل حقك' },
-    { href: '/suggest/', en: 'Suggest', ar: 'اقترح' },
-    { href: '/report/', en: 'Report an issue', ar: 'بلّغ عن مشكلة' },
-    { href: '/licenses/', en: 'Licenses', ar: 'التراخيص' },
-    { href: '/privacy/', en: 'Privacy', ar: 'الخصوصية' },
-    { href: '/terms/', en: 'Terms', ar: 'الشروط' },
-  ]],
-];
+const main = MAIN_NAV; const more = MORE_NAV;
 const on = (h: string) => path.replace(/\/$/, '').startsWith(h.replace(/\/$/, ''));
 ---
 <nav class="skilo-nav" aria-label="Skilo">

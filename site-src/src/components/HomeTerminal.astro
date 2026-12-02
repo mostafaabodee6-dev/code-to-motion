@@ -1,0 +1,35 @@
+---
+// Home hero: a small terminal that types real Skilo commands. Fixed height (no layout shift); reduced motion
+// shows the first example without typing. Nothing here runs anything: it is text.
+const demos = [
+  { cmd: 'node skilo.mjs search "pdf forms" --tool cursor', out: ['PDF Processing Guide   skill · Apache-2.0 · scan: clean', '  01-skill-skills-pdf-skill-md   cursor: native'] },
+  { cmd: 'node skilo.mjs add-pack video-motion --tool claude-code', out: ['+ Remotion Expert · + Motion Director · + Storyboard Artist …', '✓ 8 skills → .claude/skills/   nothing was run'] },
+  { cmd: 'claude mcp add --transport http skilo https://skilo.site/mcp', out: ['✓ skilo MCP: 6 read-only tools', '  search_resources · get_install_plan · get_security_report …'] },
+];
+---
+<div class="skilo-term" dir="ltr" aria-hidden="true" data-demos={JSON.stringify(demos)}>
+  <div class="skilo-term-bar"><i></i><i></i><i></i><span>skilo — zsh</span></div>
+  <pre class="skilo-term-body"><span class="skilo-term-p">$</span> <span class="skilo-term-cmd">{demos[0].cmd}</span><span class="skilo-term-caret"></span>
+<span class="skilo-term-out">{demos[0].out.join('\n')}</span></pre>
+</div>
+<script>
+  const el = document.querySelector<HTMLElement>('.skilo-term');
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const demos: { cmd: string; out: string[] }[] = JSON.parse(el.dataset.demos || '[]');
+    const cmdEl = el.querySelector<HTMLElement>('.skilo-term-cmd')!;
+    const outEl = el.querySelector<HTMLElement>('.skilo-term-out')!;
+    let d = 0;
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    (async () => {
+      await sleep(3200);
+      while (document.body.contains(el)) {
+        d = (d + 1) % demos.length;
+        cmdEl.textContent = ''; outEl.textContent = '';
+        for (const ch of demos[d].cmd) { cmdEl.textContent += ch; await sleep(28); }
+        await sleep(350);
+        outEl.textContent = demos[d].out.join('\n');
+        await sleep(3600);
+      }
+    })();
+  }
+</script>

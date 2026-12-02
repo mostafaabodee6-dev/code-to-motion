@@ -1,0 +1,2 @@
+var e=document.querySelector(`.skilo-term`);if(e&&!matchMedia(`(prefers-reduced-motion: reduce)`).matches){let t=JSON.parse(e.dataset.demos||`[]`),n=e.querySelector(`.skilo-term-cmd`),r=e.querySelector(`.skilo-term-out`),i=0,a=e=>new Promise(t=>setTimeout(t,e));(async()=>{for(await a(3200);document.body.contains(e);){i=(i+1)%t.length,n.textContent=``,r.textContent=``;for(let e of t[i].cmd)n.textContent+=e,await a(28);await a(350),r.textContent=t[i].out.join(`
+`),await a(3600)}})()}
