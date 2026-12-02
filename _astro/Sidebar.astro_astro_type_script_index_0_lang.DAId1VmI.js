@@ -1,0 +1,16 @@
+function e(){let e=window.location.pathname.replace(/^\/code-to-motion/,``).replace(/^\//,``).split(`/`)[0]||`skills`;document.querySelectorAll(`.sidebar-nav-link`).forEach(t=>{let n=t.dataset.navType,r=t.querySelector(`.sidebar-nav-icon`)?.querySelector(`span`);n===e?(t.classList.remove(`text-[var(--color-text-primary)]`,`hover:text-[var(--color-text-primary)]`,`hover:bg-[var(--color-surface-2)]`,`hover:shadow-sm`),t.classList.add(`bg-[var(--color-surface-3)]`,`text-[var(--color-text-primary)]`,`font-medium`,`shadow-sm`),r?.classList.remove(`text-[var(--color-text-secondary)]`,`group-hover:text-[var(--color-text-primary)]`,`group-hover:scale-105`),r?.classList.add(`text-[var(--color-accent)]`,`scale-110`)):(t.classList.remove(`bg-[var(--color-surface-3)]`,`text-[var(--color-text-primary)]`,`font-medium`,`shadow-sm`),t.classList.add(`text-[var(--color-text-primary)]`,`hover:text-[var(--color-text-primary)]`,`hover:bg-[var(--color-surface-2)]`,`hover:shadow-sm`),r?.classList.remove(`text-[var(--color-accent)]`,`scale-110`),r?.classList.add(`text-[var(--color-text-secondary)]`,`group-hover:text-[var(--color-text-primary)]`,`group-hover:scale-105`))})}var t=history.pushState.bind(history);history.pushState=function(...n){t(...n),e()},window.addEventListener(`popstate`,e);function n(e){let{plugins:t,...n}=e;r(n)}function r(e){document.querySelectorAll(`.sidebar-nav-count`).forEach(t=>{let n=t.dataset.countType;n&&e[n]&&(t.textContent=String(e[n]))})}fetch(`/counts.json`).then(e=>e.json()).then(e=>{n(e)}).catch(()=>{}),fetch(`/plugins.json`).then(e=>e.json()).then(e=>{r({plugins:e.length})}).catch(()=>{}),fetch(`/companies.json`).then(e=>e.json()).then(e=>{Array.isArray(e?.companies)&&r({companies:e.companies.length})}).catch(()=>{}),window.addEventListener(`component-counts`,(e=>{n(e.detail)}));var i=null,a=null;function o(){return i||(i=document.createElement(`div`),i.className=`sidebar-tooltip`,i.style.cssText=`
+      position: fixed;
+      background: var(--color-surface-3);
+      color: var(--color-text-primary);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border: 1px solid var(--color-border);
+    `,document.body.appendChild(i),i)}function s(e,t){if(document.getElementById(`sidebar`)?.dataset.collapsed!==`true`)return;a&&=(clearTimeout(a),null);let n=o();n.textContent=t;let r=e.getBoundingClientRect();n.style.left=`${r.right+12}px`,n.style.top=`${r.top+r.height/2}px`,n.style.transform=`translateY(-50%)`,n.offsetHeight,n.style.opacity=`1`}function c(){i&&(a=window.setTimeout(()=>{i&&(i.style.opacity=`0`)},100))}function l(){document.querySelectorAll(`[data-tooltip]`).forEach(e=>{let t=e,n=t.dataset.tooltip||``;t.dataset.tooltipBound!==`true`&&(t.addEventListener(`mouseenter`,()=>s(t,n)),t.addEventListener(`mouseleave`,c),t.dataset.tooltipBound=`true`)})}l(),document.addEventListener(`astro:page-load`,l);

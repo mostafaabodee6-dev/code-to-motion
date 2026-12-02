@@ -1,0 +1,1 @@
+function e(e){return e?e.endsWith(`s`)?e:`${e}s`:``}function t(t,n){let r=(n??``).replace(/\.(md|json)$/,``).replace(/^\/+|\/+$/g,``);return`/component/${e(t)}/${r}`}export{e as n,t};

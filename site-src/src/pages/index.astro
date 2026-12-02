@@ -288,14 +288,12 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
         <p class="mb-2">
           Skilo is a free index of {hub.total.toLocaleString('en-US')} skills, prompts, agents, MCP servers and workflows for AI tools such as Claude Code, Codex, Gemini CLI, Cursor and GitHub Copilot, synced daily from {hub.sources} open sources. It also includes {total.toLocaleString('en-US')}+ Claude Code components:
           subagents, slash commands, skills, hooks, MCP server configurations, settings, loops and mods.
-          Every component is a plain file you can read before installing. Skilo is made by Abdulrahman Mostafa
-          (CODE TO MOTION) and built on the open-source
-          <a href="https://github.com/davila7/claude-code-templates" class="underline hover:text-[var(--color-text-primary)]">Claude Code Templates</a> catalog (MIT).
+          Every component is a plain file you can read before installing, with its source and license. Skilo is made by Abdulrahman Mostafa
+          (CODE TO MOTION); see <a href="/sources/" class="underline hover:text-[var(--color-text-primary)]">all sources</a> and <a href="/licenses/" class="underline hover:text-[var(--color-text-primary)]">licenses</a>.
         </p>
         <p>
-          Install any of them into your project with the CLI, for example
-          <code class="font-ui-mono text-[12px]">npx claude-code-templates@latest --agent development-team/frontend-developer</code>,
-          or combine several flags in one command. AI agents can start from <a href="/llms.txt" class="underline hover:text-[var(--color-text-primary)]">/llms.txt</a>
+          Each item page gives the install steps for the tool you pick, for example
+          <code class="font-ui-mono text-[12px]">npx skills add anthropics/skills --skill pdf -a cursor</code>. AI agents can start from <a href="/llms.txt" class="underline hover:text-[var(--color-text-primary)]">/llms.txt</a>
           and the catalog data API described in <a href="/openapi.json" class="underline hover:text-[var(--color-text-primary)]">/openapi.json</a>.
         </p>
       </section>

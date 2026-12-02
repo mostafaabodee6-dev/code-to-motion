@@ -8,7 +8,8 @@ type Rep = { id: string; name: string; website?: string; repo?: string; repos?: 
 const reps = hubJSON<Rep[]>('sources.json', []);
 const m = buildMeta() as any;
 const d = (t?: number) => (t ? new Date(t * 1000).toISOString().slice(0, 10) : '—');
-const groups = [...new Set(reps.map((r) => r.group || (r.id === '00' ? 'Skilo' : 'Original 28')))];
+const grp = (r: Rep) => { const g = r.group || (r.id === '00' ? 'Skilo' : 'Original 28'); return g === 'Original 28' ? 'Core · 01–28' : g; };
+const groups = [...new Set(reps.map(grp))];
 const count = (st: string) => reps.filter((r) => r.id !== '00' && r.status === st).length;
 const STATE: Record<string, [string, string]> = { ok: ['Synced', 'تمت المزامنة'], error: ['Last sync failed', 'فشلت آخر مزامنة'], empty: ['Nothing eligible', 'لا شي مؤهل'], duplicate: ['Already listed elsewhere', 'موجود من مصدر آخر'], disabled: ['Disabled', 'متوقف'] };
 ---
@@ -17,6 +18,7 @@ const STATE: Record<string, [string, string]> = { ok: ['Synced', 'تمت الم�
   introEn={`Skilo checks ${m.sources} open sources every day. Content is copied only when the item's own license allows it; otherwise you get a description and a link.`}
   introAr={`Skilo يفحص ${m.sources} مصدر مفتوح كل يوم. المحتوى ينسخ فقط لو ترخيص العنصر نفسه يسمح، وإلا نعرض الوصف ورابط المصدر.`}>
   <p class="hub-note"><span class="ctm-en">Last sync:</span><span class="ctm-ar">آخر مزامنة:</span> <span class="font-ui-mono" data-hub="generated">{new Date(m.generated * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC</span>
+    · <span class="ctm-en">sources</span><span class="ctm-ar">المصادر</span> <strong class="font-ui-mono">{reps.filter((r) => r.id !== '00').length}</strong>
     · <span class="ctm-en">synced</span><span class="ctm-ar">ناجحة</span> <strong class="font-ui-mono">{count('ok')}</strong>
     · <span class="ctm-en">failed (last good data kept)</span><span class="ctm-ar">فاشلة (محفوظة آخر نسخة سليمة)</span> <strong class="font-ui-mono">{count('error')}</strong>
     · <span class="ctm-en">only duplicates</span><span class="ctm-ar">مكررة فقط</span> <strong class="font-ui-mono">{count('duplicate')}</strong>
@@ -31,7 +33,7 @@ const STATE: Record<string, [string, string]> = { ok: ['Synced', 'تمت الم�
   </div>
   <div class="hub-sources" id="srcList">
     {reps.map((r) => (
-      <article id={`s${r.id}`} class="hub-src" data-trust={r.trust} data-state={r.status} data-group={r.group || (r.id === '00' ? 'Skilo' : 'Original 28')}>
+      <article id={`s${r.id}`} class="hub-src" data-trust={r.trust} data-state={r.status} data-group={grp(r)}>
         <header>
           <span class="font-ui-mono hub-muted">{r.id}</span>
           <h2 data-no-i18n><a href={`/sources/${r.id}/`}>{r.name}</a></h2>

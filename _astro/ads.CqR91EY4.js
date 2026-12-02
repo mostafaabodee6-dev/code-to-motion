@@ -1,1 +1,0 @@
-async function s(){return[]}function c(n){return n.endsWith("s")?n:n+"s"}function f(n,t,e){return n.component_type===c(t)&&n.component_path===e}function u(n,t){for(const e of n){const o=t.findIndex(r=>f(e,r.type,r.path));if(o!==-1)return o}return-1}export{u as a,s as f};

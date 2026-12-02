@@ -1,1 +1,0 @@
-document.addEventListener("click",t=>{document.querySelectorAll("details.skilo-more[open]").forEach(e=>{e.contains(t.target)||e.removeAttribute("open")})});document.addEventListener("keydown",t=>{t.key==="Escape"&&document.querySelectorAll("details.skilo-more[open]").forEach(e=>e.removeAttribute("open"))});

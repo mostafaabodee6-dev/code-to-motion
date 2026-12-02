@@ -196,9 +196,11 @@ const schemaData = JSON.stringify({
         <HubLive />
         <footer class="border-t border-[var(--color-border)] mt-12 py-6 px-6 text-center text-sm text-[var(--color-text-secondary)]">
           <nav aria-label="Site" class="flex items-center justify-center gap-4 flex-wrap mb-4 text-[12px]">
-            <a href="/about" class="hover:text-[var(--color-text-primary)] transition-colors">About</a>
+            <a href="/about/" class="hover:text-[var(--color-text-primary)] transition-colors"><span class="ctm-en">About</span><span class="ctm-ar">عن Skilo</span></a>
+            <a href="/sources/" class="hover:text-[var(--color-text-primary)] transition-colors"><span class="ctm-en">Sources</span><span class="ctm-ar">المصادر</span></a>
+            <a href="/licenses/" class="hover:text-[var(--color-text-primary)] transition-colors"><span class="ctm-en">Licenses</span><span class="ctm-ar">التراخيص</span></a>
+            <a href="/docs/" class="hover:text-[var(--color-text-primary)] transition-colors"><span class="ctm-en">Docs</span><span class="ctm-ar">التوثيق</span></a>
             <a href="/library.html" class="hover:text-[var(--color-text-primary)] transition-colors">CODE TO MOTION</a>
-            <a href="https://docs.aitmpl.com" class="hover:text-[var(--color-text-primary)] transition-colors">Docs</a>
           </nav>
           <form id="skiloNews" class="skilo-news" novalidate>
             <label for="skiloNewsEmail"><span class="ctm-en">New skills by email</span><span class="ctm-ar">وصلني جديد السكلز على الإيميل</span></label>
@@ -208,7 +210,7 @@ const schemaData = JSON.stringify({
             </div>
             <p class="skilo-news-msg" role="status"></p>
           </form>
-          <p class="text-[12px]" dir="rtl">© 2026 عبدالرحمن مصطفى · مبني على <a href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--color-text-primary)]">Claude Code Templates</a> (MIT)</p>
+          <p class="text-[12px]"><span class="ctm-ar" dir="rtl">© 2026 عبدالرحمن مصطفى · المحتوى من <a href="/sources/" class="underline hover:text-[var(--color-text-primary)]">مصادر مفتوحة</a> لكل عنصر رابطه وترخيصه</span><span class="ctm-en">© 2026 Abdulrahman Mostafa · Content from <a href="/sources/" class="underline hover:text-[var(--color-text-primary)]">open sources</a>, each item with its link and license</span></p>
         </footer>
       </main>
     </div>

@@ -1,1 +1,0 @@
-import{j as n}from"./jsx-runtime.D_zvdyIk.js";import{I as i}from"./icons.CS65W_4B.js";function a({type:o,size:t=16,className:r=""}){const e=i[o];if(!e)return n.jsx("span",{className:r});const s=e.replace(/width="16"/,`width="${t}"`).replace(/height="16"/,`height="${t}"`);return n.jsx("span",{className:r,dangerouslySetInnerHTML:{__html:s}})}export{a as T};
