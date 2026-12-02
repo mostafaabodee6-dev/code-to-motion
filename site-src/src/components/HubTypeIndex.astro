@@ -1,0 +1,38 @@
+---
+// One page per content type (Skills, Agents, MCP servers, …), built on the live hub data.
+// For installable types the visitor first picks the AI tool they use; the list then only shows items marked
+// Native or Compatible for that tool, and item pages give install steps for it.
+import HubPage from './HubPage.astro';
+import HubExplorer from './HubExplorer.tsx';
+import { buildMeta } from '../lib/hub-build';
+import fs from 'node:fs';
+import path from 'node:path';
+interface Props {
+  slug: string; types: string[]; en: string; ar: string; aboutEn: string; aboutAr: string;
+  toolFirst?: boolean; canonical?: string; ascii?: string; noteEn?: string; noteAr?: string; noteHref?: string;
+}
+const { slug, types, en, ar, aboutEn, aboutAr, toolFirst = false, canonical, ascii, noteEn, noteAr, noteHref } = Astro.props;
+const m = buildMeta();
+const n = types.reduce((a, t) => a + (m.by_type[t] || 0), 0);
+const live = types.length === 1 ? `type:${types[0]}` : '';
+// tools that can be Native or Compatible for these types (sync/compat.json), so the picker in the first HTML matches the final one
+let pickTools: { id: string; name: string }[] | undefined;
+if (toolFirst) {
+  try {
+    const c = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), '../code-to-motion/sync/compat.json'), 'utf-8'));
+    const ok = (t: string) => types.some((k) => { const r = c.by_type[k]; if (!r || r === 'none') return false; const v = r[t] ?? r['*']; return v === 'native' || v === 'compatible'; });
+    pickTools = c.tools.filter((t: any) => ok(t.id)).map((t: any) => ({ id: t.id, name: t.name }));
+  } catch { pickTools = undefined; }
+}
+---
+<HubPage wide ascii={ascii || slug.replace(/-/g, '')} title={`${en} — ${n.toLocaleString('en')} from ${m.sources} sources · Skilo`}
+  description={`${aboutEn} ${n.toLocaleString('en')} ${en.toLowerCase()} with source, license and tool compatibility.`}
+  en={en} ar={ar} canonical={canonical}>
+  <p class="hub-intro">
+    <span class="ctm-en">{aboutEn} <strong class="font-ui-mono" data-hub={live || undefined}>{n.toLocaleString('en')}</strong> items.</span>
+    <span class="ctm-ar">{aboutAr} <strong class="font-ui-mono" data-hub={live || undefined}>{n.toLocaleString('en')}</strong> عنصر.</span>
+  </p>
+  {noteEn && <p class="hub-note"><a href={noteHref}><span class="ctm-en">{noteEn}</span><span class="ctm-ar">{noteAr}</span></a></p>}
+  <HubExplorer client:load preset={{ type: types.length === 1 ? types[0] : undefined, types }} showTypes={types.length > 1} toolFirst={toolFirst}
+    tools={pickTools} />
+</HubPage>

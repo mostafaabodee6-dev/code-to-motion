@@ -21,7 +21,7 @@ sanitized in the browser.
 """
 from __future__ import annotations
 
-import csv, hashlib, json, os, re, subprocess, sys, time, urllib.request, zipfile
+import csv, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,14 +29,48 @@ SYNC = ROOT / "sync"
 HUB = ROOT / "hub"
 CACHE = Path(os.environ.get("SKILO_CACHE", SYNC / ".cache"))
 STATE = CACHE / "state"
-ADAPTER_VERSION = "4"
+ADAPTER_VERSION = "5"
 MAX_CONTENT = 60_000          # characters kept per item
-SHARDS = 256
+SHARDS = 1024                  # item shards (FNV-1a of the id; the Worker computes the same)
 csv.field_size_limit(10**9)
 
 def log(*a): print("[sync]", *a, flush=True)
 def sha(s: str) -> str: return hashlib.sha256(s.encode("utf-8", "ignore")).hexdigest()
 def slugify(s: str) -> str: return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:80] or "item"
+def shard_of(item_id: str) -> int:
+    """FNV-1a (32 bit) over the UTF-8 id. cloudflare/worker.js and src/lib/hub.ts use the same function."""
+    h = 0x811C9DC5
+    for b in item_id.encode("utf-8"):
+        h ^= b; h = (h * 0x01000193) & 0xFFFFFFFF
+    return h % SHARDS
+
+# per-source discovery counters (reset for every source in run())
+CTX = {"discovered": 0, "excluded": {}}
+def excluded(reason: str, n: int = 1):
+    CTX["excluded"][reason] = CTX["excluded"].get(reason, 0) + n
+DEFAULT_SKIP = re.compile(r"(^|/)(translations?|i18n|locales?|tests?|__tests__|testdata|fixtures?|node_modules|vendor|third_party_skills)/", re.I)
+def out_of_scope(src, rel: str):
+    """New sources (those with a `scope` block) only take components from their published folders.
+    Returns the exclusion reason, or None when the path is in scope."""
+    sc = src.get("scope")
+    if sc is None: return None
+    for rx in sc.get("exclude", []):
+        if re.search(rx, rel): return "outside the published folders"
+    inc = sc.get("include")
+    if inc and any(re.search(rx, rel) for rx in inc): return None
+    if inc: return "outside the published folders"
+    if DEFAULT_SKIP.search(rel): return "test, fixture or translation copy"
+    parts = rel.split("/")[:-1]
+    if any(p.startswith(".") and p not in (".claude-plugin",) for p in parts): return "contributor-only (hidden folder)"
+    return None
+
+def generic_skip(src, rel: str):
+    """Doc rules already name their folders, so only the source's excludes and the default skips apply."""
+    for rx in (src.get("scope") or {}).get("exclude", []):
+        if re.search(rx, rel): return "outside the published folders"
+    if DEFAULT_SKIP.search(rel): return "test, fixture or translation copy"
+    if any(p.startswith(".") for p in rel.split("/")[:-1]): return "contributor-only (hidden folder)"
+    return None
 
 # ───────────── fetching ─────────────
 SPARSE = ["/LICENSE*", "/README*", "**/LICENSE*", "SKILL.md", "**/SKILL.md", "**/agents/*.md", "**/commands/*.md",
@@ -46,23 +80,60 @@ SPARSE = ["/LICENSE*", "/README*", "**/LICENSE*", "SKILL.md", "**/SKILL.md", "**
 def git(*args, cwd=None, check=True):
     return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=check, timeout=1200).stdout
 
-def fetch_repo(repo: str, sid: str) -> Path:
+def fetch_repo(repo: str, sid: str, extra=()) -> Path:
+    """Shallow, blob-less clone; only the files the adapters read are checked out. Retries with backoff."""
     d = CACHE / f"s{sid}"
     url = f"https://github.com/{repo}"
-    if (d / ".git").exists():
-        git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", "HEAD", cwd=d)
-        git("reset", "-q", "--hard", "FETCH_HEAD", cwd=d)
-    else:
-        d.parent.mkdir(parents=True, exist_ok=True)
-        git("clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", url, str(d))
-        git("sparse-checkout", "init", "--no-cone", cwd=d)
-    (d / ".git" / "info" / "sparse-checkout").write_text("\n".join(SPARSE) + "\n")
-    git("checkout", "-q", "HEAD", cwd=d)
-    return d
+    last = None
+    for attempt in range(3):
+        try:
+            if (d / ".git").exists():
+                git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", "HEAD", cwd=d)
+                git("reset", "-q", "--hard", "FETCH_HEAD", cwd=d)
+            else:
+                d.parent.mkdir(parents=True, exist_ok=True)
+                git("clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", url, str(d))
+                git("sparse-checkout", "init", "--no-cone", cwd=d)
+            (d / ".git" / "info" / "sparse-checkout").write_text("\n".join(list(SPARSE) + list(extra)) + "\n")
+            git("checkout", "-q", "HEAD", cwd=d)
+            return d
+        except Exception as e:
+            last = e
+            log("fetch", repo, "attempt", attempt + 1, "failed:", str(e)[:200])
+            subprocess.run(["rm", "-rf", str(d)])
+            time.sleep(5 * (attempt + 1))
+    raise last
+
+def repo_meta(repo: str):
+    """GitHub API facts (needs GITHUB_TOKEN, as in Actions): moved/renamed, archived, last push, license, homepage."""
+    tok = os.environ.get("GITHUB_TOKEN")
+    if not tok or not repo: return None
+    try:
+        req = urllib.request.Request(f"https://api.github.com/repos/{repo}", headers={
+            "Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", "User-Agent": "skilo-sync"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            j = json.load(r)
+            rem = r.headers.get("x-ratelimit-remaining")
+        return {"full_name": j.get("full_name"), "moved": (j.get("full_name") or "").lower() != repo.lower(),
+                "archived": j.get("archived"), "pushed_at": j.get("pushed_at"), "homepage": j.get("homepage"),
+                "license": (j.get("license") or {}).get("spdx_id"), "owner_type": (j.get("owner") or {}).get("type"),
+                "description": j.get("description"), "stars": j.get("stargazers_count"), "rate_remaining": rem}
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {str(e)[:120]}"}
 
 # ───────────── licenses ─────────────
 LICENSES = [
+    ("Remotion-License", r"^\s*#\s*Remotion License", False),
+    ("AGPL-3.0", r"GNU AFFERO GENERAL PUBLIC LICENSE", False),
+    ("LGPL", r"GNU LESSER GENERAL PUBLIC LICENSE", False),
+    ("GPL-3.0", r"GNU GENERAL PUBLIC LICENSE\s+Version 3", False),     # copyleft: indexed and linked, not copied
+    ("GPL-2.0", r"GNU GENERAL PUBLIC LICENSE\s+Version 2", False),
+    ("CC-BY-NC-SA-4.0", r"Attribution-NonCommercial-ShareAlike", False),
+    ("CC-BY-NC-4.0", r"Attribution-NonCommercial", False),
+    ("MPL-2.0", r"Mozilla Public License", False),
     ("MIT", r"MIT License|Permission is hereby granted, free of charge", True),
+    ("ISC", r"ISC License|Permission to use, copy, modify, and/or distribute", True),
+    ("Unlicense", r"This is free and unencumbered software", True),
     ("Dify-Open-Source", r"modified version of the Apache License", False),
     ("Apache-2.0", r"Apache License,?\s+Version 2\.0", True),
     ("CC0-1.0", r"\bCC0\b|Creative Commons Zero|CC0 1\.0", True),
@@ -181,12 +252,16 @@ COMPAT = json.loads((SYNC / "compat.json").read_text())
 
 def compat_for(kind: str):
     rules = COMPAT["by_type"].get(kind, {})
+    if rules == "none": return {}   # examples, tutorials and libraries are not installed into an AI tool
     return {t["id"]: rules.get(t["id"], rules.get("*", "unknown")) for t in COMPAT["tools"]}
 
 # ───────────── item builder ─────────────
 def make_item(src, kind, name, path, text, desc="", title=None, lic=None, extra_tags=(), install=None, url=None, hint="", meta=None):
     title = title or name.replace("-", " ").replace("_", " ").strip().title()
-    desc = re.sub(r"\s+", " ", (desc or "")).strip()[:500]
+    desc = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", desc or "")
+    desc = re.sub(r"\[([^\]]+)\]\((?:https?:|/|\.)[^)]*\)", r"\1", desc)          # [text](url) → text
+    desc = re.sub(r"(\*\*|__|`)", "", desc)
+    desc = re.sub(r"\s+", " ", desc).strip()[:500]
     blob = f"{name} {title} {desc} {path} {hint}"
     cat, subcats = categorize(blob + " " + text[:3000], hint)
     redis = bool(lic and lic.get("redistributable"))
@@ -220,6 +295,9 @@ def a_skill_md(src, base: Path):
         rel = str(f.relative_to(base))
         if "/node_modules/" in rel: continue
         if src.get("skip_hidden_dirs") and any(p.startswith(".") for p in Path(rel).parts[:-1]): continue
+        CTX["discovered"] += 1
+        why = out_of_scope(src, rel)
+        if why: excluded(why); continue
         md = f.read_text("utf-8", "ignore"); meta, body = frontmatter(md)
         name = meta.get("name") or f.parent.name
         desc = meta.get("description") or first_paragraph(body)
@@ -248,6 +326,9 @@ def _md_items(src, base, pattern, kind, skip=lambda r: False):
     for f in sorted(base.glob(pattern)):
         rel = str(f.relative_to(base))
         if skip(rel) or f.name.lower() in ("readme.md",): continue
+        CTX["discovered"] += 1
+        why = out_of_scope(src, rel)
+        if why: excluded(why); continue
         md = f.read_text("utf-8", "ignore"); meta, body = frontmatter(md)
         name = meta.get("name") or f.stem
         items.append(make_item(src, kind, name, rel, md, meta.get("description") or first_paragraph(body),
@@ -266,6 +347,9 @@ def a_claude_plugins(src, base):
         try: pj = json.loads(f.read_text())
         except Exception: continue
         rel = str(f.relative_to(base)); root = f.parent.parent
+        CTX["discovered"] += 1
+        why = out_of_scope(src, str(root.relative_to(base)) + "/plugin.json")
+        if why: excluded(why); continue
         readme = next((p for p in root.glob("README*")), None)
         text = readme.read_text("utf-8", "ignore") if readme else json.dumps(pj, indent=2)
         name = pj.get("name") or root.name
@@ -463,6 +547,165 @@ def a_originals(src, base):
             items.append(it)
     return items
 
+# ───────────── generic adapters for the new (2026-12) sources ─────────────
+MCP_CMD = [
+    (re.compile(r"\bnpx\s+(?:-y\s+|--yes\s+)?(@?[a-z0-9][a-z0-9@/._-]*(?:@[a-z0-9.^~-]+)?)", re.I), "npx"),
+    (re.compile(r"\buvx\s+(?:--from\s+\S+\s+)?([a-z0-9][a-z0-9._-]*(?:@[a-z0-9.^~-]+)?)", re.I), "uvx"),
+]
+def find_mcp_install(base: Path, md: str, name: str):
+    """server.json (MCP Registry format) first, then the first npx/uvx line of the README."""
+    sj = base / "server.json"
+    if sj.exists():
+        try:
+            j = json.loads(sj.read_text("utf-8", "ignore"))
+            for pk in j.get("packages") or []:
+                if re.search(r"[<>{}$]", pk.get("identifier") or ""): continue
+                if pk.get("registryType") == "npm" and pk.get("identifier"):
+                    return {"mcp": {"name": name, "command": "npx", "args": ["-y", pk["identifier"]], "from": "server.json"}}
+                if pk.get("registryType") == "pypi" and pk.get("identifier"):
+                    return {"mcp": {"name": name, "command": "uvx", "args": [pk["identifier"]], "from": "server.json"}}
+            for rm in j.get("remotes") or []:
+                if rm.get("url", "").startswith("https://") and not re.search(r"[<>{}$]", rm["url"]):
+                    return {"mcp": {"name": name, "url": rm["url"], "transport": rm.get("type") or "streamable-http", "from": "server.json"}}
+        except Exception: pass
+    code = "\n".join(re.findall(r"```[a-z]*\n(.*?)```", md, re.S))[:30000]
+    # 1) a JSON client config in the README: "command": "npx", "args": [...]
+    for m in re.finditer(r'"command"\s*:\s*"(npx|uvx)"\s*,\s*"args"\s*:\s*\[([^\]]*)\]', code):
+        args = re.findall(r'"([^"]*)"', m.group(2))
+        pkg = next((a for a in args if not a.startswith("-")), "")
+        if any(x.startswith(("/", "./", "~", "../")) or "/absolute/" in x or "path/to" in x for x in args): continue
+        if pkg and pkg == pkg.lower() and not re.search(r"[<>{}$]", " ".join(args)) and "inspector" not in pkg:
+            return {"mcp": {"name": name, "command": m.group(1), "args": args[:8], "from": "README config"}}
+    # 2) a command line: npx -y pkg [args…]
+    for line in code.splitlines():
+        m = re.match(r"^\s*(?:\$\s*)?(npx|uvx)\s+(.+?)\s*$", line)
+        if not m: continue
+        args = [a for a in re.split(r"\s+", re.split(r"\s(?:&&|\||;|#)\s?", m.group(2))[0]) if a]
+        pkg = next((a for a in args if not a.startswith("-")), "")
+        if not pkg or pkg != pkg.lower() or re.search(r"[<>{}$`'\"]", " ".join(args)) or pkg.startswith(("@modelcontextprotocol/inspector", "mcp-remote")): continue
+        if any(x.startswith(("/", "./", "~", "../")) or "/absolute/" in x or "path/to" in x for x in args): continue
+        if m.group(1) == "npx" and "-y" not in args: args = ["-y"] + args
+        return {"mcp": {"name": name, "command": m.group(1), "args": args[:8], "from": "README command"}}
+    # 3) a hosted endpoint
+    m = next((x for x in re.finditer(r"https://([a-z0-9.-]+\.[a-z]{2,})(?:/[a-z0-9._-]+)*/(?:mcp|sse)\b", code + "\n" + md, re.I)
+              if not re.match(r"(github\.com|raw\.githubusercontent\.com|kiro\.dev|cursor\.com|(insiders\.)?vscode\.dev|aka\.ms|docs\.|learn\.|www\.)", x.group(1))), None)
+    if m:
+        return {"mcp": {"name": name, "url": m.group(0), "transport": "sse" if m.group(0).endswith("/sse") else "streamable-http", "from": "README"}}
+    return {}
+
+MDX_NOISE = re.compile(r"^\s*(import\s.+from\s|export\s+(const|default)\b|<!--|<[A-Za-z/][^>]*>\s*$|\[!\[|!\[|\{/\*)", re.M)
+def clean_doc(body: str):
+    """Drops MDX imports/exports, badge and image lines, and HTML-only lines before the first paragraph is taken."""
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    body = re.sub(r"^export const metadata\s*=\s*\{.*?\};?\s*$", "", body, flags=re.S | re.M)
+    out = []
+    for line in body.splitlines():
+        if MDX_NOISE.match(line): continue
+        line = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", line)
+        line = re.sub(r"<img[^>]*>", "", line)
+        bare = re.sub(r"\[[^\]]*\]\([^)]*\)|<[^>]+>|[|｜·•\s]", "", line)
+        if line.strip() and not bare: continue                      # badge rows, language switchers, link-only lines
+        if re.match(r"^\s*_?\(click the image", line, re.I): continue
+        out.append(line)
+    return "\n".join(out)
+
+def pretty_name(n: str):
+    n = re.sub(r"^\d+[-_.\s]*", "", n)
+    return re.sub(r"[-_]+", " ", n).strip().title() or n
+
+def mdx_meta(text: str):
+    m = re.search(r"export const metadata\s*=\s*\{(.*?)\}", text, re.S)
+    if not m: return {}
+    out = {}
+    for k in ("title", "description"):
+        mm = re.search(k + r"\s*:\s*([\"'])(.*?)\1", m.group(1), re.S)
+        if mm: out[k] = mm.group(2)
+    return out
+
+def tidy_title(t: str):
+    t = re.sub(r"\[\[[^\]]*\]\]", "", t)                      # doc-builder anchors [[intro]]
+    t = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]+", "", t)    # emoji (level dots, decorations)
+    return re.sub(r"\s+", " ", t).strip()
+
+def _nb_text(path: Path):
+    """Title and first paragraph of a Jupyter notebook (markdown cells only; code is never run)."""
+    try:
+        j = json.loads(path.read_text("utf-8", "ignore"))
+        md = "\n\n".join("".join(c.get("source", [])) for c in j.get("cells", [])[:6] if c.get("cell_type") == "markdown")
+        return md
+    except Exception:
+        return ""
+
+def a_docs(src, base):
+    """Readme-per-folder examples, lessons and server folders, or single doc files, listed in the source's `docs` rules:
+    {"glob": "examples/*/README.md", "kind": "example"} — the folder is the item. Kinds: example, tutorial, mcp, tool, template."""
+    lr = LicenseResolver(base); items = []; seen = set()
+    for rule in src.get("docs", []):
+        kind = rule["kind"]
+        if rule.get("only_repo") and rule["only_repo"] != src.get("repo"): continue
+        for f in sorted(base.glob(rule["glob"])):
+            if not f.is_file(): continue
+            rel = str(f.relative_to(base))
+            CTX["discovered"] += 1
+            why = generic_skip(src, rel) if not rule.get("ignore_scope") else None
+            if not why and rule.get("skip") and re.search(rule["skip"], rel): why = rule.get("skip_reason", "not a component (index or quiz page)")
+            if why: excluded(why); continue
+            unit_dir = f.name.lower().startswith("readme") or f.name in ("index.md", "index.ipynb", "index.mdx", "page.mdx", "page.md")
+            item_path = str(f.parent.relative_to(base)) if unit_dir else rel
+            if item_path in seen: excluded("same folder already listed"); continue
+            seen.add(item_path)
+            text = _nb_text(f) if f.suffix == ".ipynb" else f.read_text("utf-8", "ignore")
+            meta, body = frontmatter(text)
+            meta = {**mdx_meta(body), **meta}
+            clean = clean_doc(body)
+            raw_name = f.parent.name if unit_dir else f.stem
+            title = meta.get("title") or first_heading(clean) or pretty_name(raw_name)
+            title = re.sub(r"<[^>]+>|!\[[^\]]*\]\([^)]*\)|\[([^\]]*)\]\([^)]*\)", r"\1", title)
+            title = tidy_title(title)[:140] or pretty_name(raw_name)
+            if re.search(r"\b(has moved|have moved|moved to)\b", title, re.I):
+                excluded("moved page (points elsewhere)"); continue
+            deprecated = bool(re.search(r"\b(is|are|been|now) deprecated\b|\bno longer (maintained|supported)\b", clean[:1500], re.I))
+            desc = meta.get("description") or first_paragraph(re.sub(r"<[^>]+>", " ", clean))
+            name = raw_name
+            if item_path == ".": name = src["repo"].split("/")[-1]; item_path = name
+            if len(re.sub(r"\s", "", body)) < 80 and not desc:
+                excluded("empty or placeholder page"); continue
+            lic = lr.for_path(rel)
+            url = (f"https://github.com/{src['repo']}" if rel == f.name else f"https://github.com/{src['repo']}/tree/HEAD/{item_path}") if unit_dir \
+                else f"https://github.com/{src['repo']}/blob/HEAD/{rel}"
+            inst = find_mcp_install(f.parent, body, name) if kind == "mcp" else ({"repo_path": item_path} if kind in ("example", "template") else {})
+            it = make_item(src, kind, name, item_path, text if f.suffix != ".ipynb" else "", desc, title, lic, url=url,
+                           install=inst, hint=rule.get("hint", "") + " " + kind, extra_tags=rule.get("tags", []))
+            if f.suffix == ".ipynb":
+                it["content"] = None; it["format"] = "notebook"
+                it["hash"] = sha(src["repo"] + rel)
+            if rule.get("platform"): it["platform"] = rule["platform"]
+            if deprecated: it["deprecated"] = True; it["install"] = {}
+            items.append(it)
+    return items
+
+def a_repo_card(src, base):
+    """One entry for the repository itself (an MCP server, a library or a template), from its README.
+    Frameworks and SDKs become a `tool` entry, never a skill or an agent."""
+    card = src["card"]; kind = card.get("kind", "tool")
+    readme = next((p for p in [base / "README.md", base / "readme.md", base / "README.MD", base / "README.rst"] if p.exists()), None)
+    md = readme.read_text("utf-8", "ignore") if readme else ""
+    meta, body = frontmatter(md)
+    lic = LicenseResolver(base).for_path("README.md")
+    name = card.get("name") or src["repo"].split("/")[-1]
+    desc = card.get("description") or first_paragraph(re.sub(r"<[^>]+>", " ", clean_doc(body)))
+    if len(desc) < 25 and (src.get("_repo_meta") or {}).get("description"):
+        desc = src["_repo_meta"]["description"]          # GitHub's one-line repository description
+    CTX["discovered"] += 1
+    inst = find_mcp_install(base, body, slugify(name)) if kind == "mcp" else {}
+    if card.get("install"): inst = card["install"]
+    it = make_item(src, kind, name, name, md, desc, card.get("title") or name, lic,
+                   url=f"https://github.com/{src['repo']}", install=inst, hint=card.get("hint", ""), extra_tags=card.get("tags", []))
+    it["source"]["path"] = readme.name if readme else ""
+    it["card"] = True
+    if card.get("platform"): it["platform"] = card["platform"]
+    return [it]
+
 _PUBLISHED = None
 def published(sid):
     """Last good items of a source taken from the published hub (used when there is no cached state)."""
@@ -481,47 +724,90 @@ def published(sid):
 ADAPTERS = {k[2:]: v for k, v in globals().items() if k.startswith("a_")}
 
 # ───────────── run ─────────────
+def sparse_for(src):
+    extra = []
+    for rule in src.get("docs", []):
+        extra.append("/" + rule["glob"])
+        if rule["glob"].endswith("README.md"): extra.append("/" + rule["glob"].rsplit("/", 1)[0] + "/server.json")
+    if src.get("card"): extra += ["/server.json"]
+    return extra
+
+def run_source(src, base):
+    items = []; notes = []
+    for a in src["adapters"]:
+        if a == "reference": continue
+        out = ADAPTERS[a](src, base)
+        if isinstance(out, tuple): out, note = out; notes.append(note)
+        items += out
+    return items, notes
+
 def run(only=None):
     reg = json.loads((SYNC / "sources.json").read_text())["sources"]
-    reg = [{"id": "00", "name": "Skilo Originals", "repo": "mostafaabodee6-dev/code-to-motion", "website": "https://skilo.site/mine/",
-            "trust": "official", "adapters": ["originals"], "enabled": True, "local": True}] + reg
+    reg = [{"id": "00", "name": "Skilo Originals", "repo": "mostafaabodee6-dev/code-to-motion", "website": "https://skilo.site/originals/",
+            "trust": "skilo", "adapters": ["originals"], "enabled": True, "local": True, "publisher": "Skilo (Abdulrahman Mostafa)"}] + reg
     STATE.mkdir(parents=True, exist_ok=True); HUB.mkdir(exist_ok=True)
+    old_report = {r["id"]: r for r in (json.loads((HUB / "sources.json").read_text()) if (HUB / "sources.json").exists() else [])}
     report = []; all_items = []
     for src in reg:
         if only and src["id"] not in only: continue
-        rep = {"id": src["id"], "name": src["name"], "website": src.get("website"), "repo": src.get("repo"), "trust": src.get("trust"),
-               "note": src.get("note"), "adapters": src["adapters"], "enabled": src["enabled"], "status": "ok", "errors": []}
+        rep = {k: src.get(k) for k in ("id", "name", "website", "repo", "repos", "trust", "note", "adapters", "enabled", "publisher",
+                                         "group", "kind", "alias_of", "added")}
+        rep.update({"status": "ok", "errors": [], "excluded_reasons": {}})
         state_file = STATE / f"{src['id']}.json"
         prev = json.loads(state_file.read_text()) if state_file.exists() else published(src["id"])
+        prev_rep = old_report.get(src["id"], {})
+        if prev and not prev.get("commit") and prev_rep.get("commit"):
+            # no local state (fresh CI runner): the published report knows the last synced commit
+            prev = dict(prev, commit=prev_rep.get("commit"), adapter_version=prev_rep.get("adapter_version"))
         if not src["enabled"]:
             rep["status"] = "disabled"; report.append(rep); continue
         t0 = time.time()
+        CTX["discovered"] = 0; CTX["excluded"] = {}
         try:
-            base = ROOT if src.get("local") else fetch_repo(src["repo"], src["id"])
-            commit = "local" if src.get("local") else git("rev-parse", "HEAD", cwd=base).strip()
-            rep["commit"] = commit
-            lic_root = next((p for p in [base / n for n in ("LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING")] if p.exists()), None) if not src.get("local") else None
-            rep["license"] = classify_license(lic_root.read_text("utf-8", "ignore"))[0] if lic_root else ("Skilo Original" if src.get("local") else "No root license")
+            repos = src.get("repos") or ([src["repo"]] if src.get("repo") else [])
+            commits = []; items = []; changed = False; notes = []
             dynamic = any(a in ("mcp_registry", "originals", "aitmpl_catalog") for a in src["adapters"])
-            if prev and prev.get("commit") == commit and prev.get("adapter_version") == ADAPTER_VERSION and not dynamic:
-                items = prev["items"]; rep["changed"] = False
+            if src.get("local"):
+                items, notes = run_source(src, ROOT); commits = ["local"]; changed = True
+                rep["license"] = "Skilo Original"
             else:
-                items = []
-                for a in src["adapters"]:
-                    if a == "reference": continue
-                    out = ADAPTERS[a](src, base)
-                    if isinstance(out, tuple): out, note = out; rep["api"] = note
-                    items += out
-                rep["changed"] = True
+                lic_names = []
+                meta_first = repo_meta(src.get("repo"))
+                for n, repo in enumerate(repos):
+                    sub = dict(src, repo=repo, _repo_meta=meta_first if n == 0 else None)
+                    base = fetch_repo(repo, src["id"] + ("" if n == 0 else f"-{n}"), sparse_for(src))
+                    commit = git("rev-parse", "HEAD", cwd=base).strip(); commits.append(commit)
+                    if n == 0: rep["commit_date"] = git("log", "-1", "--format=%cI", cwd=base).strip()
+                    lic_root = next((p for p in [base / x for x in ("LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING")] if p.exists()), None)
+                    lic_names.append(classify_license(lic_root.read_text("utf-8", "ignore"))[0] if lic_root else "No root license")
+                    got, nt = run_source(sub, base); items += got; notes += nt
+                rep["license"] = " + ".join(sorted(set(lic_names)))
+                key = ",".join(commits)
+                if prev and prev.get("commit") == key and prev.get("adapter_version") == ADAPTER_VERSION and not dynamic:
+                    changed = False   # same upstream commit: the fresh result equals the cached one
+                else:
+                    changed = True
+            rep["commit"] = ",".join(commits); rep["changed"] = changed; rep["adapter_version"] = ADAPTER_VERSION
+            if notes: rep["api"] = notes[0]
             if prev and prev.get("items") and len(items) < 0.5 * len(prev["items"]):
                 raise RuntimeError(f"item count dropped from {len(prev['items'])} to {len(items)}; keeping last good data")
-            state_file.write_text(json.dumps({"commit": commit, "adapter_version": ADAPTER_VERSION, "synced": int(time.time()), "items": items}, ensure_ascii=False))
-            rep["last_success"] = int(time.time())
+            for it in items:
+                it["rev"] = (commits[0] or "")[:12]
+            state_file.write_text(json.dumps({"commit": rep["commit"], "adapter_version": ADAPTER_VERSION, "synced": int(time.time()),
+                                              "items": items, "discovered": CTX["discovered"], "excluded": CTX["excluded"]}, ensure_ascii=False))
+            rep["last_success"] = int(time.time()); rep["failures"] = 0
+            rep["discovered"] = CTX["discovered"] or len(items); rep["excluded_reasons"] = CTX["excluded"]
         except Exception as e:
             rep["status"] = "error"; rep["errors"].append(f"{type(e).__name__}: {str(e)[:300]}")
             items = prev["items"] if prev else []
-            rep["last_success"] = prev.get("synced") if prev else None
+            rep["last_success"] = prev.get("synced") if prev else prev_rep.get("last_success")
+            rep["failures"] = (prev_rep.get("failures") or 0) + 1
+            rep["discovered"] = (prev or {}).get("discovered") or prev_rep.get("discovered") or len(items)
+            rep["excluded_reasons"] = (prev or {}).get("excluded") or prev_rep.get("excluded_reasons") or {}
             log("source", src["id"], "failed:", e)
+        meta = locals().get("meta_first") if not src.get("local") else None
+        rep["repo_meta"] = meta or prev_rep.get("repo_meta")
+        meta_first = None
         rep["synced"] = int(time.time()); rep["seconds"] = round(time.time() - t0, 1)
         for it in items: it["_src_order"] = len(report)
         rep["found"] = len(items)
@@ -554,27 +840,79 @@ SUPABASE_KEY = "sb_publishable_O88OJ8myJEClZWvWmV_R2Q_XrDRrn-S"  # public by des
 def review_decisions():
     """Decisions made in admin.html (Supabase table ctm_hub_decisions). Falls back to the last copy."""
     cache = SYNC / "decisions.json"
-    try:
-        req = urllib.request.Request(f"{SUPABASE}/rest/v1/ctm_hub_decisions?select=item_id,action,category",
-                                     headers={"apikey": SUPABASE_KEY, "Authorization": f"Bearer {SUPABASE_KEY}", "User-Agent": "skilo-sync"})
-        with urllib.request.urlopen(req, timeout=20) as r: rows = json.load(r)
-        data = {x["item_id"]: x for x in rows}
-        cache.write_text(json.dumps(data, ensure_ascii=False, indent=0))
-        return data
-    except Exception as e:
-        log("decisions: using cached copy", type(e).__name__)
-        return json.loads(cache.read_text()) if cache.exists() else {}
+    for cols in ("item_id,action,category,tags,compat,license_checked,note,updated_at", "item_id,action,category,note,updated_at"):
+        try:
+            req = urllib.request.Request(f"{SUPABASE}/rest/v1/ctm_hub_decisions?select={cols}",
+                                         headers={"apikey": SUPABASE_KEY, "Authorization": f"Bearer {SUPABASE_KEY}", "User-Agent": "skilo-sync"})
+            with urllib.request.urlopen(req, timeout=20) as r: rows = json.load(r)
+            data = {x["item_id"]: x for x in rows}
+            cache.write_text(json.dumps(data, ensure_ascii=False, indent=0))
+            return data
+        except urllib.error.HTTPError as e:
+            if e.code == 400: continue          # older table without the v2 columns
+            log("decisions: using cached copy", e.code); break
+        except Exception as e:
+            log("decisions: using cached copy", type(e).__name__); break
+    return json.loads(cache.read_text()) if cache.exists() else {}
+
+def needs_review(i):
+    return not i.get("reviewed") and (not i.get("category") or i["review"] == "requires-caution" or i["license"]["spdx"] == "Unknown")
+
+def indexable(i):
+    """An item page Google may index: no caution flags, not a copy of a page that already exists on the site,
+    and enough text of its own (the copied content, or a real description)."""
+    if i.get("caution") or i.get("local_page") or i.get("original") or i.get("deprecated"): return False
+    return bool(i.get("content")) or len(i.get("description") or "") >= 60
+
+SITE = "https://skilo.site"
+def write_sitemaps(primary, report):
+    """sitemap.xml (index) → sitemap-pages.xml (built by Astro) + sitemaps/items-N.xml (≤ 10,000 URLs each)."""
+    from xml.sax.saxutils import escape
+    dates = {r["id"]: (r.get("commit_date") or "")[:10] for r in report}
+    urls = sorted((i["id"], dates.get(i["source"]["id"]) or "") for i in primary if i.get("static"))
+    out = ROOT / "sitemaps"; out.mkdir(exist_ok=True)
+    for old in out.glob("items-*.xml"): old.unlink()
+    per = 10000; files = []
+    for n in range(0, len(urls), per):
+        part = urls[n:n + per]; name = f"items-{n // per + 1}.xml"
+        body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        for iid, d in part:
+            body.append(f"<url><loc>{SITE}/i/{escape(iid)}/</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>")
+        body.append("</urlset>")
+        (out / name).write_text("\n".join(body) + "\n"); files.append(name)
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    idx = ['<?xml version="1.0" encoding="UTF-8"?>', '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+           f"<sitemap><loc>{SITE}/sitemap-pages.xml</loc></sitemap>",
+           f"<sitemap><loc>{SITE}/sitemaps/sources.xml</loc><lastmod>{today}</lastmod></sitemap>"]
+    idx += [f"<sitemap><loc>{SITE}/sitemaps/{f}</loc><lastmod>{today}</lastmod></sitemap>" for f in files]
+    idx.append("</sitemapindex>")
+    (ROOT / "sitemap.xml").write_text("\n".join(idx) + "\n")
+    src = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for r in report:
+        if r.get("status") in ("ok", "error") and r.get("indexed"):
+            src.append(f"<url><loc>{SITE}/sources/{r['id']}/</loc></url>")
+    src.append("</urlset>")
+    (out / "sources.xml").write_text("\n".join(src) + "\n")
 
 def write(report, items):
     primary = dedupe(items)
     DEC = review_decisions()
-    hidden = 0
+    hidden = 0; rejected = 0
     for it in primary:
         d = DEC.get(it["id"])
         if not d: continue
-        if d["action"] == "hide": it["_hide"] = True; hidden += 1
-        elif d["action"] == "category" and d.get("category") in CATEGORY_IDS: it["category"] = d["category"]; it["reviewed"] = True
-        elif d["action"] == "approve": it["reviewed"] = True
+        act = d.get("action")
+        if act == "hide": it["_hide"] = True; hidden += 1; continue
+        if act == "reject": it["_hide"] = True; rejected += 1; continue
+        if act == "pending": continue          # sent back to review: nothing applied
+        if d.get("category") in CATEGORY_IDS: it["category"] = d["category"]
+        if isinstance(d.get("tags"), list): it["tags"] = [slugify(t) for t in d["tags"] if slugify(t)][:12]
+        if isinstance(d.get("compat"), dict):
+            for tid, st in d["compat"].items():
+                if st in ("native", "compatible", "adapt", "experimental", "unsupported", "unknown"): it["compat"][tid] = st
+        if d.get("license_checked"): it["license"] = dict(it["license"], checked=True)
+        if d.get("note"): it["review_note"] = str(d["note"])[:300]
+        if act in ("approve", "category"): it["reviewed"] = True
     primary = [i for i in primary if not i.get("_hide")]
     dup_count = {}
     for it in items:
@@ -592,7 +930,19 @@ def write(report, items):
         for i in mine: rep["by_type"][i["type"]] = rep["by_type"].get(i["type"], 0) + 1
         rep["licenses"] = {}
         for i in mine: rep["licenses"][i["license"]["spdx"]] = rep["licenses"].get(i["license"]["spdx"], 0) + 1
-        rep["needs_review"] = sum(1 for i in mine if not i.get("category") or i["review"] == "requires-caution")
+        rep["needs_review"] = sum(1 for i in mine if needs_review(i))
+        rep["reviewed"] = sum(1 for i in mine if i.get("reviewed"))
+        rep["excluded"] = sum((rep.get("excluded_reasons") or {}).values())
+        rep["eligible"] = rep["indexed"] + rep["duplicates"]
+        rep["indexable_pages"] = sum(1 for i in mine if indexable(i))
+        tools = {}
+        for i in mine:
+            for k, v in i["compat"].items():
+                if v in ("native", "compatible"): tools[k] = tools.get(k, 0) + 1
+        rep["platforms"] = tools
+        if rep["status"] == "ok" and not mine and rep["id"] != "00" and "reference" not in (rep.get("adapters") or []):
+            rep["status"] = "duplicate" if rep["duplicates"] else "empty"
+            if rep["duplicates"]: rep["note"] = (rep.get("note") or "") + " Its only entry is already listed from another source (kept once, both sources recorded)."
     # outputs
     items_dir = HUB / "items"; items_dir.mkdir(parents=True, exist_ok=True)
     shards = {}
@@ -601,19 +951,17 @@ def write(report, items):
     AR = json.loads(ar_path.read_text()) if ar_path.exists() else {}
     for it in primary:
         if AR.get(it["id"]): it["ar"] = AR[it["id"]]
-    STATIC_SOURCES = {"15", "16", "20"}
     for it in primary:
         it.pop("_src_order", None); it.pop("norm", None)
-        # items that get their own static, indexable page (/i/<id>/): content we may show, from official,
-        # original or hand-picked community sources, and nothing flagged for caution
-        it["static"] = bool(it.get("content")) and not it.get("caution") and (
-            it["review"] in ("official", "skilo-original") or it["source"]["id"] in STATIC_SOURCES)
-        it["shard"] = int(hashlib.md5(it["id"].encode()).hexdigest(), 16) % SHARDS
+        # every item has a page at /i/<id>/ (rendered by the Worker from its shard); `static` now means
+        # "indexable": listed in the sitemap and without noindex
+        it["static"] = indexable(it)
+        it["shard"] = shard_of(it["id"])
         shards.setdefault(it["shard"], []).append(it)
     for old in items_dir.glob("*.json"):
-        if not re.match(r"^\d{3}\.json$", old.name) or int(old.stem) >= SHARDS: old.unlink()
+        if not re.match(r"^\d{4}\.json$", old.name) or int(old.stem) >= SHARDS: old.unlink()
     for n in range(SHARDS):
-        p = items_dir / f"{n:03d}.json"
+        p = items_dir / f"{n:04d}.json"
         body = json.dumps({x["id"]: x for x in sorted(shards.get(n, []), key=lambda x: x["id"])}, ensure_ascii=False, separators=(",", ":"))
         if not p.exists() or p.read_text() != body: p.write_text(body)
     types = sorted({i["type"] for i in primary})
@@ -630,7 +978,8 @@ def write(report, items):
         for k, v in i["compat"].items():
             if v in ("native", "compatible") and k in ix["x"]: mask |= 1 << ix["x"][k]
         title = i["title"] or i["name"]
-        flags = (1 if i.get("original") else 0) | (2 if i.get("content") else 0) | (4 if i.get("static") else 0)
+        flags = (1 if i.get("original") else 0) | (2 if i.get("content") else 0) | (4 if i.get("static") else 0) \
+            | (8 if i.get("reviewed") else 0) | (16 if i.get("deprecated") else 0)
         u = i["source"]["url"] if (i.get("local_page") or i.get("original")) else 0
         rows.append([i["id"], title, i["name"] if slugify(i["name"]) != slugify(title) else 0, i["description"][:120],
                      ix["t"][i["type"]], ix["c"].get(i["category"], -1), ix["s"][i["source"]["id"]], ix["l"][i["license"]["spdx"]],
@@ -659,16 +1008,22 @@ def write(report, items):
              "s": byid[x]["source"]["name"], "o": 1 if byid[x].get("original") else 0, "p": 1 if byid[x].get("static") else 0} for x in ids]})
     (HUB / "collections.json").write_text(json.dumps(cols, ensure_ascii=False))
     review = [{"id": i["id"], "title": i["title"], "type": i["type"], "source": i["source"]["id"], "h": i["shard"], "p": 1 if i.get("static") else 0,
-               "c": i.get("category"), "d": i["description"][:160], "url": i["source"]["url"],
+               "c": i.get("category"), "d": i["description"][:160], "url": i["source"]["url"], "tags": i["tags"][:8],
+               "lic": i["license"]["spdx"], "r": i["review"],
                "why": (["no category"] if not i.get("category") else []) + (["license unknown"] if i["license"]["spdx"] in ("Unknown",) else []) + i.get("caution", [])}
-              for i in primary if not i.get("reviewed") and (not i.get("category") or i["review"] == "requires-caution" or i["license"]["spdx"] == "Unknown")]
+              for i in primary if needs_review(i)]
     (HUB / "review.json").write_text(json.dumps(review, ensure_ascii=False))
     counts = {t: sum(1 for i in primary if i["type"] == t) for t in types}
     cats = {c[0]: sum(1 for i in primary if i["category"] == c[0]) for c in CATEGORIES}
     meta = {"generated": int(time.time()), "total": len(primary), "raw": len(items), "by_type": counts, "by_category": cats,
             "categories": [{"id": c[0], "en": c[1], "ar": c[2], "count": cats[c[0]]} for c in CATEGORIES],
             "tools": COMPAT["tools"], "compat_sources": COMPAT["evidence"], "review_queue": len(review),
-            "sources": len([r for r in report if r["id"] != "00"]), "hidden_by_review": hidden}
+            "sources": len([r for r in report if r["id"] != "00"]), "hidden_by_review": hidden, "rejected_by_review": rejected,
+            "indexable": sum(1 for i in primary if i.get("static")), "shards": SHARDS,
+            "arabic": sum(1 for i in primary if i.get("ar")), "reviewed": sum(1 for i in primary if i.get("reviewed")),
+            "sources_ok": sum(1 for r in report if r["id"] != "00" and r["status"] == "ok"),
+            "sources_error": sum(1 for r in report if r["status"] == "error")}
+    write_sitemaps(primary, report)
     (HUB / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     (HUB / "sources.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
     logf = HUB / "sync-log.json"

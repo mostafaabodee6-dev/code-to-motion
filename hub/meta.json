@@ -1,95 +1,97 @@
 {
- "generated": 1796146187,
- "total": 18587,
- "raw": 18665,
+ "generated": 1796150713,
+ "total": 21650,
+ "raw": 26229,
  "by_type": {
-  "agent": 986,
-  "command": 712,
+  "agent": 1002,
+  "command": 714,
+  "example": 1185,
   "hook": 65,
   "instruction": 197,
   "loop": 18,
-  "mcp": 7004,
+  "mcp": 7097,
   "mod": 51,
-  "plugin": 65,
-  "prompt": 3544,
+  "plugin": 115,
+  "prompt": 3549,
   "setting": 88,
-  "skill": 5770,
-  "template": 1,
-  "tool": 13,
+  "skill": 7182,
+  "template": 2,
+  "tool": 100,
+  "tutorial": 212,
   "workflow": 73
  },
  "by_category": {
-  "video-motion": 578,
-  "design": 1073,
-  "ai": 7054,
-  "data": 1072,
-  "security": 1470,
-  "automation": 1461,
-  "business": 1108,
-  "productivity": 1400,
-  "education": 571,
-  "development": 2731
+  "video-motion": 685,
+  "design": 1132,
+  "ai": 8460,
+  "data": 1211,
+  "security": 1655,
+  "automation": 1924,
+  "business": 1192,
+  "productivity": 1554,
+  "education": 647,
+  "development": 3120
  },
  "categories": [
   {
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 578
+   "count": 685
   },
   {
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1073
+   "count": 1132
   },
   {
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 7054
+   "count": 8460
   },
   {
    "id": "data",
    "en": "Data & Analytics",
    "ar": "البيانات والتحليل",
-   "count": 1072
+   "count": 1211
   },
   {
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 1470
+   "count": 1655
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 1461
+   "count": 1924
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1108
+   "count": 1192
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 1400
+   "count": 1554
   },
   {
    "id": "education",
    "en": "Education & Research",
    "ar": "التعليم والأبحاث",
-   "count": 571
+   "count": 647
   },
   {
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 2731
+   "count": 3120
   }
  ],
  "tools": [
@@ -162,7 +164,7 @@
    "name": "Roo Code",
    "agent": "roo",
    "skills_dir": ".roo/skills",
-   "docs": "https://docs.roocode.com/"
+   "docs": "https://roocodeinc.github.io/Roo-Code/"
   },
   {
    "id": "kiro",
@@ -215,10 +217,32 @@
   },
   {
    "id": "windsurf",
-   "name": "Windsurf",
+   "name": "Windsurf (Devin Local)",
+   "agent": "windsurf",
+   "skills_dir": ".windsurf/skills",
+   "docs": "https://docs.devin.ai/desktop/devin-local/customizations",
+   "note": "Windsurf docs now redirect to Devin Local, which still reads .windsurf/ rules and skills for compatibility."
+  },
+  {
+   "id": "augment",
+   "name": "Augment Code",
+   "agent": "augment",
+   "skills_dir": ".augment/skills",
+   "docs": "https://docs.augmentcode.com/"
+  },
+  {
+   "id": "qwen-code",
+   "name": "Qwen Code",
+   "agent": "qwen-code",
+   "skills_dir": ".qwen/skills",
+   "docs": "https://qwenlm.github.io/qwen-code-docs/"
+  },
+  {
+   "id": "aider",
+   "name": "Aider",
    "agent": null,
    "skills_dir": null,
-   "docs": "https://docs.windsurf.com/"
+   "docs": "https://aider.chat/docs/"
   },
   {
    "id": "flowise",
@@ -246,19 +270,88 @@
    "url": "https://github.com/vercel-labs/skills/blob/main/src/agents/definitions.ts"
   },
   {
-   "title": "Model Context Protocol — clients",
-   "url": "https://modelcontextprotocol.io/clients"
-  },
-  {
    "title": "Claude Code docs — subagents, slash commands, plugins",
    "url": "https://docs.claude.com/en/docs/claude-code/overview"
   },
   {
    "title": "GitHub Copilot — custom instructions, prompt files, custom agents",
    "url": "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions"
+  },
+  {
+   "title": "MCP in Codex (config.toml, shared by CLI, app and IDE)",
+   "url": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Kiro",
+   "url": "https://kiro.dev/docs/mcp/",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Continue",
+   "url": "https://docs.continue.dev/customize/deep-dives/mcp",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Cline",
+   "url": "https://docs.cline.bot/mcp/mcp-overview",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Roo Code",
+   "url": "https://roocodeinc.github.io/Roo-Code/features/mcp/using-mcp-in-roo/",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Junie (stdio servers)",
+   "url": "https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Antigravity",
+   "url": "https://antigravity.google/docs/mcp",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Augment Code",
+   "url": "https://docs.augmentcode.com/setup-augment/mcp",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Qwen Code",
+   "url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "Windsurf → Devin Local: MCP servers and SKILL.md skills; .windsurf/ still read",
+   "url": "https://docs.devin.ai/desktop/devin-local/customizations",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Gemini CLI",
+   "url": "https://geminicli.com/docs/tools/mcp-server/"
+  },
+  {
+   "title": "MCP in OpenCode",
+   "url": "https://opencode.ai/docs/mcp-servers/"
+  },
+  {
+   "title": "MCP in Amp",
+   "url": "https://ampcode.com/manual#mcp"
+  },
+  {
+   "title": "MCP in Goose (extensions)",
+   "url": "https://block.github.io/goose/docs/getting-started/using-extensions"
   }
  ],
- "review_queue": 979,
- "sources": 28,
- "hidden_by_review": 0
+ "review_queue": 1528,
+ "sources": 86,
+ "hidden_by_review": 0,
+ "rejected_by_review": 0,
+ "indexable": 18739,
+ "shards": 1024,
+ "arabic": 429,
+ "reviewed": 0,
+ "sources_ok": 84,
+ "sources_error": 1
 }

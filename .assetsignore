@@ -27,3 +27,6 @@ arena/supabase/
 # (https://github.com/mostafaabodee6-dev/code-to-motion/releases/tag/kit-v1)
 kit/CODE-TO-MOTION-KIT.zip
 sync/
+
+# Reports (repository only)
+reports/

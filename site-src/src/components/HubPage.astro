@@ -2,10 +2,10 @@
 import DashboardLayout from '../layouts/DashboardLayout.astro';
 import TopBar from './TopBar.astro';
 import AsciiTitle from './AsciiTitle.astro';
-interface Props { title: string; description: string; en: string; ar: string; introEn?: string; introAr?: string; ascii?: string; wide?: boolean; og?: string }
-const { title, description, en, ar, introEn, introAr, ascii, wide, og } = Astro.props;
+interface Props { title: string; description: string; en: string; ar: string; introEn?: string; introAr?: string; ascii?: string; wide?: boolean; og?: string; canonical?: string; noindex?: boolean }
+const { title, description, en, ar, introEn, introAr, ascii, wide, og, canonical, noindex } = Astro.props;
 ---
-<DashboardLayout title={title} description={description} ogImage={og || '/og/site.png'}>
+<DashboardLayout title={title} description={description} ogImage={og || '/og/site.png'} canonical={canonical} noindex={noindex}>
   <TopBar />
   <div class:list={['hub-page px-4 sm:px-6 pt-6 pb-16 mx-auto', wide ? 'max-w-7xl' : 'max-w-5xl']}>
     {ascii && <AsciiTitle text={ascii} />}

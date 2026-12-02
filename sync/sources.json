@@ -1,5 +1,5 @@
 {
- "_doc": "Skilo Source Registry. enabled=false skips a source without touching the others. adapters: see sync/skilo_sync.py.",
+ "_doc": "Skilo Source Registry. enabled=false skips a source without touching the others. adapters: see sync/skilo_sync.py. | Phase 2 (2026-12): sources 29–86. `scope` limits a source to its published folders; `docs` lists README-per-folder examples, lessons or servers; `card` adds one entry for the repository itself (frameworks become `tool`, never skill/agent); `repos` lists several repositories for one source; `alias_of` marks a second pointer to a repository imported elsewhere.",
  "sources": [
   {
    "id": "01",
@@ -10,7 +10,9 @@
    "adapters": [
     "skill_md"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "Anthropic",
+   "group": "Original 28"
   },
   {
    "id": "02",
@@ -21,7 +23,9 @@
    "adapters": [
     "skill_md"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "OpenAI",
+   "group": "Original 28"
   },
   {
    "id": "03",
@@ -33,7 +37,9 @@
     "reference"
    ],
    "enabled": true,
-   "note": "The SKILL.md open standard and its list of supporting tools; used for compatibility, not as a component source."
+   "note": "The SKILL.md open standard and its list of supporting tools; used for compatibility, not as a component source.",
+   "publisher": "Agent Skills project",
+   "group": "Original 28"
   },
   {
    "id": "04",
@@ -46,7 +52,9 @@
     "reference"
    ],
    "enabled": true,
-   "note": "Also provides the cross-tool installer (npx skills add) and each tool's skills folder."
+   "note": "Also provides the cross-tool installer (npx skills add) and each tool's skills folder.",
+   "publisher": "Vercel",
+   "group": "Original 28"
   },
   {
    "id": "05",
@@ -58,7 +66,9 @@
     "skill_md",
     "copilot_files"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "GitHub",
+   "group": "Original 28"
   },
   {
    "id": "06",
@@ -69,7 +79,9 @@
    "adapters": [
     "mcp_reference"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "Model Context Protocol",
+   "group": "Original 28"
   },
   {
    "id": "07",
@@ -82,7 +94,9 @@
    ],
    "enabled": true,
    "skip_hidden_dirs": true,
-   "note": "Its SKILL.md files sit in .gemini/skills and help develop Gemini CLI itself; they are excluded as internal."
+   "note": "Its SKILL.md files sit in .gemini/skills and help develop Gemini CLI itself; they are excluded as internal.",
+   "publisher": "Google",
+   "group": "Original 28"
   },
   {
    "id": "08",
@@ -96,7 +110,9 @@
     "claude_agents",
     "claude_commands"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "Anthropic",
+   "group": "Original 28"
   },
   {
    "id": "09",
@@ -108,7 +124,9 @@
     "aitmpl_catalog"
    ],
    "enabled": true,
-   "note": "Already the base catalog of Skilo (components.json); linked to its existing pages."
+   "note": "Already the base catalog of Skilo (components.json); linked to its existing pages.",
+   "publisher": "Daniel Avila (davila7)",
+   "group": "Original 28"
   },
   {
    "id": "10",
@@ -119,7 +137,9 @@
    "adapters": [
     "skill_md"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "Vercel",
+   "group": "Original 28"
   },
   {
    "id": "11",
@@ -129,7 +149,9 @@
    "adapters": [
     "link_list"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "philipbankier",
+   "group": "Original 28"
   },
   {
    "id": "12",
@@ -139,7 +161,9 @@
    "adapters": [
     "link_list"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "Abdalkaderdev",
+   "group": "Original 28"
   },
   {
    "id": "13",
@@ -151,7 +175,9 @@
    ],
    "enabled": true,
    "item_source_field": true,
-   "note": " Per-skill `source:` field decides reuse: original/community content is CC BY 4.0; third-party skills are copied only when the field names MIT/Apache, else linked."
+   "note": " Per-skill `source:` field decides reuse: original/community content is CC BY 4.0; third-party skills are copied only when the field names MIT/Apache, else linked.",
+   "publisher": "nwlynch",
+   "group": "Original 28"
   },
   {
    "id": "14",
@@ -161,7 +187,9 @@
    "adapters": [
     "skill_md"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "Composio",
+   "group": "Original 28"
   },
   {
    "id": "15",
@@ -171,7 +199,9 @@
    "adapters": [
     "skill_md"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "Jesse Vincent (obra)",
+   "group": "Original 28"
   },
   {
    "id": "16",
@@ -181,7 +211,9 @@
    "adapters": [
     "skill_md"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "nextlevelbuilder",
+   "group": "Original 28"
   },
   {
    "id": "17",
@@ -193,7 +225,9 @@
     "claude_agents",
     "claude_commands"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "affaan-m",
+   "group": "Original 28"
   },
   {
    "id": "18",
@@ -204,7 +238,9 @@
    "adapters": [
     "prompts_csv"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "Fatih Kadir Akın (f)",
+   "group": "Original 28"
   },
   {
    "id": "19",
@@ -216,7 +252,9 @@
     "reference"
    ],
    "enabled": true,
-   "note": "A guide, not components: linked from Documentation."
+   "note": "A guide, not components: linked from Documentation.",
+   "publisher": "DAIR.AI",
+   "group": "Original 28"
   },
   {
    "id": "20",
@@ -227,7 +265,9 @@
    "adapters": [
     "fabric_patterns"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "Daniel Miessler",
+   "group": "Original 28"
   },
   {
    "id": "21",
@@ -238,7 +278,9 @@
     "skill_md"
    ],
    "enabled": true,
-   "skip_hidden_dirs": true
+   "skip_hidden_dirs": true,
+   "publisher": "Anthropic",
+   "group": "Original 28"
   },
   {
    "id": "22",
@@ -250,7 +292,9 @@
     "skill_md"
    ],
    "enabled": true,
-   "skip_hidden_dirs": true
+   "skip_hidden_dirs": true,
+   "publisher": "OpenAI",
+   "group": "Original 28"
   },
   {
    "id": "23",
@@ -261,7 +305,9 @@
    "adapters": [
     "mcp_registry"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "Model Context Protocol",
+   "group": "Original 28"
   },
   {
    "id": "24",
@@ -272,7 +318,9 @@
    "adapters": [
     "mcp_link_list"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "punkpeye / Glama",
+   "group": "Original 28"
   },
   {
    "id": "25",
@@ -284,7 +332,9 @@
     "reference"
    ],
    "enabled": true,
-   "note": "Sustainable Use License: no workflows are copied. Its .agents/skills are internal to the n8n repo. Linked to n8n.io/workflows."
+   "note": "Sustainable Use License: no workflows are copied. Its .agents/skills are internal to the n8n repo. Linked to n8n.io/workflows.",
+   "publisher": "n8n",
+   "group": "Original 28"
   },
   {
    "id": "26",
@@ -296,7 +346,9 @@
     "crewai_examples"
    ],
    "enabled": true,
-   "note": "No license file in the repo: indexed with links only, nothing copied."
+   "note": "No license file in the repo: indexed with links only, nothing copied.",
+   "publisher": "CrewAI",
+   "group": "Original 28"
   },
   {
    "id": "27",
@@ -308,7 +360,9 @@
     "reference"
    ],
    "enabled": true,
-   "note": "Modified Apache license and app platform code; its .agents/skills are internal. Linked only."
+   "note": "Modified Apache license and app platform code; its .agents/skills are internal. Linked only.",
+   "publisher": "LangGenius (Dify)",
+   "group": "Original 28"
   },
   {
    "id": "28",
@@ -319,7 +373,1499 @@
    "adapters": [
     "flowise_marketplace"
    ],
-   "enabled": true
+   "enabled": true,
+   "publisher": "FlowiseAI",
+   "group": "Original 28"
+  },
+  {
+   "id": "29",
+   "name": "NVIDIA Skills",
+   "website": "https://www.nvidia.com",
+   "repo": "NVIDIA/skills",
+   "publisher": "NVIDIA",
+   "group": "A · Agent Skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {}
+  },
+  {
+   "id": "30",
+   "name": "Hugging Face Skills",
+   "website": "https://huggingface.co",
+   "repo": "huggingface/skills",
+   "publisher": "Hugging Face",
+   "group": "A · Agent Skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {}
+  },
+  {
+   "id": "31",
+   "name": "Google Skills",
+   "website": "https://developers.google.com",
+   "repo": "google/skills",
+   "publisher": "Google",
+   "group": "A · Agent Skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {}
+  },
+  {
+   "id": "32",
+   "name": "Cloudflare Skills",
+   "website": "https://developers.cloudflare.com",
+   "repo": "cloudflare/skills",
+   "publisher": "Cloudflare",
+   "group": "A · Agent Skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {}
+  },
+  {
+   "id": "33",
+   "name": "Remotion Skills",
+   "website": "https://www.remotion.dev",
+   "repo": "remotion-dev/skills",
+   "publisher": "Remotion",
+   "group": "A · Agent Skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "note": "No license file in this repository; Remotion's own license applies. Skills are indexed and linked, not copied."
+  },
+  {
+   "id": "34",
+   "name": "Expo Skills",
+   "website": "https://expo.dev",
+   "repo": "expo/skills",
+   "publisher": "Expo",
+   "group": "A · Agent Skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {}
+  },
+  {
+   "id": "35",
+   "name": "Supabase Agent Skills",
+   "website": "https://supabase.com",
+   "repo": "supabase/agent-skills",
+   "publisher": "Supabase",
+   "group": "A · Agent Skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {}
+  },
+  {
+   "id": "36",
+   "name": "Microsoft Skills",
+   "website": "https://learn.microsoft.com",
+   "repo": "microsoft/skills",
+   "publisher": "Microsoft",
+   "group": "A · Agent Skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands",
+    "copilot_files"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^\\.github/plugins/",
+     "^skills/",
+     "^plugins/"
+    ]
+   },
+   "note": "Microsoft publishes its plugins under .github/plugins/."
+  },
+  {
+   "id": "37",
+   "name": "Stripe AI",
+   "website": "https://docs.stripe.com/agents",
+   "repo": "stripe/ai",
+   "publisher": "Stripe",
+   "group": "A · Agent Skills",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "exclude": [
+     "^providers/"
+    ]
+   },
+   "note": "Same repository as source 74 (stripe/agent-toolkit now serves it). Skills are imported once, here; provider copies are skipped."
+  },
+  {
+   "id": "38",
+   "name": "NVIDIA NeMo Agent Toolkit Examples",
+   "repo": "NVIDIA/NeMo-Agent-Toolkit-Examples",
+   "publisher": "NVIDIA",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "examples/*/README.md",
+     "kind": "example",
+     "hint": "agent nvidia nemo"
+    }
+   ]
+  },
+  {
+   "id": "39",
+   "name": "Microsoft Agent Framework",
+   "repo": "microsoft/agent-framework",
+   "publisher": "Microsoft",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs",
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^skills/"
+    ]
+   },
+   "card": {
+    "kind": "tool",
+    "title": "Microsoft Agent Framework",
+    "hint": "agent framework sdk python dotnet"
+   },
+   "docs": [
+    {
+     "glob": "python/samples/*/README.md",
+     "kind": "example"
+    },
+    {
+     "glob": "python/samples/*/*/README.md",
+     "kind": "example"
+    },
+    {
+     "glob": "dotnet/samples/*/README.md",
+     "kind": "example"
+    },
+    {
+     "glob": "dotnet/samples/*/*/README.md",
+     "kind": "example"
+    }
+   ]
+  },
+  {
+   "id": "40",
+   "name": "Microsoft Agent Framework Samples",
+   "repo": "microsoft/agent-framework-samples",
+   "publisher": "Microsoft",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "*/README.md",
+     "kind": "example",
+     "hint": "agent framework"
+    },
+    {
+     "glob": "*/*/README.md",
+     "kind": "example",
+     "hint": "agent framework"
+    }
+   ]
+  },
+  {
+   "id": "41",
+   "name": "Microsoft AI Agents for Beginners",
+   "repo": "microsoft/ai-agents-for-beginners",
+   "publisher": "Microsoft",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "[0-9][0-9]-*/README.md",
+     "kind": "tutorial",
+     "hint": "ai agents course lesson"
+    }
+   ]
+  },
+  {
+   "id": "42",
+   "name": "Microsoft Semantic Kernel",
+   "repo": "microsoft/semantic-kernel",
+   "publisher": "Microsoft",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "Semantic Kernel",
+    "hint": "agent sdk"
+   },
+   "docs": [
+    {
+     "glob": "python/samples/*/README.md",
+     "kind": "example"
+    },
+    {
+     "glob": "python/samples/*/*/README.md",
+     "kind": "example"
+    },
+    {
+     "glob": "dotnet/samples/*/README.md",
+     "kind": "example"
+    },
+    {
+     "glob": "dotnet/samples/*/*/README.md",
+     "kind": "example"
+    }
+   ]
+  },
+  {
+   "id": "43",
+   "name": "Google ADK Samples",
+   "repo": "google/adk-samples",
+   "publisher": "Google",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "docs",
+    "skill_md",
+    "claude_plugins"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^plugins/"
+    ]
+   },
+   "docs": [
+    {
+     "glob": "core/python/*/README.md",
+     "kind": "example",
+     "hint": "adk agent"
+    },
+    {
+     "glob": "contrib/python/*/README.md",
+     "kind": "example",
+     "hint": "adk agent"
+    },
+    {
+     "glob": "contrib/java/*/README.md",
+     "kind": "example"
+    },
+    {
+     "glob": "contrib/kotlin/*/README.md",
+     "kind": "example"
+    }
+   ]
+  },
+  {
+   "id": "44",
+   "name": "OpenAI Agents SDK",
+   "repo": "openai/openai-agents-python",
+   "publisher": "OpenAI",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "OpenAI Agents SDK (Python)",
+    "hint": "agent sdk openai"
+   },
+   "docs": [
+    {
+     "glob": "examples/*/README.md",
+     "kind": "example"
+    },
+    {
+     "glob": "examples/*/*/README.md",
+     "kind": "example"
+    }
+   ]
+  },
+  {
+   "id": "45",
+   "name": "Hugging Face smolagents",
+   "repo": "huggingface/smolagents",
+   "publisher": "Hugging Face",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "smolagents",
+    "hint": "agent library python"
+   },
+   "docs": [
+    {
+     "glob": "examples/*/README.md",
+     "kind": "example"
+    }
+   ]
+  },
+  {
+   "id": "46",
+   "name": "AWS Strands Agents",
+   "repo": "strands-agents/sdk-python",
+   "publisher": "Strands Agents (AWS)",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs",
+    "claude_plugins"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^\\.claude-plugin/",
+     "^plugins/",
+     "^plugin\\.json$"
+    ]
+   },
+   "card": {
+    "kind": "tool",
+    "title": "Strands Agents SDK",
+    "hint": "agent sdk aws"
+   },
+   "docs": [
+    {
+     "glob": "strands-ts/examples/*/README.md",
+     "kind": "example"
+    }
+   ]
+  },
+  {
+   "id": "47",
+   "name": "Amazon Bedrock Samples",
+   "repo": "aws-samples/amazon-bedrock-samples",
+   "publisher": "AWS",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "docs",
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^responsible_ai/"
+    ]
+   },
+   "docs": [
+    {
+     "glob": "*/*/README.md",
+     "kind": "example",
+     "hint": "aws bedrock"
+    },
+    {
+     "glob": "*/*/*/README.md",
+     "kind": "example",
+     "hint": "aws bedrock"
+    }
+   ]
+  },
+  {
+   "id": "48",
+   "name": "IBM BeeAI Framework",
+   "repo": "i-am-bee/beeai-framework",
+   "publisher": "IBM / Linux Foundation (BeeAI)",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "BeeAI Framework",
+    "hint": "agent framework"
+   },
+   "docs": [
+    {
+     "glob": "python/examples/*/README.md",
+     "kind": "example"
+    },
+    {
+     "glob": "typescript/examples/*/README.md",
+     "kind": "example"
+    }
+   ]
+  },
+  {
+   "id": "49",
+   "name": "LangGraph",
+   "repo": "langchain-ai/langgraph",
+   "publisher": "LangChain",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "LangGraph",
+    "hint": "agent framework graph"
+   },
+   "docs": [
+    {
+     "glob": "examples/*/README.md",
+     "kind": "example"
+    }
+   ]
+  },
+  {
+   "id": "50",
+   "name": "LlamaIndex",
+   "repo": "run-llama/llama_index",
+   "publisher": "LlamaIndex",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "LlamaIndex",
+    "hint": "rag agent framework"
+   },
+   "docs": [
+    {
+     "glob": "llama-index-integrations/tools/*/README.md",
+     "kind": "tool",
+     "hint": "llamaindex agent tool integration",
+     "platform": "LlamaIndex"
+    }
+   ]
+  },
+  {
+   "id": "51",
+   "name": "Agno",
+   "repo": "agno-agi/agno",
+   "publisher": "Agno",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "Agno",
+    "hint": "agent framework"
+   },
+   "docs": [
+    {
+     "glob": "cookbook/*/README.md",
+     "kind": "example",
+     "hint": "agno agent"
+    },
+    {
+     "glob": "cookbook/*/*/README.md",
+     "kind": "example",
+     "hint": "agno agent"
+    }
+   ]
+  },
+  {
+   "id": "52",
+   "name": "Haystack",
+   "repo": "deepset-ai/haystack",
+   "publisher": "deepset",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "Haystack",
+    "hint": "rag llm framework"
+   },
+   "note": "Haystack's examples live in deepset-ai/haystack-cookbook (not in the source list); only the framework entry is indexed."
+  },
+  {
+   "id": "53",
+   "name": "Pydantic AI",
+   "repo": "pydantic/pydantic-ai",
+   "publisher": "Pydantic",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "Pydantic AI",
+    "hint": "agent framework python"
+   },
+   "docs": [
+    {
+     "glob": "examples/pydantic_ai_examples/*/README.md",
+     "kind": "example"
+    }
+   ]
+  },
+  {
+   "id": "54",
+   "name": "Microsoft AutoGen",
+   "repo": "microsoft/autogen",
+   "publisher": "Microsoft",
+   "group": "B · Agents & Frameworks",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "AutoGen",
+    "hint": "multi agent framework"
+   },
+   "docs": [
+    {
+     "glob": "python/samples/*/README.md",
+     "kind": "example"
+    },
+    {
+     "glob": "dotnet/samples/*/README.md",
+     "kind": "example"
+    }
+   ]
+  },
+  {
+   "id": "55",
+   "name": "Impeccable",
+   "website": "https://impeccable.style",
+   "repo": "pbakaus/impeccable",
+   "publisher": "Paul Bakaus",
+   "group": "C · Design, Creativity & Motion",
+   "trust": "community",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^plugin/",
+     "^\\.claude-plugin/",
+     "^skills/"
+    ]
+   }
+  },
+  {
+   "id": "56",
+   "name": "Remotion",
+   "website": "https://www.remotion.dev",
+   "repo": "remotion-dev/remotion",
+   "publisher": "Remotion",
+   "group": "C · Design, Creativity & Motion",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^packages/skills/skills/"
+    ]
+   },
+   "card": {
+    "kind": "tool",
+    "title": "Remotion",
+    "hint": "video motion react",
+    "tags": [
+     "remotion"
+    ]
+   },
+   "note": "Remotion License (source-available; companies above a size need a license). Indexed and linked only."
+  },
+  {
+   "id": "57",
+   "name": "Motion Canvas",
+   "website": "https://motioncanvas.io",
+   "repo": "motion-canvas/motion-canvas",
+   "publisher": "Motion Canvas",
+   "group": "C · Design, Creativity & Motion",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "Motion Canvas",
+    "hint": "motion animation video typescript"
+   }
+  },
+  {
+   "id": "58",
+   "name": "Manim (Community)",
+   "website": "https://www.manim.community",
+   "repo": "ManimCommunity/manim",
+   "publisher": "Manim Community",
+   "group": "C · Design, Creativity & Motion",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "Manim",
+    "hint": "math animation video python manim"
+   }
+  },
+  {
+   "id": "59",
+   "name": "Adobe (selected repositories)",
+   "website": "https://developer.adobe.com",
+   "repo": "adobe/skills",
+   "publisher": "Adobe",
+   "group": "C · Design, Creativity & Motion",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "repos": [
+    "adobe/skills",
+    "adobe/generator-app-remote-mcp-server-generic"
+   ],
+   "docs": [
+    {
+     "glob": "README.md",
+     "kind": "template",
+     "hint": "mcp server template adobe app builder",
+     "ignore_scope": true,
+     "only_repo": "adobe/generator-app-remote-mcp-server-generic"
+    }
+   ],
+   "note": "Only Adobe's AI repositories are taken from the organization: adobe/skills (Agent Skills and plugins) and adobe/generator-app-remote-mcp-server-generic (MCP server template)."
+  },
+  {
+   "id": "60",
+   "name": "Blender MCP",
+   "repo": "ahujasid/blender-mcp",
+   "publisher": "Siddharth Ahuja",
+   "group": "C · Design, Creativity & Motion",
+   "trust": "community",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "mcp",
+    "title": "Blender MCP",
+    "hint": "blender 3d design"
+   },
+   "note": "GPL-3.0 from v2.4.0 (earlier versions MIT): indexed and linked only."
+  },
+  {
+   "id": "61",
+   "name": "Figma Context MCP",
+   "repo": "GLips/Figma-Context-MCP",
+   "publisher": "GLips (Framelink)",
+   "group": "C · Design, Creativity & Motion",
+   "trust": "community",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "mcp",
+    "title": "Figma Context MCP (Framelink)",
+    "hint": "figma design"
+   }
+  },
+  {
+   "id": "62",
+   "name": "ComfyUI",
+   "website": "https://www.comfy.org",
+   "repo": "comfyanonymous/ComfyUI",
+   "publisher": "Comfy Org",
+   "group": "C · Design, Creativity & Motion",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "ComfyUI",
+    "hint": "image generation diffusion design"
+   },
+   "note": "GPL-3.0: indexed and linked only."
+  },
+  {
+   "id": "63",
+   "name": "Hugging Face Diffusers",
+   "repo": "huggingface/diffusers",
+   "publisher": "Hugging Face",
+   "group": "C · Design, Creativity & Motion",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs",
+    "claude_plugins"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^\\.claude-plugin/",
+     "^plugins?/"
+    ]
+   },
+   "card": {
+    "kind": "tool",
+    "title": "Diffusers",
+    "hint": "image video generation diffusion"
+   },
+   "docs": [
+    {
+     "glob": "examples/*/README.md",
+     "kind": "example",
+     "hint": "diffusion training"
+    },
+    {
+     "glob": "examples/research_projects/*/README.md",
+     "kind": "example",
+     "hint": "diffusion research"
+    }
+   ]
+  },
+  {
+   "id": "64",
+   "name": "Microsoft MCP",
+   "repo": "microsoft/mcp",
+   "publisher": "Microsoft",
+   "group": "D · MCP Servers & Integrations",
+   "trust": "official",
+   "adapters": [
+    "docs",
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^tools/[^/]+/skills/",
+     "^servers/"
+    ]
+   },
+   "docs": [
+    {
+     "glob": "servers/*/README.md",
+     "kind": "mcp",
+     "hint": "mcp server azure microsoft"
+    }
+   ]
+  },
+  {
+   "id": "65",
+   "name": "Playwright MCP",
+   "repo": "microsoft/playwright-mcp",
+   "publisher": "Microsoft",
+   "group": "D · MCP Servers & Integrations",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "mcp",
+    "title": "Playwright MCP",
+    "hint": "browser testing playwright"
+   }
+  },
+  {
+   "id": "66",
+   "name": "GitHub MCP Server",
+   "repo": "github/github-mcp-server",
+   "publisher": "GitHub",
+   "group": "D · MCP Servers & Integrations",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^pkg/skills/catalog/skills/"
+    ]
+   },
+   "card": {
+    "kind": "mcp",
+    "title": "GitHub MCP Server",
+    "hint": "github"
+   }
+  },
+  {
+   "id": "67",
+   "name": "AWS MCP Servers",
+   "repo": "awslabs/mcp",
+   "publisher": "AWS Labs",
+   "group": "D · MCP Servers & Integrations",
+   "trust": "official",
+   "adapters": [
+    "docs",
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^src/"
+    ],
+    "exclude": [
+     "/tests?/"
+    ]
+   },
+   "docs": [
+    {
+     "glob": "src/*/README.md",
+     "kind": "mcp",
+     "hint": "aws mcp server"
+    }
+   ]
+  },
+  {
+   "id": "68",
+   "name": "Cloudflare MCP Servers",
+   "repo": "cloudflare/mcp-server-cloudflare",
+   "publisher": "Cloudflare",
+   "group": "D · MCP Servers & Integrations",
+   "trust": "official",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "apps/*/README.md",
+     "kind": "mcp",
+     "hint": "cloudflare mcp server"
+    }
+   ]
+  },
+  {
+   "id": "69",
+   "name": "Supabase MCP",
+   "repo": "supabase-community/supabase-mcp",
+   "publisher": "Supabase",
+   "group": "D · MCP Servers & Integrations",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^skills/",
+     "^packages/[^/]+/skills/"
+    ]
+   },
+   "card": {
+    "kind": "mcp",
+    "title": "Supabase MCP Server",
+    "hint": "supabase postgres database"
+   }
+  },
+  {
+   "id": "70",
+   "name": "Chrome DevTools MCP",
+   "repo": "ChromeDevTools/chrome-devtools-mcp",
+   "publisher": "Google Chrome DevTools",
+   "group": "D · MCP Servers & Integrations",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "mcp",
+    "title": "Chrome DevTools MCP",
+    "hint": "browser debugging performance"
+   }
+  },
+  {
+   "id": "71",
+   "name": "Context7",
+   "repo": "upstash/context7",
+   "publisher": "Upstash",
+   "group": "D · MCP Servers & Integrations",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "exclude": [
+     "^plugins/(cursor|copilot|codex|antigravity|agent-plugins)/"
+    ]
+   },
+   "card": {
+    "kind": "mcp",
+    "title": "Context7 MCP",
+    "hint": "documentation docs"
+   }
+  },
+  {
+   "id": "72",
+   "name": "Docker MCP Gateway",
+   "repo": "docker/mcp-gateway",
+   "publisher": "Docker",
+   "group": "D · MCP Servers & Integrations",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "mcp",
+    "title": "Docker MCP Gateway",
+    "hint": "docker gateway"
+   }
+  },
+  {
+   "id": "73",
+   "name": "Notion MCP Server",
+   "repo": "makenotion/notion-mcp-server",
+   "publisher": "Notion",
+   "group": "D · MCP Servers & Integrations",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "mcp",
+    "title": "Notion MCP Server",
+    "hint": "notion productivity"
+   }
+  },
+  {
+   "id": "74",
+   "name": "Stripe Agent Toolkit (MCP)",
+   "repo": "stripe/agent-toolkit",
+   "publisher": "Stripe",
+   "group": "D · MCP Servers & Integrations",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "alias_of": "37",
+   "card": {
+    "kind": "mcp",
+    "title": "Stripe MCP Server",
+    "hint": "stripe payments",
+    "install": {
+     "mcp": {
+      "name": "stripe",
+      "url": "https://mcp.stripe.com",
+      "transport": "streamable-http"
+     }
+    }
+   },
+   "note": "stripe/agent-toolkit now serves the same repository as source 37 (stripe/ai). Only the MCP server entry is taken here; its skills are imported once under source 37."
+  },
+  {
+   "id": "75",
+   "name": "Firecrawl MCP Server",
+   "repo": "mendableai/firecrawl-mcp-server",
+   "publisher": "Firecrawl (Mendable)",
+   "group": "D · MCP Servers & Integrations",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "mcp",
+    "title": "Firecrawl MCP Server",
+    "hint": "web scraping crawl"
+   }
+  },
+  {
+   "id": "76",
+   "name": "Microsoft Generative AI for Beginners",
+   "repo": "microsoft/generative-ai-for-beginners",
+   "publisher": "Microsoft",
+   "group": "E · Prompts, Education & Research",
+   "trust": "official",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "[0-9][0-9]-*/README.md",
+     "kind": "tutorial",
+     "hint": "generative ai course lesson"
+    }
+   ]
+  },
+  {
+   "id": "77",
+   "name": "Google Cloud Generative AI",
+   "repo": "GoogleCloudPlatform/generative-ai",
+   "publisher": "Google Cloud",
+   "group": "E · Prompts, Education & Research",
+   "trust": "official",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "gemini/sample-apps/*/README.md",
+     "kind": "example",
+     "hint": "gemini"
+    },
+    {
+     "glob": "gemini/agents/*/README.md",
+     "kind": "example",
+     "hint": "gemini agent"
+    },
+    {
+     "glob": "agents/*/*/README.md",
+     "kind": "example",
+     "hint": "agent"
+    },
+    {
+     "glob": "gemini/*/README.md",
+     "kind": "example",
+     "hint": "gemini"
+    },
+    {
+     "glob": "search/*/*/README.md",
+     "kind": "example",
+     "hint": "search"
+    }
+   ]
+  },
+  {
+   "id": "78",
+   "name": "Hugging Face Agents Course",
+   "repo": "huggingface/agents-course",
+   "publisher": "Hugging Face",
+   "group": "E · Prompts, Education & Research",
+   "trust": "official",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "units/en/*/*.mdx",
+     "kind": "tutorial",
+     "hint": "agents course",
+     "skip": "quiz|conclusion|discord|live1",
+     "skip_reason": "quiz, conclusion or community page"
+    }
+   ]
+  },
+  {
+   "id": "79",
+   "name": "Learn Prompting",
+   "website": "https://learnprompting.org",
+   "repo": "trigaten/Learn_Prompting",
+   "publisher": "Learn Prompting",
+   "group": "E · Prompts, Education & Research",
+   "trust": "community",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "(docs)/docs/*/*/page.mdx",
+     "kind": "tutorial",
+     "hint": "prompt engineering"
+    }
+   ],
+   "note": "CC BY-NC-SA 4.0: lessons are indexed and linked, not copied."
+  },
+  {
+   "id": "80",
+   "name": "Promptfoo",
+   "repo": "promptfoo/promptfoo",
+   "publisher": "Promptfoo",
+   "group": "E · Prompts, Education & Research",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs",
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^plugins/promptfoo/",
+     "^examples/[^/]+/README\\.md$"
+    ]
+   },
+   "card": {
+    "kind": "tool",
+    "title": "Promptfoo",
+    "hint": "llm eval testing red team"
+   },
+   "docs": [
+    {
+     "glob": "examples/*/README.md",
+     "kind": "example",
+     "hint": "llm eval"
+    }
+   ]
+  },
+  {
+   "id": "81",
+   "name": "DSPy",
+   "repo": "stanfordnlp/dspy",
+   "publisher": "Stanford NLP",
+   "group": "E · Prompts, Education & Research",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "DSPy",
+    "hint": "prompt optimization framework"
+   },
+   "docs": [
+    {
+     "glob": "docs/docs/tutorials/*/index.md",
+     "kind": "tutorial",
+     "hint": "dspy tutorial"
+    },
+    {
+     "glob": "docs/docs/tutorials/*/index.ipynb",
+     "kind": "tutorial",
+     "hint": "dspy tutorial"
+    }
+   ]
+  },
+  {
+   "id": "82",
+   "name": "Intel OpenVINO Notebooks",
+   "repo": "openvinotoolkit/openvino_notebooks",
+   "publisher": "Intel (OpenVINO)",
+   "group": "E · Prompts, Education & Research",
+   "trust": "official",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "notebooks/*/README.md",
+     "kind": "example",
+     "hint": "openvino notebook"
+    }
+   ]
+  },
+  {
+   "id": "83",
+   "name": "Meta Llama Cookbook",
+   "repo": "meta-llama/llama-cookbook",
+   "publisher": "Meta",
+   "group": "E · Prompts, Education & Research",
+   "trust": "official",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "end-to-end-use-cases/*/README.md",
+     "kind": "example",
+     "hint": "llama"
+    },
+    {
+     "glob": "getting-started/*/README.md",
+     "kind": "example",
+     "hint": "llama"
+    },
+    {
+     "glob": "3p-integrations/*/README.md",
+     "kind": "example",
+     "hint": "llama integration"
+    }
+   ]
+  },
+  {
+   "id": "84",
+   "name": "Mistral Cookbook",
+   "repo": "mistralai/cookbook",
+   "publisher": "Mistral AI",
+   "group": "E · Prompts, Education & Research",
+   "trust": "official",
+   "adapters": [
+    "docs",
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {
+    "include": [
+     "^skills/",
+     "^mistral/",
+     "^third_party/",
+     "^concept-deep-dive/"
+    ]
+   },
+   "docs": [
+    {
+     "glob": "mistral/*/*/README.md",
+     "kind": "example",
+     "hint": "mistral"
+    },
+    {
+     "glob": "third_party/*/README.md",
+     "kind": "example",
+     "hint": "mistral integration"
+    },
+    {
+     "glob": "concept-deep-dive/*/README.md",
+     "kind": "example",
+     "hint": "mistral"
+    }
+   ]
+  },
+  {
+   "id": "85",
+   "name": "Qwen-Agent",
+   "repo": "QwenLM/Qwen-Agent",
+   "publisher": "Qwen (Alibaba)",
+   "group": "E · Prompts, Education & Research",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "Qwen-Agent",
+    "hint": "agent framework qwen"
+   }
+  },
+  {
+   "id": "86",
+   "name": "Ollama",
+   "website": "https://ollama.com",
+   "repo": "ollama/ollama",
+   "publisher": "Ollama",
+   "group": "E · Prompts, Education & Research",
+   "trust": "official",
+   "adapters": [
+    "repo_card",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-01",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "Ollama",
+    "hint": "local llm models"
+   },
+   "docs": [
+    {
+     "glob": "docs/integrations/*.mdx",
+     "kind": "tutorial",
+     "hint": "ollama integration"
+    }
+   ]
   }
  ]
 }

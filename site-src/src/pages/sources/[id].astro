@@ -1,0 +1,75 @@
+---
+// One page per source / publisher. Numbers are baked in at build time and refreshed in the browser from
+// /hub/sources.json after every daily sync (HubLive). The list below is the live hub filtered to this source.
+import HubPage from '../../components/HubPage.astro';
+import HubExplorer from '../../components/HubExplorer.tsx';
+import { hubJSON } from '../../lib/hub-build';
+import fs from 'node:fs';
+import path from 'node:path';
+export const prerender = true;
+type Src = { id: string; name: string; website?: string; repo?: string; repos?: string[]; publisher?: string; group?: string; trust?: string; note?: string; adapters: string[]; alias_of?: string };
+export function getStaticPaths() {
+  const reg = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), '../code-to-motion/sync/sources.json'), 'utf-8')).sources as Src[];
+  const all: Src[] = [{ id: '00', name: 'Skilo Originals', repo: 'mostafaabodee6-dev/code-to-motion', website: 'https://skilo.site/originals/', publisher: 'Skilo (Abdulrahman Mostafa)', group: 'Skilo', trust: 'skilo', adapters: ['originals'] }, ...reg];
+  return all.map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+const { s } = Astro.props as { s: Src };
+const reps = hubJSON<any[]>('sources.json', []);
+const r = reps.find((x) => x.id === s.id) || { status: 'pending', indexed: 0, errors: [] };
+const repos = s.repos || (s.repo ? [s.repo] : []);
+const day = (t?: number) => (t ? new Date(t * 1000).toISOString().slice(0, 10) : '—');
+const trust = s.trust === 'official' ? ['Official source', 'مصدر رسمي'] : s.trust === 'skilo' ? ['Skilo Original', 'من Skilo'] : ['Community source', 'مصدر مجتمعي'];
+const ref = (s.adapters || []).includes('reference');
+const tools = Object.entries<number>(r.platforms || {}).sort((a, b) => b[1] - a[1]);
+const lic = Object.entries<number>(r.licenses || {}).sort((a, b) => b[1] - a[1]);
+const types = Object.entries<number>(r.by_type || {}).sort((a, b) => b[1] - a[1]);
+const excl = Object.entries<number>(r.excluded_reasons || {});
+---
+<HubPage wide title={`${s.name} — ${s.publisher || 'source'} · Skilo sources`} description={`${s.name} by ${s.publisher || 'its publisher'}: ${r.indexed || 0} items indexed on Skilo, with licenses, sync status and tool compatibility.`}
+  en={s.name} ar={s.name}>
+  <nav class="hub-crumbs" aria-label="Breadcrumb"><a href="/sources/"><span class="ctm-en">Sources</span><span class="ctm-ar">المصادر</span></a><span aria-hidden="true">/</span><span class="font-ui-mono">{s.id}</span></nav>
+  <section class="hub-srcpage" data-no-i18n>
+    <div class="hub-srchead">
+      <span class="hub-pubmark" aria-hidden="true">{(s.publisher || s.name).replace(/[^A-Za-z ]/g, '').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase()}</span>
+      <div>
+        <p class="hub-muted"><span class="ctm-en">Publisher</span><span class="ctm-ar">الناشر</span>: <strong>{s.publisher || '—'}</strong> · {s.group}</p>
+        <p class="hub-tags">
+          <span class:list={['hub-badge', s.trust === 'official' ? 'hub-badge-off' : s.trust === 'skilo' ? 'hub-badge-orig' : '']}><span class="ctm-en">{trust[0]}</span><span class="ctm-ar">{trust[1]}</span></span>
+          <span class="hub-badge hub-badge-state" data-hub={`src:${s.id}:state`} data-state={r.status}>{r.status}</span>
+          {s.alias_of && <a class="hub-badge" href={`/sources/${s.alias_of}/`}><span class="ctm-en">Same repository as source {s.alias_of}</span><span class="ctm-ar">نفس مستودع المصدر {s.alias_of}</span></a>}
+        </p>
+        <p class="hub-small">
+          {s.website && <><a href={s.website} target="_blank" rel="noopener noreferrer"><span class="ctm-en">Official website</span><span class="ctm-ar">الموقع الرسمي</span></a> · </>}
+          {repos.map((x, i) => <>{i ? ' · ' : ''}<a href={`https://github.com/${x}`} target="_blank" rel="noopener noreferrer" dir="ltr">GitHub: {x}</a></>)}
+        </p>
+      </div>
+    </div>
+    <dl class="hub-kpis">
+      <div><dt><span class="ctm-en">Indexed</span><span class="ctm-ar">مفهرس</span></dt><dd class="font-ui-mono" data-hub={`src:${s.id}:indexed`}>{r.indexed ?? 0}</dd></div>
+      <div><dt><span class="ctm-en">Found</span><span class="ctm-ar">مكتشف</span></dt><dd class="font-ui-mono" data-hub={`src:${s.id}:discovered`}>{r.discovered ?? 0}</dd></div>
+      <div><dt><span class="ctm-en">Content shown</span><span class="ctm-ar">بمحتواه</span></dt><dd class="font-ui-mono" data-hub={`src:${s.id}:imported_with_content`}>{r.imported_with_content ?? 0}</dd></div>
+      <div><dt><span class="ctm-en">Link only</span><span class="ctm-ar">رابط فقط</span></dt><dd class="font-ui-mono" data-hub={`src:${s.id}:link_only`}>{r.link_only ?? 0}</dd></div>
+      <div><dt><span class="ctm-en">Duplicates merged</span><span class="ctm-ar">مكررات مدمجة</span></dt><dd class="font-ui-mono" data-hub={`src:${s.id}:duplicates`}>{r.duplicates ?? 0}</dd></div>
+      <div><dt><span class="ctm-en">Excluded</span><span class="ctm-ar">مستبعد</span></dt><dd class="font-ui-mono" data-hub={`src:${s.id}:excluded`}>{r.excluded ?? 0}</dd></div>
+      <div><dt><span class="ctm-en">Awaiting review</span><span class="ctm-ar">بانتظار المراجعة</span></dt><dd class="font-ui-mono" data-hub={`src:${s.id}:needs_review`}>{r.needs_review ?? 0}</dd></div>
+      <div><dt><span class="ctm-en">Reviewed</span><span class="ctm-ar">تمت مراجعته</span></dt><dd class="font-ui-mono" data-hub={`src:${s.id}:reviewed`}>{r.reviewed ?? 0}</dd></div>
+      <div><dt><span class="ctm-en">Indexable pages</span><span class="ctm-ar">صفحات قابلة للأرشفة</span></dt><dd class="font-ui-mono" data-hub={`src:${s.id}:indexable_pages`}>{r.indexable_pages ?? 0}</dd></div>
+      <div><dt><span class="ctm-en">Last successful sync</span><span class="ctm-ar">آخر مزامنة ناجحة</span></dt><dd class="font-ui-mono" data-hub={`src:${s.id}:last_success`}>{day(r.last_success)}</dd></div>
+      <div><dt><span class="ctm-en">Last upstream change</span><span class="ctm-ar">آخر تحديث في المصدر</span></dt><dd class="font-ui-mono">{(r.commit_date || '—').slice(0, 10)}</dd></div>
+      <div><dt><span class="ctm-en">License (repository)</span><span class="ctm-ar">ترخيص المستودع</span></dt><dd>{r.license || '—'}</dd></div>
+    </dl>
+    {s.note && <p class="hub-note">{s.note}</p>}
+    {ref && <p class="hub-note"><span class="ctm-en">Reference source: used for compatibility and documentation, not as a component source.</span><span class="ctm-ar">مصدر مرجعي: نستخدمه للتوافق والتوثيق، وليس مصدر مكونات.</span></p>}
+    {r.errors?.length > 0 && <p class="hub-warn" role="note"><span class="ctm-en">Last sync failed, so the last good data is shown:</span><span class="ctm-ar">فشلت آخر مزامنة، ونعرض آخر نسخة سليمة:</span> <code>{r.errors[0]}</code></p>}
+    <div class="hub-srcgrid">
+      {types.length > 0 && <div><h2><span class="ctm-en">Content types</span><span class="ctm-ar">أنواع المحتوى</span></h2><ul class="hub-list">{types.map(([k, v]) => <li><a href={`/explore/?src=${s.id}&type=${k}`}>{k}</a> <span class="font-ui-mono hub-muted">{v}</span></li>)}</ul></div>}
+      {lic.length > 0 && <div><h2><span class="ctm-en">Licenses (per item)</span><span class="ctm-ar">التراخيص (لكل عنصر)</span></h2><ul class="hub-list">{lic.map(([k, v]) => <li>{k} <span class="font-ui-mono hub-muted">{v}</span></li>)}</ul></div>}
+      {tools.length > 0 && <div><h2><span class="ctm-en">Works with (native or compatible)</span><span class="ctm-ar">يشتغل مع (أصلي أو متوافق)</span></h2><ul class="hub-list">{tools.slice(0, 12).map(([k, v]) => <li>{k} <span class="font-ui-mono hub-muted">{v}</span></li>)}</ul></div>}
+      {excl.length > 0 && <div><h2><span class="ctm-en">Why items were excluded</span><span class="ctm-ar">أسباب الاستبعاد</span></h2><ul class="hub-list">{excl.map(([k, v]) => <li>{k} <span class="font-ui-mono hub-muted">{v}</span></li>)}</ul></div>}
+    </div>
+  </section>
+  {(r.indexed || 0) > 0 && <>
+    <h2 class="hub-h2"><span class="ctm-en">Components from this source</span><span class="ctm-ar">مكونات هذا المصدر</span></h2>
+    <HubExplorer client:idle preset={{ src: s.id }} />
+  </>}
+</HubPage>

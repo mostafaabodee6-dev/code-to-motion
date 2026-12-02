@@ -1,0 +1,4 @@
+{
+ "_why": "Reviewed 2026-12-01. These packages run only at build time (Astro builds a static site; nothing of them runs on skilo.site). Astro's define:vars issue needs attacker-controlled values: the only use is the build-time constant gaId. Plan: move to Astro 7 in a separate change and re-test every page.",
+ "packages": ["astro", "@astrojs/cloudflare", "esbuild", "miniflare", "sharp", "undici", "wrangler", "ws", "zod", "zod-to-ts"]
+}

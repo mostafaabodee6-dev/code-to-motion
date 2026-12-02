@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { getIndex, search, isAr, L, TYPE_LABEL, itemUrl, entryUrl, type Entry } from '../lib/hub';
+import { getIndexProgressive, search, isAr, L, TYPE_LABEL, itemUrl, entryUrl, type Entry } from '../lib/hub';
 import { TypeMark } from './HubExplorer';
 
 // Global quick search: Ctrl/Cmd + K or "/" from anywhere, or any [data-hub-search] button.
@@ -28,7 +28,7 @@ export default function HubSearch() {
   useEffect(() => {
     if (!open) { (last.current as HTMLElement | null)?.focus?.(); return; }
     setTimeout(() => input.current?.focus(), 10);
-    if (!all) getIndex().then(setAll).catch(() => setAll([]));
+    if (!all) getIndexProgressive(undefined, (list) => setAll(list)).catch(() => setAll([]));
   }, [open]);
   useEffect(() => { if (all) { setRes(q.trim() ? search(all, q, 12) : []); setSel(0); } }, [q, all]);
 

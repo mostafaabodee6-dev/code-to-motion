@@ -1,0 +1,14 @@
+---
+// Page template for every item (/i/<id>/). It is never shown as is: cloudflare/worker.js fills the tokens
+// (title, description, canonical id, JSON-LD, a server-rendered copy of the item and the item data)
+// before sending the page. HubItem then takes over in the browser.
+import HubPage from '../../components/HubPage.astro';
+import HubItem from '../../components/HubItem.tsx';
+export const prerender = true;
+---
+<HubPage wide title="SKILOTITLETOKEN" description="SKILODESCTOKEN" en="" ar="" canonical="/i/SKILOIDTOKEN/" og="/og/site.png">
+  <script type="application/ld+json" is:inline set:html="SKILOLDTOKEN"></script>
+  <div id="skilo-ssr" class="hub-item" set:html="SKILOSSRTOKEN"></div>
+  <script type="application/json" id="skilo-item" is:inline set:html="SKILOJSONTOKEN"></script>
+  <HubItem client:only="react" />
+</HubPage>

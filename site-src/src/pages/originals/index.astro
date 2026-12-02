@@ -1,12 +1,68 @@
 ---
+// Skilo Originals: everything Abdulrahman Mostafa made for Skilo and the CODE TO MOTION workshop.
+// File sizes are read from kit/ at build time; links to the workshop and its downloads stay the same.
 import HubPage from '../../components/HubPage.astro';
 import HubExplorer from '../../components/HubExplorer.tsx';
+import picksData from '../../data/picks.json';
+import fs from 'node:fs';
+import path from 'node:path';
 export const prerender = true;
+const KIT = path.resolve(process.cwd(), '../code-to-motion/kit');
+const files: Record<string, [string, string]> = {
+  '01-Workshop-Guide.zip': ['Workshop guide', 'دليل الورشة'], '02-Starter-Project.zip': ['Starter project', 'مشروع البداية'],
+  '03-Final-Project.zip': ['Final project', 'المشروع النهائي'], '04-Project-Checkpoints.zip': ['Project checkpoints', 'نقاط حفظ المشروع'],
+  '05-Remotion-Templates.zip': ['Remotion templates', 'قوالب Remotion'], '06-AI-Skills.zip': ['AI skills', 'سكلز الذكاء الاصطناعي'],
+  '07-AI-Agents.zip': ['AI agents', 'إيجنتس الذكاء الاصطناعي'], '08-Prompt-Library.zip': ['Prompt library', 'مكتبة البرومبتات'],
+  '09-Agent-Setup.zip': ['Agent setup', 'تجهيز الوكيل'], '10-Sample-Assets.zip': ['Sample assets', 'ملفات تجريبية'],
+  '11-Exercises.zip': ['Exercises', 'التمارين'], '12-Troubleshooting.zip': ['Troubleshooting', 'حل المشاكل'],
+  '13-Challenge-Project.zip': ['Challenge project', 'مشروع التحدي'], '14-Sample-Outputs.zip': ['Sample outputs', 'نماذج النتائج'],
+  'CHEAT-SHEET.pdf': ['Cheat sheet (PDF)', 'ورقة المراجعة السريعة (PDF)'],
+};
+const size = (f: string) => { try { const b = fs.statSync(path.join(KIT, f)).size; return b > 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.ceil(b / 1e3)} KB`; } catch { return null; } };
+const kit = Object.entries(files).map(([f, n]) => ({ f, n, s: size(f) })).filter((x) => x.s);
+const picks = (picksData as any).items as { key: string; note: string; noteEn: string }[];
 ---
-<HubPage wide ascii="skilo" title="Skilo Originals — skills, agents and prompts by Abdulrahman Mostafa" description="Skills, agents and prompts made for the CODE TO MOTION workshop: motion graphics and video with code and AI agents."
+<HubPage wide ascii="skilo" title="Skilo Originals — skills, agents, prompts and workshop files by Abdulrahman Mostafa" description="Skills, agents and prompts made for the CODE TO MOTION workshop, the full workshop kit, free files and hand-picked components."
   en="Skilo Originals" ar="من صنع Skilo"
-  introEn="Made by Abdulrahman Mostafa for the CODE TO MOTION workshop: Remotion skills, motion agents and a prompt library."
-  introAr="من صنع عبدالرحمن مصطفى لورشة CODE TO MOTION: سكلز Remotion وإيجنتس الموشن ومكتبة برومبتات.">
-  <p class="hub-note"><a href="/mine/"><span class="ctm-en">Full pages with download links</span><span class="ctm-ar">الصفحات الكاملة مع روابط التحميل</span></a> · <a href="/library.html">CODE TO MOTION</a></p>
+  introEn="Made by Abdulrahman Mostafa for Skilo and the CODE TO MOTION workshop (motion graphics and video with code and AI agents)."
+  introAr="من صنع عبدالرحمن مصطفى لـ Skilo ولورشة CODE TO MOTION (موشن جرافيك وفيديو بالكود ووكلاء الذكاء الاصطناعي).">
+  <nav class="hub-chips" aria-label="Sections">
+    <a href="#made"><span class="ctm-en">Skills, agents, prompts</span><span class="ctm-ar">السكلز والإيجنتس والبرومبتات</span></a>
+    <a href="#workshop"><span class="ctm-en">Workshop</span><span class="ctm-ar">الورشة</span></a>
+    <a href="#files"><span class="ctm-en">Free files</span><span class="ctm-ar">ملفات مجانية</span></a>
+    <a href="#picks"><span class="ctm-en">Abdulrahman's picks</span><span class="ctm-ar">اختيارات عبدالرحمن</span></a>
+  </nav>
+
+  <section id="workshop" class="hub-panel">
+    <h2>CODE TO MOTION</h2>
+    <p class="hub-muted"><span class="ctm-en">An online workshop on making motion graphics with code (Remotion) and AI agents. Everything below is free.</span><span class="ctm-ar">ورشة أونلاين عن صناعة الموشن جرافيك بالكود (Remotion) ووكلاء الذكاء الاصطناعي. كل اللي تحت مجاني.</span></p>
+    <div class="hub-actions" style="margin-top:12px">
+      <a class="hub-btn" href="/library.html"><span class="ctm-en">Workshop library</span><span class="ctm-ar">مكتبة الورشة</span></a>
+      <a class="hub-btn hub-btn-soft" href="/workshop/"><span class="ctm-en">Workshop page</span><span class="ctm-ar">صفحة الورشة</span></a>
+      <a class="hub-btn hub-btn-soft" href="/arena/"><span class="ctm-en">Motion Arena</span><span class="ctm-ar">ساحة الموشن</span></a>
+      <a class="hub-btn hub-btn-soft" href="/mine/"><span class="ctm-en">Skill and agent pages</span><span class="ctm-ar">صفحات السكلز والإيجنتس</span></a>
+      <a class="hub-btn hub-btn-soft" href="https://github.com/mostafaabodee6-dev/code-to-motion/releases/tag/kit-v1" rel="noopener"><span class="ctm-en">Full kit (GitHub Releases)</span><span class="ctm-ar">الحزمة كاملة (GitHub Releases)</span></a>
+    </div>
+  </section>
+
+  <section id="files" class="hub-panel">
+    <h2><span class="ctm-en">Free files</span><span class="ctm-ar">ملفات مجانية</span></h2>
+    <ul class="hub-list">
+      {kit.map((k) => <li class="hub-row"><a href={`/kit/${k.f}`} download><span class="ctm-en">{k.n[0]}</span><span class="ctm-ar">{k.n[1]}</span></a><small class="hub-muted font-ui-mono" dir="ltr">{k.f} · {k.s}</small></li>)}
+    </ul>
+  </section>
+
+  <section id="picks" class="hub-panel">
+    <h2><span class="ctm-en">Abdulrahman's picks</span><span class="ctm-ar">اختيارات عبدالرحمن</span></h2>
+    <p class="hub-muted"><span class="ctm-en">Components Abdulrahman uses. His notes will appear here when he adds them.</span><span class="ctm-ar">مكونات يستخدمها عبدالرحمن. رأيه في كل واحد يظهر هنا لما يضيفه.</span></p>
+    <ul class="hub-list">
+      {picks.map((p) => { const [type, ...rest] = p.key.split('/'); return (
+        <li class="hub-row"><a href={`/component/${type}/${rest.join('/')}/`} dir="ltr">{rest[rest.length - 1].replace(/-/g, ' ')}</a>
+          {(p.note || p.noteEn) ? <small><span class="ctm-ar">{p.note}</span><span class="ctm-en">{p.noteEn}</span></small> : <small class="hub-muted">{type}</small>}</li>
+      ); })}
+    </ul>
+  </section>
+
+  <h2 id="made" class="hub-h2"><span class="ctm-en">Skills, agents and prompts</span><span class="ctm-ar">السكلز والإيجنتس والبرومبتات</span></h2>
   <HubExplorer client:load preset={{ original: true, types: ['skill', 'agent', 'prompt'] }} />
 </HubPage>

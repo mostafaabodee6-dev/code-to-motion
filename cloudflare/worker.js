@@ -1,23 +1,232 @@
 // Skilo on Cloudflare Workers (skilo.site).
-// The site is built for the domain root. This Worker only:
+//
+// The static site (Astro build + hub data) is served from the repository root by the ASSETS binding.
+// This Worker:
 //   1. redirects old GitHub Pages style links (/code-to-motion/...) to the same path without the prefix;
-//   2. serves the static files, with long caching for fingerprinted build assets.
+//   2. redirects the old query-string item page (/item/?id=…) to the item's own URL (/i/<id>/);
+//   3. renders /i/<id>/ for every item in the hub: it reads the item from its data shard
+//      (/hub/items/NNNN.json, shard = FNV-1a(id) % 1024), fills the page template (/i/index.html)
+//      with the title, description, canonical URL, Open Graph tags, JSON-LD and a server-rendered copy
+//      of the item, so search engines get real HTML without a static file per item (Cloudflare's free
+//      plan allows 20,000 static files per deployment; the hub has more items than that);
+//   4. caches rendered item pages (Cache API, keyed by the template and shard versions);
+//   5. sets cache and security headers.
+// Imported content is untrusted: everything is HTML-escaped before it goes into the page, and the
+// small Markdown renderer below only produces its own tags.
 
 const PREFIX = '/code-to-motion';
+const SITE = 'https://skilo.site';
+const SHARDS = 1024;
+const ID_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
+
+export function shardOf(id) {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(id)) {
+    h ^= b;
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h % SHARDS;
+}
+
+export function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+// Minimal, safe Markdown → HTML (headings, lists, code, quotes, paragraphs, inline code/bold/links).
+export function md(src) {
+  const lines = String(src || '').replace(/\r\n?/g, '\n').replace(/^---\n[\s\S]*?\n---\n/, '').split('\n');
+  const out = [];
+  let para = [], list = null, inCode = false, code = [];
+  const inline = (t) => esc(t)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, a, h) => `<a href="${h}" rel="nofollow ugc noopener" target="_blank">${a}</a>`)
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '');
+  const flush = () => {
+    if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; }
+    if (list) { out.push(`<${list.tag}>${list.items.map((i) => `<li>${inline(i)}</li>`).join('')}</${list.tag}>`); list = null; }
+  };
+  for (const line of lines) {
+    if (/^\s*```/.test(line)) {
+      if (inCode) { out.push(`<pre dir="ltr"><code>${esc(code.join('\n'))}</code></pre>`); code = []; inCode = false; }
+      else { flush(); inCode = true; }
+      continue;
+    }
+    if (inCode) { code.push(line); continue; }
+    const h = line.match(/^(#{1,6})\s+(.*)$/);
+    if (h) { flush(); const n = Math.min(h[1].length + 1, 6); out.push(`<h${n}>${inline(h[2])}</h${n}>`); continue; }
+    const li = line.match(/^\s*(?:([-*+])|(\d+)[.)])\s+(.*)$/);
+    if (li) {
+      if (para.length) flush();
+      const tag = li[1] ? 'ul' : 'ol';
+      if (!list || list.tag !== tag) { flush(); list = { tag, items: [] }; }
+      list.items.push(li[3]); continue;
+    }
+    if (/^\s*>/.test(line)) { flush(); out.push(`<blockquote>${inline(line.replace(/^\s*>\s?/, ''))}</blockquote>`); continue; }
+    if (!line.trim()) { flush(); continue; }
+    if (/^\s*<[^>]+>\s*$/.test(line)) continue;           // raw HTML lines are dropped
+    if (list) { list.items[list.items.length - 1] += ' ' + line.trim(); continue; }
+    para.push(line.trim());
+  }
+  if (inCode) out.push(`<pre dir="ltr"><code>${esc(code.join('\n'))}</code></pre>`);
+  flush();
+  return out.join('\n');
+}
+
+const TYPE = {
+  skill: ['Skill', 'سكل'], prompt: ['Prompt', 'برومبت'], agent: ['Agent', 'إيجنت'], mcp: ['MCP server', 'خادم MCP'], command: ['Command', 'أمر'],
+  plugin: ['Plugin', 'بلقن'], hook: ['Hook', 'هوك'], setting: ['Setting', 'إعداد'], instruction: ['Instructions', 'تعليمات'], workflow: ['Workflow', 'سير عمل'],
+  tool: ['Tool / library', 'أداة / مكتبة'], mod: ['Mod', 'مود'], loop: ['Loop', 'لوب'], template: ['Template', 'قالب'],
+  example: ['Example', 'مثال'], tutorial: ['Tutorial', 'درس'],
+};
+const TYPE_PATH = { skill: 'skills', agent: 'agents', command: 'commands', mcp: 'mcp-servers', plugin: 'plugins', hook: 'hooks', workflow: 'workflows',
+  prompt: 'prompts', setting: 'settings', instruction: 'instructions', template: 'templates', tool: 'tools', example: 'examples', tutorial: 'tutorials' };
+
+function installText(it) {
+  const i = it.install || {};
+  if (i.npx_skills) return `npx skills add ${i.npx_skills.repo} --skill ${i.npx_skills.skill}`;
+  if (i.mcp && i.mcp.command) return [i.mcp.command, ...(i.mcp.args || [])].join(' ');
+  if (i.mcp && i.mcp.url) return i.mcp.url;
+  if (i.claude_plugin) return `/plugin install ${i.claude_plugin.name}@${i.claude_plugin.marketplace}`;
+  if (i.fabric) return `fabric --pattern ${i.fabric}`;
+  return '';
+}
+
+export function renderItem(it) {
+  const t = TYPE[it.type] || [it.type, it.type];
+  const name = it.title || it.name;
+  const parts = [];
+  parts.push(`<nav class="hub-crumbs" aria-label="Breadcrumb"><a href="/explore/">Explore</a><span aria-hidden="true">/</span><a href="/${TYPE_PATH[it.type] || 'explore'}/">${esc(t[0])}</a></nav>`);
+  parts.push(`<header class="hub-item-head"><div><h1 dir="auto">${esc(name)}</h1>`);
+  if (it.ar) parts.push(`<p class="hub-item-desc" dir="rtl" lang="ar">${esc(it.ar)}</p>`);
+  parts.push(`<p class="hub-item-desc" dir="auto" lang="en">${esc(it.description || '')}</p>`);
+  const tags = (it.tags || []).slice(0, 8).map((x) => `<a class="hub-tag" href="/explore/?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join('');
+  parts.push(`<p class="hub-tags"><span class="hub-badge">${esc(t[0])} · ${esc(t[1])}</span>${it.deprecated ? '<span class="hub-badge hub-badge-warn">Deprecated</span>' : ''}${tags}</p></div></header>`);
+  if (it.caution && it.caution.length) parts.push(`<div class="hub-warn" role="note"><strong>Check before using:</strong> ${esc(it.caution.join(' · '))}.</div>`);
+  const inst = installText(it);
+  if (inst) parts.push(`<section class="hub-panel"><h2>Install</h2><div class="hub-code"><pre dir="ltr"><code>${esc(inst)}</code></pre></div></section>`);
+  const compat = Object.entries(it.compat || {}).filter(([, v]) => v === 'native' || v === 'compatible');
+  if (compat.length) parts.push(`<section class="hub-panel"><h2>Works with</h2><p>${compat.map(([k, v]) => `${esc(k)} (${esc(v)})`).join(', ')}</p></section>`);
+  if (it.content && it.type !== 'workflow') parts.push(`<section class="hub-panel"><h2>Content</h2><div class="markdown-body hub-md" dir="auto">${md(it.content.slice(0, 40000))}</div></section>`);
+  else parts.push(`<section class="hub-panel"><p class="hub-muted">This item's license does not let Skilo republish its content, so only its description and a link to the source are shown.</p></section>`);
+  parts.push(`<section class="hub-panel hub-facts"><h2>Source and license</h2><dl><dt>Source</dt><dd><a href="/sources/${esc(it.source.id)}/">${esc(it.source.name)}</a></dd>` +
+    `<dt>Original</dt><dd><a href="${esc(it.source.url)}" rel="noopener nofollow" dir="ltr">${esc(it.source.repo ? `${it.source.repo}/${it.source.path || ''}` : it.source.url)}</a></dd>` +
+    `<dt>License</dt><dd>${esc(it.license?.spdx || 'Unknown')}</dd></dl></section>`);
+  return parts.join('\n');
+}
+
+function jsonLd(it, url) {
+  const t = TYPE[it.type] || [it.type];
+  const learning = it.type === 'tutorial' || it.type === 'example';
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': learning ? 'LearningResource' : 'SoftwareSourceCode',
+        name: it.title || it.name, description: it.description || undefined, url,
+        ...(learning ? { learningResourceType: t[0] } : { codeRepository: it.source.url, programmingLanguage: undefined }),
+        license: it.license?.spdx && !/Unknown|See /.test(it.license.spdx) ? it.license.spdx : undefined,
+        isBasedOn: it.source.url, keywords: (it.tags || []).join(', ') || undefined,
+        provider: { '@type': 'Organization', name: it.source.name },
+        isPartOf: { '@type': 'WebSite', name: 'Skilo', url: SITE },
+        inLanguage: it.ar ? ['en', 'ar'] : 'en',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Explore', item: `${SITE}/explore/` },
+          { '@type': 'ListItem', position: 2, name: t[0], item: `${SITE}/${TYPE_PATH[it.type] || 'explore'}/` },
+          { '@type': 'ListItem', position: 3, name: it.title || it.name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+const safeJSON = (o) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+
+export function fillTemplate(tpl, it) {
+  const url = `${SITE}/i/${it.id}/`;
+  const t = TYPE[it.type] || [it.type, it.type];
+  const title = `${it.title || it.name} — ${t[0]} · Skilo`;
+  const desc = (it.description || it.ar || `${it.title || it.name} from ${it.source.name}.`).replace(/\s+/g, ' ').slice(0, 158);
+  let html = tpl
+    .replaceAll('SKILOTITLETOKEN', esc(title))
+    .replaceAll('SKILODESCTOKEN', esc(desc))
+    .replaceAll('SKILOIDTOKEN', it.id)
+    .replace('SKILOSSRTOKEN', renderItem(it))
+    .replace('SKILOJSONTOKEN', safeJSON(it))
+    .replace('SKILOLDTOKEN', safeJSON(jsonLd(it, url)));
+  if (!it.static) html = html.replace('<head>', '<head><meta name="robots" content="noindex, follow">');
+  if (it.local_page && it.source.url?.startsWith('/')) html = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${SITE}${esc(it.source.url)}"`);
+  return html;
+}
+
+function withHeaders(res, extra = {}) {
+  const r = new Response(res.body, res);
+  r.headers.set('X-Content-Type-Options', 'nosniff');
+  r.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  r.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  for (const [k, v] of Object.entries(extra)) r.headers.set(k, v);
+  return r;
+}
+
+async function notFound(env, url) {
+  const res = await env.ASSETS.fetch(new Request(new URL('/404.html', url)));
+  return withHeaders(new Response(res.body, { status: 404, headers: res.headers }), { 'Cache-Control': 'no-store' });
+}
+
+async function itemPage(request, env, ctx, url, id) {
+  const shard = shardOf(id);
+  const [tplRes, shardRes] = await Promise.all([
+    env.ASSETS.fetch(new Request(new URL('/i/', url))),
+    env.ASSETS.fetch(new Request(new URL(`/hub/items/${String(shard).padStart(4, '0')}.json`, url))),
+  ]);
+  if (!tplRes.ok || !shardRes.ok) return notFound(env, url);
+  const v = `${tplRes.headers.get('etag') || ''}|${shardRes.headers.get('etag') || ''}`.replace(/[^\w|-]/g, '');
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const key = new Request(`${url.origin}/i/${id}/?v=${encodeURIComponent(v)}`);
+  if (cache) {
+    const hit = await cache.match(key);
+    if (hit) return hit;
+  }
+  const data = await shardRes.json();
+  const it = data[id];
+  if (!it) return notFound(env, url);
+  const html = fillTemplate(await tplRes.text(), it);
+  const res = withHeaders(new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }),
+    { 'Cache-Control': 'public, max-age=300, s-maxage=3600', 'X-Skilo-Shard': String(shard) });
+  if (cache && ctx?.waitUntil) ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === PREFIX || url.pathname.startsWith(PREFIX + '/')) {
-      url.pathname = url.pathname.slice(PREFIX.length) || '/';
+    const p = url.pathname;
+    if (p === PREFIX || p.startsWith(PREFIX + '/')) {
+      url.pathname = p.slice(PREFIX.length) || '/';
       return Response.redirect(url.toString(), 301);
     }
-    const res = await env.ASSETS.fetch(request);
-    if (res.ok && url.pathname.startsWith('/_astro/')) {
-      const r = new Response(res.body, res);
-      r.headers.set('Cache-Control', 'public, max-age=31536000, immutable');
-      return r;
+    if ((p === '/item/' || p === '/item') && url.searchParams.get('id')) {
+      const id = url.searchParams.get('id').toLowerCase();
+      if (ID_RE.test(id)) return Response.redirect(`${url.origin}/i/${id}/`, 301);
     }
+    const m = p.match(/^\/i\/([^/]+)(\/?)$/);
+    if (m && (request.method === 'GET' || request.method === 'HEAD')) {
+      const id = decodeURIComponent(m[1]);
+      if (!ID_RE.test(id)) return notFound(env, url);
+      if (!m[2]) return Response.redirect(`${url.origin}/i/${id}/`, 301);
+      return itemPage(request, env, ctx, url, id);
+    }
+    if (p === '/i' || p === '/i/') return Response.redirect(`${url.origin}/explore/`, 302);
+    // the old catalog list of MCP integrations moved to the hub page (component pages keep their URLs)
+    if (p === '/mcps' || p === '/mcps/') return Response.redirect(`${url.origin}/mcp-servers/`, 301);
+
+    const res = await env.ASSETS.fetch(request);
+    if (res.ok && p.startsWith('/_astro/')) return withHeaders(res, { 'Cache-Control': 'public, max-age=31536000, immutable' });
+    if (res.ok && p.startsWith('/hub/')) return withHeaders(res, { 'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400' });
+    if ((res.headers.get('content-type') || '').includes('text/html')) return withHeaders(res);
     return res;
   },
 };

@@ -1,20 +1,50 @@
 name: Site checks
 
+# Runs on every push and pull request. On main, a passing run moves the `production` branch to the tested
+# commit; point Cloudflare Workers Builds at `production` so nothing untested is deployed.
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Data, links, file sizes and secrets
-        run: python3 tests/check_site.py
+      - name: Install test tools (Playwright for Python + Chromium)
+        run: |
+          python3 -m pip install --quiet --break-system-packages playwright==1.49.1 || python3 -m pip install --quiet playwright==1.49.1
+          python3 -m playwright install --with-deps chromium
+      - name: Unit, data, license, link, sitemap, size and secret checks; browser, responsive, accessibility and performance tests
+        run: bash tests/run_all.sh
+      - name: Dependency audit (site source; reviewed build-time exceptions in tests/audit-allow.json)
+        run: python3 tests/audit.py
+      - name: Secret scan (whole repository history of this push)
+        run: |
+          if git grep -nIE '(sb_secret_[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----|sk-[A-Za-z0-9]{40,})' -- . ':!tests/*' ':!site-src/package-lock.json' | grep -vE 'EXAMPLE|ABCDEFGH|xxxx|ghp_a{36}' ; then
+            echo "Possible secret committed"; exit 1; fi
+
+  promote:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Move production to the tested commit
+        run: git push origin "${GITHUB_SHA}:refs/heads/production" --force

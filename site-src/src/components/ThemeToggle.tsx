@@ -1,63 +1,29 @@
 import { useState, useEffect } from 'react';
-import { toggleTheme, getTheme } from '../lib/theme';
+import { cycleMode, getMode, type ThemeMode } from '../lib/theme';
 
+const LABEL: Record<ThemeMode, [string, string]> = {
+  system: ['Theme: follows your device', 'المظهر: حسب جهازك'],
+  light: ['Theme: light', 'المظهر: فاتح'],
+  dark: ['Theme: dark', 'المظهر: داكن'],
+};
+
+/** Three-way theme switch: system → light → dark. */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
-  const [mounted, setMounted] = useState(false);
-
+  const [mode, setMode] = useState<ThemeMode>('system');
+  const [ar, setAr] = useState(true);
   useEffect(() => {
-    setMounted(true);
-    setTheme(getTheme());
+    setMode(getMode());
+    try { setAr(localStorage.getItem('ctm-lang') !== 'en'); } catch {}
   }, []);
-
-  const handleToggle = () => {
-    const newTheme = toggleTheme();
-    setTheme(newTheme);
-  };
-
-  if (!mounted) return null;
-
+  const label = LABEL[mode][ar ? 1 : 0];
   return (
-    <button
-      onClick={handleToggle}
-      className="relative group p-2 rounded-lg transition-all duration-200 hover:bg-[var(--color-surface-2)] active:scale-95 flex items-center justify-center"
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-    >
-      <div className="relative w-5 h-5">
-        {/* Sun icon for light mode */}
-        <svg
-          className={`absolute inset-0 w-5 h-5 transition-all duration-300 ease-out ${
-            theme === 'light' 
-              ? 'opacity-100 rotate-0 scale-100' 
-              : 'opacity-0 rotate-90 scale-75'
-          }`}
-          style={{ color: 'var(--color-text-primary)' }}
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
-        </svg>
-        
-        {/* Moon icon for dark mode */}
-        <svg
-          className={`absolute inset-0 w-5 h-5 transition-all duration-300 ease-out ${
-            theme === 'dark' 
-              ? 'opacity-100 rotate-0 scale-100' 
-              : 'opacity-0 -rotate-90 scale-75'
-          }`}
-          style={{ color: 'var(--color-text-primary)' }}
-          fill="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path d="M21.64 13a1 1 0 00-1.05-.14 8.05 8.05 0 01-3.37.73 8.15 8.15 0 01-8.14-8.1 8.59 8.59 0 01.25-2A1 1 0 008 2.36a10.14 10.14 0 1014 11.69 1 1 0 00-.36-1.05z" />
-        </svg>
-      </div>
+    <button type="button" onClick={() => setMode(cycleMode())} aria-label={label} title={label}
+      className="relative p-2 rounded-lg transition-colors hover:bg-[var(--color-surface-2)] flex items-center justify-center" data-theme-toggle>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ color: 'var(--color-text-primary)' }}>
+        {mode === 'light' && <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}
+        {mode === 'dark' && <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />}
+        {mode === 'system' && <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /><path d="M12 7a3 3 0 0 0 0 6z" fill="currentColor" /></>}
+      </svg>
     </button>
   );
 }

@@ -27,6 +27,14 @@ def exists(path: str) -> bool:
     return f.exists() or (f / "index.html").exists() or Path(str(f) + ".html").exists()
 
 LINK = re.compile(r'(?:href|src)="(/[^"/][^"]*|/)"')
+# /i/<id>/ pages are rendered by the Worker from hub data: they exist when the id is in the hub
+import json as _json
+HUB_IDS = set()
+for _f in (ROOT / "hub" / "items").glob("*.json"):
+    HUB_IDS.update(_json.loads(_f.read_text()).keys())
+def item_link_ok(link):
+    m = re.match(r"^/i/([^/?#]+)/?", link)
+    return bool(m) and m.group(1) in HUB_IDS
 pages = [p for p in ROOT.rglob("*.html") if not ignored(str(p.relative_to(ROOT))) and ".git/" not in str(p)]
 broken = {}
 for page in pages:
@@ -35,6 +43,10 @@ for page in pages:
     html = re.sub(r"<(pre|code|script|astro-island)\b.*?</\1>", "", page.read_text("utf-8", "ignore"), flags=re.S)
     for link in LINK.findall(html):
         if link.startswith("//") or link.startswith("/item/?") or link.startswith("/cdn-cgi/"): continue
+        if link.split("?")[0].rstrip("/") in ("/mcps",): continue   # redirected by cloudflare/worker.js
+        if link.startswith("/i/"):
+            if link != "/i/" and not item_link_ok(link): broken.setdefault(link, rel)
+            continue
         if not exists(link): broken.setdefault(link, rel)
 for link, where in list(broken.items())[:40]: errors.append(f"broken link {link} (in {where})")
 
@@ -50,7 +62,20 @@ for f in ROOT.rglob("*"):
             if len(set(body)) <= 3 or "ABCDEFGH" in body or "EXAMPLE" in body: continue  # documentation placeholders
             errors.append(f"secret-looking string in {rel}")
 
-print(f"checked {len(pages)} pages")
+# sitemaps: every item URL must be a known id; no file over 50,000 URLs
+for sm in (ROOT / "sitemaps").glob("items-*.xml"):
+    locs = re.findall(r"<loc>https://skilo\.site/i/([^<]+)/</loc>", sm.read_text())
+    if len(locs) > 50000: errors.append(f"{sm.name} has {len(locs)} URLs (limit 50,000)")
+    bad = [x for x in locs if x not in HUB_IDS]
+    if bad: errors.append(f"{sm.name}: {len(bad)} URLs for unknown items, e.g. {bad[0]}")
+if not (ROOT / "sitemap.xml").read_text().startswith("<?xml") or "sitemapindex" not in (ROOT / "sitemap.xml").read_text():
+    errors.append("sitemap.xml is not a sitemap index")
+
+# Cloudflare free plan: at most 20,000 static files per deployment
+deployable = sum(1 for f in ROOT.rglob("*") if f.is_file() and ".git" not in f.parts and not ignored(str(f.relative_to(ROOT))))
+if deployable > 19000: errors.append(f"{deployable} deployable files: too close to Cloudflare's 20,000 file limit")
+
+print(f"checked {len(pages)} pages, {deployable} deployable files")
 if errors:
     print("\n".join(errors)); sys.exit(1)
 print("site ok")

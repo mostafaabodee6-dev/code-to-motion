@@ -7,6 +7,7 @@ import { FilterXSS } from 'xss';
 export type Entry = {
   id: string; n: string; k: string; d: string; c: string | null; g: string[]; s: string; l: string; r: string;
   x: string[]; h: number; u: string | null; o: 0 | 1; f: 0 | 1; t?: string; p?: 0 | 1; a?: string;
+  v?: 0 | 1; /* reviewed by Skilo */ z?: 0 | 1; /* deprecated at the source */
 };
 export type Tool = { id: string; name: string; agent: string | null; skills_dir: string | null; docs: string; manual?: string };
 export type Meta = {
@@ -20,6 +21,7 @@ export type Item = {
   license: { spdx: string; redistributable: boolean; file: string | null }; review: string; caution: string[];
   compat: Record<string, string>; install: any; content: string | null; truncated: boolean; also_in?: { source: string; name: string; url: string }[];
   upstream?: string; platform?: string; original?: boolean; local_page?: boolean; meta?: any; ar?: string; static?: boolean; shard?: number;
+  deprecated?: boolean; reviewed?: boolean; review_note?: string; format?: string; card?: boolean; rev?: string;
 };
 
 export const HUB = '/hub/';
@@ -30,14 +32,24 @@ export function getJSON<T>(file: string): Promise<T> {
   return cache.get(file)!;
 }
 export const getMeta = () => getJSON<Meta>('meta.json');
-export const TYPES = ['skill', 'prompt', 'agent', 'mcp', 'command', 'plugin', 'hook', 'setting', 'instruction', 'workflow', 'tool', 'mod', 'loop', 'template'];
+export const TYPES = ['skill', 'prompt', 'agent', 'mcp', 'command', 'plugin', 'hook', 'setting', 'instruction', 'workflow', 'tool', 'mod', 'loop', 'template', 'example', 'tutorial'];
+// Types that are installed into an AI tool (the rest are examples, lessons and libraries you open at the source).
+export const INSTALLABLE = ['skill', 'agent', 'command', 'plugin', 'hook', 'setting', 'mod', 'loop', 'mcp', 'prompt', 'instruction'];
+export const SHARDS = 1024;
+/** FNV-1a over the UTF-8 id, same as sync/skilo_sync.py and cloudflare/worker.js. */
+export function shardOf(id: string): number {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(id)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h % SHARDS;
+}
 type SearchFile = { t: string[]; c: string[]; s: string[]; l: string[]; r: string[]; x: string[]; rows: any[][] };
 function decode(f: SearchFile): Entry[] {
   return f.rows.map((r) => {
     const x: string[] = [];
     f.x.forEach((tool, i) => { if (r[9] & (1 << i)) x.push(tool); });
     return { id: r[0], n: r[1], k: r[2] || r[1], d: r[3], t: f.t[r[4]], c: r[5] >= 0 ? f.c[r[5]] : null, g: [], s: f.s[r[6]], l: f.l[r[7]],
-      r: f.r[r[8]], x, h: r[10], o: (r[11] & 1) as 0 | 1, f: ((r[11] >> 1) & 1) as 0 | 1, p: ((r[11] >> 2) & 1) as 0 | 1, u: r[12] || null, a: r[13] || undefined };
+      r: f.r[r[8]], x, h: r[10], o: (r[11] & 1) as 0 | 1, f: ((r[11] >> 1) & 1) as 0 | 1, p: ((r[11] >> 2) & 1) as 0 | 1,
+      v: ((r[11] >> 3) & 1) as 0 | 1, z: ((r[11] >> 4) & 1) as 0 | 1, u: r[12] || null, a: r[13] || undefined };
   });
 }
 export async function getIndex(types: string[] = TYPES): Promise<Entry[]> {
@@ -45,14 +57,22 @@ export async function getIndex(types: string[] = TYPES): Promise<Entry[]> {
   const lists = await Promise.all(types.filter((t) => meta.by_type[t]).map((t) => getJSON<SearchFile>(`search-${t}.json`).then(decode)));
   return lists.flat();
 }
-export async function getItem(id: string, shard?: number): Promise<Item | null> {
-  if (shard === undefined) {
-    const all = await getIndex();
-    const e = all.find((x) => x.id === id);
-    if (!e) return null;
-    shard = e.h;
-  }
-  const s = await getJSON<Record<string, Item>>(`items/${String(shard).padStart(3, '0')}.json`);
+const rankKey = (e: Entry) => `${e.o ? 0 : 1}${e.r === 'official' ? 0 : 1}${e.f ? 0 : 1}${(e.n || '').toLowerCase()}`;
+/** Loads the per-type search files in parallel and reports each one as it arrives, so the first cards show
+ *  before the biggest files finish. The merged list keeps the same order as the build (Originals, official, with content). */
+export async function getIndexProgressive(types: string[] = TYPES, onPart: (all: Entry[], done: boolean) => void, first?: string): Promise<void> {
+  const meta = await getMeta();
+  const want = types.filter((t) => meta.by_type[t]).sort((a, b) => (a === first ? -1 : b === first ? 1 : meta.by_type[a] - meta.by_type[b]));
+  let acc: Entry[] = []; let left = want.length;
+  if (!left) { onPart([], true); return; }
+  await Promise.all(want.map((t) => getJSON<SearchFile>(`search-${t}.json`).then(decode).then((list) => {
+    acc = acc.concat(list); left -= 1;
+    const keyed = acc.map((e) => [rankKey(e), e] as const).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    onPart(keyed.map((x) => x[1]), left === 0);
+  })));
+}
+export async function getItem(id: string): Promise<Item | null> {
+  const s = await getJSON<Record<string, Item>>(`items/${String(shardOf(id)).padStart(4, '0')}.json`);
   return s[id] || null;
 }
 
@@ -62,7 +82,7 @@ export const TYPE_LABEL: Record<string, [string, string]> = {
   skill: ['Skills', 'السكلز'], prompt: ['Prompts', 'البرومبتات'], agent: ['Agents', 'الإيجنتس'], mcp: ['MCP servers', 'خوادم MCP'],
   command: ['Commands', 'الأوامر'], plugin: ['Plugins', 'البلقنز'], hook: ['Hooks', 'الهوكس'], setting: ['Settings', 'الإعدادات'],
   instruction: ['Instructions', 'التعليمات'], workflow: ['Workflows', 'سير العمل'], tool: ['Tools', 'الأدوات'], mod: ['Mods', 'المودز'],
-  loop: ['Loops', 'اللوبات'], template: ['Templates', 'القوالب'],
+  loop: ['Loops', 'اللوبات'], template: ['Templates', 'القوالب'], example: ['Examples', 'الأمثلة'], tutorial: ['Tutorials', 'الدروس'],
 };
 export const REVIEW_LABEL: Record<string, [string, string]> = {
   official: ['Official source', 'مصدر رسمي'], community: ['Community source', 'مصدر مجتمعي'],
@@ -216,10 +236,19 @@ export function installFor(item: Item, tool: Tool): Install[] {
       out.push({ title: ['Add it in the app', 'أضفه من التطبيق'], steps: [[tool.manual, tool.manual]] });
     }
     if (inst.cct && tool.id === 'claude-code') out.push({ title: ['With Claude Code Templates', 'عبر Claude Code Templates'], code: `npx claude-code-templates@latest --skill=${inst.cct.path} --yes` });
+  } else if (item.type === 'mcp' && inst.mcp && inst.mcp.url) {
+    const n = String(inst.mcp.name).toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+    if (tool.id === 'claude-code') out.push({ title: ['Add the hosted server to Claude Code', 'أضف الخادم المستضاف إلى Claude Code'], code: `claude mcp add --transport http ${n} ${inst.mcp.url}` });
+    if (tool.id === 'codex') out.push({ title: ['Add to ~/.codex/config.toml', 'أضفه إلى ‎~/.codex/config.toml'], code: `[mcp_servers.${n}]\nurl = "${inst.mcp.url}"` });
+    out.push({ title: ['Server URL (remote MCP)', 'رابط الخادم (MCP عن بعد)'], code: inst.mcp.url });
+    if (inst.mcp.from && inst.mcp.from !== 'server.json') out.push({ title: ['Taken from the project README. Check it there before you connect.', 'مأخوذ من ملف README للمشروع. تأكد منه هناك قبل الربط.'] });
   } else if (item.type === 'mcp' && inst.mcp && inst.mcp.args?.length) {
     const cfg = JSON.stringify({ mcpServers: { [inst.mcp.name]: { command: inst.mcp.command, args: inst.mcp.args } } }, null, 2);
     if (tool.id === 'claude-code') out.push({ title: ['Add to Claude Code', 'أضفه إلى Claude Code'], code: `claude mcp add ${inst.mcp.name} -- ${inst.mcp.command} ${inst.mcp.args.join(' ')}` });
+    if (tool.id === 'codex') out.push({ title: ['Add with the Codex CLI', 'أضفه عبر Codex CLI'], code: `codex mcp add ${inst.mcp.name} -- ${inst.mcp.command} ${inst.mcp.args.join(' ')}` });
+    if (tool.id === 'gemini-cli' || tool.id === 'qwen-code') out.push({ title: [`Add with the ${tool.name} CLI`, `أضفه عبر ${tool.name}`], code: `${tool.id === 'gemini-cli' ? 'gemini' : 'qwen'} mcp add ${inst.mcp.name} ${inst.mcp.command} ${inst.mcp.args.join(' ')}` });
     out.push({ title: ['MCP config (JSON)', 'إعداد MCP بصيغة JSON'], code: cfg });
+    if (inst.mcp.from && inst.mcp.from !== 'server.json') out.push({ title: ['Taken from the project README. Check it there before you run it.', 'مأخوذ من ملف README للمشروع. تأكد منه هناك قبل التشغيل.'] });
   } else if (item.type === 'mcp' && inst.cct && tool.id === 'claude-code') {
     out.push({ title: ['With Claude Code Templates', 'عبر Claude Code Templates'], code: `npx claude-code-templates@latest --mcp=${inst.cct.path} --yes` });
   } else if (['agent', 'command', 'hook', 'setting', 'mod', 'loop'].includes(item.type) && tool.id === 'claude-code') {
@@ -260,7 +289,7 @@ export function pushHistory(e: { id: string; n: string; t: string; h: number }) 
 export function preferredTool(): string { return lib().tool || 'claude-code'; }
 export function setPreferredTool(id: string) { const l = lib(); l.tool = id; saveLib(l); }
 
-export const entryUrl = (e: { id: string; h: number; u?: string | null; p?: number }) =>
-  e.u && e.u.startsWith('/') ? e.u : e.p ? `/i/${e.id}/` : itemUrl(e.id, e.h);
-export const itemUrl = (id: string, h?: number) => `/item/?id=${encodeURIComponent(id)}${h !== undefined && h >= 0 ? `&h=${h}` : ''}`;
+// Every item has its own page at /i/<id>/ (rendered by the Worker); items copied from the old catalog keep their local page.
+export const entryUrl = (e: { id: string; h?: number; u?: string | null; p?: number }) => (e.u && e.u.startsWith('/') ? e.u : itemUrl(e.id));
+export const itemUrl = (id: string, _h?: number) => `/i/${encodeURIComponent(id)}/`;
 export async function copy(text: string): Promise<boolean> { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } }

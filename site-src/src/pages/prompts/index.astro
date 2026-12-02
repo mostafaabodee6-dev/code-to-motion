@@ -1,14 +1,5 @@
 ---
-import HubPage from '../../components/HubPage.astro';
-import HubExplorer from '../../components/HubExplorer.tsx';
-import { buildMeta } from '../../lib/hub-build';
+import HubTypeIndex from '../../components/HubTypeIndex.astro';
 export const prerender = true;
-const m = buildMeta();
-const n = m.by_type['prompt'] || 0;
 ---
-<HubPage wide ascii="prompts" title="Prompts — Skilo" description={`${n} Prompts from ${m.sources} open sources, with license, source and tool compatibility.`}
-  en="Prompts" ar="البرومبتات" introEn={`${n.toLocaleString('en')} items. Each one shows its source, license and which tools it works with.`}
-  introAr={`${n.toLocaleString('en')} عنصر. كل واحد يوضح مصدره وترخيصه والأدوات اللي يشتغل معها.`}>
-  <p class="hub-note"><a href="/prompt-builder/"><span class="ctm-en">Open the Prompt Builder</span><span class="ctm-ar">افتح منشئ البرومبت</span></a></p>
-  <HubExplorer client:load preset={{ type: 'prompt', types: ['prompt'] }} showTypes={false} />
-</HubPage>
+<HubTypeIndex slug="prompts" types={["prompt"]} en="Prompts" ar="البرومبتات" aboutEn="Prompts and prompt patterns you can paste into any chat or tool." aboutAr="برومبتات وأنماط برومبت تلصقها في أي محادثة أو أداة." noteEn="Open the Prompt Builder" noteAr="افتح منشئ البرومبت" noteHref="/prompt-builder/" />

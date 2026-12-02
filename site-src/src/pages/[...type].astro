@@ -61,12 +61,6 @@ const meta = TYPE_META[activeType];
 
 export function getStaticPaths() {
   return [
-    { params: { type: 'skills' } },
-    { params: { type: 'agents' } },
-    { params: { type: 'commands' } },
-    { params: { type: 'settings' } },
-    { params: { type: 'hooks' } },
-    { params: { type: 'mcps' } },
     { params: { type: 'loops' } },
     { params: { type: 'mods' } },
   ];

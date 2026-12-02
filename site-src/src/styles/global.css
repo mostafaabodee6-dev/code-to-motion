@@ -1607,7 +1607,7 @@ html[lang="ar"] .skilo-hero-title { line-height: 1.35; }
 .skilo-more > summary { list-style: none; cursor: pointer; }
 .skilo-more > summary::-webkit-details-marker { display: none; }
 .skilo-more[open] > summary { background: var(--color-surface-2); color: var(--color-text-primary); }
-.skilo-more-panel { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; z-index: 40; display: grid; grid-template-columns: repeat(3, minmax(170px, 1fr)); gap: 18px;
+.skilo-more-panel { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; z-index: 40; display: grid; grid-template-columns: repeat(4, minmax(160px, 1fr)); gap: 18px;
   padding: 18px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface-1); box-shadow: 0 18px 50px #0b072033; }
 .skilo-more-panel a { display: block; padding: 6px 8px; border-radius: 8px; font-size: 13px; color: var(--color-text-secondary); text-decoration: none; }
 .skilo-more-panel a:hover, .skilo-more-panel a:focus-visible { background: var(--color-surface-2); color: var(--color-text-primary); }
@@ -1786,3 +1786,126 @@ html[dir="rtl"] .hub-card::before { border-radius: 3px 0 0 3px; }
 .hub-h1 { background: linear-gradient(90deg, var(--color-text-primary) 60%, #ff2e9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (prefers-reduced-motion: reduce) { .hub-cat::after { transition: none; } }
 [hidden].hub-badge { display: none !important; }
+
+/* ═══════════ Skilo Design System (tokens v1) ═══════════
+   One set of tokens for every Skilo surface. Documented at /design-system/.
+   Identity: a night-violet editing suite (CODE TO MOTION roots): a timeline ruler, a type "rail" on each
+   card, mono type codes (SK, MC, PR…) instead of emoji, and a single magenta→violet signal colour. */
+:root, html.dark {
+  /* colour — neutrals (dark) */
+  --sk-bg: #0b0720; --sk-surface: #120a2e; --sk-surface-2: #1a1040; --sk-surface-3: #23174f;
+  --sk-line: #2a1d55; --sk-line-strong: #3a2a70;
+  --sk-text: #f4f0ff; --sk-text-2: #cfc4ff; --sk-text-3: #a99ed6;
+  /* colour — signal */
+  --sk-accent: #ff4fae; --sk-accent-2: #7b2cff; --sk-focus: #b48cff; --sk-on-accent: #ffffff;
+  --sk-grad: linear-gradient(100deg, #7b2cff 0%, #ff2e9a 60%, #ffb36b 100%);
+  /* colour — status */
+  --sk-ok: #4ade80; --sk-info: #7ea2ff; --sk-warn: #fbbf24; --sk-bad: #f87171;
+  --sk-warn-bg: #f59e0b14; --sk-warn-line: #d9770666;
+  /* colour — content types (the card rail and the type code) */
+  --sk-t-skill: #7b2cff; --sk-t-prompt: #ff2e9a; --sk-t-agent: #2f6bff; --sk-t-mcp: #0e8f9e; --sk-t-command: #b8509a;
+  --sk-t-plugin: #4b3bbf; --sk-t-workflow: #2a7d4f; --sk-t-tool: #2a7d4f; --sk-t-instruction: #8a5a12; --sk-t-hook: #9a4d1b;
+  --sk-t-setting: #5b5675; --sk-t-template: #2f6b8a; --sk-t-example: #2d7f6a; --sk-t-tutorial: #a3561b; --sk-t-mod: #6b3fa0; --sk-t-loop: #3f6fa0;
+  /* type — Space Grotesk (Latin) + IBM Plex Sans Arabic, JetBrains Mono for codes */
+  --sk-font: 'Space Grotesk', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --sk-font-ar: 'IBM Plex Sans Arabic', 'Space Grotesk', system-ui, sans-serif;
+  --sk-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --sk-fs-xs: 11.5px; --sk-fs-sm: 13px; --sk-fs-md: 14.5px; --sk-fs-lg: 16px; --sk-fs-xl: 19px; --sk-fs-2xl: clamp(22px, 3vw, 32px); --sk-fs-3xl: clamp(26px, 3.4vw, 38px);
+  /* space, radius, elevation, motion */
+  --sk-1: 4px; --sk-2: 8px; --sk-3: 12px; --sk-4: 16px; --sk-5: 20px; --sk-6: 24px; --sk-8: 32px; --sk-10: 40px;
+  --sk-r-sm: 8px; --sk-r-md: 12px; --sk-r-lg: 16px; --sk-r-xl: 20px; --sk-r-pill: 999px;
+  --sk-shadow-1: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 8px 24px rgba(5, 2, 20, .45);
+  --sk-shadow-2: 0 18px 50px rgba(11, 7, 32, .35);
+  --sk-ease: cubic-bezier(.2, .7, .2, 1); --sk-fast: 140ms; --sk-mid: 220ms;
+}
+html.light {
+  --sk-bg: #faf8ff; --sk-surface: #ffffff; --sk-surface-2: #f3efff; --sk-surface-3: #e9e2ff;
+  --sk-line: #e4ddfb; --sk-line-strong: #cbbff3;
+  --sk-text: #160d33; --sk-text-2: #3d3366; --sk-text-3: #5f5689;
+  --sk-accent: #d61f84; --sk-accent-2: #6420d9; --sk-focus: #6420d9;
+  --sk-ok: #15803d; --sk-info: #2753c9; --sk-warn: #9a5b00; --sk-bad: #b42318;
+  --sk-shadow-1: 0 1px 2px rgba(22, 13, 51, .06), 0 6px 18px rgba(22, 13, 51, .06);
+  --sk-shadow-2: 0 18px 50px rgba(22, 13, 51, .14);
+}
+html[lang="ar"], [dir="rtl"] { --sk-font: var(--sk-font-ar); }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--sk-focus); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+
+/* type codes and rails read their colour from the tokens */
+.hub-mark { background: var(--sk-t, #5b5675); }
+.hub-card { --rail: var(--sk-t, var(--sk-accent-2)); box-shadow: none; transition: border-color var(--sk-mid) var(--sk-ease), transform var(--sk-mid) var(--sk-ease), box-shadow var(--sk-mid) var(--sk-ease); }
+.hub-card:hover { box-shadow: var(--sk-shadow-1); }
+.hub-mark-skill, .hub-card:has(.hub-mark-skill) { --sk-t: var(--sk-t-skill); } .hub-mark-prompt, .hub-card:has(.hub-mark-prompt) { --sk-t: var(--sk-t-prompt); }
+.hub-mark-agent, .hub-card:has(.hub-mark-agent) { --sk-t: var(--sk-t-agent); } .hub-mark-mcp, .hub-card:has(.hub-mark-mcp) { --sk-t: var(--sk-t-mcp); }
+.hub-mark-command, .hub-card:has(.hub-mark-command) { --sk-t: var(--sk-t-command); } .hub-mark-plugin, .hub-card:has(.hub-mark-plugin) { --sk-t: var(--sk-t-plugin); }
+.hub-mark-workflow, .hub-card:has(.hub-mark-workflow) { --sk-t: var(--sk-t-workflow); } .hub-mark-tool, .hub-card:has(.hub-mark-tool) { --sk-t: var(--sk-t-tool); }
+.hub-mark-instruction, .hub-card:has(.hub-mark-instruction) { --sk-t: var(--sk-t-instruction); } .hub-mark-hook, .hub-card:has(.hub-mark-hook) { --sk-t: var(--sk-t-hook); }
+.hub-mark-setting, .hub-card:has(.hub-mark-setting) { --sk-t: var(--sk-t-setting); } .hub-mark-template, .hub-card:has(.hub-mark-template) { --sk-t: var(--sk-t-template); }
+.hub-mark-example, .hub-card:has(.hub-mark-example) { --sk-t: var(--sk-t-example); } .hub-mark-tutorial, .hub-card:has(.hub-mark-tutorial) { --sk-t: var(--sk-t-tutorial); }
+.hub-mark-mod, .hub-card:has(.hub-mark-mod) { --sk-t: var(--sk-t-mod); } .hub-mark-loop, .hub-card:has(.hub-mark-loop) { --sk-t: var(--sk-t-loop); }
+.hub-badge-rev { border-color: color-mix(in srgb, var(--sk-ok) 45%, transparent); color: var(--sk-ok); }
+.hub-badge-state[data-state="ok"] { color: var(--sk-ok); border-color: color-mix(in srgb, var(--sk-ok) 40%, transparent); }
+.hub-badge-state[data-state="error"] { color: var(--sk-bad); border-color: color-mix(in srgb, var(--sk-bad) 40%, transparent); }
+.hub-badge-state[data-state="duplicate"], .hub-badge-state[data-state="empty"] { color: var(--sk-text-3); }
+
+/* Tool picker (step one on the type pages) */
+.hub-toolpick { margin-top: var(--sk-6); padding: var(--sk-6); border: 1px solid var(--sk-line); border-radius: var(--sk-r-xl); background:
+  linear-gradient(var(--sk-surface), var(--sk-surface)) padding-box, var(--sk-grad) border-box; border-color: transparent; }
+.hub-toolpick h2 { font-size: var(--sk-fs-xl); font-weight: 700; }
+.hub-toolpick > p { margin-top: var(--sk-2); font-size: var(--sk-fs-sm); }
+.hub-toolgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); gap: var(--sk-2); margin-top: var(--sk-5); }
+.hub-toolcard { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-items: center; gap: 2px var(--sk-3); padding: var(--sk-3) var(--sk-4);
+  border-radius: var(--sk-r-md); border: 1px solid var(--sk-line); background: var(--sk-bg); color: var(--sk-text); text-align: start; cursor: pointer;
+  transition: border-color var(--sk-fast) var(--sk-ease), transform var(--sk-fast) var(--sk-ease); }
+.hub-toolcard .hub-logo { grid-row: span 2; }
+.hub-toolcard-name { font-size: var(--sk-fs-sm); font-weight: 600; }
+.hub-toolcard small { font: 500 var(--sk-fs-xs) var(--sk-mono); color: var(--sk-text-3); }
+.hub-toolcard:hover { border-color: var(--sk-line-strong); transform: translateY(-1px); }
+.hub-toolcard.is-on { border-color: var(--sk-accent-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sk-accent-2) 22%, transparent); }
+.hub-toolcard-all { grid-template-columns: 1fr; border-style: dashed; }
+.hub-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sk-2) var(--sk-3); margin-bottom: var(--sk-4); padding: var(--sk-3) var(--sk-4);
+  border-radius: var(--sk-r-md); background: var(--sk-surface-2); font-size: var(--sk-fs-sm); color: var(--sk-text-2); }
+.hub-toolchip { display: inline-flex; align-items: center; gap: 6px; color: var(--sk-text); }
+.hub-toolbar .hub-btn { margin-inline-start: auto; }
+
+/* Source / publisher pages */
+.hub-srcpage { margin-top: var(--sk-4); }
+.hub-srchead { display: flex; gap: var(--sk-4); align-items: flex-start; }
+.hub-pubmark { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--sk-r-lg); background: var(--sk-grad); color: #fff; font: 700 17px var(--sk-mono); flex-shrink: 0; }
+.hub-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: var(--sk-2); margin-top: var(--sk-5); }
+.hub-kpis > div { padding: var(--sk-3) var(--sk-4); border: 1px solid var(--sk-line); border-radius: var(--sk-r-md); background: var(--sk-surface); }
+.hub-kpis dt { font-size: var(--sk-fs-xs); color: var(--sk-text-3); }
+.hub-kpis dd { margin-top: 4px; font-size: var(--sk-fs-lg); font-weight: 650; overflow-wrap: anywhere; }
+.hub-srcgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--sk-4); margin-top: var(--sk-5); }
+.hub-srcgrid h2 { font-size: var(--sk-fs-md); font-weight: 650; }
+.hub-srcgrid .hub-list li { display: flex; justify-content: space-between; gap: var(--sk-3); padding: 6px 0; border-bottom: 1px solid var(--sk-line); font-size: var(--sk-fs-sm); }
+.hub-srcgrid .hub-list a { color: var(--sk-text); }
+
+/* Server-rendered item copy (shown until the interactive view loads, and to crawlers) */
+#skilo-ssr .hub-md { max-height: none; }
+#skilo-ssr h1 { font-size: var(--sk-fs-2xl); font-weight: 700; line-height: 1.2; }
+
+/* Design system page */
+.sk-ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sk-2); margin-top: var(--sk-3); }
+.sk-ds-swatch { border: 1px solid var(--sk-line); border-radius: var(--sk-r-md); overflow: hidden; font-size: var(--sk-fs-xs); }
+.sk-ds-swatch i { display: block; height: 52px; }
+.sk-ds-swatch span { display: block; padding: 6px 8px; font-family: var(--sk-mono); color: var(--sk-text-2); }
+.sk-ds-scale { display: flex; flex-direction: column; gap: var(--sk-2); margin-top: var(--sk-3); }
+.sk-ds-row { display: flex; flex-wrap: wrap; gap: var(--sk-2); align-items: center; margin-top: var(--sk-3); }
+
+/* contrast fixes (axe, WCAG AA) */
+.hub-chips > button small { opacity: 1; color: inherit; }
+.hub-tool.st-unsupported { opacity: 1; } .hub-tool.st-unsupported .hub-tool-name { opacity: .7; }
+.hub-tool.st-unsupported small { color: var(--sk-text-3); }
+html.light .hub-badge-orig { color: #b5126b; border-color: #b5126b66; }
+html.light .hub-badge-off { color: #2449b8; }
+:root, html.dark, html.light { --sk-t-agent: #2a5fe6; --sk-t-prompt: #d0177a; --sk-t-mcp: #0b7480; --sk-t-command: #a3418a; --sk-t-tutorial: #9a4a12; --sk-t-example: #23705c; --sk-t-template: #285f7c; --sk-t-loop: #345f8c; }
+.hub-md:focus-visible, .hub-raw:focus-visible { outline: 2px solid var(--sk-focus); outline-offset: 2px; }
+.hub-viewtoggle { display: inline-flex; margin-inline-start: auto; border: 1px solid var(--sk-line); border-radius: var(--sk-r-sm); overflow: hidden; }
+.hub-viewtoggle button { padding: 6px 12px; font-size: var(--sk-fs-sm); background: transparent; color: var(--sk-text-2); border: 0; cursor: pointer; }
+.hub-viewtoggle button[aria-pressed="true"] { background: var(--sk-surface-2); color: var(--sk-text); }
+.hub-grid.is-list { grid-template-columns: 1fr; gap: 8px; }
+.hub-grid.is-list .hub-card { min-height: 0; display: grid; grid-template-columns: 220px 1fr; grid-template-rows: auto auto; gap: 4px 16px; padding: 12px 16px; }
+.hub-grid.is-list .hub-card-top { grid-row: span 2; align-self: start; }
+.hub-grid.is-list .hub-card-desc { -webkit-line-clamp: 1; }
+@media (max-width: 640px) { .hub-grid.is-list .hub-card { grid-template-columns: 1fr; } .hub-grid.is-list .hub-card-top { grid-row: auto; } }

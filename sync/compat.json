@@ -1,61 +1,405 @@
 {
  "evidence": [
-  {"title": "Agent Skills — clients that support the open SKILL.md format", "url": "https://agentskills.io/", "repo": "agentskills/agentskills (docs/snippets/clients.jsx)"},
-  {"title": "vercel-labs/skills — installer agent definitions (skills folder per tool)", "url": "https://github.com/vercel-labs/skills/blob/main/src/agents/definitions.ts"},
-  {"title": "Model Context Protocol — clients", "url": "https://modelcontextprotocol.io/clients"},
-  {"title": "Claude Code docs — subagents, slash commands, plugins", "url": "https://docs.claude.com/en/docs/claude-code/overview"},
-  {"title": "GitHub Copilot — custom instructions, prompt files, custom agents", "url": "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions"}
+  {
+   "title": "Agent Skills — clients that support the open SKILL.md format",
+   "url": "https://agentskills.io/",
+   "repo": "agentskills/agentskills (docs/snippets/clients.jsx)"
+  },
+  {
+   "title": "vercel-labs/skills — installer agent definitions (skills folder per tool)",
+   "url": "https://github.com/vercel-labs/skills/blob/main/src/agents/definitions.ts"
+  },
+  {
+   "title": "Claude Code docs — subagents, slash commands, plugins",
+   "url": "https://docs.claude.com/en/docs/claude-code/overview"
+  },
+  {
+   "title": "GitHub Copilot — custom instructions, prompt files, custom agents",
+   "url": "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions"
+  },
+  {
+   "title": "MCP in Codex (config.toml, shared by CLI, app and IDE)",
+   "url": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Kiro",
+   "url": "https://kiro.dev/docs/mcp/",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Continue",
+   "url": "https://docs.continue.dev/customize/deep-dives/mcp",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Cline",
+   "url": "https://docs.cline.bot/mcp/mcp-overview",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Roo Code",
+   "url": "https://roocodeinc.github.io/Roo-Code/features/mcp/using-mcp-in-roo/",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Junie (stdio servers)",
+   "url": "https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Antigravity",
+   "url": "https://antigravity.google/docs/mcp",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Augment Code",
+   "url": "https://docs.augmentcode.com/setup-augment/mcp",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Qwen Code",
+   "url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "Windsurf → Devin Local: MCP servers and SKILL.md skills; .windsurf/ still read",
+   "url": "https://docs.devin.ai/desktop/devin-local/customizations",
+   "checked": "2026-12-01"
+  },
+  {
+   "title": "MCP in Gemini CLI",
+   "url": "https://geminicli.com/docs/tools/mcp-server/"
+  },
+  {
+   "title": "MCP in OpenCode",
+   "url": "https://opencode.ai/docs/mcp-servers/"
+  },
+  {
+   "title": "MCP in Amp",
+   "url": "https://ampcode.com/manual#mcp"
+  },
+  {
+   "title": "MCP in Goose (extensions)",
+   "url": "https://block.github.io/goose/docs/getting-started/using-extensions"
+  }
  ],
  "tools": [
-  {"id": "claude-code", "name": "Claude Code", "agent": "claude-code", "skills_dir": ".claude/skills", "docs": "https://docs.claude.com/en/docs/claude-code/skills"},
-  {"id": "claude", "name": "Claude (app)", "agent": null, "skills_dir": null, "docs": "https://support.claude.com/en/articles/12512180-using-skills-in-claude", "manual": "Settings → Capabilities → Skills → upload a ZIP of the skill folder"},
-  {"id": "codex", "name": "OpenAI Codex", "agent": "codex", "skills_dir": ".agents/skills", "docs": "https://developers.openai.com/codex/skills"},
-  {"id": "chatgpt", "name": "ChatGPT", "agent": null, "skills_dir": null, "docs": "https://help.openai.com/"},
-  {"id": "gemini-cli", "name": "Gemini CLI", "agent": "gemini-cli", "skills_dir": ".agents/skills", "docs": "https://geminicli.com/docs/"},
-  {"id": "cursor", "name": "Cursor", "agent": "cursor", "skills_dir": ".agents/skills", "docs": "https://cursor.com/docs"},
-  {"id": "copilot", "name": "GitHub Copilot / VS Code", "agent": "github-copilot", "skills_dir": ".agents/skills", "docs": "https://code.visualstudio.com/docs/copilot/customization/agent-skills"},
-  {"id": "opencode", "name": "OpenCode", "agent": "opencode", "skills_dir": ".agents/skills", "docs": "https://opencode.ai/docs/skills"},
-  {"id": "amp", "name": "Amp", "agent": "amp", "skills_dir": ".agents/skills", "docs": "https://ampcode.com/manual"},
-  {"id": "roo", "name": "Roo Code", "agent": "roo", "skills_dir": ".roo/skills", "docs": "https://docs.roocode.com/"},
-  {"id": "kiro", "name": "Kiro", "agent": "kiro-cli", "skills_dir": ".kiro/skills", "docs": "https://kiro.dev/docs/"},
-  {"id": "goose", "name": "Goose", "agent": "goose", "skills_dir": ".goose/skills", "docs": "https://block.github.io/goose/"},
-  {"id": "junie", "name": "Junie", "agent": "junie", "skills_dir": ".junie/skills", "docs": "https://www.jetbrains.com/help/junie/"},
-  {"id": "trae", "name": "TRAE", "agent": "trae", "skills_dir": ".trae/skills", "docs": "https://docs.trae.ai/"},
-  {"id": "cline", "name": "Cline", "agent": "cline", "skills_dir": ".agents/skills", "docs": "https://docs.cline.bot/"},
-  {"id": "continue", "name": "Continue", "agent": "continue", "skills_dir": ".continue/skills", "docs": "https://docs.continue.dev/"},
-  {"id": "antigravity", "name": "Antigravity", "agent": "antigravity", "skills_dir": ".agents/skills", "docs": "https://antigravity.google/docs"},
-  {"id": "windsurf", "name": "Windsurf", "agent": null, "skills_dir": null, "docs": "https://docs.windsurf.com/"},
-  {"id": "flowise", "name": "Flowise", "agent": null, "skills_dir": null, "docs": "https://docs.flowiseai.com/"},
-  {"id": "crewai", "name": "CrewAI", "agent": null, "skills_dir": null, "docs": "https://docs.crewai.com/"}
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "agent": "claude-code",
+   "skills_dir": ".claude/skills",
+   "docs": "https://docs.claude.com/en/docs/claude-code/skills"
+  },
+  {
+   "id": "claude",
+   "name": "Claude (app)",
+   "agent": null,
+   "skills_dir": null,
+   "docs": "https://support.claude.com/en/articles/12512180-using-skills-in-claude",
+   "manual": "Settings → Capabilities → Skills → upload a ZIP of the skill folder"
+  },
+  {
+   "id": "codex",
+   "name": "OpenAI Codex",
+   "agent": "codex",
+   "skills_dir": ".agents/skills",
+   "docs": "https://developers.openai.com/codex/skills"
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT",
+   "agent": null,
+   "skills_dir": null,
+   "docs": "https://help.openai.com/"
+  },
+  {
+   "id": "gemini-cli",
+   "name": "Gemini CLI",
+   "agent": "gemini-cli",
+   "skills_dir": ".agents/skills",
+   "docs": "https://geminicli.com/docs/"
+  },
+  {
+   "id": "cursor",
+   "name": "Cursor",
+   "agent": "cursor",
+   "skills_dir": ".agents/skills",
+   "docs": "https://cursor.com/docs"
+  },
+  {
+   "id": "copilot",
+   "name": "GitHub Copilot / VS Code",
+   "agent": "github-copilot",
+   "skills_dir": ".agents/skills",
+   "docs": "https://code.visualstudio.com/docs/copilot/customization/agent-skills"
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode",
+   "agent": "opencode",
+   "skills_dir": ".agents/skills",
+   "docs": "https://opencode.ai/docs/skills"
+  },
+  {
+   "id": "amp",
+   "name": "Amp",
+   "agent": "amp",
+   "skills_dir": ".agents/skills",
+   "docs": "https://ampcode.com/manual"
+  },
+  {
+   "id": "roo",
+   "name": "Roo Code",
+   "agent": "roo",
+   "skills_dir": ".roo/skills",
+   "docs": "https://roocodeinc.github.io/Roo-Code/"
+  },
+  {
+   "id": "kiro",
+   "name": "Kiro",
+   "agent": "kiro-cli",
+   "skills_dir": ".kiro/skills",
+   "docs": "https://kiro.dev/docs/"
+  },
+  {
+   "id": "goose",
+   "name": "Goose",
+   "agent": "goose",
+   "skills_dir": ".goose/skills",
+   "docs": "https://block.github.io/goose/"
+  },
+  {
+   "id": "junie",
+   "name": "Junie",
+   "agent": "junie",
+   "skills_dir": ".junie/skills",
+   "docs": "https://www.jetbrains.com/help/junie/"
+  },
+  {
+   "id": "trae",
+   "name": "TRAE",
+   "agent": "trae",
+   "skills_dir": ".trae/skills",
+   "docs": "https://docs.trae.ai/"
+  },
+  {
+   "id": "cline",
+   "name": "Cline",
+   "agent": "cline",
+   "skills_dir": ".agents/skills",
+   "docs": "https://docs.cline.bot/"
+  },
+  {
+   "id": "continue",
+   "name": "Continue",
+   "agent": "continue",
+   "skills_dir": ".continue/skills",
+   "docs": "https://docs.continue.dev/"
+  },
+  {
+   "id": "antigravity",
+   "name": "Antigravity",
+   "agent": "antigravity",
+   "skills_dir": ".agents/skills",
+   "docs": "https://antigravity.google/docs"
+  },
+  {
+   "id": "windsurf",
+   "name": "Windsurf (Devin Local)",
+   "agent": "windsurf",
+   "skills_dir": ".windsurf/skills",
+   "docs": "https://docs.devin.ai/desktop/devin-local/customizations",
+   "note": "Windsurf docs now redirect to Devin Local, which still reads .windsurf/ rules and skills for compatibility."
+  },
+  {
+   "id": "augment",
+   "name": "Augment Code",
+   "agent": "augment",
+   "skills_dir": ".augment/skills",
+   "docs": "https://docs.augmentcode.com/"
+  },
+  {
+   "id": "qwen-code",
+   "name": "Qwen Code",
+   "agent": "qwen-code",
+   "skills_dir": ".qwen/skills",
+   "docs": "https://qwenlm.github.io/qwen-code-docs/"
+  },
+  {
+   "id": "aider",
+   "name": "Aider",
+   "agent": null,
+   "skills_dir": null,
+   "docs": "https://aider.chat/docs/"
+  },
+  {
+   "id": "flowise",
+   "name": "Flowise",
+   "agent": null,
+   "skills_dir": null,
+   "docs": "https://docs.flowiseai.com/"
+  },
+  {
+   "id": "crewai",
+   "name": "CrewAI",
+   "agent": null,
+   "skills_dir": null,
+   "docs": "https://docs.crewai.com/"
+  }
  ],
  "statuses": {
-  "native": {"en": "Native support", "ar": "دعم أصلي"},
-  "compatible": {"en": "Compatible", "ar": "متوافق"},
-  "adapt": {"en": "Requires adaptation", "ar": "يحتاج تعديل"},
-  "experimental": {"en": "Experimental", "ar": "تجريبي"},
-  "unsupported": {"en": "Unsupported", "ar": "غير مدعوم"},
-  "unknown": {"en": "Unknown", "ar": "غير معروف"}
+  "native": {
+   "en": "Native support",
+   "ar": "دعم أصلي"
+  },
+  "compatible": {
+   "en": "Compatible",
+   "ar": "متوافق"
+  },
+  "adapt": {
+   "en": "Requires adaptation",
+   "ar": "يحتاج تعديل"
+  },
+  "experimental": {
+   "en": "Experimental",
+   "ar": "تجريبي"
+  },
+  "unsupported": {
+   "en": "Unsupported",
+   "ar": "غير مدعوم"
+  },
+  "unknown": {
+   "en": "Unknown",
+   "ar": "غير معروف"
+  }
  },
  "by_type": {
-  "skill": {"claude-code": "native", "claude": "native", "codex": "native", "chatgpt": "native", "gemini-cli": "native", "cursor": "native",
-            "copilot": "native", "opencode": "native", "amp": "native", "roo": "native", "kiro": "native", "goose": "native",
-            "junie": "native", "trae": "native", "cline": "compatible", "continue": "compatible", "antigravity": "compatible",
-            "windsurf": "unknown", "flowise": "unsupported", "crewai": "unsupported"},
-  "agent": {"claude-code": "native", "*": "adapt", "flowise": "unsupported", "crewai": "unsupported", "windsurf": "unknown"},
-  "command": {"claude-code": "native", "*": "adapt", "flowise": "unsupported", "crewai": "unsupported", "windsurf": "unknown"},
-  "plugin": {"claude-code": "native", "*": "unsupported", "windsurf": "unknown"},
-  "hook": {"claude-code": "native", "*": "unsupported", "windsurf": "unknown"},
-  "setting": {"claude-code": "native", "*": "unsupported", "windsurf": "unknown"},
-  "mod": {"claude-code": "native", "*": "unsupported", "windsurf": "unknown"},
-  "loop": {"claude-code": "native", "*": "adapt", "windsurf": "unknown"},
-  "template": {"claude-code": "native", "*": "unknown"},
-  "mcp": {"claude-code": "native", "claude": "native", "chatgpt": "native", "cursor": "native", "copilot": "native", "*": "unknown"},
-  "prompt": {"*": "compatible", "flowise": "adapt", "crewai": "adapt"},
-  "instruction": {"copilot": "native", "*": "adapt"},
-  "copilot-instruction": {"copilot": "native", "*": "adapt"},
-  "copilot-prompt": {"copilot": "native", "*": "adapt"},
-  "copilot-agent": {"copilot": "native", "*": "adapt"},
-  "workflow": {"*": "unsupported"},
-  "tool": {"*": "unsupported"}
+  "skill": {
+   "claude-code": "native",
+   "claude": "native",
+   "codex": "native",
+   "chatgpt": "native",
+   "gemini-cli": "native",
+   "cursor": "native",
+   "copilot": "native",
+   "opencode": "native",
+   "amp": "native",
+   "roo": "native",
+   "kiro": "native",
+   "goose": "native",
+   "junie": "native",
+   "trae": "native",
+   "cline": "compatible",
+   "continue": "compatible",
+   "antigravity": "compatible",
+   "windsurf": "compatible",
+   "flowise": "unsupported",
+   "crewai": "unsupported",
+   "augment": "compatible",
+   "qwen-code": "compatible",
+   "aider": "unknown"
+  },
+  "agent": {
+   "claude-code": "native",
+   "*": "adapt",
+   "flowise": "unsupported",
+   "crewai": "unsupported",
+   "aider": "unknown",
+   "windsurf": "adapt"
+  },
+  "command": {
+   "claude-code": "native",
+   "*": "adapt",
+   "flowise": "unsupported",
+   "crewai": "unsupported",
+   "aider": "unknown",
+   "windsurf": "adapt"
+  },
+  "plugin": {
+   "claude-code": "native",
+   "*": "unsupported",
+   "aider": "unknown"
+  },
+  "hook": {
+   "claude-code": "native",
+   "*": "unsupported",
+   "aider": "unknown"
+  },
+  "setting": {
+   "claude-code": "native",
+   "*": "unsupported",
+   "aider": "unknown"
+  },
+  "mod": {
+   "claude-code": "native",
+   "*": "unsupported",
+   "aider": "unknown"
+  },
+  "loop": {
+   "claude-code": "native",
+   "*": "adapt",
+   "aider": "unknown"
+  },
+  "template": {
+   "claude-code": "native",
+   "*": "unknown"
+  },
+  "mcp": {
+   "claude-code": "native",
+   "claude": "native",
+   "chatgpt": "native",
+   "codex": "native",
+   "gemini-cli": "native",
+   "cursor": "native",
+   "copilot": "native",
+   "opencode": "native",
+   "amp": "native",
+   "roo": "native",
+   "kiro": "native",
+   "goose": "native",
+   "junie": "native",
+   "cline": "native",
+   "continue": "native",
+   "antigravity": "native",
+   "augment": "native",
+   "qwen-code": "native",
+   "trae": "compatible",
+   "windsurf": "compatible",
+   "*": "unknown"
+  },
+  "prompt": {
+   "*": "compatible",
+   "flowise": "adapt",
+   "crewai": "adapt"
+  },
+  "instruction": {
+   "copilot": "native",
+   "*": "adapt"
+  },
+  "copilot-instruction": {
+   "copilot": "native",
+   "*": "adapt"
+  },
+  "copilot-prompt": {
+   "copilot": "native",
+   "*": "adapt"
+  },
+  "copilot-agent": {
+   "copilot": "native",
+   "*": "adapt"
+  },
+  "workflow": {
+   "*": "unsupported"
+  },
+  "tool": "none",
+  "example": "none",
+  "tutorial": "none"
+ },
+ "_notes": {
+  "aider": "No official documentation found for Agent Skills or MCP in Aider itself (third-party bridges only), so its status stays unknown.",
+  "trae": "TRAE IDE has MCP settings (Settings → MCP, .trae/mcp.json); the evidence found was third-party guides, so it is marked compatible, not native.",
+  "chatgpt-logo": "OpenAI's brand guidelines require permission to use its logos, so ChatGPT and Codex show text marks."
  }
 }

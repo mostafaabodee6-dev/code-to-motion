@@ -13,6 +13,10 @@ import '@fontsource/space-grotesk/latin-600.css';
 import '@fontsource/space-grotesk/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
+// preload the two text faces used above the fold, so text does not jump when they arrive (CLS)
+import fontLatin400 from '@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2?url';
+import fontLatin700 from '@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url';
+import fontArabic400 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
 import '@fontsource/jetbrains-mono/latin-700.css';
 import '../styles/global.css';
 
@@ -92,6 +96,9 @@ const schemaData = JSON.stringify({
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" href={fontLatin400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontLatin700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontArabic400} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL.href} />
@@ -149,12 +156,14 @@ const schemaData = JSON.stringify({
     <script is:inline>
       // Initialize theme on page load (prevent flash)
       (function() {
-        var stored = localStorage.getItem('agentry-theme');
-        var theme = (stored === 'light' || stored === 'dark') ? stored
-          : 'dark';
+        // 'light' | 'dark' | 'system' (default: follow the device)
+        var stored = null; try { stored = localStorage.getItem('agentry-theme'); } catch (e) {}
+        var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+        var pick = function () { return (stored === 'light' || stored === 'dark') ? stored : (mq && mq.matches ? 'light' : 'dark'); };
         var html = document.documentElement;
-        html.classList.remove('light', 'dark');
-        html.classList.add(theme);
+        var apply = function () { html.classList.remove('light', 'dark'); html.classList.add(pick()); html.dataset.themeMode = stored === 'light' || stored === 'dark' ? stored : 'system'; };
+        apply();
+        if (mq && mq.addEventListener) mq.addEventListener('change', function () { try { stored = localStorage.getItem('agentry-theme'); } catch (e) {} if (stored !== 'light' && stored !== 'dark') apply(); });
       })();
     </script>
     <!-- `relative` makes this box the containing block of absolutely positioned

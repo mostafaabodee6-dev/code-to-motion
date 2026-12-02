@@ -1,11 +1,49 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { getIndex, getMeta, search, isAr, L, TYPE_LABEL, REVIEW_LABEL, itemUrl, entryUrl, toggleFav, lib, type Entry, type Meta } from '../lib/hub';
+import { getIndexProgressive, getMeta, search, isAr, L, TYPE_LABEL, REVIEW_LABEL, entryUrl, toggleFav, lib, saveLib, setPreferredTool, type Entry, type Meta } from '../lib/hub';
+import ToolLogo from './ToolLogo';
 
-type Preset = { type?: string; category?: string; original?: boolean; types?: string[] };
+type Preset = { type?: string; category?: string; original?: boolean; types?: string[]; src?: string };
 const PAGE = 48;
+// Status filter: how the item came in, and what Skilo knows about it.
+const STATUS: Record<string, [string, string]> = {
+  official: ['Official sources', 'مصادر رسمية'], community: ['Community sources', 'مصادر مجتمعية'], 'skilo-original': ['Skilo Originals', 'من Skilo'],
+  reviewed: ['Reviewed by Skilo', 'راجعه Skilo'], unreviewed: ['Not reviewed yet', 'لم يُراجع بعد'], deprecated: ['Deprecated at the source', 'متوقف في المصدر'],
+  'requires-caution': ['Requires caution', 'يحتاج حذر'],
+};
+const statusOk = (e: Entry, r: string) => !r || (r === 'reviewed' ? !!e.v : r === 'unreviewed' ? !e.v : r === 'deprecated' ? !!e.z : e.r === r);
+
+/** Step one on the type pages: pick the AI tool you use, then only what works with it is listed. */
+export function ToolPicker({ meta, entries, ar, value, onPick, tools: initialTools }: { meta: Meta | null; entries: Entry[] | null; ar: boolean; value: string; onPick: (t: string) => void; tools?: { id: string; name: string }[] }) {
+  const counts = useMemo(() => {
+    const c: Record<string, number> = {};
+    (entries || []).forEach((e) => e.x.forEach((t) => { c[t] = (c[t] || 0) + 1; }));
+    return c;
+  }, [entries]);
+  // before the index arrives, list the tools known at build time (same layout, counts filled in later)
+  const tools = entries ? (meta?.tools || initialTools || []).filter((t) => counts[t.id]) : (initialTools || meta?.tools || []);
+  return (
+    <section className="hub-toolpick" aria-labelledby="toolpick-h">
+      <h2 id="toolpick-h">{ar ? 'أي أداة ذكاء اصطناعي تستخدم؟' : 'Which AI tool do you use?'}</h2>
+      <p className="hub-muted">{ar ? 'نعرض لك اللي يشتغل معها فعلًا حسب وثائقها الرسمية، مع أوامر التثبيت الخاصة بها.' : 'You get what actually works with it, based on its official docs, with install steps for that tool.'}</p>
+      <div className="hub-toolgrid" role="radiogroup" aria-label={ar ? 'الأداة' : 'Tool'}>
+        {tools.map((t) => (
+          <button type="button" role="radio" aria-checked={value === t.id} key={t.id} className={`hub-toolcard${value === t.id ? ' is-on' : ''}`} onClick={() => onPick(t.id)}>
+            <ToolLogo id={t.id} name={t.name} size={22} />
+            <span className="hub-toolcard-name">{t.name}</span>
+            <small>{entries ? (counts[t.id] || 0).toLocaleString('en') : '…'}</small>
+          </button>
+        ))}
+        <button type="button" role="radio" aria-checked={value === '*'} className={`hub-toolcard hub-toolcard-all${value === '*' ? ' is-on' : ''}`} onClick={() => onPick('*')}>
+          <span className="hub-toolcard-name">{ar ? 'اعرض الكل' : 'Show everything'}</span>
+          <small>{entries ? entries.length.toLocaleString('en') : '…'}</small>
+        </button>
+      </div>
+    </section>
+  );
+}
 
 export function TypeMark({ t }: { t: string }) {
-  const code: Record<string, string> = { skill: 'SK', prompt: 'PR', agent: 'AG', mcp: 'MC', command: 'CM', plugin: 'PL', hook: 'HK', setting: 'ST', instruction: 'IN', workflow: 'WF', tool: 'TL', mod: 'MD', loop: 'LP', template: 'TP' };
+  const code: Record<string, string> = { skill: 'SK', prompt: 'PR', agent: 'AG', mcp: 'MC', command: 'CM', plugin: 'PL', hook: 'HK', setting: 'ST', instruction: 'IN', workflow: 'WF', tool: 'TL', mod: 'MD', loop: 'LP', template: 'TP', example: 'EX', tutorial: 'TU' };
   return <span className={`hub-mark hub-mark-${t}`} aria-hidden="true">{code[t] || '··'}</span>;
 }
 
@@ -22,6 +60,7 @@ export function Card({ e, meta, ar }: { e: Entry; meta: Meta | null; ar: boolean
         {e.o ? <span className="hub-badge hub-badge-orig">{ar ? 'من Skilo' : 'Skilo Original'}</span>
           : e.r === 'official' ? <span className="hub-badge hub-badge-off">{L(REVIEW_LABEL.official, ar)}</span>
           : e.r === 'requires-caution' ? <span className="hub-badge hub-badge-warn">{L(REVIEW_LABEL['requires-caution'], ar)}</span> : null}
+        {e.z ? <span className="hub-badge hub-badge-warn">{ar ? 'متوقف' : 'Deprecated'}</span> : null}
         <button type="button" className={`hub-fav${fav ? ' is-on' : ''}`} aria-pressed={fav}
           aria-label={fav ? (ar ? 'إزالة من مكتبتي' : 'Remove from My Library') : (ar ? 'حفظ في مكتبتي' : 'Save to My Library')}
           onClick={() => setFav(toggleFav({ id: e.id, n: e.n, t: e.t || 'skill', h: e.h }))}>
@@ -40,7 +79,7 @@ export function Card({ e, meta, ar }: { e: Entry; meta: Meta | null; ar: boolean
   );
 }
 
-export default function HubExplorer({ preset = {}, showTypes = true }: { preset?: Preset; showTypes?: boolean }) {
+export default function HubExplorer({ preset = {}, showTypes = true, toolFirst = false, tools }: { preset?: Preset; showTypes?: boolean; toolFirst?: boolean; tools?: { id: string; name: string }[] }) {
   const [ar, setAr] = useState(true);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [all, setAll] = useState<Entry[] | null>(null);
@@ -49,7 +88,12 @@ export default function HubExplorer({ preset = {}, showTypes = true }: { preset?
   const [type, setType] = useState(preset.type || '');
   const [cat, setCat] = useState(preset.category || '');
   const [tool, setTool] = useState('');
-  const [src, setSrc] = useState('');
+  const [src, setSrc] = useState(preset.src || '');
+  const [picked, setPicked] = useState(!toolFirst);
+  const [loading, setLoading] = useState(true);
+  const [partial, setPartial] = useState(0);
+  const [lic, setLic] = useState('');
+  const [view, setView] = useState<'grid' | 'list'>('grid');
   const [rev, setRev] = useState(preset.original ? 'skilo-original' : '');
   const [full, setFull] = useState(false);
   const [n, setN] = useState(PAGE);
@@ -62,11 +106,13 @@ export default function HubExplorer({ preset = {}, showTypes = true }: { preset?
     if (p.get('q')) setQ(p.get('q')!);
     if (p.get('type') && !preset.type) setType(p.get('type')!);
     if (p.get('cat') && !preset.category) setCat(p.get('cat')!);
-    if (p.get('tool')) setTool(p.get('tool')!);
+    if (p.get('tool')) { setTool(p.get('tool')!); setPicked(true); }
+    else if (toolFirst) { const l = lib() as any; if (l.toolChosen && l.tool) { setTool(l.tool === '*' ? '' : l.tool); setPicked(true); } }
     if (p.get('src')) setSrc(p.get('src')!);
+    if (p.get('status') && STATUS[p.get('status')!]) setRev(p.get('status')!);
     getMeta().then(setMeta).catch((e) => setErr(String(e)));
-    getIndex(preset.types).then(setAll).catch((e) => setErr(String(e)));
-    fetch('/hub/sources.json').then((r) => r.json()).then((s) => setSources(s.filter((x: any) => x.indexed).map((x: any) => ({ id: x.id, name: x.name })))).catch(() => {});
+    getIndexProgressive(preset.types, (list, done) => { if (done) setAll(list); else setPartial(list.length); setLoading(!done); }, p.get('type') || preset.type).catch((e) => setErr(String(e)));
+    fetch('/hub/sources.json').then((r) => r.json()).then((s) => setSources(s.filter((x: any) => x.indexed).map((x: any) => ({ id: x.id, name: `${x.id} · ${x.name}` })))).catch(() => {});
   }, []);
 
   // keep the URL shareable
@@ -74,7 +120,7 @@ export default function HubExplorer({ preset = {}, showTypes = true }: { preset?
     if (!all) return;
     const p = new URLSearchParams();
     if (q) p.set('q', q); if (type && !preset.type) p.set('type', type); if (cat && !preset.category) p.set('cat', cat);
-    if (tool) p.set('tool', tool); if (src) p.set('src', src);
+    if (tool) p.set('tool', tool); if (src && !preset.src) p.set('src', src); if (rev && !preset.original) p.set('status', rev);
     const s = p.toString();
     history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
     setN(PAGE);
@@ -83,9 +129,14 @@ export default function HubExplorer({ preset = {}, showTypes = true }: { preset?
   const results = useMemo(() => {
     if (!all) return [];
     const pool = all.filter((e) => (!type || e.t === type) && (!cat || e.c === cat || (cat === 'none' && !e.c)) && (!tool || e.x.includes(tool))
-      && (!src || e.s === src) && (!rev || e.r === rev) && (!full || e.f));
+      && (!src || e.s === src) && statusOk(e, rev) && (!full || e.f) && (!lic || e.l === lic));
     return q.trim() ? search(pool, q, 100000) : pool;
-  }, [all, q, type, cat, tool, src, rev, full]);
+  }, [all, q, type, cat, tool, src, rev, full, lic]);
+  const licenses = useMemo(() => {
+    const c: Record<string, number> = {};
+    (all || []).forEach((e) => { c[e.l] = (c[e.l] || 0) + 1; });
+    return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 25);
+  }, [all]);
 
   const typeCounts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -94,16 +145,35 @@ export default function HubExplorer({ preset = {}, showTypes = true }: { preset?
   }, [all]);
 
   if (err) return <p className="hub-empty" role="alert">{ar ? 'تعذر تحميل البيانات. حدّث الصفحة.' : 'Could not load the data. Refresh the page.'}</p>;
-  const reset = () => { setQ(''); if (!preset.type) setType(''); if (!preset.category) setCat(''); setTool(''); setSrc(''); setRev(preset.original ? 'skilo-original' : ''); setFull(false); };
+  const reset = () => { setLic(''); setQ(''); if (!preset.type) setType(''); if (!preset.category) setCat(''); setTool(''); if (!preset.src) setSrc(''); setRev(preset.original ? 'skilo-original' : ''); setFull(false); };
+  const pick = (t: string) => {
+    setTool(t === '*' ? '' : t); setPicked(true);
+    if (t !== '*') setPreferredTool(t);
+    const l = lib() as any; l.toolChosen = true; if (t === '*') l.tool = l.tool || 'claude-code'; saveLib(l);
+  };
+  const toolName = meta?.tools.find((t) => t.id === tool)?.name;
+
+  if (toolFirst && !picked) return (
+    <div className="hub-explorer" data-no-i18n>
+      <ToolPicker meta={meta} entries={all} ar={ar} value={tool || ''} onPick={pick} tools={tools} />
+    </div>
+  );
 
   return (
     <div className="hub-explorer" data-no-i18n>
+      {toolFirst && (
+        <div className="hub-toolbar">
+          <span>{tool ? (ar ? 'تعرض المتوافق مع:' : 'Showing what works with:') : (ar ? 'تعرض كل العناصر' : 'Showing everything')}</span>
+          {tool && <strong className="hub-toolchip"><ToolLogo id={tool} name={toolName || tool} />{toolName}</strong>}
+          <button type="button" className="hub-btn hub-btn-soft" onClick={() => setPicked(false)}>{ar ? 'غيّر الأداة' : 'Change tool'}</button>
+        </div>
+      )}
       <div className="hub-searchbar">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" /><path d="m20 20-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
         <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} type="search" dir="auto"
           placeholder={ar ? 'ابحث بالعربي أو الإنجليزي: فيديو، تصميم، PDF، react…' : 'Search in English or Arabic: video, design, PDF, react…'}
           aria-label={ar ? 'بحث' : 'Search'} />
-        <span className="hub-count" aria-live="polite">{all ? results.length.toLocaleString(ar ? 'ar-EG' : 'en') : '…'}</span>
+        <span className="hub-count" aria-live="polite">{all ? results.length.toLocaleString('en') : partial ? partial.toLocaleString('en') + '…' : '…'}</span>
       </div>
 
       {showTypes && (
@@ -133,20 +203,30 @@ export default function HubExplorer({ preset = {}, showTypes = true }: { preset?
             {meta?.tools.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
           </select>
         </label>
-        <label><span>{ar ? 'المصدر' : 'Source'}</span>
+        {!preset.src && <label><span>{ar ? 'المصدر' : 'Source'}</span>
           <select value={src} onChange={(e) => setSrc(e.target.value)}>
             <option value="">{ar ? 'كل المصادر' : 'All sources'}</option>
             {sources.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
-        </label>
+        </label>}
         <label><span>{ar ? 'الحالة' : 'Status'}</span>
           <select value={rev} onChange={(e) => setRev(e.target.value)}>
             <option value="">{ar ? 'الكل' : 'All'}</option>
-            {Object.keys(REVIEW_LABEL).map((r) => <option key={r} value={r}>{L(REVIEW_LABEL[r], ar)}</option>)}
+            {Object.keys(STATUS).map((r) => <option key={r} value={r}>{L(STATUS[r], ar)}</option>)}
+          </select>
+        </label>
+        <label><span>{ar ? 'الترخيص' : 'License'}</span>
+          <select value={lic} onChange={(e) => setLic(e.target.value)}>
+            <option value="">{ar ? 'كل التراخيص' : 'All licenses'}</option>
+            {licenses.map(([l, n]) => <option key={l} value={l}>{l} ({n})</option>)}
           </select>
         </label>
         <label className="hub-check"><input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} /><span>{ar ? 'المحتوى متاح هنا' : 'Content shown here'}</span></label>
         <button type="button" className="hub-reset" onClick={reset}>{ar ? 'مسح الفلاتر' : 'Clear filters'}</button>
+        <div className="hub-viewtoggle" role="group" aria-label={ar ? 'طريقة العرض' : 'View'}>
+          <button type="button" aria-pressed={view === 'grid'} onClick={() => setView('grid')}>{ar ? 'شبكة' : 'Grid'}</button>
+          <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>{ar ? 'قائمة' : 'List'}</button>
+        </div>
       </div>
       {tool && <p className="hub-note">{ar ? 'يظهر فقط ما حالته «دعم أصلي» أو «متوافق» مع هذه الأداة حسب الوثائق الرسمية.' : 'Only items marked Native support or Compatible for this tool, based on official docs.'} <a href="/docs/#compatibility">{ar ? 'كيف نحدد التوافق' : 'How compatibility is decided'}</a></p>}
 
@@ -159,7 +239,7 @@ export default function HubExplorer({ preset = {}, showTypes = true }: { preset?
         </div>
       ) : (
         <>
-          <div className="hub-grid">{results.slice(0, n).map((e) => <Card key={e.id} e={e} meta={meta} ar={ar} />)}</div>
+          <div className={`hub-grid${view === 'list' ? ' is-list' : ''}`}>{results.slice(0, n).map((e) => <Card key={e.id} e={e} meta={meta} ar={ar} />)}</div>
           {n < results.length && (
             <button type="button" className="hub-more" onClick={() => setN(n + PAGE)}>
               {ar ? `عرض المزيد (${results.length - n} متبقي)` : `Show more (${results.length - n} left)`}

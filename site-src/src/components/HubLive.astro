@@ -15,6 +15,7 @@
         const [kind, a, b] = n.dataset.hub!.split(':');
         if (kind === 'total') n.textContent = fmt(meta.total);
         else if (kind === 'sources') n.textContent = String(meta.sources);
+        else if (kind === 'm' && a in meta) n.textContent = fmt(Number(meta[a]) || 0);
         else if (kind === 'cat') { const c = meta.categories.find((x: any) => x.id === a); if (c) n.textContent = fmt(c.count); }
         else if (kind === 'type') n.textContent = fmt(meta.by_type[a] || 0);
         else if (kind === 'generated') n.textContent = new Date(meta.generated * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
@@ -22,6 +23,7 @@
           const r = src.find((x) => x.id === a);
           if (!r) continue;
           if (b === 'status') n.hidden = r.status !== 'error';
+          else if (b === 'state') { n.textContent = r.status; n.dataset.state = r.status; }
           else if (b === 'last_success') n.textContent = day(r.last_success);
           else if (b in r) n.textContent = String(r[b] ?? 0);
         }

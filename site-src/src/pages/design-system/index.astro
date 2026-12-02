@@ -1,0 +1,54 @@
+---
+// Skilo Design System: the tokens and components every page uses (src/styles/global.css, "Skilo Design System").
+import HubPage from '../../components/HubPage.astro';
+export const prerender = true;
+const colors = ['--sk-bg', '--sk-surface', '--sk-surface-2', '--sk-surface-3', '--sk-line', '--sk-line-strong', '--sk-text', '--sk-text-2', '--sk-text-3', '--sk-accent', '--sk-accent-2', '--sk-focus', '--sk-ok', '--sk-info', '--sk-warn', '--sk-bad'];
+const types = ['skill', 'prompt', 'agent', 'mcp', 'command', 'plugin', 'hook', 'setting', 'instruction', 'workflow', 'tool', 'template', 'example', 'tutorial', 'mod', 'loop'];
+const codes: Record<string, string> = { skill: 'SK', prompt: 'PR', agent: 'AG', mcp: 'MC', command: 'CM', plugin: 'PL', hook: 'HK', setting: 'ST', instruction: 'IN', workflow: 'WF', tool: 'TL', mod: 'MD', loop: 'LP', template: 'TP', example: 'EX', tutorial: 'TU' };
+const sizes = ['--sk-fs-xs', '--sk-fs-sm', '--sk-fs-md', '--sk-fs-lg', '--sk-fs-xl', '--sk-fs-2xl', '--sk-fs-3xl'];
+const space = ['--sk-1', '--sk-2', '--sk-3', '--sk-4', '--sk-5', '--sk-6', '--sk-8', '--sk-10'];
+---
+<HubPage wide ascii="design" title="Skilo Design System — tokens and components" description="The colours, type, spacing, motion and components that make up Skilo, in light and dark themes, for Arabic and English."
+  en="Design system" ar="نظام التصميم"
+  introEn="Every Skilo page is built from these tokens. Switch the theme (top bar) to see both palettes. Arabic and English share the same scale; Arabic uses IBM Plex Sans Arabic."
+  introAr="كل صفحات Skilo مبنية من هذه القيم. بدّل المظهر من الشريط العلوي لتشوف اللوحتين. العربي والإنجليزي بنفس المقاسات، والعربي بخط IBM Plex Sans Arabic.">
+  <section class="hub-prose" data-no-i18n>
+    <h2>Identity · الهوية</h2>
+    <p>Night-violet editing suite from CODE TO MOTION: the approved Skilo logo, a timeline ruler under page titles, a colour rail on every card and short mono type codes (SK, MC, PR) instead of emoji icons. One signal gradient (violet → magenta → amber) is used for primary actions only.</p>
+    <p>بيئة مونتاج بنفسجية ليلية من CODE TO MOTION: شعار Skilo المعتمد، مسطرة تايملاين تحت العناوين، شريط لون على كل بطاقة، ورموز أنواع قصيرة (SK و MC و PR) بدل الإيموجي. التدرج (بنفسجي ← وردي ← عنبري) للأزرار الأساسية فقط.</p>
+    <p class="sk-ds-row"><span class="agentry-logo-tile" style="width:64px;height:64px;border-radius:16px;display:grid;place-items:center"><img src="/agentry-mascot.svg" alt="Skilo logo" width="40" height="33" /></span><strong class="agentry-wordmark" style="font-size:28px">Skilo</strong></p>
+  </section>
+  <h2 class="hub-h2">Colour tokens · الألوان</h2>
+  <div class="sk-ds-swatches">{colors.map((c) => <div class="sk-ds-swatch"><i style={`background:var(${c})`}></i><span dir="ltr">{c}</span></div>)}</div>
+  <h2 class="hub-h2">Content types · أنواع المحتوى</h2>
+  <div class="sk-ds-row">{types.map((t) => <span class="sk-ds-row"><span class={`hub-mark hub-mark-${t}`}>{codes[t]}</span><span class="hub-small" style="margin:0">{t}</span></span>)}</div>
+  <h2 class="hub-h2">Type scale · المقاسات</h2>
+  <div class="sk-ds-scale">{sizes.map((v) => <p style={`font-size:var(${v});line-height:1.3`}><span class="font-ui-mono hub-muted" style="font-size:11px" dir="ltr">{v}</span> Skilo مكتبة مكونات الذكاء الاصطناعي</p>)}</div>
+  <h2 class="hub-h2">Spacing · المسافات</h2>
+  <div class="sk-ds-scale">{space.map((v) => <div class="sk-ds-row" style="margin:0"><span class="font-ui-mono hub-muted" style="width:70px;font-size:11px" dir="ltr">{v}</span><i style={`display:block;height:10px;width:var(${v});background:var(--sk-accent-2);border-radius:3px`}></i></div>)}</div>
+  <h2 class="hub-h2">Components · المكونات</h2>
+  <div class="sk-ds-row">
+    <a class="hub-btn" href="#">Primary · أساسي</a><a class="hub-btn hub-btn-soft" href="#">Secondary · ثانوي</a>
+    <span class="hub-badge hub-badge-off">Official source</span><span class="hub-badge hub-badge-orig">Skilo Original</span>
+    <span class="hub-badge hub-badge-rev">Reviewed by Skilo</span><span class="hub-badge hub-badge-warn">Requires caution</span>
+  </div>
+  <div class="hub-grid">
+    <article class="hub-card"><div class="hub-card-top"><span class="hub-mark hub-mark-skill">SK</span><span class="hub-card-type">Skills</span><span class="hub-badge hub-badge-off">Official source</span></div>
+      <span class="hub-card-title">Card title</span><p class="hub-card-desc">Cards show the type code, the type rail, status badges, a two-line description and the category and license.</p>
+      <div class="hub-card-foot"><span>Development</span><span class="hub-dot"></span><span class="hub-muted">MIT</span></div></article>
+    <div class="hub-card hub-skel" aria-hidden="true"></div>
+    <div class="hub-empty"><p>Empty state · ما لقينا نتائج</p></div>
+  </div>
+  <div class="hub-warn" role="note"><strong>Check before using:</strong> warning box for caution flags and deprecated items.</div>
+  <section class="hub-prose" data-no-i18n>
+    <h2>Rules · القواعد</h2>
+    <ul>
+      <li>Themes: System (follows the device), Light, Dark. All text pairs meet WCAG AA contrast on their surface.</li>
+      <li>Direction: every component uses logical properties (inline-start/end), so RTL and LTR share the same CSS.</li>
+      <li>Motion: 140–220 ms with one easing curve; all of it is turned off with prefers-reduced-motion.</li>
+      <li>Focus: a 2px focus ring (<code>--sk-focus</code>) on every interactive element.</li>
+      <li>Icons: no emoji as icons; tool logos only where their owners allow it (see <a href="/licenses/">Licenses</a>).</li>
+      <li>Loading: skeleton cards; errors: a plain sentence and a way forward (retry, clear filters, back to Explore).</li>
+    </ul>
+  </section>
+</HubPage>

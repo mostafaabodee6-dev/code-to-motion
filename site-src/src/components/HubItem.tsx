@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { getItem, getMeta, isAr, L, TYPE_LABEL, REVIEW_LABEL, STATUS_LABEL, renderMarkdown, installFor, toggleFav, lib, pushHistory,
-  preferredTool, setPreferredTool, copy, itemUrl, type Item, type Meta } from '../lib/hub';
+  preferredTool, setPreferredTool, copy, itemUrl, INSTALLABLE, type Item, type Meta } from '../lib/hub';
 import { TypeMark } from './HubExplorer';
 import ToolLogo from './ToolLogo';
 
@@ -21,7 +21,16 @@ function download(name: string, text: string) {
 
 export default function HubItem({ initialItem, initialMeta }: { initialItem?: Item; initialMeta?: Meta }) {
   const [ar, setAr] = useState(true);
-  const [item, setItem] = useState<Item | null | undefined>(initialItem);
+  // /i/<id>/ pages carry the item in the page (#skilo-item) next to a server-rendered copy (#skilo-ssr):
+  // read it before the first render so the view replaces the copy in place, without a loading state.
+  const [embedded] = useState<{ item: Item; h: number } | null>(() => {
+    if (initialItem || typeof document === 'undefined') return null;
+    const el = document.getElementById('skilo-item');
+    const ssr = document.getElementById('skilo-ssr');
+    try { return el?.textContent?.trim().startsWith('{') ? { item: JSON.parse(el.textContent) as Item, h: ssr?.offsetHeight || 0 } : null; } catch { return null; }
+  });
+  const [item, setItem] = useState<Item | null | undefined>(initialItem || embedded?.item);
+  useLayoutEffect(() => { if (embedded) document.getElementById('skilo-ssr')?.remove(); }, []);
   const [meta, setMeta] = useState<Meta | null>(initialMeta || null);
   const [tool, setTool] = useState('claude-code');
   const [fav, setFav] = useState(false);
@@ -35,21 +44,27 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
       if (!initialMeta) getMeta().then(setMeta);
       return;
     }
-    const p = new URLSearchParams(location.search);
-    const id = p.get('id') || '';
-    const h = p.get('h');
     getMeta().then(setMeta);
-    getItem(id, h !== null && /^\d+$/.test(h) ? Number(h) : undefined).then((it) => {
+    if (embedded) {
+      const it = embedded.item;
+      setFav(!!lib().fav[it.id]);
+      pushHistory({ id: it.id, n: it.title || it.name, t: it.type, h: -1 });
+      return;
+    }
+    const fromPath = location.pathname.match(/^\/i\/([^/]+)\/?$/);
+    const id = fromPath ? decodeURIComponent(fromPath[1]) : new URLSearchParams(location.search).get('id') || '';
+    getItem(id).then((it) => {
+      document.getElementById('skilo-ssr')?.remove();
       setItem(it);
       if (it) {
         document.title = `${it.title || it.name} · Skilo`;
         setFav(!!lib().fav[it.id]);
-        pushHistory({ id: it.id, n: it.title || it.name, t: it.type, h: Number(h ?? -1) });
+        pushHistory({ id: it.id, n: it.title || it.name, t: it.type, h: -1 });
       }
     }).catch(() => setItem(null));
   }, []);
 
-  const html = useMemo(() => (item?.content && item.type !== 'workflow' && item.type !== 'tool' ? renderMarkdown(item.content) : ''), [item]);
+  const html = useMemo(() => (item?.content && item.type !== 'workflow' && !(item.type === 'tool' && item.platform === 'Flowise') ? renderMarkdown(item.content) : ''), [item]);
   if (item === undefined) return <div className="hub-item hub-skel" style={{ minHeight: 320 }} aria-busy="true" />;
   if (item === null) return (
     <div className="hub-empty" data-no-i18n>
@@ -65,7 +80,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
   const fileName = item.type === 'skill' ? 'SKILL.md' : `${(item.name || 'item').replace(/[^\w.-]+/g, '-')}.md`;
 
   return (
-    <div className="hub-item" data-no-i18n>
+    <div className="hub-item" data-no-i18n style={embedded?.h ? { minHeight: embedded.h } : undefined}>
       <nav className="hub-crumbs" aria-label={ar ? 'المسار' : 'Breadcrumb'}>
         <a href="/explore/">{ar ? 'استكشف' : 'Explore'}</a><span aria-hidden="true">/</span>
         <a href={`/explore/?type=${item.type}`}>{L(TYPE_LABEL[item.type], ar)}</a>
@@ -78,8 +93,11 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
           <h1 dir="auto">{item.title || item.name}</h1>
           <p className="hub-item-desc" dir="auto">{(ar && item.ar) || item.description || (ar ? 'بدون وصف من المصدر.' : 'No description from the source.')}</p>
           {ar && item.ar && item.description && <p className="hub-small" dir="ltr">{item.description}</p>}
+          {ar && item.ar && <p className="hub-small">الوصف العربي مكتوب بمساعدة الذكاء الاصطناعي، والوصف الأصلي من المصدر بالإنجليزي فوقه.</p>}
           <div className="hub-tags">
             <span className={`hub-badge ${item.review === 'official' ? 'hub-badge-off' : item.review === 'skilo-original' ? 'hub-badge-orig' : item.review === 'requires-caution' ? 'hub-badge-warn' : ''}`}>{L(REVIEW_LABEL[item.review], ar)}</span>
+            {item.reviewed && <span className="hub-badge hub-badge-rev" title={item.review_note || ''}>{ar ? 'راجعه Skilo' : 'Reviewed by Skilo'}</span>}
+            {item.deprecated && <span className="hub-badge hub-badge-warn">{ar ? 'متوقف (Deprecated)' : 'Deprecated'}</span>}
             {item.tags.slice(0, 8).map((t) => <a key={t} className="hub-tag" href={`/explore/?q=${encodeURIComponent(t)}`}>{t}</a>)}
           </div>
         </div>
@@ -96,6 +114,20 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
         </div>
       )}
 
+      {item.deprecated && (
+        <div className="hub-warn" role="note">{ar ? 'المصدر يقول إن هذا العنصر متوقف. استخدم البديل المذكور في المحتوى أو في المصدر.' : 'The source marks this item as deprecated. Use the replacement named in its content or at the source.'}</div>
+      )}
+
+      {Object.keys(item.compat || {}).length === 0 || !INSTALLABLE.includes(item.type) ? (
+        <section className="hub-panel" aria-labelledby="use-h">
+          <h2 id="use-h">{ar ? 'كيف تستخدمه' : 'How to use it'}</h2>
+          <p>{item.type === 'tutorial' ? (ar ? 'هذا درس تعليمي: اقرأه هنا أو في المصدر. لا يُثبّت في أداة ذكاء اصطناعي.' : 'This is a lesson: read it here or at the source. It is not installed into an AI tool.')
+            : item.type === 'example' ? (ar ? 'هذا مثال برمجي: افتح مجلده في المصدر وشغّله حسب تعليماته. ليس مكوّنًا يُثبّت في أداة ذكاء اصطناعي.' : 'This is a code example: open its folder at the source and follow its README. It is not a component you install into an AI tool.')
+            : (ar ? 'هذه مكتبة أو أداة برمجية: ثبّتها حسب وثائقها الرسمية. ليست سكل ولا إيجنت.' : 'This is a library or tool: install it from its official docs. It is not a skill or an agent.')}</p>
+          {item.install?.repo_path && <div className="hub-code"><pre dir="ltr"><code>{`git clone --depth 1 https://github.com/${item.source.repo}\ncd ${item.source.repo?.split('/')[1]}/${item.install.repo_path}`}</code></pre><CopyBtn text={`git clone --depth 1 https://github.com/${item.source.repo}\ncd ${item.source.repo?.split('/')[1]}/${item.install.repo_path}`} ar={ar} /></div>}
+          <a className="hub-btn hub-btn-soft" href={item.source.url} target="_blank" rel="noopener noreferrer">{ar ? 'افتح في المصدر' : 'Open at source'}</a>
+        </section>
+      ) : (
       <section className="hub-panel" aria-labelledby="use-h">
         <h2 id="use-h">{ar ? 'استخدمه مع' : 'Use it with'}</h2>
         <div className="hub-tools" role="radiogroup" aria-label={ar ? 'الأداة' : 'Tool'}>
@@ -130,6 +162,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
         )}
         <p className="hub-small">{ar ? 'الأوامر تُنسخ فقط ولا تُنفذ من الموقع. راجعها قبل تشغيلها في جهازك.' : 'Commands are only copied, never run by the site. Review them before running.'}</p>
       </section>
+      )}
 
       <section className="hub-panel" aria-labelledby="content-h">
         <div className="hub-panel-head">
@@ -148,9 +181,9 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
             {ar ? 'ترخيص هذا العنصر لا يسمح لنا بإعادة نشر محتواه هنا، لذلك نعرض وصفه ورابط المصدر فقط.' : "This item's license does not let us republish its content here, so we only show its description and a link to the source."}
           </p>
         ) : raw || !html ? (
-          <pre className="hub-raw" dir="ltr"><code>{item.content}</code></pre>
+          <pre className="hub-raw" dir="ltr" tabIndex={0}><code>{item.content}</code></pre>
         ) : (
-          <div className="markdown-body hub-md" dir="auto" dangerouslySetInnerHTML={{ __html: html }} />
+          <div className="markdown-body hub-md" dir="auto" tabIndex={0} aria-label={ar ? 'المحتوى' : 'Content'} dangerouslySetInnerHTML={{ __html: html }} />
         )}
         {item.truncated && <p className="hub-small">{ar ? 'المحتوى طويل وتم اختصاره هنا. النسخة الكاملة في المصدر.' : 'Long content was cut here. The full version is at the source.'}</p>}
       </section>
@@ -158,14 +191,16 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
       <section className="hub-panel hub-facts" aria-labelledby="src-h">
         <h2 id="src-h">{ar ? 'المصدر والترخيص' : 'Source and license'}</h2>
         <dl>
-          <dt>{ar ? 'المصدر' : 'Source'}</dt><dd><a href={`/sources/#s${item.source.id}`}>{item.source.name}</a></dd>
+          <dt>{ar ? 'المصدر' : 'Source'}</dt><dd><a href={`/sources/${item.source.id}/`}>{item.source.name}</a></dd>
           <dt>{ar ? 'الملف' : 'File'}</dt><dd><a href={item.source.url} target="_blank" rel="noopener noreferrer" dir="ltr">{item.source.repo ? `${item.source.repo}/${item.source.path}` : item.source.url}</a></dd>
-          <dt>{ar ? 'الترخيص' : 'License'}</dt><dd>{item.license.spdx}{item.license.file ? ` (${item.license.file})` : ''}</dd>
+          <dt>{ar ? 'الترخيص' : 'License'}</dt><dd>{item.license.spdx}{item.license.file ? ` (${item.license.file})` : ''}{(item.license as any).checked ? (ar ? ' · راجعه Skilo' : ' · checked by Skilo') : ''}</dd>
+          {item.rev && <><dt>{ar ? 'الإصدار' : 'Version'}</dt><dd dir="ltr"><code>{item.rev}</code></dd></>}
           {item.upstream && <><dt>{ar ? 'الأصل' : 'Upstream'}</dt><dd dir="ltr">{item.upstream}</dd></>}
           {item.also_in && item.also_in.length > 0 && <><dt>{ar ? 'موجود أيضًا في' : 'Also in'}</dt><dd>{item.also_in.map((a, i) => <span key={i}>{i ? '، ' : ''}<a href={a.url} target="_blank" rel="noopener noreferrer">{a.name}</a></span>)}</dd></>}
         </dl>
         <p className="hub-small">
-          {ar ? 'لم يراجع Skilo هذا العنصر يدويًا. «مصدر رسمي» يعني أن الناشر هو صاحب الأداة، وليس ضمانًا للأمان.' : 'Skilo has not hand-reviewed this item. "Official source" means the publisher owns the tool; it is not a safety guarantee.'}
+          {item.reviewed ? (ar ? 'راجع Skilo تصنيف هذا العنصر. المراجعة ليست ضمانًا للأمان.' : 'Skilo reviewed how this item is listed. A review is not a safety guarantee.')
+            : (ar ? 'لم يراجع Skilo هذا العنصر يدويًا. «مصدر رسمي» يعني أن الناشر هو صاحب الأداة، وليس ضمانًا للأمان.' : 'Skilo has not hand-reviewed this item. "Official source" means the publisher owns the tool; it is not a safety guarantee.')}
           {' '}<a href={`/report/?item=${encodeURIComponent(item.id)}`}>{ar ? 'بلّغ عن مشكلة' : 'Report a problem'}</a>
         </p>
       </section>

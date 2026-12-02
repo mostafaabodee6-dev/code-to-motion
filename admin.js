@@ -177,56 +177,137 @@ document.addEventListener('click', async e => {
   loadSugg();
 });
 
-// ── مراجعة عناصر Skilo Hub (تصنيف غير واضح، ترخيص غير معروف، أو يحتاج حذر)
+// ── مراجعة عناصر Skilo Hub
+// القرارات تنحفظ في Supabase (ctm_hub_decisions، الكتابة للمشرفين فقط عبر RLS) وتنطبق في كل مزامنة يومية.
+// كل تغيير ينكتب في سجل القرارات (ctm_hub_decision_log) عن طريق trigger.
 const HUB_CATS = {'video-motion': 'الفيديو والموشن', design: 'التصميم والإبداع', ai: 'الذكاء الاصطناعي', data: 'البيانات والتحليل', security: 'الأمان والجودة', automation: 'الأتمتة والنشر', business: 'الأعمال والتسويق', productivity: 'الإنتاجية والمستندات', education: 'التعليم والأبحاث', development: 'البرمجة والتطوير'};
-let reviewItems = [], reviewDec = {}, reviewPage = 0;
+const ACT = {approve: 'اعتُمد', reject: 'مرفوض', hide: 'مخفي', category: 'تصنيف', pending: 'رجع للمراجعة'};
+const COMPAT_ST = ['native', 'compatible', 'adapt', 'experimental', 'unsupported', 'unknown'];
+let reviewItems = [], reviewDec = {}, reviewPage = 0, reviewV2 = true, reviewSel = new Set(), reviewTools = [];
 async function loadReview() {
   const box = $('#review');
   try {
-    const [r, d] = await Promise.all([fetch('hub/review.json').then(x => x.json()), sb.from('ctm_hub_decisions').select('item_id,action,category,updated_at')]);
-    reviewItems = r; reviewDec = Object.fromEntries((d.data || []).map(x => [x.item_id, x]));
+    const [r, meta] = await Promise.all([fetch('hub/review.json').then(x => x.json()), fetch('hub/meta.json').then(x => x.json())]);
+    reviewItems = r; reviewTools = (meta.tools || []).map(t => t.id);
+    let d = await sb.from('ctm_hub_decisions').select('item_id,action,category,tags,compat,license_checked,note,updated_at');
+    if (d.error) { reviewV2 = false; d = await sb.from('ctm_hub_decisions').select('item_id,action,category,note,updated_at'); }
+    reviewDec = Object.fromEntries((d.data || []).map(x => [x.item_id, x]));
+    const srcs = [...new Set(r.map(i => i.source))].sort();
+    const types = [...new Set(r.map(i => i.type))].sort();
+    $('#revSrc').innerHTML = '<option value="">كل المصادر</option>' + srcs.map(x => `<option>${esc(x)}</option>`).join('');
+    $('#revType').innerHTML = '<option value="">كل الأنواع</option>' + types.map(x => `<option>${esc(x)}</option>`).join('');
   } catch { box.innerHTML = '<div class="empty">ما قدرنا نجيب قائمة المراجعة</div>'; return; }
-  renderReview();
+  reviewSel.clear(); renderReview();
+}
+function reviewList() {
+  const f = $('#revFilter').value, q = $('#revQ').value.trim().toLowerCase(), src = $('#revSrc').value, typ = $('#revType').value;
+  return reviewItems.filter(i => {
+    const d = reviewDec[i.id];
+    if (src && i.source !== src) return false;
+    if (typ && i.type !== typ) return false;
+    if (q && !(i.title + ' ' + i.id + ' ' + (i.d || '')).toLowerCase().includes(q)) return false;
+    if (!f) return !d || d.action === 'pending';
+    if (f === 'done') return d && d.action !== 'pending';
+    if (d && d.action !== 'pending') return false;
+    if (f === 'caution') return i.why.some(w => w !== 'no category' && w !== 'license unknown');
+    return i.why.some(w => w.includes(f));
+  });
 }
 function renderReview() {
-  const box = $('#review'), f = $('#revFilter').value, q = $('#revQ').value.trim().toLowerCase();
-  const list = reviewItems.filter(i => (!f || (f === 'done' ? reviewDec[i.id] : !reviewDec[i.id] && (f === 'caution' ? i.why.some(w => w !== 'no category' && w !== 'license unknown') : i.why.some(w => w.includes(f))))) && (!q || (i.title + ' ' + i.id).toLowerCase().includes(q)));
-  const open = reviewItems.filter(i => !reviewDec[i.id]).length;
+  const box = $('#review'), list = reviewList();
+  const open = reviewItems.filter(i => !reviewDec[i.id] || reviewDec[i.id].action === 'pending').length;
   $('#cReview').textContent = open ? ` ${open}` : '';
   const page = list.slice(reviewPage * 40, reviewPage * 40 + 40);
-  const act = {approve: 'اعتُمد', hide: 'مخفي', category: 'تصنيف'};
-  box.innerHTML = `<p class="msg">${list.length} عنصر · القرارات تنطبق في المزامنة الجاية (يوميًا) أو لما تشغلها يدويًا من GitHub Actions.</p>` + (page.length ? `<table><thead><tr><th>العنصر</th><th>السبب</th><th>القرار</th></tr></thead><tbody>${page.map(i => {
-    const d = reviewDec[i.id];
-    const link = i.p ? `i/${encodeURIComponent(i.id)}/` : `item/?id=${encodeURIComponent(i.id)}&h=${i.h}`;
-    return `<tr><td><a href="${link}" target="_blank" rel="noopener"><b>${esc(i.title)}</b></a><br><small>${esc(i.type)} · ${esc(i.source)} · ${esc(i.d || '')}</small><br><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" dir="ltr"><small>المصدر</small></a></td>
+  const catOpts = sel => '<option value="">صنّفه…</option>' + Object.entries(HUB_CATS).map(([k, v]) => `<option value="${k}" ${sel === k ? 'selected' : ''}>${v}</option>`).join('');
+  box.innerHTML = `<p class="msg">${list.length} عنصر · القرارات تنطبق في المزامنة الجاية (يوميًا) أو لما تشغلها من GitHub Actions.${reviewV2 ? '' : ' <b>نسخة قاعدة البيانات قديمة: شغّل site-src/supabase-hub-review-v2.sql لتفعيل الوسوم والتوافق والسجل.</b>'}</p>
+  <div class="bar"><label><input type="checkbox" id="revAll"> تحديد الصفحة</label> <span id="revSelN">${reviewSel.size} محدد</span>
+    <select class="f" id="revBulkCat" style="max-width:160px">${catOpts('')}</select>
+    <button class="btn sm" data-bulk="approve" type="button">اعتمد المحدد</button>
+    <button class="btn sm" data-bulk="category" type="button">صنّف المحدد</button>
+    <button class="btn bad sm" data-bulk="reject" type="button">ارفض المحدد</button>
+    <button class="btn bad sm" data-bulk="hide" type="button">أخفِ المحدد</button></div>` +
+  (page.length ? `<table><thead><tr><th></th><th>العنصر</th><th>السبب</th><th>القرار</th></tr></thead><tbody>${page.map(i => {
+    const d = reviewDec[i.id]; const decided = d && d.action !== 'pending';
+    return `<tr><td><input type="checkbox" data-revsel="${esc(i.id)}" ${reviewSel.has(i.id) ? 'checked' : ''} aria-label="تحديد"></td>
+    <td><a href="i/${encodeURIComponent(i.id)}/" target="_blank" rel="noopener"><b>${esc(i.title)}</b></a><br><small>${esc(i.type)} · المصدر ${esc(i.source)} · ${esc(i.lic || '')} · ${esc(i.d || '')}</small><br>
+      <a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" dir="ltr"><small>الملف الأصلي</small></a></td>
     <td>${i.why.map(esc).join('<br>')}</td>
-    <td style="white-space:nowrap">${d ? `<small>${act[d.action]}${d.category ? ': ' + esc(HUB_CATS[d.category] || d.category) : ''}</small> <button class="btn sm" data-rev="${esc(i.id)}" data-ract="undo">تراجع</button>` : `
-      <select class="f" data-revcat="${esc(i.id)}" style="max-width:150px"><option value="">صنّفه…</option>${Object.entries(HUB_CATS).map(([k, v]) => `<option value="${k}" ${i.c === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
-      <button class="btn sm" data-rev="${esc(i.id)}" data-ract="approve">اعتمد</button> <button class="btn bad sm" data-rev="${esc(i.id)}" data-ract="hide">أخفِ</button>`}</td></tr>`;
+    <td>${decided ? `<small>${ACT[d.action] || esc(d.action)}${d.category ? ': ' + esc(HUB_CATS[d.category] || d.category) : ''}${d.tags && d.tags.length ? ' · ' + d.tags.map(esc).join('، ') : ''}${d.license_checked ? ' · الترخيص مراجع' : ''}</small><br>
+        <button class="btn sm" data-rev="${esc(i.id)}" data-ract="pending">أرجعه للمراجعة</button> <button class="btn sm" data-rev="${esc(i.id)}" data-ract="undo">احذف القرار</button>` : `
+      <select class="f" data-revcat="${esc(i.id)}" style="max-width:150px">${catOpts(i.c)}</select>
+      ${reviewV2 ? `<input class="f" data-revtags="${esc(i.id)}" placeholder="وسوم: react, video" value="${esc((i.tags || []).join(', '))}" style="max-width:180px" dir="ltr">
+      <select class="f" data-revtool="${esc(i.id)}" style="max-width:120px"><option value="">التوافق…</option>${reviewTools.map(t => `<option>${t}</option>`).join('')}</select>
+      <select class="f" data-revst="${esc(i.id)}" style="max-width:110px">${COMPAT_ST.map(x => `<option>${x}</option>`).join('')}</select>
+      <label><input type="checkbox" data-revlic="${esc(i.id)}"> الترخيص مراجع</label>` : ''}
+      <input class="f" data-revnote="${esc(i.id)}" placeholder="ملاحظة (اختياري)" maxlength="300" style="max-width:200px"><br>
+      <button class="btn sm" data-rev="${esc(i.id)}" data-ract="approve">اعتمد</button> <button class="btn bad sm" data-rev="${esc(i.id)}" data-ract="reject">ارفض</button> <button class="btn bad sm" data-rev="${esc(i.id)}" data-ract="hide">أخفِ</button>`}</td></tr>`;
   }).join('')}</tbody></table>` : '<div class="empty">ما فيه عناصر هنا</div>') +
   `<div class="bar">${reviewPage > 0 ? '<button class="btn sm" data-rpage="-1">السابق</button>' : ''}${(reviewPage + 1) * 40 < list.length ? '<button class="btn sm" data-rpage="1">التالي</button>' : ''}</div>`;
 }
+function decisionFor(id, action) {
+  const row = {item_id: id, action, updated_at: new Date().toISOString()};
+  const v = sel => document.querySelector(sel);
+  const cat = v(`[data-revcat="${CSS.escape(id)}"]`)?.value;
+  row.category = cat || (reviewItems.find(i => i.id === id) || {}).c || null;
+  const note = v(`[data-revnote="${CSS.escape(id)}"]`)?.value.trim(); if (note) row.note = note.slice(0, 300);
+  if (reviewV2) {
+    const tags = v(`[data-revtags="${CSS.escape(id)}"]`)?.value; if (tags !== undefined) row.tags = tags.split(/[,،]/).map(t => t.trim().toLowerCase()).filter(Boolean).slice(0, 12);
+    const tool = v(`[data-revtool="${CSS.escape(id)}"]`)?.value, st = v(`[data-revst="${CSS.escape(id)}"]`)?.value;
+    if (tool && st) row.compat = {[tool]: st};
+    if (v(`[data-revlic="${CSS.escape(id)}"]`)?.checked) row.license_checked = true;
+  }
+  if (action === 'reject' || action === 'hide' || action === 'pending') { delete row.tags; delete row.compat; }
+  return row;
+}
+async function saveDecisions(rows) {
+  const {error} = await sb.from('ctm_hub_decisions').upsert(rows);
+  if (error) { alertMsg(error.message); return false; }
+  rows.forEach(r => { reviewDec[r.item_id] = r; });
+  return true;
+}
 document.addEventListener('click', async e => {
   if (e.target.closest('#reviewReload')) return loadReview();
+  if (e.target.closest('#reviewLogBtn')) return loadReviewLog();
   const pg = e.target.closest('[data-rpage]'); if (pg) { reviewPage += Number(pg.dataset.rpage); return renderReview(); }
+  const bulk = e.target.closest('[data-bulk]');
+  if (bulk) {
+    if (!reviewSel.size) return alertMsg('حدد عناصر أول');
+    const act = bulk.dataset.bulk, cat = $('#revBulkCat').value;
+    if (act === 'category' && !cat) return alertMsg('اختر التصنيف أول');
+    if ((act === 'reject' || act === 'hide') && !confirm(`${act === 'reject' ? 'رفض' : 'إخفاء'} ${reviewSel.size} عنصر؟`)) return;
+    const now = new Date().toISOString();
+    const rows = [...reviewSel].map(id => ({item_id: id, action: act, category: act === 'category' ? cat : ((reviewItems.find(i => i.id === id) || {}).c || null), updated_at: now}));
+    bulk.disabled = true;
+    for (let k = 0; k < rows.length; k += 200) if (!await saveDecisions(rows.slice(k, k + 200))) break;
+    bulk.disabled = false; reviewSel.clear(); return renderReview();
+  }
   const b = e.target.closest('[data-rev]'); if (!b) return;
   b.disabled = true;
   const id = b.dataset.rev;
-  const {error} = b.dataset.ract === 'undo'
-    ? await sb.from('ctm_hub_decisions').delete().eq('item_id', id)
-    : await sb.from('ctm_hub_decisions').upsert({item_id: id, action: b.dataset.ract, category: null, updated_at: new Date().toISOString()});
-  if (error) { alertMsg(error.message); b.disabled = false; return; }
-  if (b.dataset.ract === 'undo') delete reviewDec[id]; else reviewDec[id] = {item_id: id, action: b.dataset.ract};
+  if (b.dataset.ract === 'undo') {
+    const {error} = await sb.from('ctm_hub_decisions').delete().eq('item_id', id);
+    if (error) { alertMsg(error.message); b.disabled = false; return; }
+    delete reviewDec[id]; return renderReview();
+  }
+  if (!await saveDecisions([decisionFor(id, b.dataset.ract)])) { b.disabled = false; return; }
   renderReview();
 });
 document.addEventListener('change', async e => {
-  const s = e.target.closest('[data-revcat]');
-  if (s && s.value) {
-    const id = s.dataset.revcat;
-    const {error} = await sb.from('ctm_hub_decisions').upsert({item_id: id, action: 'category', category: s.value, updated_at: new Date().toISOString()});
-    if (error) return alertMsg(error.message);
-    reviewDec[id] = {item_id: id, action: 'category', category: s.value}; renderReview();
+  const s = e.target.closest('[data-revsel]');
+  if (s) { s.checked ? reviewSel.add(s.dataset.revsel) : reviewSel.delete(s.dataset.revsel); $('#revSelN').textContent = `${reviewSel.size} محدد`; return; }
+  if (e.target.closest('#revAll')) {
+    const on = e.target.checked;
+    document.querySelectorAll('[data-revsel]').forEach(c => { c.checked = on; on ? reviewSel.add(c.dataset.revsel) : reviewSel.delete(c.dataset.revsel); });
+    $('#revSelN').textContent = `${reviewSel.size} محدد`; return;
   }
-  if (e.target.closest('#revFilter')) { reviewPage = 0; renderReview(); }
+  const c = e.target.closest('[data-revcat]');
+  if (c && c.value) { if (await saveDecisions([decisionFor(c.dataset.revcat, 'category')])) renderReview(); return; }
+  if (e.target.closest('#revFilter, #revSrc, #revType')) { reviewPage = 0; renderReview(); }
 });
 document.addEventListener('input', e => { if (e.target.closest('#revQ')) { reviewPage = 0; renderReview(); } });
+async function loadReviewLog() {
+  const box = $('#reviewLog');
+  const {data, error} = await sb.from('ctm_hub_decision_log').select('item_id,op,action,data,at').order('at', {ascending: false}).limit(200);
+  if (error) { box.innerHTML = '<div class="empty">السجل غير مفعل بعد. شغّل site-src/supabase-hub-review-v2.sql في Supabase.</div>'; return; }
+  box.innerHTML = data.length ? `<table><thead><tr><th>الوقت</th><th>العنصر</th><th>العملية</th><th>القرار</th></tr></thead><tbody>${data.map(r => `<tr><td dir="ltr"><small>${esc(new Date(r.at).toISOString().slice(0, 16).replace('T', ' '))}</small></td><td><a href="i/${encodeURIComponent(r.item_id)}/" target="_blank" rel="noopener">${esc(r.item_id)}</a></td><td>${esc(r.op)}</td><td>${esc(ACT[r.action] || r.action || '')}${r.data && r.data.category ? ': ' + esc(HUB_CATS[r.data.category] || r.data.category) : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه قرارات مسجلة</div>';
+}

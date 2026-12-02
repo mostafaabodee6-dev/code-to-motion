@@ -130,10 +130,14 @@ a{color:var(--pink)}
     </div>
     <div data-panel="review" hidden>
       <div class="bar"><b>عناصر تحتاج قرارك</b>
-        <select class="f" id="revFilter" style="max-width:200px"><option value="">كل المعلّق</option><option value="no category">بدون تصنيف</option><option value="license">ترخيص غير معروف</option><option value="caution">يحتاج حذر</option><option value="done">اللي قررت فيه</option></select>
+        <select class="f" id="revFilter" style="max-width:190px"><option value="">كل المعلّق</option><option value="no category">بدون تصنيف</option><option value="license">ترخيص غير معروف</option><option value="caution">يحتاج حذر</option><option value="done">اللي قررت فيه</option></select>
+        <select class="f" id="revSrc" style="max-width:150px"><option value="">كل المصادر</option></select>
+        <select class="f" id="revType" style="max-width:150px"><option value="">كل الأنواع</option></select>
         <input class="f" id="revQ" placeholder="ابحث" style="max-width:200px">
-        <button class="btn sm" id="reviewReload" type="button">تحديث</button></div>
+        <button class="btn sm" id="reviewReload" type="button">تحديث</button>
+        <button class="btn sm" id="reviewLogBtn" type="button">سجل القرارات</button></div>
       <div id="review"><div class="empty">جاري التحميل…</div></div>
+      <div id="reviewLog"></div>
     </div>
     <div data-panel="account" hidden>
       <form class="form card" id="acctForm">

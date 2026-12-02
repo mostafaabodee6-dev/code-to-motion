@@ -2,43 +2,68 @@
 import HubPage from '../../components/HubPage.astro';
 import { hubJSON, buildMeta } from '../../lib/hub-build';
 export const prerender = true;
-type Rep = { id: string; name: string; website?: string; repo?: string; trust?: string; note?: string; status: string; license?: string; found?: number; indexed?: number; imported_with_content?: number; link_only?: number; duplicates?: number; by_type?: Record<string, number>; licenses?: Record<string, number>; errors: string[]; last_success?: number; commit?: string; api?: string };
+type Rep = { id: string; name: string; website?: string; repo?: string; repos?: string[]; trust?: string; note?: string; status: string; license?: string; publisher?: string; group?: string;
+  indexed?: number; discovered?: number; imported_with_content?: number; link_only?: number; duplicates?: number; excluded?: number; needs_review?: number; reviewed?: number;
+  by_type?: Record<string, number>; errors: string[]; last_success?: number; adapters?: string[]; alias_of?: string };
 const reps = hubJSON<Rep[]>('sources.json', []);
-const m = buildMeta();
+const m = buildMeta() as any;
 const d = (t?: number) => (t ? new Date(t * 1000).toISOString().slice(0, 10) : '—');
+const groups = [...new Set(reps.map((r) => r.group || (r.id === '00' ? 'Skilo' : 'Original 28')))];
+const count = (st: string) => reps.filter((r) => r.id !== '00' && r.status === st).length;
+const STATE: Record<string, [string, string]> = { ok: ['Synced', 'تمت المزامنة'], error: ['Last sync failed', 'فشلت آخر مزامنة'], empty: ['Nothing eligible', 'لا شي مؤهل'], duplicate: ['Already listed elsewhere', 'موجود من مصدر آخر'], disabled: ['Disabled', 'متوقف'] };
 ---
-<HubPage wide ascii="sources" title="Sources — where Skilo content comes from" description={`Every source Skilo indexes: ${m.sources} repositories, their licenses, item counts, and the last sync.`}
+<HubPage wide ascii="sources" title="Sources — where Skilo content comes from" description={`Every source Skilo indexes: ${m.sources} repositories, their publishers, licenses, item counts and sync status.`}
   en="Sources" ar="المصادر"
-  introEn={`Skilo syncs ${m.sources} open sources every day. Content is copied only when the item's own license allows it; otherwise we show a description and a link.`}
-  introAr={`Skilo يزامن ${m.sources} مصدر مفتوح كل يوم. المحتوى ينسخ فقط لو ترخيص العنصر نفسه يسمح، وإلا نعرض الوصف ورابط المصدر.`}>
-  <p class="hub-note"><span class="ctm-en">Last sync:</span><span class="ctm-ar">آخر مزامنة:</span> <span class="font-ui-mono" data-hub="generated">{new Date(m.generated * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC</span></p>
-  <div class="hub-sources">
+  introEn={`Skilo checks ${m.sources} open sources every day. Content is copied only when the item's own license allows it; otherwise you get a description and a link.`}
+  introAr={`Skilo يفحص ${m.sources} مصدر مفتوح كل يوم. المحتوى ينسخ فقط لو ترخيص العنصر نفسه يسمح، وإلا نعرض الوصف ورابط المصدر.`}>
+  <p class="hub-note"><span class="ctm-en">Last sync:</span><span class="ctm-ar">آخر مزامنة:</span> <span class="font-ui-mono" data-hub="generated">{new Date(m.generated * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC</span>
+    · <span class="ctm-en">synced</span><span class="ctm-ar">ناجحة</span> <strong class="font-ui-mono">{count('ok')}</strong>
+    · <span class="ctm-en">failed (last good data kept)</span><span class="ctm-ar">فاشلة (محفوظة آخر نسخة سليمة)</span> <strong class="font-ui-mono">{count('error')}</strong>
+    · <span class="ctm-en">only duplicates</span><span class="ctm-ar">مكررة فقط</span> <strong class="font-ui-mono">{count('duplicate')}</strong>
+    · <a href="/hub/sources.json" class="font-ui-mono">sources.json</a></p>
+  <div class="hub-chips" role="group" aria-label="Filter" id="srcFilter" data-no-i18n>
+    <button type="button" class="is-on" data-f="">All · الكل</button>
+    <button type="button" data-f="official">Official · رسمي</button>
+    <button type="button" data-f="community">Community · مجتمعي</button>
+    <button type="button" data-f="skilo">Skilo Originals</button>
+    <button type="button" data-f="error">Failed · فشلت</button>
+    {groups.map((g) => <button type="button" data-f={`g:${g}`}>{g}</button>)}
+  </div>
+  <div class="hub-sources" id="srcList">
     {reps.map((r) => (
-      <article id={`s${r.id}`} class="hub-src">
+      <article id={`s${r.id}`} class="hub-src" data-trust={r.trust} data-state={r.status} data-group={r.group || (r.id === '00' ? 'Skilo' : 'Original 28')}>
         <header>
           <span class="font-ui-mono hub-muted">{r.id}</span>
-          <h2 data-no-i18n>{r.name}</h2>
-          <span class:list={['hub-badge', r.trust === 'official' ? 'hub-badge-off' : '']}>
-            {r.trust === 'official' ? <><span class="ctm-en">Official</span><span class="ctm-ar">رسمي</span></> : <><span class="ctm-en">Community</span><span class="ctm-ar">مجتمعي</span></>}
+          <h2 data-no-i18n><a href={`/sources/${r.id}/`}>{r.name}</a></h2>
+          <span class:list={['hub-badge', r.trust === 'official' ? 'hub-badge-off' : r.trust === 'skilo' ? 'hub-badge-orig' : '']}>
+            {r.trust === 'official' ? <><span class="ctm-en">Official</span><span class="ctm-ar">رسمي</span></> : r.trust === 'skilo' ? <>Skilo</> : <><span class="ctm-en">Community</span><span class="ctm-ar">مجتمعي</span></>}
           </span>
-          <span class="hub-badge hub-badge-warn" data-hub={`src:${r.id}:status`} hidden={r.status !== 'error'}><span class="ctm-en">Last sync failed — showing last good data</span><span class="ctm-ar">فشلت آخر مزامنة — نعرض آخر نسخة سليمة</span></span>
+          <span class="hub-badge hub-badge-state" data-state={r.status}><span class="ctm-en">{(STATE[r.status] || [r.status])[0]}</span><span class="ctm-ar">{(STATE[r.status] || [r.status, r.status])[1]}</span></span>
         </header>
+        <p class="hub-small" data-no-i18n>{r.publisher}{r.license ? ` · ${r.license}` : ''}</p>
         <dl>
           <dt><span class="ctm-en">Indexed</span><span class="ctm-ar">مفهرس</span></dt><dd class="font-ui-mono" data-hub={`src:${r.id}:indexed`}>{r.indexed ?? 0}</dd>
-          <dt><span class="ctm-en">Content shown</span><span class="ctm-ar">بمحتواه</span></dt><dd class="font-ui-mono" data-hub={`src:${r.id}:imported_with_content`}>{r.imported_with_content ?? 0}</dd>
-          <dt><span class="ctm-en">Link only</span><span class="ctm-ar">رابط فقط</span></dt><dd class="font-ui-mono" data-hub={`src:${r.id}:link_only`}>{r.link_only ?? 0}</dd>
-          <dt><span class="ctm-en">Duplicates merged</span><span class="ctm-ar">مكررات مدمجة</span></dt><dd class="font-ui-mono" data-hub={`src:${r.id}:duplicates`}>{r.duplicates ?? 0}</dd>
-          <dt><span class="ctm-en">License</span><span class="ctm-ar">الترخيص</span></dt><dd data-no-i18n>{r.license || '—'}</dd>
+          <dt><span class="ctm-en">Found</span><span class="ctm-ar">مكتشف</span></dt><dd class="font-ui-mono">{r.discovered ?? 0}</dd>
+          <dt><span class="ctm-en">Duplicates</span><span class="ctm-ar">مكررات</span></dt><dd class="font-ui-mono">{r.duplicates ?? 0}</dd>
+          <dt><span class="ctm-en">Excluded</span><span class="ctm-ar">مستبعد</span></dt><dd class="font-ui-mono">{r.excluded ?? 0}</dd>
           <dt><span class="ctm-en">Last success</span><span class="ctm-ar">آخر نجاح</span></dt><dd class="font-ui-mono" data-hub={`src:${r.id}:last_success`}>{d(r.last_success)}</dd>
         </dl>
         {r.by_type && Object.keys(r.by_type).length > 0 && <p class="hub-small font-ui-mono" data-no-i18n>{Object.entries(r.by_type).map(([k, v]) => `${k} ${v}`).join(' · ')}</p>}
-        {r.note && <p class="hub-small" data-no-i18n>{r.note}</p>}
-        {r.api && <p class="hub-small" data-no-i18n>{r.api}</p>}
-        <p class="hub-small">
-          {r.repo && <a href={`https://github.com/${r.repo}`} target="_blank" rel="noopener noreferrer" dir="ltr">{r.repo}</a>}
-          {r.indexed ? <> · <a href={`/explore/?src=${r.id}`}><span class="ctm-en">Browse</span><span class="ctm-ar">تصفح</span></a></> : null}
-        </p>
+        <p class="hub-small"><a href={`/sources/${r.id}/`}><span class="ctm-en">Source page</span><span class="ctm-ar">صفحة المصدر</span></a>
+          {r.indexed ? <> · <a href={`/explore/?src=${r.id}`}><span class="ctm-en">Browse</span><span class="ctm-ar">تصفح</span></a></> : null}</p>
       </article>
     ))}
   </div>
+  <script>
+    const bar = document.getElementById('srcFilter');
+    bar?.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest('button'); if (!b) return;
+      bar.querySelectorAll('button').forEach((x) => x.classList.toggle('is-on', x === b));
+      const f = b.dataset.f || '';
+      document.querySelectorAll<HTMLElement>('#srcList .hub-src').forEach((a) => {
+        const ok = !f || (f === 'error' ? a.dataset.state === 'error' : f.startsWith('g:') ? a.dataset.group === f.slice(2) : a.dataset.trust === f);
+        a.hidden = !ok;
+      });
+    });
+  </script>
 </HubPage>
