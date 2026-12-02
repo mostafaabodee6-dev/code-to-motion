@@ -2,8 +2,8 @@
 
 Generated from the sync of 2026-12-02 (UTC). Machine-readable: `reports/sources-audit.json`, `reports/sources-audit.csv`. Live: https://skilo.site/sources/
 
-- Published items: **27,321** (after removing duplicates and folding translations; 0 more hidden by the security scan)
-- Discovered candidate files: 34,736 · eligible: 32,470 · with copied text: 12,740 · link/metadata only: 14,581 · duplicates merged: 5,149 · excluded: 1,737 · translations folded: 965 · waiting for review: 1,439
+- Published items: **27,320** (after removing duplicates and folding translations; 0 more hidden by the security scan)
+- Discovered candidate files: 34,737 · eligible: 32,471 · with copied text: 12,740 · link/metadata only: 14,580 · duplicates merged: 5,151 · excluded: 1,737 · translations folded: 965 · waiting for review: 1,439
 - Source states: DISABLED 2, LINK_ONLY 22, NOTHING_ELIGIBLE 5, OK 155
 
 States: OK = items published · LINK_ONLY = listed with description and link only (license or source policy) · NOTHING_ELIGIBLE = checked, nothing passed the rules · ONLY_DUPLICATES = everything already listed from another source · DISABLED = not synced (reason in notes) · FAILED_KEEPING_LAST_GOOD = last sync failed, previous data kept.
@@ -33,7 +33,7 @@ States: OK = items published · LINK_ONLY = listed with description and link onl
 | 20 | Fabric | Daniel Miessler | COMMUNITY_CURATED | FULL_IMPORT | danielmiessler/fabric | MIT | OK | 267 | 267 | 265 | 265 | 0 | 2 | 0 | 0 | 0 | prompt 265 | 2026-12-02 |  |
 | 21 | Anthropic Cookbook | Anthropic | OFFICIAL_VENDOR | FULL_IMPORT | anthropics/anthropic-cookbook | MIT | OK | 3 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | skill 3 | 2026-12-02 |  |
 | 22 | OpenAI Cookbook | OpenAI | OFFICIAL_VENDOR | FULL_IMPORT | openai/openai-cookbook | MIT | OK | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | skill 2 | 2026-12-02 |  |
-| 23 | MCP Registry | Model Context Protocol | OFFICIAL_COMMUNITY_INDEX | FULL_IMPORT | modelcontextprotocol/registry | MIT | OK | 1913 | 1913 | 1834 | 0 | 1834 | 79 | 0 | 0 | 3 | mcp 1834 | 2026-12-02 |  |
+| 23 | MCP Registry | Model Context Protocol | OFFICIAL_COMMUNITY_INDEX | FULL_IMPORT | modelcontextprotocol/registry | MIT | OK | 1914 | 1914 | 1833 | 0 | 1833 | 81 | 0 | 0 | 3 | mcp 1833 | 2026-12-02 |  |
 | 24 | Glama / Awesome MCP Servers | punkpeye / Glama | DISCOVERY_INDEX | FULL_IMPORT | punkpeye/awesome-mcp-servers | MIT | OK | 5045 | 5045 | 4991 | 0 | 4991 | 54 | 0 | 0 | 3 | mcp 4991 | 2026-12-02 |  |
 | 25 | n8n | n8n | OFFICIAL_VENDOR | LINK_ONLY | n8n-io/n8n | Sustainable-Use | NOTHING_ELIGIBLE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  | 2026-12-02 | Sustainable Use License: no workflows are copied. Its .agents/skills are internal to the n8n repo. Linked to n8n.io/workflows. |
 | 26 | CrewAI examples | CrewAI | OFFICIAL_VENDOR | FULL_IMPORT | crewAIInc/crewAI-examples | No root license | OK | 22 | 22 | 22 | 0 | 22 | 0 | 0 | 0 | 0 | workflow 22 | 2026-12-02 | No license file in the repo: indexed with links only, nothing copied. |

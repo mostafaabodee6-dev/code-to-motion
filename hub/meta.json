@@ -1,15 +1,15 @@
 {
- "generated": 1796212116,
- "total": 27321,
+ "generated": 1796218171,
+ "total": 27320,
  "blocked": 0,
  "scan": {
   "clean": 12493,
-  "unscanned": 14581,
+  "unscanned": 14580,
   "warn": 247
  },
  "translations_folded": 965,
  "low_quality": 1148,
- "raw": 33435,
+ "raw": 33436,
  "by_type": {
   "agent": 894,
   "command": 534,
@@ -17,7 +17,7 @@
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7104,
+  "mcp": 7103,
   "mod": 51,
   "plugin": 301,
   "power": 29,
@@ -37,7 +37,7 @@
   "security": 2479,
   "automation": 2899,
   "business": 1690,
-  "productivity": 2099,
+  "productivity": 2098,
   "education": 721,
   "development": 4044
  },
@@ -88,7 +88,7 @@
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2099
+   "count": 2098
   },
   {
    "id": "education",
@@ -362,9 +362,9 @@
  "sources": 183,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 20744,
+ "indexable": 20743,
  "shards": 1024,
- "arabic": 2970,
+ "arabic": 3573,
  "reviewed": 0,
  "sources_ok": 180,
  "sources_error": 0
