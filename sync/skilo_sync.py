@@ -326,6 +326,7 @@ def a_skill_md(src, base: Path):
         name = meta.get("name") or f.parent.name
         desc = meta.get("description") or first_paragraph(body)
         if PLACEHOLDER.search(f"{name} {desc} {first_heading(body) or ''}"): excluded("untranslated placeholder"); continue
+        if TEMPLATE_STUB.search(body[:4000]): excluded("unfilled template"); continue
         lic = lr.for_path(rel); upstream = None
         if lic["spdx"] == "Unknown" and meta.get("license"):
             lic = declared_license(meta["license"], rel)
@@ -339,6 +340,8 @@ def a_skill_md(src, base: Path):
 
 # translation stubs that only say "this file still needs translating"
 PLACEHOLDER = re.compile(r"翻訳進行中|日本語翻訳が必要|翻译进行中|需要翻译|translation (?:in progress|needed|pending)|TODO:? translate", re.I)
+# skill templates whose sections were never written ("write a paragraph here")
+TEMPLATE_STUB = re.compile(r"اكتب هنا (?:فقرة|وصف)|^\s*\[?(?:Write|Describe) (?:a|your|the) [^\n]{0,40} here\.?\]?\s*$", re.M)
 PERMISSIVE_SPDX = {"MIT", "Apache-2.0", "ISC", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "CC0-1.0", "CC-BY-4.0", "Unlicense", "MIT-0"}
 def declared_license(field: str, rel: str):
     """The Agent Skills `license:` field, used only when no LICENSE file covers the skill. A plain SPDX

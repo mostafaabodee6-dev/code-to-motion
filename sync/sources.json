@@ -1,5 +1,5 @@
 {
- "_doc": "Skilo Source Registry. enabled=false skips a source without touching the others. adapters: see sync/skilo_sync.py. | Phase 2 (2026-12): sources 29–86. `scope` limits a source to its published folders; `docs` lists README-per-folder examples, lessons or servers; `card` adds one entry for the repository itself (frameworks become `tool`, never skill/agent); `repos` lists several repositories for one source; `alias_of` marks a second pointer to a repository imported elsewhere.",
+ "_doc": "Skilo Source Registry. enabled=false skips a source without touching the others. adapters: see sync/skilo_sync.py. | Phase 2 (2026-12): sources 29–86. `scope` limits a source to its published folders; `docs` lists README-per-folder examples, lessons or servers; `card` adds one entry for the repository itself (frameworks become `tool`, never skill/agent); `repos` lists several repositories for one source; `alias_of` marks a second pointer to a repository imported elsewhere. | Batch 4 (2026-12-02): sources 126–183.",
  "sources": [
   {
    "id": "01",
@@ -2866,6 +2866,1163 @@
     ]
    },
    "note": "An atlas of Arabic AI models; its own skills and plugin are imported, the listed models are not counted as items."
+  },
+  {
+   "id": "126",
+   "name": "Docker Skills",
+   "repo": "docker/skills",
+   "publisher": "Docker",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://www.docker.com"
+  },
+  {
+   "id": "127",
+   "name": "Qdrant Skills",
+   "repo": "qdrant/skills",
+   "publisher": "Qdrant",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://qdrant.tech"
+  },
+  {
+   "id": "128",
+   "name": "Courier Skills",
+   "repo": "trycourier/courier-skills",
+   "publisher": "Courier",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://www.courier.com"
+  },
+  {
+   "id": "129",
+   "name": "Netlify Context and Tools",
+   "repo": "netlify/context-and-tools",
+   "publisher": "Netlify",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://www.netlify.com"
+  },
+  {
+   "id": "130",
+   "name": "Trail of Bits Skills",
+   "repo": "trailofbits/skills",
+   "publisher": "Trail of Bits",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {
+    "exclude": [
+     "burpsuite-project-parser",
+     "firebase-apk-scanner"
+    ]
+   },
+   "note": "CC BY-SA 4.0: copies keep attribution and the same license. Defensive code-review, fuzzing and audit skills only; tools aimed at other people's apps are left out.",
+   "website": "https://www.trailofbits.com"
+  },
+  {
+   "id": "131",
+   "name": "Resend Skills",
+   "repo": "resend/resend-skills",
+   "publisher": "Resend",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "Hosted MCP endpoint: https://mcp.resend.com/mcp (Resend API key required).",
+   "website": "https://resend.com"
+  },
+  {
+   "id": "132",
+   "name": "Cypress AI Toolkit",
+   "repo": "cypress-io/ai-toolkit",
+   "publisher": "Cypress",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://www.cypress.io"
+  },
+  {
+   "id": "133",
+   "name": "Angular Skills",
+   "repo": "angular/skills",
+   "publisher": "Angular (Google)",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "No license file in this repository: skills are indexed and linked, not copied.",
+   "website": "https://angular.dev"
+  },
+  {
+   "id": "134",
+   "name": "Better Auth Skills",
+   "repo": "better-auth/skills",
+   "publisher": "Better Auth",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "No license file in this repository: skills are indexed and linked, not copied.",
+   "website": "https://www.better-auth.com"
+  },
+  {
+   "id": "135",
+   "name": "Tinybird Agent Skills",
+   "repo": "tinybirdco/tinybird-agent-skills",
+   "publisher": "Tinybird",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "No license file in this repository: skills are indexed and linked, not copied.",
+   "website": "https://www.tinybird.co"
+  },
+  {
+   "id": "136",
+   "name": "Neon Agent Skills",
+   "repo": "neondatabase/agent-skills",
+   "publisher": "Neon",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://neon.com"
+  },
+  {
+   "id": "137",
+   "name": "ClickHouse Agent Skills",
+   "repo": "ClickHouse/agent-skills",
+   "publisher": "ClickHouse",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://clickhouse.com"
+  },
+  {
+   "id": "138",
+   "name": "Redis Agent Skills",
+   "repo": "redis/agent-skills",
+   "publisher": "Redis",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://redis.io"
+  },
+  {
+   "id": "139",
+   "name": "Replicate Skills",
+   "repo": "replicate/skills",
+   "publisher": "Replicate",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": false,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "Repository not reachable on 2026-12-02 (renamed, moved or private). Replicate's changelog still points to it; re-check later.",
+   "website": "https://replicate.com"
+  },
+  {
+   "id": "140",
+   "name": "Typefully Agent Skills",
+   "repo": "typefully/agent-skills",
+   "publisher": "Typefully",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://typefully.com"
+  },
+  {
+   "id": "141",
+   "name": "GSAP AI Skills",
+   "repo": "greensock/gsap-skills",
+   "publisher": "GreenSock (GSAP)",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://gsap.com"
+  },
+  {
+   "id": "142",
+   "name": "Clerk Skills",
+   "repo": "clerk/skills",
+   "publisher": "Clerk",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "No license file in this repository: skills are indexed and linked, not copied.",
+   "website": "https://clerk.com"
+  },
+  {
+   "id": "143",
+   "name": "Convex Agent Skills",
+   "repo": "convex/agent-skills",
+   "publisher": "Convex",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://www.convex.dev"
+  },
+  {
+   "id": "144",
+   "name": "Pulumi Agent Skills",
+   "repo": "pulumi/agent-skills",
+   "publisher": "Pulumi",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://www.pulumi.com"
+  },
+  {
+   "id": "145",
+   "name": "Grafana Skills",
+   "repo": "grafana/skills",
+   "publisher": "Grafana Labs",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://grafana.com"
+  },
+  {
+   "id": "146",
+   "name": "Sentry Skills",
+   "repo": "getsentry/skills",
+   "publisher": "Sentry",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://sentry.io"
+  },
+  {
+   "id": "147",
+   "name": "Datadog Agent Skills",
+   "repo": "datadog-labs/agent-skills",
+   "publisher": "Datadog",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "MIT, but indexed only until each skill's license is checked.",
+   "website": "https://www.datadoghq.com"
+  },
+  {
+   "id": "148",
+   "name": "fal.ai Community Skills",
+   "repo": "fal-ai-community/skills",
+   "publisher": "fal.ai community",
+   "trust": "community",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "COMMUNITY_CURATED",
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "Community organisation, not marked official.",
+   "website": "https://fal.ai"
+  },
+  {
+   "id": "149",
+   "name": "Mux Skills",
+   "repo": "muxinc/skills",
+   "publisher": "Mux",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "No license file in this repository: skills are indexed and linked, not copied. Early release.",
+   "website": "https://www.mux.com"
+  },
+  {
+   "id": "150",
+   "name": "LiveKit Agent Skills",
+   "repo": "livekit/agent-skills",
+   "publisher": "LiveKit",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://livekit.io"
+  },
+  {
+   "id": "151",
+   "name": "Pipedream Integrations",
+   "repo": "PipedreamHQ/pipedream",
+   "publisher": "Pipedream",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "LINK_ONLY",
+   "note": "Pipedream Source Available License: the component code is not copied; listed as a link.",
+   "website": "https://pipedream.com",
+   "card": {
+    "kind": "tool",
+    "title": "Pipedream integrations",
+    "hint": "automation integrations workflows api"
+   }
+  },
+  {
+   "id": "152",
+   "name": "Activepieces",
+   "repo": "activepieces/activepieces",
+   "publisher": "Activepieces",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "LINK_ONLY",
+   "note": "MIT outside packages/ee (Enterprise license). Pieces are integrations, not skills; the piece READMEs are build notes, so one entry links to the catalog.",
+   "website": "https://www.activepieces.com",
+   "card": {
+    "kind": "tool",
+    "title": "Activepieces (open-source automation, 600+ pieces)",
+    "hint": "automation integrations workflows no-code"
+   }
+  },
+  {
+   "id": "153",
+   "name": "Windmill Hub",
+   "repo": "",
+   "publisher": "Windmill",
+   "trust": "official",
+   "adapters": [],
+   "enabled": false,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "LINK_ONLY",
+   "note": "Website hub without a single repository; each script has its own author and rights. Linked only.",
+   "website": "https://hub.windmill.dev"
+  },
+  {
+   "id": "154",
+   "name": "Kestra Blueprints",
+   "repo": "kestra-io/blueprints",
+   "publisher": "Kestra",
+   "trust": "official",
+   "adapters": [
+    "repo_card"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "LINK_ONLY",
+   "note": "No license file in this repository: skills are indexed and linked, not copied.",
+   "website": "https://kestra.io/blueprints",
+   "card": {
+    "kind": "template",
+    "title": "Kestra Blueprints (workflow templates)",
+    "hint": "automation workflow orchestration yaml"
+   }
+  },
+  {
+   "id": "155",
+   "name": "Trigger.dev Examples",
+   "repo": "triggerdotdev/examples",
+   "publisher": "Trigger.dev",
+   "trust": "official",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://trigger.dev",
+   "docs": [
+    {
+     "glob": "*/README.md",
+     "kind": "example",
+     "hint": "trigger.dev background jobs ai agent"
+    }
+   ]
+  },
+  {
+   "id": "156",
+   "name": "Inngest Agent Examples",
+   "repo": "inngest/agent-examples",
+   "publisher": "Inngest",
+   "trust": "official",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "No license file in this repository: skills are indexed and linked, not copied.",
+   "website": "https://www.inngest.com",
+   "docs": [
+    {
+     "glob": "*/README.md",
+     "kind": "example",
+     "hint": "inngest durable agent"
+    }
+   ]
+  },
+  {
+   "id": "157",
+   "name": "Venice AI Skills",
+   "repo": "veniceai/skills",
+   "publisher": "Venice AI",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {
+    "exclude": [
+     "venice-characters",
+     "^template/"
+    ]
+   },
+   "note": "Character/persona catalog skill left out (it carries adult-content flags).",
+   "website": "https://docs.venice.ai"
+  },
+  {
+   "id": "158",
+   "name": "DuckDB Skills",
+   "repo": "duckdb/duckdb-skills",
+   "publisher": "DuckDB",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "Indexed only until each skill's license is checked.",
+   "website": "https://duckdb.org"
+  },
+  {
+   "id": "159",
+   "name": "MiniMax Skills",
+   "repo": "MiniMax-AI/skills",
+   "publisher": "MiniMax",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "Some skills are marked experimental.",
+   "website": "https://www.minimax.io"
+  },
+  {
+   "id": "160",
+   "name": "TestMu AI / LambdaTest Agent Skills",
+   "repo": "LambdaTest/agent-skills",
+   "publisher": "LambdaTest (TestMu AI)",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://www.lambdatest.com"
+  },
+  {
+   "id": "161",
+   "name": "Mailtrap Skills",
+   "repo": "mailtrap/mailtrap-skills",
+   "publisher": "Mailtrap",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "Indexed only until each skill's license is checked.",
+   "website": "https://mailtrap.io"
+  },
+  {
+   "id": "162",
+   "name": "VideoDB Skills",
+   "repo": "video-db/skills",
+   "publisher": "VideoDB",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "Hosted MCP endpoint: https://mcp.videodb.io/mcp (VideoDB API key required).",
+   "website": "https://videodb.io"
+  },
+  {
+   "id": "163",
+   "name": "Nutrient Skills",
+   "repo": "PSPDFKit-labs/nutrient-skills",
+   "publisher": "Nutrient (PSPDFKit)",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "No license file in this repository: skills are indexed and linked, not copied.",
+   "website": "https://www.nutrient.io"
+  },
+  {
+   "id": "164",
+   "name": "Notion Skills",
+   "repo": "makenotion/skills",
+   "publisher": "Notion",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://www.notion.so"
+  },
+  {
+   "id": "165",
+   "name": "Firebase Agent Skills",
+   "repo": "firebase/agent-skills",
+   "publisher": "Firebase (Google)",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://firebase.google.com"
+  },
+  {
+   "id": "166",
+   "name": "AWS Agent Plugins",
+   "repo": "awslabs/agent-plugins",
+   "publisher": "AWS Labs",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://aws.amazon.com"
+  },
+  {
+   "id": "167",
+   "name": "Agent Toolkit for AWS",
+   "repo": "aws/agent-toolkit-for-aws",
+   "publisher": "AWS",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://aws.amazon.com"
+  },
+  {
+   "id": "168",
+   "name": "Hermes Official Plugins",
+   "repo": "NousResearch/hermes-official-plugins",
+   "publisher": "Nous Research",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://nousresearch.com"
+  },
+  {
+   "id": "169",
+   "name": "Callstack Agent Skills",
+   "repo": "callstackincubator/agent-skills",
+   "publisher": "Callstack",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://www.callstack.com"
+  },
+  {
+   "id": "170",
+   "name": "CodeRabbit Skills",
+   "repo": "coderabbitai/skills",
+   "publisher": "CodeRabbit",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://www.coderabbit.ai"
+  },
+  {
+   "id": "171",
+   "name": "VoltAgent Skills",
+   "repo": "VoltAgent/skills",
+   "publisher": "VoltAgent",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://voltagent.dev"
+  },
+  {
+   "id": "172",
+   "name": "Apollo GraphQL Skills",
+   "repo": "apollographql/skills",
+   "publisher": "Apollo GraphQL",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "Indexed only until each skill's license is checked.",
+   "website": "https://www.apollographql.com"
+  },
+  {
+   "id": "173",
+   "name": "Fly.io Skills",
+   "repo": "superfly/skills",
+   "publisher": "Fly.io",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "website": "https://fly.io"
+  },
+  {
+   "id": "174",
+   "name": "CodeceptJS Skills",
+   "repo": "codeceptjs/skills",
+   "publisher": "CodeceptJS",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "No license file in this repository: skills are indexed and linked, not copied.",
+   "website": "https://codecept.io"
+  },
+  {
+   "id": "175",
+   "name": "Microsoft Learn Agent Skills",
+   "repo": "MicrosoftDocs/Agent-Skills",
+   "publisher": "Microsoft",
+   "trust": "official",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "OFFICIAL_VENDOR",
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "Docs under CC BY 4.0, code under MIT (LICENSE-CODE). Overlaps with source 116.",
+   "website": "https://learn.microsoft.com"
+  },
+  {
+   "id": "176",
+   "name": "Qalam Skills",
+   "repo": "abduallahJamal/qalam-skills",
+   "publisher": "abduallahJamal",
+   "trust": "community",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "I · Arabic & MENA",
+   "classification": "COMMUNITY_CURATED",
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "177",
+   "name": "Arabic Skills Library",
+   "repo": "salmandev/arabic-skills-library",
+   "publisher": "salmandev",
+   "trust": "community",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "I · Arabic & MENA",
+   "classification": "COMMUNITY_CURATED",
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "1,500 SKILL.md files, of which about 1,189 are unfilled templates (\"اكتب هنا…\"); those are excluded."
+  },
+  {
+   "id": "178",
+   "name": "Arabic Spot",
+   "repo": "cj0rm/arabic-spot",
+   "publisher": "cj0rm",
+   "trust": "community",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "I · Arabic & MENA",
+   "classification": "COMMUNITY_CURATED",
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "179",
+   "name": "Thakaly Skills",
+   "repo": "yhoshan/thakaly-skills",
+   "publisher": "yhoshan",
+   "trust": "community",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "I · Arabic & MENA",
+   "classification": "COMMUNITY_CURATED",
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "180",
+   "name": "Addy Osmani Agent Skills",
+   "repo": "addyosmani/agent-skills",
+   "publisher": "Addy Osmani",
+   "trust": "community",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "COMMUNITY_CURATED",
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "181",
+   "name": "Animation Kit",
+   "repo": "nikosmaheras-code/animation-kit",
+   "publisher": "nikosmaheras-code",
+   "trust": "community",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "COMMUNITY_CURATED",
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "Experimental."
+  },
+  {
+   "id": "182",
+   "name": "Motion Skill",
+   "repo": "derek-zhuolin/motion-skill",
+   "publisher": "derek-zhuolin",
+   "trust": "community",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "COMMUNITY_CURATED",
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "License is per folder (LICENSE_SCOPE.md) and studies of other people's work are not relicensed: indexed only."
+  },
+  {
+   "id": "183",
+   "name": "Ecommerce Video Skills",
+   "repo": "xianyu110/ecommerce-video-skills",
+   "publisher": "xianyu110",
+   "trust": "community",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "group": "J · Fourth batch (126–183)",
+   "classification": "COMMUNITY_CURATED",
+   "added": "2026-12-02",
+   "scope": {}
   }
  ]
 }

@@ -46,6 +46,10 @@ class LicenseDetection(unittest.TestCase):
             (base / "LICENSE-NC").write_text("Attribution-NonCommercial 4.0")
             self.assertFalse(S.LicenseResolver(base).for_path("skills/x/SKILL.md")["redistributable"])
 
+    def test_template_stub(self):
+        self.assertTrue(S.TEMPLATE_STUB.search("## الهدف\n\nاكتب هنا فقرة من ٢-٣ جمل"))
+        self.assertFalse(S.TEMPLATE_STUB.search("## الهدف\n\nإتقان أساسيات منهج مونتيسوري."))
+
     def test_placeholder(self):
         self.assertTrue(S.PLACEHOLDER.search("日本語翻訳：このファイルは x 用の日本語翻訳が必要です"))
         self.assertFalse(S.PLACEHOLDER.search("Translate documents between languages"))
@@ -144,8 +148,11 @@ class Registry(unittest.TestCase):
     def test_86_sources(self):
         reg = json.loads((ROOT / "sync" / "sources.json").read_text())["sources"]
         ids = [s["id"] for s in reg]
-        self.assertEqual(len(ids), 125); self.assertEqual(len(set(ids)), 125)
-        self.assertEqual(ids, [f"{n:02d}" for n in range(1, 126)])
+        self.assertEqual(len(ids), 183); self.assertEqual(len(set(ids)), 183)
+        self.assertEqual(ids, [f"{n:02d}" for n in range(1, 184)])
+        for s in reg:   # every source has a classification, and policies are valid
+            self.assertIn(s.get("classification"), ("OFFICIAL_VENDOR", "OFFICIAL_MARKETPLACE", "OFFICIAL_COMMUNITY_INDEX", "COMMUNITY_CURATED", "DISCOVERY_INDEX"), s["id"])
+            self.assertIn(s.get("policy", "FULL_IMPORT"), ("FULL_IMPORT", "METADATA_ONLY", "LINK_ONLY", "BLOCKED"), s["id"])
         for s in reg:
             for a in s["adapters"]:
                 self.assertTrue(a == "reference" or a in S.ADAPTERS, f"{s['id']}: unknown adapter {a}")
