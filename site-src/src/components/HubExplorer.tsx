@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { getIndexProgressive, getMeta, search, isAr, L, TYPE_LABEL, REVIEW_LABEL, entryUrl, toggleFav, lib, saveLib, setPreferredTool, type Entry, type Meta } from '../lib/hub';
 import ToolLogo from './ToolLogo';
 
-type Preset = { type?: string; category?: string; original?: boolean; types?: string[]; src?: string };
+type Preset = { type?: string; category?: string; original?: boolean; types?: string[]; src?: string; arabic?: boolean };
 const PAGE = 48;
 // Status filter: how the item came in, and what Skilo knows about it.
 const STATUS: Record<string, [string, string]> = {
@@ -43,7 +43,7 @@ export function ToolPicker({ meta, entries, ar, value, onPick, tools: initialToo
 }
 
 export function TypeMark({ t }: { t: string }) {
-  const code: Record<string, string> = { skill: 'SK', prompt: 'PR', agent: 'AG', mcp: 'MC', command: 'CM', plugin: 'PL', hook: 'HK', setting: 'ST', instruction: 'IN', workflow: 'WF', tool: 'TL', mod: 'MD', loop: 'LP', template: 'TP', example: 'EX', tutorial: 'TU' };
+  const code: Record<string, string> = { skill: 'SK', prompt: 'PR', agent: 'AG', mcp: 'MC', command: 'CM', plugin: 'PL', hook: 'HK', setting: 'ST', instruction: 'IN', workflow: 'WF', tool: 'TL', mod: 'MD', loop: 'LP', template: 'TP', example: 'EX', tutorial: 'TU', power: 'PW' };
   return <span className={`hub-mark hub-mark-${t}`} aria-hidden="true">{code[t] || '··'}</span>;
 }
 
@@ -129,7 +129,7 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
   const results = useMemo(() => {
     if (!all) return [];
     const pool = all.filter((e) => (!type || e.t === type) && (!cat || e.c === cat || (cat === 'none' && !e.c)) && (!tool || e.x.includes(tool))
-      && (!src || e.s === src) && statusOk(e, rev) && (!full || e.f) && (!lic || e.l === lic));
+      && (!src || e.s === src) && statusOk(e, rev) && (!full || e.f) && (!lic || e.l === lic) && (!preset.arabic || e.g));
     return q.trim() ? search(pool, q, 100000) : pool;
   }, [all, q, type, cat, tool, src, rev, full, lic]);
   const licenses = useMemo(() => {

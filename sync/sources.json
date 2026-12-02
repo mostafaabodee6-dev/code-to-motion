@@ -12,7 +12,8 @@
    ],
    "enabled": true,
    "publisher": "Anthropic",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "02",
@@ -25,7 +26,8 @@
    ],
    "enabled": true,
    "publisher": "OpenAI",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "03",
@@ -39,7 +41,8 @@
    "enabled": true,
    "note": "The SKILL.md open standard and its list of supporting tools; used for compatibility, not as a component source.",
    "publisher": "Agent Skills project",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "04",
@@ -54,7 +57,8 @@
    "enabled": true,
    "note": "Also provides the cross-tool installer (npx skills add) and each tool's skills folder.",
    "publisher": "Vercel",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "05",
@@ -68,7 +72,8 @@
    ],
    "enabled": true,
    "publisher": "GitHub",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "06",
@@ -81,7 +86,8 @@
    ],
    "enabled": true,
    "publisher": "Model Context Protocol",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "07",
@@ -96,7 +102,8 @@
    "skip_hidden_dirs": true,
    "note": "Its SKILL.md files sit in .gemini/skills and help develop Gemini CLI itself; they are excluded as internal.",
    "publisher": "Google",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "08",
@@ -112,7 +119,8 @@
    ],
    "enabled": true,
    "publisher": "Anthropic",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_MARKETPLACE"
   },
   {
    "id": "09",
@@ -126,7 +134,8 @@
    "enabled": true,
    "note": "Already the base catalog of Skilo (components.json); linked to its existing pages.",
    "publisher": "Daniel Avila (davila7)",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "COMMUNITY_CURATED"
   },
   {
    "id": "10",
@@ -139,7 +148,8 @@
    ],
    "enabled": true,
    "publisher": "Vercel",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "11",
@@ -151,7 +161,8 @@
    ],
    "enabled": true,
    "publisher": "philipbankier",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "DISCOVERY_INDEX"
   },
   {
    "id": "12",
@@ -163,7 +174,8 @@
    ],
    "enabled": true,
    "publisher": "Abdalkaderdev",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "DISCOVERY_INDEX"
   },
   {
    "id": "13",
@@ -177,7 +189,8 @@
    "item_source_field": true,
    "note": " Per-skill `source:` field decides reuse: original/community content is CC BY 4.0; third-party skills are copied only when the field names MIT/Apache, else linked.",
    "publisher": "nwlynch",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "DISCOVERY_INDEX"
   },
   {
    "id": "14",
@@ -189,7 +202,8 @@
    ],
    "enabled": true,
    "publisher": "Composio",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "DISCOVERY_INDEX"
   },
   {
    "id": "15",
@@ -201,7 +215,8 @@
    ],
    "enabled": true,
    "publisher": "Jesse Vincent (obra)",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "COMMUNITY_CURATED"
   },
   {
    "id": "16",
@@ -213,7 +228,8 @@
    ],
    "enabled": true,
    "publisher": "nextlevelbuilder",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "COMMUNITY_CURATED"
   },
   {
    "id": "17",
@@ -227,7 +243,8 @@
    ],
    "enabled": true,
    "publisher": "affaan-m",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "COMMUNITY_CURATED"
   },
   {
    "id": "18",
@@ -240,7 +257,8 @@
    ],
    "enabled": true,
    "publisher": "Fatih Kadir Akın (f)",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "COMMUNITY_CURATED"
   },
   {
    "id": "19",
@@ -254,7 +272,8 @@
    "enabled": true,
    "note": "A guide, not components: linked from Documentation.",
    "publisher": "DAIR.AI",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "COMMUNITY_CURATED"
   },
   {
    "id": "20",
@@ -267,7 +286,8 @@
    ],
    "enabled": true,
    "publisher": "Daniel Miessler",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "COMMUNITY_CURATED"
   },
   {
    "id": "21",
@@ -280,7 +300,8 @@
    "enabled": true,
    "skip_hidden_dirs": true,
    "publisher": "Anthropic",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "22",
@@ -294,7 +315,8 @@
    "enabled": true,
    "skip_hidden_dirs": true,
    "publisher": "OpenAI",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "23",
@@ -307,7 +329,8 @@
    ],
    "enabled": true,
    "publisher": "Model Context Protocol",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_COMMUNITY_INDEX"
   },
   {
    "id": "24",
@@ -320,7 +343,8 @@
    ],
    "enabled": true,
    "publisher": "punkpeye / Glama",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "DISCOVERY_INDEX"
   },
   {
    "id": "25",
@@ -334,7 +358,8 @@
    "enabled": true,
    "note": "Sustainable Use License: no workflows are copied. Its .agents/skills are internal to the n8n repo. Linked to n8n.io/workflows.",
    "publisher": "n8n",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "26",
@@ -348,7 +373,8 @@
    "enabled": true,
    "note": "No license file in the repo: indexed with links only, nothing copied.",
    "publisher": "CrewAI",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "27",
@@ -362,7 +388,8 @@
    "enabled": true,
    "note": "Modified Apache license and app platform code; its .agents/skills are internal. Linked only.",
    "publisher": "LangGenius (Dify)",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "28",
@@ -375,7 +402,8 @@
    ],
    "enabled": true,
    "publisher": "FlowiseAI",
-   "group": "Original 28"
+   "group": "Original 28",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "29",
@@ -393,7 +421,8 @@
    ],
    "enabled": true,
    "added": "2026-12-01",
-   "scope": {}
+   "scope": {},
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "30",
@@ -411,7 +440,8 @@
    ],
    "enabled": true,
    "added": "2026-12-01",
-   "scope": {}
+   "scope": {},
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "31",
@@ -429,7 +459,8 @@
    ],
    "enabled": true,
    "added": "2026-12-01",
-   "scope": {}
+   "scope": {},
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "32",
@@ -447,7 +478,8 @@
    ],
    "enabled": true,
    "added": "2026-12-01",
-   "scope": {}
+   "scope": {},
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "33",
@@ -463,7 +495,8 @@
    "enabled": true,
    "added": "2026-12-01",
    "scope": {},
-   "note": "No license file in this repository; Remotion's own license applies. Skills are indexed and linked, not copied."
+   "note": "No license file in this repository; Remotion's own license applies. Skills are indexed and linked, not copied.",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "34",
@@ -481,7 +514,8 @@
    ],
    "enabled": true,
    "added": "2026-12-01",
-   "scope": {}
+   "scope": {},
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "35",
@@ -499,7 +533,8 @@
    ],
    "enabled": true,
    "added": "2026-12-01",
-   "scope": {}
+   "scope": {},
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "36",
@@ -525,7 +560,8 @@
      "^plugins/"
     ]
    },
-   "note": "Microsoft publishes its plugins under .github/plugins/."
+   "note": "Microsoft publishes its plugins under .github/plugins/.",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "37",
@@ -548,7 +584,8 @@
      "^providers/"
     ]
    },
-   "note": "Same repository as source 74 (stripe/agent-toolkit now serves it). Skills are imported once, here; provider copies are skipped."
+   "note": "Same repository as source 74 (stripe/agent-toolkit now serves it). Skills are imported once, here; provider copies are skipped.",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "38",
@@ -569,7 +606,8 @@
      "kind": "example",
      "hint": "agent nvidia nemo"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "39",
@@ -612,7 +650,8 @@
      "glob": "dotnet/samples/*/*/README.md",
      "kind": "example"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "40",
@@ -638,7 +677,8 @@
      "kind": "example",
      "hint": "agent framework"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "41",
@@ -659,7 +699,8 @@
      "kind": "tutorial",
      "hint": "ai agents course lesson"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "42",
@@ -697,7 +738,8 @@
      "glob": "dotnet/samples/*/*/README.md",
      "kind": "example"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "43",
@@ -737,7 +779,8 @@
      "glob": "contrib/kotlin/*/README.md",
      "kind": "example"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "44",
@@ -767,7 +810,8 @@
      "glob": "examples/*/*/README.md",
      "kind": "example"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "45",
@@ -793,7 +837,8 @@
      "glob": "examples/*/README.md",
      "kind": "example"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "46",
@@ -826,7 +871,8 @@
      "glob": "strands-ts/examples/*/README.md",
      "kind": "example"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "47",
@@ -857,7 +903,8 @@
      "kind": "example",
      "hint": "aws bedrock"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "48",
@@ -887,7 +934,8 @@
      "glob": "typescript/examples/*/README.md",
      "kind": "example"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "49",
@@ -913,7 +961,8 @@
      "glob": "examples/*/README.md",
      "kind": "example"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "50",
@@ -941,7 +990,8 @@
      "hint": "llamaindex agent tool integration",
      "platform": "LlamaIndex"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "51",
@@ -973,7 +1023,8 @@
      "kind": "example",
      "hint": "agno agent"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "52",
@@ -993,7 +1044,8 @@
     "title": "Haystack",
     "hint": "rag llm framework"
    },
-   "note": "Haystack's examples live in deepset-ai/haystack-cookbook (not in the source list); only the framework entry is indexed."
+   "note": "Haystack's examples live in deepset-ai/haystack-cookbook (not in the source list); only the framework entry is indexed.",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "53",
@@ -1019,7 +1071,8 @@
      "glob": "examples/pydantic_ai_examples/*/README.md",
      "kind": "example"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "54",
@@ -1049,7 +1102,8 @@
      "glob": "dotnet/samples/*/README.md",
      "kind": "example"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "55",
@@ -1073,7 +1127,8 @@
      "^\\.claude-plugin/",
      "^skills/"
     ]
-   }
+   },
+   "classification": "COMMUNITY_CURATED"
   },
   {
    "id": "56",
@@ -1102,7 +1157,8 @@
      "remotion"
     ]
    },
-   "note": "Remotion License (source-available; companies above a size need a license). Indexed and linked only."
+   "note": "Remotion License (source-available; companies above a size need a license). Indexed and linked only.",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "57",
@@ -1122,7 +1178,8 @@
     "kind": "tool",
     "title": "Motion Canvas",
     "hint": "motion animation video typescript"
-   }
+   },
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "58",
@@ -1142,38 +1199,33 @@
     "kind": "tool",
     "title": "Manim",
     "hint": "math animation video python manim"
-   }
+   },
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "59",
-   "name": "Adobe (selected repositories)",
+   "name": "Adobe GitHub organization (MCP samples)",
    "website": "https://developer.adobe.com",
-   "repo": "adobe/skills",
+   "repo": "adobe/generator-app-remote-mcp-server-generic",
    "publisher": "Adobe",
    "group": "C · Design, Creativity & Motion",
    "trust": "official",
    "adapters": [
-    "skill_md",
-    "claude_plugins",
     "docs"
    ],
    "enabled": true,
    "added": "2026-12-01",
    "scope": {},
-   "repos": [
-    "adobe/skills",
-    "adobe/generator-app-remote-mcp-server-generic"
-   ],
    "docs": [
     {
      "glob": "README.md",
      "kind": "template",
      "hint": "mcp server template adobe app builder",
-     "ignore_scope": true,
-     "only_repo": "adobe/generator-app-remote-mcp-server-generic"
+     "ignore_scope": true
     }
    ],
-   "note": "Only Adobe's AI repositories are taken from the organization: adobe/skills (Agent Skills and plugins) and adobe/generator-app-remote-mcp-server-generic (MCP server template)."
+   "note": "From the Adobe organization only its MCP server template is taken here. adobe/skills is source 95 (not repeated under 59).",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "60",
@@ -1193,7 +1245,8 @@
     "title": "Blender MCP",
     "hint": "blender 3d design"
    },
-   "note": "GPL-3.0 from v2.4.0 (earlier versions MIT): indexed and linked only."
+   "note": "GPL-3.0 from v2.4.0 (earlier versions MIT): indexed and linked only.",
+   "classification": "COMMUNITY_CURATED"
   },
   {
    "id": "61",
@@ -1212,7 +1265,8 @@
     "kind": "mcp",
     "title": "Figma Context MCP (Framelink)",
     "hint": "figma design"
-   }
+   },
+   "classification": "COMMUNITY_CURATED"
   },
   {
    "id": "62",
@@ -1233,7 +1287,8 @@
     "title": "ComfyUI",
     "hint": "image generation diffusion design"
    },
-   "note": "GPL-3.0: indexed and linked only."
+   "note": "GPL-3.0: indexed and linked only.",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "63",
@@ -1271,7 +1326,8 @@
      "kind": "example",
      "hint": "diffusion research"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "64",
@@ -1298,7 +1354,8 @@
      "kind": "mcp",
      "hint": "mcp server azure microsoft"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "65",
@@ -1317,7 +1374,8 @@
     "kind": "mcp",
     "title": "Playwright MCP",
     "hint": "browser testing playwright"
-   }
+   },
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "66",
@@ -1341,7 +1399,8 @@
     "kind": "mcp",
     "title": "GitHub MCP Server",
     "hint": "github"
-   }
+   },
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "67",
@@ -1370,7 +1429,8 @@
      "kind": "mcp",
      "hint": "aws mcp server"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "68",
@@ -1391,7 +1451,8 @@
      "kind": "mcp",
      "hint": "cloudflare mcp server"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "69",
@@ -1416,7 +1477,8 @@
     "kind": "mcp",
     "title": "Supabase MCP Server",
     "hint": "supabase postgres database"
-   }
+   },
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "70",
@@ -1439,7 +1501,8 @@
     "kind": "mcp",
     "title": "Chrome DevTools MCP",
     "hint": "browser debugging performance"
-   }
+   },
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "71",
@@ -1466,7 +1529,8 @@
     "kind": "mcp",
     "title": "Context7 MCP",
     "hint": "documentation docs"
-   }
+   },
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "72",
@@ -1485,7 +1549,8 @@
     "kind": "mcp",
     "title": "Docker MCP Gateway",
     "hint": "docker gateway"
-   }
+   },
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "73",
@@ -1504,7 +1569,8 @@
     "kind": "mcp",
     "title": "Notion MCP Server",
     "hint": "notion productivity"
-   }
+   },
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "74",
@@ -1532,7 +1598,8 @@
      }
     }
    },
-   "note": "stripe/agent-toolkit now serves the same repository as source 37 (stripe/ai). Only the MCP server entry is taken here; its skills are imported once under source 37."
+   "note": "stripe/agent-toolkit now serves the same repository as source 37 (stripe/ai). Only the MCP server entry is taken here; its skills are imported once under source 37.",
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "75",
@@ -1551,7 +1618,8 @@
     "kind": "mcp",
     "title": "Firecrawl MCP Server",
     "hint": "web scraping crawl"
-   }
+   },
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "76",
@@ -1572,7 +1640,8 @@
      "kind": "tutorial",
      "hint": "generative ai course lesson"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "77",
@@ -1613,7 +1682,8 @@
      "kind": "example",
      "hint": "search"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "78",
@@ -1636,7 +1706,8 @@
      "skip": "quiz|conclusion|discord|live1",
      "skip_reason": "quiz, conclusion or community page"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "79",
@@ -1659,7 +1730,8 @@
      "hint": "prompt engineering"
     }
    ],
-   "note": "CC BY-NC-SA 4.0: lessons are indexed and linked, not copied."
+   "note": "CC BY-NC-SA 4.0: lessons are indexed and linked, not copied.",
+   "classification": "COMMUNITY_CURATED"
   },
   {
    "id": "80",
@@ -1695,7 +1767,8 @@
      "kind": "example",
      "hint": "llm eval"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "81",
@@ -1727,7 +1800,8 @@
      "kind": "tutorial",
      "hint": "dspy tutorial"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "82",
@@ -1748,7 +1822,8 @@
      "kind": "example",
      "hint": "openvino notebook"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "83",
@@ -1779,7 +1854,8 @@
      "kind": "example",
      "hint": "llama integration"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "84",
@@ -1818,7 +1894,8 @@
      "kind": "example",
      "hint": "mistral"
     }
-   ]
+   ],
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "85",
@@ -1837,7 +1914,8 @@
     "kind": "tool",
     "title": "Qwen-Agent",
     "hint": "agent framework qwen"
-   }
+   },
+   "classification": "OFFICIAL_VENDOR"
   },
   {
    "id": "86",
@@ -1865,7 +1943,929 @@
      "kind": "tutorial",
      "hint": "ollama integration"
     }
+   ],
+   "classification": "OFFICIAL_VENDOR"
+  },
+  {
+   "id": "87",
+   "name": "Anthropic Knowledge Work Plugins",
+   "repo": "anthropics/knowledge-work-plugins",
+   "publisher": "Anthropic",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_MARKETPLACE",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "88",
+   "name": "Anthropic Financial Services",
+   "repo": "anthropics/financial-services",
+   "publisher": "Anthropic",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_MARKETPLACE",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "Professional and educational finance workflows. Not investment advice and no guarantee of results."
+  },
+  {
+   "id": "89",
+   "name": "Anthropic Claude Plugins Community",
+   "repo": "anthropics/claude-plugins-community",
+   "publisher": "Anthropic (community index)",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "community",
+   "classification": "OFFICIAL_COMMUNITY_INDEX",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "Community plugins listed by Anthropic. Being listed is not a safety review: each plugin is checked and licensed on its own."
+  },
+  {
+   "id": "90",
+   "name": "Google Stitch Skills",
+   "repo": "google-labs-code/stitch-skills",
+   "publisher": "Google Labs",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "91",
+   "name": "Cursor Official Plugins",
+   "repo": "cursor/plugins",
+   "publisher": "Cursor",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_MARKETPLACE",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {
+    "exclude": [
+     "^harness/"
+    ]
+   },
+   "note": "No root license; each plugin's own LICENSE decides. harness/ copies are skipped."
+  },
+  {
+   "id": "92",
+   "name": "Windsurf Cascade Customizations Catalog",
+   "repo": "Windsurf-Samples/cascade-customizations-catalog",
+   "publisher": "Windsurf",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "customizations/rules/*/*.md",
+     "kind": "instruction",
+     "hint": "windsurf rule",
+     "platform": "Windsurf",
+     "compat": {
+      "windsurf": "native"
+     }
+    },
+    {
+     "glob": "customizations/workflows/*/*.md",
+     "kind": "workflow",
+     "hint": "windsurf workflow",
+     "platform": "Windsurf",
+     "compat": {
+      "windsurf": "native"
+     }
+    }
+   ],
+   "note": "Windsurf rules are instructions and its workflows are Cascade workflows (run in Windsurf only)."
+  },
+  {
+   "id": "93",
+   "name": "Databricks Agent Skills",
+   "repo": "databricks/databricks-agent-skills",
+   "publisher": "Databricks",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "policy": "METADATA_ONLY",
+   "note": "Databricks License (LicenseRef-Databricks): metadata and links only, no text is copied."
+  },
+  {
+   "id": "94",
+   "name": "Android Skills",
+   "repo": "android/skills",
+   "publisher": "Google (Android)",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "95",
+   "name": "Adobe Skills",
+   "repo": "adobe/skills",
+   "publisher": "Adobe",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "Some skills need Creative Cloud, Adobe services, OAuth or an MCP connection; check each skill's requirements."
+  },
+  {
+   "id": "96",
+   "name": "Canva Agent Skills",
+   "repo": "canva-sdks/canva-skills",
+   "publisher": "Canva",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "97",
+   "name": "Figma MCP Server Guide",
+   "website": "https://mcp.figma.com/mcp",
+   "repo": "figma/mcp-server-guide",
+   "publisher": "Figma",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "repo_card",
+    "docs",
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {
+    "exclude": [
+     "^skills-figquery/"
+    ]
+   },
+   "card": {
+    "kind": "mcp",
+    "title": "Figma MCP Server",
+    "hint": "figma design",
+    "access": "Figma account (OAuth); some tools need a paid seat",
+    "install": {
+     "mcp": {
+      "name": "figma",
+      "url": "https://mcp.figma.com/mcp",
+      "transport": "streamable-http",
+      "from": "official docs"
+     }
+    }
+   },
+   "docs": [
+    {
+     "glob": "*-power/POWER.md",
+     "kind": "power",
+     "hint": "figma kiro power",
+     "ignore_scope": true
+    }
+   ],
+   "note": "No license file: skills are listed with a link, not copied."
+  },
+  {
+   "id": "98",
+   "name": "Figma Community Resources",
+   "repo": "figma/community-resources",
+   "publisher": "Figma",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "DISCOVERY_INDEX",
+   "adapters": [
+    "reference"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "A link list of Figma community plugins and widgets (not AI components). Used for discovery only; nothing imported."
+  },
+  {
+   "id": "99",
+   "name": "ElevenLabs Plugin",
+   "website": "https://elevenlabs.io",
+   "repo": "elevenlabs/plugin",
+   "publisher": "ElevenLabs",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "repo_card",
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "card": {
+    "kind": "mcp",
+    "title": "ElevenLabs MCP Server",
+    "hint": "voice audio speech",
+    "access": "ElevenLabs API key; usage is billed by ElevenLabs",
+    "install": {
+     "mcp": {
+      "name": "elevenlabs",
+      "url": "https://api.elevenlabs.io/v1/mcp",
+      "transport": "streamable-http",
+      "from": "official docs"
+     }
+    }
+   },
+   "note": "Replaces the older elevenlabs/elevenlabs-mcp (kept as history, not a separate source). No license file: skills are link-only."
+  },
+  {
+   "id": "100",
+   "name": "Zapier MCP",
+   "website": "https://docs.zapier.com/mcp",
+   "repo": "zapier/mcp",
+   "publisher": "Zapier",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "repo_card",
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands",
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "card": {
+    "kind": "mcp",
+    "title": "Zapier MCP",
+    "hint": "automation integrations",
+    "access": "Zapier account; actions use your Zapier plan's tasks"
+   },
+   "docs": [
+    {
+     "glob": "*/POWER.md",
+     "kind": "power",
+     "hint": "zapier kiro power",
+     "ignore_scope": true
+    }
    ]
+  },
+  {
+   "id": "101",
+   "name": "Make Skills",
+   "repo": "integromat/make-skills",
+   "publisher": "Make (Celonis)",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "102",
+   "name": "Shopify Plugins",
+   "repo": "Shopify/shopify-plugins",
+   "publisher": "Shopify",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_MARKETPLACE",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "103",
+   "name": "Atlassian MCP Server",
+   "website": "https://www.atlassian.com/platform/remote-mcp-server",
+   "repo": "atlassian/atlassian-mcp-server",
+   "publisher": "Atlassian",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "repo_card",
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "card": {
+    "kind": "mcp",
+    "title": "Atlassian Rovo MCP Server",
+    "hint": "jira confluence",
+    "access": "Atlassian Cloud account (OAuth)",
+    "install": {
+     "mcp": {
+      "name": "atlassian",
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "transport": "streamable-http",
+      "from": "official docs"
+     }
+    }
+   }
+  },
+  {
+   "id": "104",
+   "name": "Sentry Toolkit (Sentry MCP)",
+   "repo": "getsentry/toolkit",
+   "publisher": "Sentry",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "repo_card",
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {
+    "include": [
+     "^apps/cli-docs/public/\\.well-known/skills/",
+     "^skills/"
+    ]
+   },
+   "card": {
+    "kind": "mcp",
+    "title": "Sentry MCP Server",
+    "hint": "errors monitoring debugging",
+    "access": "Sentry account (OAuth)",
+    "install": {
+     "mcp": {
+      "name": "sentry",
+      "url": "https://mcp.sentry.dev/mcp",
+      "transport": "streamable-http",
+      "from": "official docs"
+     }
+    }
+   }
+  },
+  {
+   "id": "105",
+   "name": "Taskade MCP",
+   "website": "https://www.taskade.com/mcp",
+   "repo": "taskade/mcp",
+   "publisher": "Taskade",
+   "group": "G · Official publishers & marketplaces",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "repo_card",
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "card": {
+    "kind": "mcp",
+    "title": "Taskade MCP",
+    "hint": "tasks projects productivity",
+    "access": "Taskade account and API key"
+   }
+  },
+  {
+   "id": "106",
+   "name": "HashiCorp Agent Skills",
+   "repo": "hashicorp/agent-skills",
+   "publisher": "HashiCorp",
+   "group": "H · Engineering & infrastructure",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "MPL-2.0 (file-level copyleft): skills are linked, not copied."
+  },
+  {
+   "id": "107",
+   "name": "MongoDB Agent Skills",
+   "repo": "mongodb/agent-skills",
+   "publisher": "MongoDB",
+   "group": "H · Engineering & infrastructure",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "108",
+   "name": "Elastic Agent Skills",
+   "repo": "elastic/agent-skills",
+   "publisher": "Elastic",
+   "group": "H · Engineering & infrastructure",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "Elastic marks parts of this as a technical preview; behaviour may change."
+  },
+  {
+   "id": "109",
+   "name": "Qt Agent Skills",
+   "repo": "TheQtCompanyRnD/agent-skills",
+   "publisher": "The Qt Company",
+   "group": "H · Engineering & infrastructure",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "110",
+   "name": "WordPress Agent Skills",
+   "repo": "WordPress/agent-skills",
+   "publisher": "WordPress",
+   "group": "H · Engineering & infrastructure",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "GPL-2.0-or-later: skills are linked, not copied."
+  },
+  {
+   "id": "111",
+   "name": "Laravel Agent Skills",
+   "website": "https://skills.laravel.cloud/",
+   "repo": "laravel/agent-skills",
+   "publisher": "Laravel",
+   "group": "H · Engineering & infrastructure",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "112",
+   "name": "Prisma Skills",
+   "repo": "prisma/skills",
+   "publisher": "Prisma",
+   "group": "H · Engineering & infrastructure",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "113",
+   "name": "JetBrains Skills Catalog",
+   "repo": "JetBrains/skills",
+   "publisher": "JetBrains",
+   "group": "H · Engineering & infrastructure",
+   "trust": "official",
+   "classification": "OFFICIAL_COMMUNITY_INDEX",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "note": "A catalog: each skill keeps its own license file and upstream."
+  },
+  {
+   "id": "114",
+   "name": "JetBrains Junie Guidelines",
+   "repo": "JetBrains/junie-guidelines",
+   "publisher": "JetBrains",
+   "group": "H · Engineering & infrastructure",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "guidelines/*/*/guidelines.md",
+     "kind": "instruction",
+     "hint": "junie guidelines",
+     "platform": "Junie",
+     "compat": {
+      "junie": "native"
+     }
+    },
+    {
+     "glob": "guidelines/*/*/*/guidelines.md",
+     "kind": "instruction",
+     "hint": "junie guidelines",
+     "platform": "Junie",
+     "compat": {
+      "junie": "native"
+     }
+    }
+   ],
+   "note": "Guidelines are rules for Junie (.junie/guidelines.md), not skills. No license file: linked, not copied."
+  },
+  {
+   "id": "115",
+   "name": "Kiro Powers",
+   "website": "https://kiro.dev/powers",
+   "repo": "kirodotdev/powers",
+   "publisher": "Kiro (AWS)",
+   "group": "H · Engineering & infrastructure",
+   "trust": "official",
+   "classification": "OFFICIAL_MARKETPLACE",
+   "adapters": [
+    "docs",
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "*/POWER.md",
+     "kind": "power",
+     "hint": "kiro power"
+    }
+   ],
+   "note": "Powers are Kiro bundles (POWER.md + MCP + steering), kept as their own type, not turned into skills."
+  },
+  {
+   "id": "116",
+   "name": "Microsoft Learn MCP & Agent Skills",
+   "website": "https://learn.microsoft.com/api/mcp",
+   "repo": "MicrosoftDocs/mcp",
+   "publisher": "Microsoft",
+   "group": "H · Engineering & infrastructure",
+   "trust": "official",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "repo_card",
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "card": {
+    "kind": "mcp",
+    "title": "Microsoft Learn MCP Server",
+    "hint": "microsoft docs azure documentation",
+    "access": "None (public, free)",
+    "install": {
+     "mcp": {
+      "name": "microsoft",
+      "url": "https://learn.microsoft.com/api/mcp",
+      "transport": "streamable-http",
+      "from": "official docs"
+     }
+    }
+   }
+  },
+  {
+   "id": "117",
+   "name": "OpenClaw",
+   "repo": "openclaw/openclaw",
+   "publisher": "OpenClaw",
+   "group": "H · Engineering & infrastructure",
+   "trust": "community",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "repo_card",
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {
+    "include": [
+     "^skills/"
+    ]
+   },
+   "card": {
+    "kind": "tool",
+    "title": "OpenClaw",
+    "hint": "personal ai assistant agent"
+   },
+   "note": "Only the skills shipped in skills/ are taken; the app and community add-ons are not imported."
+  },
+  {
+   "id": "118",
+   "name": "Hermes Agent",
+   "repo": "NousResearch/hermes-agent",
+   "publisher": "Nous Research",
+   "group": "H · Engineering & infrastructure",
+   "trust": "community",
+   "classification": "OFFICIAL_VENDOR",
+   "adapters": [
+    "repo_card",
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {
+    "include": [
+     "^skills/",
+     "^optional-skills/"
+    ]
+   },
+   "card": {
+    "kind": "tool",
+    "title": "Hermes Agent",
+    "hint": "agent framework"
+   }
+  },
+  {
+   "id": "119",
+   "name": "Agent Skill Exchange",
+   "repo": "agentskillexchange/skills",
+   "publisher": "Agent Skill Exchange",
+   "group": "H · Engineering & infrastructure",
+   "trust": "community",
+   "classification": "DISCOVERY_INDEX",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {
+    "include": [
+     "^skills/[^/]+/SKILL\\.md$"
+    ]
+   },
+   "policy": "METADATA_ONLY",
+   "note": "A discovery index of generated wrapper skills about upstream projects. Imported as metadata with links; each entry keeps its upstream. Not counted as indexable pages."
+  },
+  {
+   "id": "120",
+   "name": "Arab Agent Skills",
+   "website": "https://ArabSkills.info",
+   "repo": "ArabAgentSkills/Skills",
+   "publisher": "Arab Agent Skills",
+   "group": "I · Arabic & MENA",
+   "trust": "community",
+   "classification": "COMMUNITY_CURATED",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "121",
+   "name": "Hurmoz Arabic Agent Skills",
+   "repo": "Moshe-ship/hurmoz",
+   "publisher": "Moshe-ship",
+   "group": "I · Arabic & MENA",
+   "trust": "community",
+   "classification": "COMMUNITY_CURATED",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "122",
+   "name": "Prompt Stash",
+   "repo": "Ziadtareks/prompt-stash",
+   "publisher": "Ziad Tarek",
+   "group": "I · Arabic & MENA",
+   "trust": "community",
+   "classification": "COMMUNITY_CURATED",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "prompts/*/*.md",
+     "kind": "prompt",
+     "hint": "prompt"
+    },
+    {
+     "glob": "examples/*.md",
+     "kind": "prompt",
+     "hint": "prompt example",
+     "skip": "README",
+     "skip_reason": "index page"
+    }
+   ]
+  },
+  {
+   "id": "123",
+   "name": "Enterprise AI Prompts",
+   "repo": "m0shaban/enterprise-ai-prompts",
+   "publisher": "m0shaban",
+   "group": "I · Arabic & MENA",
+   "trust": "community",
+   "classification": "COMMUNITY_CURATED",
+   "adapters": [
+    "docs"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "docs": [
+    {
+     "glob": "prompts/*/*.md",
+     "kind": "prompt",
+     "hint": "prompt"
+    }
+   ]
+  },
+  {
+   "id": "124",
+   "name": "Arabic Writing Skill",
+   "repo": "a-khalid/arabic-writing-skill",
+   "publisher": "a-khalid",
+   "group": "I · Arabic & MENA",
+   "trust": "community",
+   "classification": "COMMUNITY_CURATED",
+   "adapters": [
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {}
+  },
+  {
+   "id": "125",
+   "name": "Arabic AI Atlas",
+   "repo": "h9-tec/arabic-ai-atlas",
+   "publisher": "h9-tec",
+   "group": "I · Arabic & MENA",
+   "trust": "community",
+   "classification": "DISCOVERY_INDEX",
+   "adapters": [
+    "repo_card",
+    "skill_md",
+    "claude_plugins",
+    "claude_agents",
+    "claude_commands"
+   ],
+   "enabled": true,
+   "added": "2026-12-02",
+   "scope": {},
+   "card": {
+    "kind": "tool",
+    "title": "Arabic AI Atlas",
+    "hint": "arabic models research dataset",
+    "tags": [
+     "arabic"
+    ]
+   },
+   "note": "An atlas of Arabic AI models; its own skills and plugin are imported, the listed models are not counted as items."
   }
  ]
 }

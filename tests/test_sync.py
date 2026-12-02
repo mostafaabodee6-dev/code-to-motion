@@ -57,6 +57,22 @@ class Install(unittest.TestCase):
         self.assertEqual(got["mcp"]["url"], "https://browser.mcp.cloudflare.com/mcp")
 
 
+class Policy(unittest.TestCase):
+    def test_metadata_only_never_copies(self):
+        src = {"id": "93", "name": "D", "repo": "o/r", "trust": "official", "policy": "METADATA_ONLY"}
+        it = S.make_item(src, "skill", "x", "a/SKILL.md", "text", "d", lic={"spdx": "MIT", "redistributable": True, "file": None})
+        self.assertIsNone(it["content"]); self.assertEqual(it["policy"], "METADATA_ONLY")
+
+    def test_arabic_detection(self):
+        src = {"id": "120", "name": "A", "repo": "o/r", "trust": "community"}
+        self.assertEqual(S.make_item(src, "skill", "x", "p", "", "مهارة لكتابة النصوص العربية بأسلوب واضح", "كتابة عربية").get("lang"), "ar")
+        self.assertIsNone(S.make_item(src, "skill", "x", "p", "", "A writing skill", "Writing").get("lang"))
+
+    def test_new_licenses(self):
+        self.assertEqual(S.classify_license("This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by\nthe Free Software Foundation; either version 2 of the License")[0], "GPL-2.0-or-later")
+        self.assertEqual(S.classify_license("Databricks License\nCopyright (2022) Databricks, Inc."), ("Databricks-License", False))
+
+
 class Items(unittest.TestCase):
     src = {"id": "99", "name": "Test", "repo": "o/r", "trust": "community"}
 
@@ -98,12 +114,15 @@ class Registry(unittest.TestCase):
     def test_86_sources(self):
         reg = json.loads((ROOT / "sync" / "sources.json").read_text())["sources"]
         ids = [s["id"] for s in reg]
-        self.assertEqual(len(ids), 86); self.assertEqual(len(set(ids)), 86)
+        self.assertEqual(len(ids), 125); self.assertEqual(len(set(ids)), 125)
+        self.assertEqual(ids, [f"{n:02d}" for n in range(1, 126)])
         for s in reg:
             for a in s["adapters"]:
                 self.assertTrue(a == "reference" or a in S.ADAPTERS, f"{s['id']}: unknown adapter {a}")
             if "card" in s: self.assertIn(s["card"].get("kind", "tool"), ("tool", "mcp", "template"))
-            for r in s.get("docs", []): self.assertIn(r["kind"], ("example", "tutorial", "mcp", "tool", "template"))
+            for r in s.get("docs", []): self.assertIn(r["kind"], ("example", "tutorial", "mcp", "tool", "template", "instruction", "workflow", "prompt", "power"))
+            self.assertIn(s.get("classification"), ("OFFICIAL_VENDOR", "OFFICIAL_MARKETPLACE", "OFFICIAL_COMMUNITY_INDEX", "COMMUNITY_CURATED", "DISCOVERY_INDEX"), s["id"])
+            self.assertIn(s.get("policy", "FULL_IMPORT"), ("FULL_IMPORT", "METADATA_ONLY", "LINK_ONLY", "BLOCKED"), s["id"])
 
     def test_compat_statuses(self):
         c = json.loads((ROOT / "sync" / "compat.json").read_text())

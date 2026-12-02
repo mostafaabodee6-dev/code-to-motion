@@ -128,6 +128,9 @@ LICENSES = [
     ("LGPL", r"GNU LESSER GENERAL PUBLIC LICENSE", False),
     ("GPL-3.0", r"GNU GENERAL PUBLIC LICENSE\s+Version 3", False),     # copyleft: indexed and linked, not copied
     ("GPL-2.0", r"GNU GENERAL PUBLIC LICENSE\s+Version 2", False),
+    ("GPL-2.0-or-later", r"GNU General Public License as published by\s+the Free Software Foundation; either version 2", False),
+    ("GPL-3.0-or-later", r"GNU General Public License as published by\s+the Free Software Foundation, either version 3", False),
+    ("Databricks-License", r"Databricks License", False),
     ("CC-BY-NC-SA-4.0", r"Attribution-NonCommercial-ShareAlike", False),
     ("CC-BY-NC-4.0", r"Attribution-NonCommercial", False),
     ("MPL-2.0", r"Mozilla Public License", False),
@@ -264,7 +267,8 @@ def make_item(src, kind, name, path, text, desc="", title=None, lic=None, extra_
     desc = re.sub(r"\s+", " ", desc).strip()[:500]
     blob = f"{name} {title} {desc} {path} {hint}"
     cat, subcats = categorize(blob + " " + text[:3000], hint)
-    redis = bool(lic and lic.get("redistributable"))
+    # ingestion policy: FULL_IMPORT (default; content still needs a redistributable license), METADATA_ONLY, LINK_ONLY
+    redis = bool(lic and lic.get("redistributable")) and src.get("policy", "FULL_IMPORT") == "FULL_IMPORT"
     flags = caution_flags(text) if text else []
     repo = src.get("repo")
     url = url or (f"https://github.com/{repo}/blob/HEAD/{path}" if repo and path else src.get("website"))
@@ -282,6 +286,11 @@ def make_item(src, kind, name, path, text, desc="", title=None, lic=None, extra_
         "norm": slugify(name),
     }
     if meta: item["meta"] = meta
+    if src.get("policy") in ("METADATA_ONLY", "LINK_ONLY"): item["policy"] = src["policy"]
+    # original language: Arabic when Arabic letters make up a good part of the title and description
+    sample = f"{title} {desc}"
+    ar = len(re.findall(r"[\u0600-\u06FF]", sample))
+    if ar >= 8 and ar >= 0.3 * len(re.findall(r"[A-Za-z\u0600-\u06FF]", sample)): item["lang"] = "ar"
     return item
 
 def skill_install(repo, name):
@@ -348,7 +357,8 @@ def a_claude_plugins(src, base):
         except Exception: continue
         rel = str(f.relative_to(base)); root = f.parent.parent
         CTX["discovered"] += 1
-        why = out_of_scope(src, str(root.relative_to(base)) + "/plugin.json")
+        rr = str(root.relative_to(base))
+        why = out_of_scope(src, "plugin.json" if rr == "." else rr + "/plugin.json")
         if why: excluded(why); continue
         readme = next((p for p in root.glob("README*")), None)
         text = readme.read_text("utf-8", "ignore") if readme else json.dumps(pj, indent=2)
@@ -650,7 +660,7 @@ def a_docs(src, base):
             why = generic_skip(src, rel) if not rule.get("ignore_scope") else None
             if not why and rule.get("skip") and re.search(rule["skip"], rel): why = rule.get("skip_reason", "not a component (index or quiz page)")
             if why: excluded(why); continue
-            unit_dir = f.name.lower().startswith("readme") or f.name in ("index.md", "index.ipynb", "index.mdx", "page.mdx", "page.md")
+            unit_dir = f.name.lower().startswith("readme") or f.name in ("index.md", "index.ipynb", "index.mdx", "page.mdx", "page.md", "POWER.md")
             item_path = str(f.parent.relative_to(base)) if unit_dir else rel
             if item_path in seen: excluded("same folder already listed"); continue
             seen.add(item_path)
@@ -680,6 +690,7 @@ def a_docs(src, base):
                 it["content"] = None; it["format"] = "notebook"
                 it["hash"] = sha(src["repo"] + rel)
             if rule.get("platform"): it["platform"] = rule["platform"]
+            if rule.get("compat"): it["compat"] = dict(rule["compat"])
             if deprecated: it["deprecated"] = True; it["install"] = {}
             items.append(it)
     return items
@@ -703,6 +714,7 @@ def a_repo_card(src, base):
                    url=f"https://github.com/{src['repo']}", install=inst, hint=card.get("hint", ""), extra_tags=card.get("tags", []))
     it["source"]["path"] = readme.name if readme else ""
     it["card"] = True
+    if card.get("access"): it["access"] = card["access"]          # e.g. "Figma account (OAuth)", "API key", "paid plan"
     if card.get("platform"): it["platform"] = card["platform"]
     return [it]
 
@@ -751,7 +763,8 @@ def run(only=None):
     for src in reg:
         if only and src["id"] not in only: continue
         rep = {k: src.get(k) for k in ("id", "name", "website", "repo", "repos", "trust", "note", "adapters", "enabled", "publisher",
-                                         "group", "kind", "alias_of", "added")}
+                                         "group", "kind", "alias_of", "added", "classification", "policy")}
+        rep["policy"] = rep.get("policy") or ("LINK_ONLY" if "reference" in src["adapters"] else "FULL_IMPORT")
         rep.update({"status": "ok", "errors": [], "excluded_reasons": {}})
         state_file = STATE / f"{src['id']}.json"
         prev = json.loads(state_file.read_text()) if state_file.exists() else published(src["id"])
@@ -789,7 +802,8 @@ def run(only=None):
                     changed = True
             rep["commit"] = ",".join(commits); rep["changed"] = changed; rep["adapter_version"] = ADAPTER_VERSION
             if notes: rep["api"] = notes[0]
-            if prev and prev.get("items") and len(items) < 0.5 * len(prev["items"]):
+            moved = prev_rep.get("repo") and prev_rep.get("repo") != src.get("repo")   # source re-pointed on purpose (e.g. 59 → 95)
+            if prev and prev.get("items") and len(items) < 0.5 * len(prev["items"]) and not moved:
                 raise RuntimeError(f"item count dropped from {len(prev['items'])} to {len(items)}; keeping last good data")
             for it in items:
                 it["rev"] = (commits[0] or "")[:12]
@@ -862,6 +876,7 @@ def indexable(i):
     """An item page Google may index: no caution flags, not a copy of a page that already exists on the site,
     and enough text of its own (the copied content, or a real description)."""
     if i.get("caution") or i.get("local_page") or i.get("original") or i.get("deprecated"): return False
+    if i.get("policy") in ("METADATA_ONLY", "LINK_ONLY") and not i.get("content"): return False   # discovery entries stay out of the index
     return bool(i.get("content")) or len(i.get("description") or "") >= 60
 
 SITE = "https://skilo.site"
@@ -979,7 +994,7 @@ def write(report, items):
             if v in ("native", "compatible") and k in ix["x"]: mask |= 1 << ix["x"][k]
         title = i["title"] or i["name"]
         flags = (1 if i.get("original") else 0) | (2 if i.get("content") else 0) | (4 if i.get("static") else 0) \
-            | (8 if i.get("reviewed") else 0) | (16 if i.get("deprecated") else 0)
+            | (8 if i.get("reviewed") else 0) | (16 if i.get("deprecated") else 0) | (32 if i.get("lang") == "ar" else 0)
         u = i["source"]["url"] if (i.get("local_page") or i.get("original")) else 0
         rows.append([i["id"], title, i["name"] if slugify(i["name"]) != slugify(title) else 0, i["description"][:120],
                      ix["t"][i["type"]], ix["c"].get(i["category"], -1), ix["s"][i["source"]["id"]], ix["l"][i["license"]["spdx"]],

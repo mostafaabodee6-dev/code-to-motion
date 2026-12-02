@@ -94,7 +94,7 @@ export const GET: APIRoute = () => {
   urls.push(buildUrl('/developers/catalog-api/', { priority: '0.4', changefreq: 'monthly' }));
 
   // content type pages built on the hub (src/components/HubTypeIndex.astro); /rules/ is canonical to /instructions/
-  for (const type of ['skills', 'agents', 'commands', 'mcp-servers', 'hooks', 'settings', 'instructions', 'templates', 'extensions', 'tools', 'examples', 'tutorials', 'mods', 'loops']) {
+  for (const type of ['skills', 'agents', 'commands', 'mcp-servers', 'hooks', 'settings', 'instructions', 'templates', 'extensions', 'tools', 'examples', 'tutorials', 'powers', 'arabic', 'mods', 'loops']) {
     urls.push(buildUrl(`/${type}/`, { priority: '0.9', changefreq: 'daily' }));
   }
 

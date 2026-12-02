@@ -114,6 +114,12 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
         </div>
       )}
 
+      {(item.access || item.policy) && (
+        <div className="hub-note" role="note">
+          {item.access && <p><strong>{ar ? 'المتطلبات: ' : 'Needs: '}</strong><span dir="auto">{item.access}</span></p>}
+          {item.policy === 'METADATA_ONLY' && <p>{ar ? 'هذا المصدر يسمح بعرض البيانات والرابط فقط، فلا ننسخ المحتوى. افتحه من المصدر.' : 'This source allows listing and linking only, so the content is not copied here. Open it at the source.'}</p>}
+        </div>
+      )}
       {item.deprecated && (
         <div className="hub-warn" role="note">{ar ? 'المصدر يقول إن هذا العنصر متوقف. استخدم البديل المذكور في المحتوى أو في المصدر.' : 'The source marks this item as deprecated. Use the replacement named in its content or at the source.'}</div>
       )}

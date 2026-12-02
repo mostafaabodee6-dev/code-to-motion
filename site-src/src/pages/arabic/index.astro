@@ -1,0 +1,12 @@
+---
+// Content whose original language is Arabic (detected from its own title and description), not translations.
+import HubPage from '../../components/HubPage.astro';
+import HubExplorer from '../../components/HubExplorer.tsx';
+export const prerender = true;
+---
+<HubPage wide ascii="arabic" title="Arabic content — skills and prompts written in Arabic · Skilo" description="Skills, prompts and resources written in Arabic, from Arab and MENA sources and others."
+  en="Arabic content" ar="محتوى عربي أصلي"
+  introEn="Resources written in Arabic in the first place (not translations), from Arab Agent Skills, Hurmoz, Prompt Stash, Enterprise AI Prompts and others."
+  introAr="موارد مكتوبة بالعربي من الأساس (مو ترجمات)، من Arab Agent Skills و Hurmoz و Prompt Stash و Enterprise AI Prompts وغيرها.">
+  <HubExplorer client:load preset={{ arabic: true }} />
+</HubPage>

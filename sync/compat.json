@@ -82,6 +82,11 @@
   {
    "title": "MCP in Goose (extensions)",
    "url": "https://block.github.io/goose/docs/getting-started/using-extensions"
+  },
+  {
+   "title": "Kiro Powers (POWER.md bundles for Kiro)",
+   "url": "https://kiro.dev/powers",
+   "checked": "2026-12-02"
   }
  ],
  "tools": [
@@ -395,7 +400,11 @@
   },
   "tool": "none",
   "example": "none",
-  "tutorial": "none"
+  "tutorial": "none",
+  "power": {
+   "kiro": "native",
+   "*": "unsupported"
+  }
  },
  "_notes": {
   "aider": "No official documentation found for Agent Skills or MCP in Aider itself (third-party bridges only), so its status stays unknown.",

@@ -77,10 +77,10 @@ const TYPE = {
   skill: ['Skill', 'سكل'], prompt: ['Prompt', 'برومبت'], agent: ['Agent', 'إيجنت'], mcp: ['MCP server', 'خادم MCP'], command: ['Command', 'أمر'],
   plugin: ['Plugin', 'بلقن'], hook: ['Hook', 'هوك'], setting: ['Setting', 'إعداد'], instruction: ['Instructions', 'تعليمات'], workflow: ['Workflow', 'سير عمل'],
   tool: ['Tool / library', 'أداة / مكتبة'], mod: ['Mod', 'مود'], loop: ['Loop', 'لوب'], template: ['Template', 'قالب'],
-  example: ['Example', 'مثال'], tutorial: ['Tutorial', 'درس'],
+  example: ['Example', 'مثال'], tutorial: ['Tutorial', 'درس'], power: ['Power (Kiro)', 'باور (Kiro)'],
 };
 const TYPE_PATH = { skill: 'skills', agent: 'agents', command: 'commands', mcp: 'mcp-servers', plugin: 'plugins', hook: 'hooks', workflow: 'workflows',
-  prompt: 'prompts', setting: 'settings', instruction: 'instructions', template: 'templates', tool: 'tools', example: 'examples', tutorial: 'tutorials' };
+  prompt: 'prompts', setting: 'settings', instruction: 'instructions', template: 'templates', tool: 'tools', example: 'examples', tutorial: 'tutorials', power: 'powers' };
 
 function installText(it) {
   const i = it.install || {};
@@ -192,7 +192,11 @@ async function itemPage(request, env, ctx, url, id) {
   }
   const data = await shardRes.json();
   const it = data[id];
-  if (!it) return notFound(env, url);
+  if (!it) {
+    // adobe/skills moved from source 59 to source 95 (2026-12-02): keep the old item links working
+    if (/^59-(skill|plugin|agent)-/.test(id)) return Response.redirect(`${url.origin}/i/95-${id.slice(3)}/`, 301);
+    return notFound(env, url);
+  }
   const html = fillTemplate(await tplRes.text(), it);
   const res = withHeaders(new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }),
     { 'Cache-Control': 'public, max-age=300, s-maxage=3600', 'X-Skilo-Shard': String(shard) });

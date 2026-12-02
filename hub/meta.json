@@ -1,97 +1,98 @@
 {
- "generated": 1796150713,
- "total": 21650,
- "raw": 26229,
+ "generated": 1796182121,
+ "total": 26516,
+ "raw": 31444,
  "by_type": {
-  "agent": 1002,
-  "command": 714,
+  "agent": 1040,
+  "command": 786,
   "example": 1185,
   "hook": 65,
-  "instruction": 197,
+  "instruction": 206,
   "loop": 18,
-  "mcp": 7097,
+  "mcp": 7103,
   "mod": 51,
-  "plugin": 115,
-  "prompt": 3549,
+  "plugin": 181,
+  "power": 29,
+  "prompt": 3598,
   "setting": 88,
-  "skill": 7182,
+  "skill": 11773,
   "template": 2,
-  "tool": 100,
+  "tool": 103,
   "tutorial": 212,
-  "workflow": 73
+  "workflow": 76
  },
  "by_category": {
-  "video-motion": 685,
-  "design": 1132,
-  "ai": 8460,
-  "data": 1211,
-  "security": 1655,
-  "automation": 1924,
-  "business": 1192,
-  "productivity": 1554,
-  "education": 647,
-  "development": 3120
+  "video-motion": 830,
+  "design": 1305,
+  "ai": 9580,
+  "data": 1526,
+  "security": 2293,
+  "automation": 2540,
+  "business": 1476,
+  "productivity": 2067,
+  "education": 703,
+  "development": 4126
  },
  "categories": [
   {
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 685
+   "count": 830
   },
   {
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1132
+   "count": 1305
   },
   {
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 8460
+   "count": 9580
   },
   {
    "id": "data",
    "en": "Data & Analytics",
    "ar": "البيانات والتحليل",
-   "count": 1211
+   "count": 1526
   },
   {
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 1655
+   "count": 2293
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 1924
+   "count": 2540
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1192
+   "count": 1476
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 1554
+   "count": 2067
   },
   {
    "id": "education",
    "en": "Education & Research",
    "ar": "التعليم والأبحاث",
-   "count": 647
+   "count": 703
   },
   {
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 3120
+   "count": 4126
   }
  ],
  "tools": [
@@ -342,16 +343,21 @@
   {
    "title": "MCP in Goose (extensions)",
    "url": "https://block.github.io/goose/docs/getting-started/using-extensions"
+  },
+  {
+   "title": "Kiro Powers (POWER.md bundles for Kiro)",
+   "url": "https://kiro.dev/powers",
+   "checked": "2026-12-02"
   }
  ],
- "review_queue": 1528,
- "sources": 86,
+ "review_queue": 1750,
+ "sources": 125,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 18739,
+ "indexable": 20184,
  "shards": 1024,
  "arabic": 429,
  "reviewed": 0,
- "sources_ok": 84,
+ "sources_ok": 123,
  "sources_error": 1
 }

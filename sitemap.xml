@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <sitemap><loc>https://skilo.site/sitemap-pages.xml</loc></sitemap>
-<sitemap><loc>https://skilo.site/sitemaps/sources.xml</loc><lastmod>2026-12-01</lastmod></sitemap>
-<sitemap><loc>https://skilo.site/sitemaps/items-1.xml</loc><lastmod>2026-12-01</lastmod></sitemap>
-<sitemap><loc>https://skilo.site/sitemaps/items-2.xml</loc><lastmod>2026-12-01</lastmod></sitemap>
+<sitemap><loc>https://skilo.site/sitemaps/sources.xml</loc><lastmod>2026-12-02</lastmod></sitemap>
+<sitemap><loc>https://skilo.site/sitemaps/items-1.xml</loc><lastmod>2026-12-02</lastmod></sitemap>
+<sitemap><loc>https://skilo.site/sitemaps/items-2.xml</loc><lastmod>2026-12-02</lastmod></sitemap>
+<sitemap><loc>https://skilo.site/sitemaps/items-3.xml</loc><lastmod>2026-12-02</lastmod></sitemap>
 </sitemapindex>
