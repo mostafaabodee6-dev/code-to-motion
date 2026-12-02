@@ -1,23 +1,24 @@
 {
  "summary": {
   "generated": "2026-12-02",
-  "registry_records": 183,
-  "rows": 184,
+  "registry_records": 184,
+  "rows": 185,
   "states": {
    "DISABLED": 2,
    "LINK_ONLY": 22,
    "NOTHING_ELIGIBLE": 5,
+   "NOT_SYNCED": 1,
    "OK": 155
   },
   "published_total": 27320,
   "blocked_by_scan": 0,
-  "raw_before_dedupe": 33436,
+  "raw_before_dedupe": 28634,
   "discovered": 34737,
-  "eligible": 32471,
+  "eligible": 27669,
   "published_sum": 27320,
   "with_content": 12740,
   "link_only": 14580,
-  "duplicates": 5151,
+  "duplicates": 349,
   "excluded": 1737,
   "translations_folded": 965,
   "pending_review": 1439,
@@ -105,7 +106,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 2,
-   "indexable_pages": 20,
+   "indexable_pages": 18,
    "by_type": {
     "skill": 20
    },
@@ -138,7 +139,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 10,
-   "indexable_pages": 42,
+   "indexable_pages": 34,
    "by_type": {
     "skill": 44
    },
@@ -194,11 +195,11 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 5,
-   "eligible": 5,
+   "eligible": 4,
    "published": 4,
    "with_content": 4,
    "link_only": 0,
-   "duplicates": 1,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
@@ -237,9 +238,9 @@
    "pending_review": 7,
    "indexable_pages": 905,
    "by_type": {
+    "agent": 228,
     "skill": 487,
-    "instruction": 197,
-    "agent": 228
+    "instruction": 197
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -328,20 +329,20 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 200,
-   "eligible": 200,
+   "eligible": 198,
    "published": 198,
    "with_content": 182,
    "link_only": 16,
-   "duplicates": 2,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 3,
    "indexable_pages": 195,
    "by_type": {
-    "plugin": 57,
     "skill": 60,
-    "agent": 48,
-    "command": 33
+    "plugin": 57,
+    "command": 33,
+    "agent": 48
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -364,25 +365,25 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 2119,
-   "eligible": 2119,
+   "eligible": 2106,
    "published": 2106,
    "with_content": 0,
    "link_only": 2106,
-   "duplicates": 13,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 24,
    "indexable_pages": 0,
    "by_type": {
-    "skill": 990,
     "agent": 424,
     "command": 288,
-    "mcp": 173,
     "setting": 88,
-    "hook": 65,
-    "mod": 51,
+    "skill": 990,
     "loop": 18,
+    "mcp": 173,
+    "hook": 65,
     "plugin": 8,
+    "mod": 51,
     "template": 1
    },
    "excluded_reasons": {},
@@ -414,7 +415,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 5,
-   "indexable_pages": 9,
+   "indexable_pages": 4,
    "by_type": {
     "skill": 9
    },
@@ -439,15 +440,15 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 70,
-   "eligible": 70,
+   "eligible": 63,
    "published": 63,
    "with_content": 0,
    "link_only": 63,
-   "duplicates": 7,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 8,
-   "indexable_pages": 9,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 63
    },
@@ -472,15 +473,15 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 292,
-   "eligible": 292,
+   "eligible": 268,
    "published": 268,
    "with_content": 0,
    "link_only": 268,
-   "duplicates": 24,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 5,
-   "indexable_pages": 151,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 268
    },
@@ -505,15 +506,15 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 6207,
-   "eligible": 6207,
+   "eligible": 1962,
    "published": 1962,
    "with_content": 1589,
    "link_only": 373,
-   "duplicates": 4245,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 9,
-   "indexable_pages": 1934,
+   "indexable_pages": 1580,
    "by_type": {
     "skill": 1962
    },
@@ -546,7 +547,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 849,
-   "indexable_pages": 857,
+   "indexable_pages": 4,
    "by_type": {
     "skill": 858
    },
@@ -604,11 +605,11 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 13,
-   "eligible": 13,
+   "eligible": 7,
    "published": 7,
    "with_content": 7,
    "link_only": 0,
-   "duplicates": 6,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
@@ -674,11 +675,11 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 3259,
-   "eligible": 3259,
+   "eligible": 3250,
    "published": 3250,
    "with_content": 3250,
    "link_only": 0,
-   "duplicates": 9,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 10,
@@ -738,11 +739,11 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 267,
-   "eligible": 267,
+   "eligible": 265,
    "published": 265,
    "with_content": 265,
    "link_only": 0,
-   "duplicates": 2,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
@@ -837,15 +838,15 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 1914,
-   "eligible": 1914,
+   "eligible": 1833,
    "published": 1833,
    "with_content": 0,
    "link_only": 1833,
-   "duplicates": 81,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 3,
-   "indexable_pages": 1701,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1833
    },
@@ -870,15 +871,15 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 5045,
-   "eligible": 5045,
+   "eligible": 4991,
    "published": 4991,
    "with_content": 0,
    "link_only": 4991,
-   "duplicates": 54,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 3,
-   "indexable_pages": 4725,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 4991
    },
@@ -1078,8 +1079,8 @@
    "pending_review": 1,
    "indexable_pages": 19,
    "by_type": {
-    "skill": 19,
-    "plugin": 1
+    "plugin": 1,
+    "skill": 19
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -1102,11 +1103,11 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 232,
-   "eligible": 232,
+   "eligible": 225,
    "published": 225,
    "with_content": 225,
    "link_only": 0,
-   "duplicates": 7,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 4,
@@ -1178,7 +1179,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 14,
-   "indexable_pages": 4,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 14
    },
@@ -1392,8 +1393,8 @@
    "pending_review": 1,
    "indexable_pages": 62,
    "by_type": {
-    "tool": 1,
     "example": 60,
+    "tool": 1,
     "skill": 2
    },
    "excluded_reasons": {
@@ -1496,8 +1497,8 @@
    "pending_review": 0,
    "indexable_pages": 71,
    "by_type": {
-    "tool": 1,
-    "example": 70
+    "example": 70,
+    "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -1566,8 +1567,8 @@
    "pending_review": 1,
    "indexable_pages": 26,
    "by_type": {
-    "tool": 1,
-    "example": 26
+    "example": 26,
+    "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -1704,8 +1705,8 @@
    "pending_review": 0,
    "indexable_pages": 3,
    "by_type": {
-    "tool": 1,
-    "example": 2
+    "example": 2,
+    "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -1738,8 +1739,8 @@
    "pending_review": 0,
    "indexable_pages": 2,
    "by_type": {
-    "tool": 1,
-    "example": 1
+    "example": 1,
+    "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -1805,8 +1806,8 @@
    "pending_review": 3,
    "indexable_pages": 316,
    "by_type": {
-    "tool": 1,
-    "example": 318
+    "example": 318,
+    "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -1872,8 +1873,8 @@
    "pending_review": 0,
    "indexable_pages": 4,
    "by_type": {
-    "tool": 1,
-    "example": 3
+    "example": 3,
+    "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -1906,8 +1907,8 @@
    "pending_review": 1,
    "indexable_pages": 18,
    "by_type": {
-    "tool": 1,
-    "example": 18
+    "example": 18,
+    "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -1940,9 +1941,9 @@
    "pending_review": 0,
    "indexable_pages": 7,
    "by_type": {
-    "skill": 1,
     "plugin": 1,
-    "agent": 5
+    "agent": 5,
+    "skill": 1
    },
    "excluded_reasons": {
     "outside the published folders": 37
@@ -1967,18 +1968,18 @@
    "state": "LINK_ONLY",
    "sync_status": "ok",
    "discovered": 84,
-   "eligible": 15,
+   "eligible": 9,
    "published": 9,
    "with_content": 0,
    "link_only": 9,
-   "duplicates": 6,
+   "duplicates": 0,
    "excluded": 69,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 3,
+   "indexable_pages": 0,
    "by_type": {
-    "tool": 1,
-    "skill": 8
+    "skill": 8,
+    "tool": 1
    },
    "excluded_reasons": {
     "outside the published folders": 69
@@ -2102,11 +2103,11 @@
    "state": "LINK_ONLY",
    "sync_status": "duplicate",
    "discovered": 1,
-   "eligible": 1,
+   "eligible": 0,
    "published": 0,
    "with_content": 0,
    "link_only": 0,
-   "duplicates": 1,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
@@ -2174,7 +2175,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1
    },
@@ -2209,8 +2210,8 @@
    "pending_review": 1,
    "indexable_pages": 55,
    "by_type": {
-    "tool": 1,
-    "example": 56
+    "example": 56,
+    "tool": 1
    },
    "excluded_reasons": {
     "outside the published folders": 1
@@ -2245,8 +2246,8 @@
    "pending_review": 0,
    "indexable_pages": 5,
    "by_type": {
-    "mcp": 3,
-    "skill": 2
+    "skill": 2,
+    "mcp": 3
    },
    "excluded_reasons": {
     "outside the published folders": 5
@@ -2314,8 +2315,8 @@
    "pending_review": 0,
    "indexable_pages": 19,
    "by_type": {
-    "mcp": 1,
-    "skill": 18
+    "skill": 18,
+    "mcp": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -2487,9 +2488,9 @@
    "pending_review": 0,
    "indexable_pages": 7,
    "by_type": {
-    "mcp": 1,
     "skill": 5,
-    "plugin": 1
+    "plugin": 1,
+    "mcp": 1
    },
    "excluded_reasons": {
     "outside the published folders": 8
@@ -2757,7 +2758,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 68,
+   "indexable_pages": 0,
    "by_type": {
     "tutorial": 71
    },
@@ -2792,10 +2793,10 @@
    "pending_review": 10,
    "indexable_pages": 232,
    "by_type": {
-    "tool": 1,
     "example": 236,
     "skill": 4,
-    "plugin": 1
+    "plugin": 1,
+    "tool": 1
    },
    "excluded_reasons": {
     "outside the published folders": 24
@@ -2828,10 +2829,10 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 42,
+   "indexable_pages": 37,
    "by_type": {
-    "tool": 1,
-    "tutorial": 43
+    "tutorial": 43,
+    "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -2997,8 +2998,8 @@
    "pending_review": 6,
    "indexable_pages": 22,
    "by_type": {
-    "tool": 1,
-    "tutorial": 27
+    "tutorial": 27,
+    "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -3032,9 +3033,9 @@
    "indexable_pages": 293,
    "by_type": {
     "skill": 252,
-    "plugin": 22,
+    "command": 15,
     "agent": 5,
-    "command": 15
+    "plugin": 22
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -3057,20 +3058,20 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 191,
-   "eligible": 190,
+   "eligible": 142,
    "published": 142,
    "with_content": 142,
    "link_only": 0,
-   "duplicates": 48,
+   "duplicates": 0,
    "excluded": 1,
    "translations_folded": 0,
    "pending_review": 0,
    "indexable_pages": 142,
    "by_type": {
     "skill": 63,
+    "command": 50,
     "plugin": 19,
-    "agent": 10,
-    "command": 50
+    "agent": 10
    },
    "excluded_reasons": {
     "contributor-only (hidden folder)": 1
@@ -3162,15 +3163,15 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 193,
-   "eligible": 131,
+   "eligible": 130,
    "published": 130,
    "with_content": 8,
    "link_only": 122,
-   "duplicates": 1,
+   "duplicates": 0,
    "excluded": 62,
    "translations_folded": 0,
    "pending_review": 122,
-   "indexable_pages": 127,
+   "indexable_pages": 8,
    "by_type": {
     "skill": 115,
     "agent": 14,
@@ -3235,19 +3236,19 @@
    "state": "LINK_ONLY",
    "sync_status": "ok",
    "discovered": 232,
-   "eligible": 232,
+   "eligible": 47,
    "published": 47,
    "with_content": 0,
    "link_only": 47,
-   "duplicates": 185,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
    "indexable_pages": 0,
    "by_type": {
     "skill": 40,
-    "plugin": 1,
-    "command": 6
+    "command": 6,
+    "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -3315,8 +3316,8 @@
    "indexable_pages": 224,
    "by_type": {
     "skill": 199,
-    "plugin": 20,
-    "agent": 6
+    "agent": 6,
+    "plugin": 20
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -3381,7 +3382,7 @@
    "excluded": 18,
    "translations_folded": 0,
    "pending_review": 22,
-   "indexable_pages": 22,
+   "indexable_pages": 0,
    "by_type": {
     "power": 1,
     "skill": 20,
@@ -3451,7 +3452,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 35,
-   "indexable_pages": 45,
+   "indexable_pages": 12,
    "by_type": {
     "skill": 44,
     "mcp": 1,
@@ -3491,8 +3492,8 @@
    "by_type": {
     "mcp": 1,
     "skill": 4,
-    "plugin": 1,
-    "power": 1
+    "power": 1,
+    "plugin": 1
    },
    "excluded_reasons": {
     "contributor-only (hidden folder)": 1
@@ -3517,11 +3518,11 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 57,
-   "eligible": 57,
+   "eligible": 8,
    "published": 8,
    "with_content": 8,
    "link_only": 0,
-   "duplicates": 49,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
@@ -3594,9 +3595,9 @@
    "pending_review": 0,
    "indexable_pages": 23,
    "by_type": {
-    "mcp": 1,
     "skill": 21,
-    "plugin": 1
+    "plugin": 1,
+    "mcp": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -3655,19 +3656,19 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 31,
-   "eligible": 31,
+   "eligible": 17,
    "published": 17,
    "with_content": 17,
    "link_only": 0,
-   "duplicates": 14,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
    "indexable_pages": 17,
    "by_type": {
-    "mcp": 1,
+    "plugin": 2,
     "skill": 14,
-    "plugin": 2
+    "mcp": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -3698,7 +3699,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 22,
+   "indexable_pages": 19,
    "by_type": {
     "skill": 20,
     "plugin": 2
@@ -3724,18 +3725,18 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 27,
-   "eligible": 27,
+   "eligible": 12,
    "published": 12,
    "with_content": 12,
    "link_only": 0,
-   "duplicates": 15,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
    "indexable_pages": 11,
    "by_type": {
-    "skill": 10,
-    "plugin": 2
+    "plugin": 2,
+    "skill": 10
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -3758,11 +3759,11 @@
    "state": "OK",
    "sync_status": "ok",
    "discovered": 69,
-   "eligible": 69,
+   "eligible": 37,
    "published": 37,
    "with_content": 37,
    "link_only": 0,
-   "duplicates": 32,
+   "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 2,
@@ -3835,7 +3836,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 20,
+   "indexable_pages": 18,
    "by_type": {
     "skill": 20
    },
@@ -3868,7 +3869,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 6,
-   "indexable_pages": 5,
+   "indexable_pages": 2,
    "by_type": {
     "skill": 3,
     "plugin": 4,
@@ -3936,7 +3937,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 74,
-   "indexable_pages": 113,
+   "indexable_pages": 56,
    "by_type": {
     "skill": 130
    },
@@ -3969,7 +3970,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 5,
-   "indexable_pages": 3,
+   "indexable_pages": 0,
    "by_type": {
     "instruction": 5
    },
@@ -4002,7 +4003,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 29,
-   "indexable_pages": 31,
+   "indexable_pages": 4,
    "by_type": {
     "skill": 6,
     "power": 27
@@ -4038,9 +4039,9 @@
    "pending_review": 0,
    "indexable_pages": 6,
    "by_type": {
-    "mcp": 1,
     "skill": 4,
-    "plugin": 1
+    "plugin": 1,
+    "mcp": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -4073,8 +4074,8 @@
    "pending_review": 2,
    "indexable_pages": 51,
    "by_type": {
-    "tool": 1,
-    "skill": 52
+    "skill": 52,
+    "tool": 1
    },
    "excluded_reasons": {
     "outside the published folders": 85
@@ -4109,8 +4110,8 @@
    "pending_review": 12,
    "indexable_pages": 174,
    "by_type": {
-    "tool": 1,
-    "skill": 185
+    "skill": 185,
+    "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -4312,8 +4313,8 @@
    "pending_review": 0,
    "indexable_pages": 2,
    "by_type": {
-    "skill": 1,
-    "plugin": 1
+    "plugin": 1,
+    "skill": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
@@ -4346,8 +4347,8 @@
    "pending_review": 0,
    "indexable_pages": 7,
    "by_type": {
-    "tool": 1,
     "skill": 5,
+    "tool": 1,
     "plugin": 1
    },
    "excluded_reasons": {},
@@ -5064,7 +5065,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 34,
+   "indexable_pages": 33,
    "by_type": {
     "skill": 31,
     "plugin": 1,
@@ -6332,6 +6333,37 @@
    "last_success": "2026-12-02",
    "errors": [],
    "note": ""
+  },
+  {
+   "id": "184",
+   "name": "Community submissions",
+   "publisher": "Skilo community",
+   "group": "K · Community submissions",
+   "classification": "COMMUNITY_SUBMISSION",
+   "trust": "community",
+   "policy": "FULL_IMPORT",
+   "repo": "",
+   "website": "https://skilo.site/submit/",
+   "license": "",
+   "enabled": true,
+   "state": "NOT_SYNCED",
+   "sync_status": "",
+   "discovered": "",
+   "eligible": "",
+   "published": "",
+   "with_content": "",
+   "link_only": "",
+   "duplicates": "",
+   "excluded": "",
+   "translations_folded": "",
+   "pending_review": "",
+   "indexable_pages": "",
+   "by_type": {},
+   "excluded_reasons": {},
+   "scope_excludes": [],
+   "last_success": "",
+   "errors": [],
+   "note": "Skills people sent through skilo.site/submit/. Each link is approved by hand first, then imported like any source: license check, static security scan, review. Nothing from a submission is run."
   }
  ]
 }

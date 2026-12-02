@@ -1,0 +1,49 @@
+---
+import HubPage from '../../components/HubPage.astro';
+export const prerender = true;
+---
+<HubPage title="Submit your skill — Skilo" description="Send a public GitHub link to your SKILL.md. After a review it is listed on Skilo with its license, compatibility and a security scan."
+  en="Submit your skill" ar="ارفع السكل حقك"
+  introEn="Made a skill? Send its public GitHub link. Abdulrahman reviews each link by hand; once approved, the daily update imports it like any other source."
+  introAr="سويت سكل؟ أرسل رابطه العام في GitHub. عبدالرحمن يراجع كل رابط بنفسه، وإذا انقبل التحديث اليومي يضيفه مثل أي مصدر ثاني.">
+  <ol class="hub-steps" style="margin-top:14px">
+    <li><p><span class="ctm-en">Your skill is a folder with a <code>SKILL.md</code> (name and description at the top) in a <b>public</b> GitHub repository.</span><span class="ctm-ar">السكل مجلد فيه ملف <code>SKILL.md</code> (الاسم والوصف في أوله) داخل مستودع GitHub <b>عام</b>.</span></p></li>
+    <li><p><span class="ctm-en">The repository has a license that allows copying (MIT or Apache-2.0, for example). Without one, Skilo lists only the description and the link.</span><span class="ctm-ar">المستودع فيه ترخيص يسمح بالنسخ (مثل MIT أو Apache-2.0). بدون ترخيص نعرض الوصف والرابط بس.</span></p></li>
+    <li><p><span class="ctm-en">After approval the text goes through Skilo's static security scan. Nothing from your repository is ever run.</span><span class="ctm-ar">بعد القبول يمر النص على فحص الأمان في Skilo. وما نشغّل أي شي من مستودعك.</span></p></li>
+  </ol>
+  <form id="submitForm" class="skilo-form mt-6" novalidate>
+    <label><span><span class="ctm-en">GitHub link to the repository or the skill folder</span><span class="ctm-ar">رابط GitHub للمستودع أو مجلد السكل</span> *</span>
+      <input name="url" type="url" required maxlength="300" placeholder="https://github.com/you/your-skills/tree/main/skills/my-skill" dir="ltr" class="skilo-input" />
+    </label>
+    <label><span><span class="ctm-en">What does it do? (optional)</span><span class="ctm-ar">وش يسوي؟ (اختياري)</span></span>
+      <textarea name="note" rows="3" maxlength="1000" class="skilo-input"></textarea>
+    </label>
+    <label><span><span class="ctm-en">Your email (optional, only to tell you the decision; never shown)</span><span class="ctm-ar">إيميلك (اختياري، بس عشان نبلغك بالقرار، وما يظهر لأحد)</span></span>
+      <input name="email" type="email" maxlength="254" dir="ltr" class="skilo-input" />
+    </label>
+    <button type="submit" class="skilo-btn skilo-btn-main"><span class="ctm-en">Send for review</span><span class="ctm-ar">أرسل للمراجعة</span></button>
+    <p id="submitMsg" class="text-[13px] text-[var(--color-text-secondary)] min-h-[1.2em]" role="status"></p>
+  </form>
+  <script>
+    import { sb, isArabic } from '../../lib/ctm-supabase';
+    const form = document.getElementById('submitForm') as HTMLFormElement;
+    const msg = document.getElementById('submitMsg')!;
+    const t = (ar: string, en: string) => (isArabic() ? ar : en);
+    const RX = /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(\/(tree|blob)\/[A-Za-z0-9_./-]+)?\/?$/;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const url = String(d.get('url') || '').trim();
+      const email = String(d.get('email') || '').trim();
+      if (!RX.test(url)) { msg.textContent = t('الرابط لازم يكون رابط GitHub عام، مثل https://github.com/you/repo', 'Use a public GitHub link, like https://github.com/you/repo'); return; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = t('الإيميل غير صحيح.', 'That email looks wrong.'); return; }
+      const btn = form.querySelector('button') as HTMLButtonElement;
+      btn.disabled = true; msg.textContent = t('جاري الإرسال…', 'Sending…');
+      const { data, error } = await sb().rpc('ctm_submit_skill', { p_url: url, p_note: String(d.get('note') || ''), p_email: email });
+      btn.disabled = false;
+      if (error) { msg.textContent = /slow_down/.test(error.message) ? t('وصلت حد الإرسال اليوم، جرب بكرة.', 'Daily limit reached, try tomorrow.') : t('ما قدرنا نرسل، تأكد من الرابط وجرب مرة ثانية.', 'Could not send; check the link and try again.'); return; }
+      form.reset();
+      msg.textContent = data === 'exists' ? t('هذا الرابط وصلنا قبل، وهو في المراجعة أو تمت.', 'We already have this link; it is in review or done.') : t('وصل! بنراجعه، وإذا انقبل يظهر بعد التحديث اليومي.', 'Received! We will review it; once approved it appears after the daily update.');
+    });
+  </script>
+</HubPage>

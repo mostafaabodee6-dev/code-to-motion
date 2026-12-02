@@ -7,7 +7,7 @@ import { FilterXSS } from 'xss';
 export type Entry = {
   id: string; n: string; k: string; d: string; c: string | null; g: string[]; s: string; l: string; r: string;
   x: string[]; h: number; u: string | null; o: 0 | 1; f: 0 | 1; t?: string; p?: 0 | 1; a?: string;
-  w?: 0 | 1; /* weak entry: hidden from default results */ k?: 0 | 1; /* scan found nothing */ q?: number; /* quality 0-100 */
+  w?: 0 | 1; /* weak entry: hidden from default results */ sc?: 0 | 1; /* scan found nothing */ q?: number; /* quality 0-100 */
   fs?: number; /* first seen by Skilo, days since 1970-01-01 */ up?: number; /* last change seen by Skilo */
   v?: 0 | 1; /* reviewed by Skilo */ z?: 0 | 1; /* deprecated at the source */ g?: 0 | 1; /* written in Arabic */
 };
@@ -46,15 +46,15 @@ export function shardOf(id: string): number {
   for (const b of new TextEncoder().encode(id)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
   return h % SHARDS;
 }
-type SearchFile = { t: string[]; c: string[]; s: string[]; l: string[]; r: string[]; x: string[]; rows: any[][] };
-function decode(f: SearchFile): Entry[] {
+export type SearchFile = { t: string[]; c: string[]; s: string[]; l: string[]; r: string[]; x: string[]; rows: any[][] };
+export function decode(f: SearchFile): Entry[] {
   return f.rows.map((r) => {
     const x: string[] = [];
     f.x.forEach((tool, i) => { if (r[9] & (1 << i)) x.push(tool); });
     return { id: r[0], n: r[1], k: r[2] || r[1], d: r[3], t: f.t[r[4]], c: r[5] >= 0 ? f.c[r[5]] : null, g: [], s: f.s[r[6]], l: f.l[r[7]],
       r: f.r[r[8]], x, h: r[10], o: (r[11] & 1) as 0 | 1, f: ((r[11] >> 1) & 1) as 0 | 1, p: ((r[11] >> 2) & 1) as 0 | 1,
       v: ((r[11] >> 3) & 1) as 0 | 1, z: ((r[11] >> 4) & 1) as 0 | 1, g: ((r[11] >> 5) & 1) as 0 | 1, u: r[12] || null, a: r[13] || undefined, fs: r[14] || 0, up: r[15] || 0,
-      w: ((r[11] >> 6) & 1) as 0 | 1, k: ((r[11] >> 7) & 1) as 0 | 1, q: r[16] || 0 };
+      w: ((r[11] >> 6) & 1) as 0 | 1, sc: ((r[11] >> 7) & 1) as 0 | 1, q: r[16] || 0 };
   });
 }
 export async function getIndex(types: string[] = TYPES): Promise<Entry[]> {
@@ -62,7 +62,17 @@ export async function getIndex(types: string[] = TYPES): Promise<Entry[]> {
   const lists = await Promise.all(types.filter((t) => meta.by_type[t]).map((t) => getJSON<SearchFile>(`search-${t}.json`).then(decode)));
   return lists.flat();
 }
-const rankKey = (e: Entry) => `${e.o ? 0 : 1}${e.r === 'official' ? 0 : 1}${e.f ? 0 : 1}${(e.n || '').toLowerCase()}`;
+/** Default browse order: best first, with a small step down for each earlier item from the same source,
+ *  so one publisher does not fill the page. Used by Explore and by its build-time first page. */
+export function defaultOrder(hits: Entry[]): Entry[] {
+  const seen: Record<string, number> = {};
+  // file-name or numbered titles (".editorconfig", "/cmd", "1. RULES") go lower; an Arabic description helps a little
+  const mix = (id: string) => { let h = 0x811c9dc5; for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h; };
+  const odd = (n: string) => (/^[^A-Za-z\u0600-\u06FF]/.test(n || '') ? 15 : 0);
+  return hits.map((e, i) => { const k = (seen[e.s] = (seen[e.s] ?? -1) + 1); return { e, sc: (e.q || 0) - 6 * Math.min(k, 6) - odd(e.n) + (e.a ? 3 : 0), i }; })
+    .sort((a, b) => b.sc - a.sc || mix(a.e.id) - mix(b.e.id) || a.i - b.i).map((x) => x.e);   // ties: a stable shuffle, not A→Z
+}
+export const rankKey = (e: Entry) => `${e.o ? 0 : 1}${e.r === 'official' ? 0 : 1}${e.f ? 0 : 1}${(e.n || '').toLowerCase()}`;
 /** Loads the per-type search files in parallel and reports each one as it arrives, so the first cards show
  *  before the biggest files finish. The merged list keeps the same order as the build (Originals, official, with content). */
 export async function getIndexProgressive(types: string[] = TYPES, onPart: (all: Entry[], done: boolean) => void, first?: string): Promise<void> {
@@ -115,6 +125,34 @@ const AR_SYN: Record<string, string> = {
   'ملخص': 'summary', 'تلخيص': 'summarize', 'صوره': 'image', 'صور': 'image', 'صوت': 'audio', 'اتمته': 'automation',
   'قاعده بيانات': 'database', 'موقع': 'website', 'تطبيق': 'app', 'جوال': 'mobile', 'سيو': 'seo', 'برومبت': 'prompt',
   'وكيل': 'agent', 'ايجنت': 'agent', 'سكل': 'skill', 'مهاره': 'skill', 'اوامر': 'command', 'خادم': 'server', 'بريد': 'email',
+  'ايميل': 'email', 'رسائل': 'message', 'محادثه': 'chat', 'شات': 'chat', 'بوت': 'bot', 'روبوت': 'robot', 'ذكاء اصطناعي': 'ai',
+  'تعلم الاله': 'machine learning', 'نموذج': 'model', 'نماذج': 'model', 'تدريب': 'training', 'خط': 'font', 'خطوط': 'font',
+  'الوان': 'color', 'لون': 'color', 'شعار': 'logo', 'هويه': 'brand', 'ايقونه': 'icon', 'ايقونات': 'icon', 'رسم': 'drawing',
+  'رسوم بيانيه': 'chart', 'رسم بياني': 'chart', 'لوحه': 'dashboard', 'تقرير': 'report', 'تقارير': 'report', 'فاتوره': 'invoice',
+  'محاسبه': 'accounting', 'ماليه': 'finance', 'عقد': 'contract', 'قانوني': 'legal', 'سيره ذاتيه': 'resume', 'وظيفه': 'job',
+  'مقابله': 'interview', 'سوشال': 'social media', 'تواصل اجتماعي': 'social media', 'انستقرام': 'instagram', 'تويتر': 'twitter',
+  'يوتيوب': 'youtube', 'بودكاست': 'podcast', 'موسيقى': 'music', 'تعليق صوتي': 'voice', 'ترجمه نصيه': 'subtitle', 'مونتاج': 'editing',
+  'تحرير': 'edit', 'كتاب': 'book', 'مقال': 'article', 'مدونه': 'blog', 'محتوى': 'content', 'ملاحظات': 'notes', 'مهام': 'task',
+  'اجتماع': 'meeting', 'تقويم': 'calendar', 'متجر': 'store', 'تجاره الكترونيه': 'ecommerce', 'دفع': 'payment', 'منتج': 'product',
+  'عملاء': 'customer', 'اختبارات': 'test', 'اخطاء': 'bug', 'تصحيح': 'debug', 'مراجعه': 'review', 'اداء': 'performance',
+  'سحابه': 'cloud', 'حاويه': 'docker', 'خوادم': 'server', 'شبكه': 'network', 'لعبه': 'game', 'العاب': 'game', 'ويب': 'web',
+  'واجهه خلفيه': 'backend', 'واجهه اماميه': 'frontend', 'جافاسكربت': 'javascript', 'بايثون': 'python', 'رياضيات': 'math',
+  'طب': 'medical', 'صحه': 'health', 'علوم': 'science', 'ورقه بحثيه': 'paper', 'طلاب': 'student', 'معلم': 'teacher', 'عربي': 'arabic',
+};
+// English words people type → other words the catalog uses for the same thing (each typed word may match any of them)
+const EN_SYN: Record<string, string[]> = {
+  slides: ['presentation', 'pptx', 'deck', 'powerpoint'], presentation: ['slides', 'pptx', 'deck'], deck: ['slides', 'presentation'],
+  powerpoint: ['pptx', 'slides'], word: ['docx', 'document'], doc: ['docx', 'document'], docs: ['documentation', 'docx'],
+  excel: ['xlsx', 'spreadsheet'], spreadsheet: ['xlsx', 'excel', 'csv', 'sheets'], sheet: ['spreadsheet', 'xlsx'],
+  video: ['remotion', 'ffmpeg', 'motion'], animation: ['motion', 'animate', 'lottie'], motion: ['animation', 'remotion'],
+  db: ['database', 'sql'], database: ['sql', 'postgres', 'db'], postgres: ['postgresql'], postgresql: ['postgres'],
+  k8s: ['kubernetes'], kubernetes: ['k8s'], js: ['javascript'], ts: ['typescript'], py: ['python'],
+  test: ['testing', 'tests', 'e2e', 'qa'], testing: ['test', 'e2e'], ui: ['interface', 'design', 'frontend'], ux: ['design', 'usability'],
+  email: ['mail', 'gmail'], mail: ['email'], chart: ['visualization', 'graph', 'plot'], graph: ['chart', 'visualization'],
+  scrape: ['scraping', 'crawl', 'crawler'], scraping: ['scrape', 'crawl'], crawl: ['scrape', 'crawler'],
+  deploy: ['deployment', 'hosting'], llm: ['model', 'gpt', 'claude'], rag: ['retrieval', 'embedding'], seo: ['search engine'],
+  image: ['images', 'photo', 'picture'], photo: ['image'], audio: ['sound', 'voice', 'speech'], speech: ['voice', 'tts', 'audio'],
+  translate: ['translation', 'i18n'], translation: ['translate', 'i18n'], security: ['secure', 'vulnerability', 'audit'],
 };
 export function expandQuery(q: string): string[] {
   const n = norm(q).trim();
@@ -170,8 +208,15 @@ export function search(all: Entry[], q: string, limit = 60): Entry[] {
   const extra = terms.filter((t) => !typed.includes(t));
   for (const e of all) {
     // every Latin word must match; each Arabic word matches itself or its English synonym
-    let s = latin.length ? score(e, latin) : 0;
-    if (latin.length && s === 0) continue;
+    let s = 0, miss = false;
+    for (const w of latin) {   // a typed word matches itself, or (a little lower) one of its synonyms
+      const own = score(e, [w]);
+      const alt = own ? 0 : Math.max(0, ...(EN_SYN[w] || []).map((x) => score(e, [x]) - 1));
+      if (!own && alt <= 0) { miss = true; break; }
+      s += own || alt;
+    }
+    if (miss) continue;
+    if (latin.length > 1) s -= (latin.length - 1) * ((e.o ? 4 : 0) + (e.r === 'official' ? 2 : 0));   // count the source bonus once
     if (arabic.length) {
       const ar = Math.max(score(e, arabic), extra.length ? Math.max(...extra.map((t) => score(e, [t]))) : 0);
       if (ar === 0) continue;

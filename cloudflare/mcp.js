@@ -118,17 +118,35 @@ function brief(id, c) {
     review: c.r, scan: c.k, quality: c.q, tools: c.x, has_text: !!c.f, language: c.lang, url: `https://skilo.site/i/${id}/` };
 }
 
+// Synonyms: a typed word also finds items indexed under these words (Arabic → English, English → English)
+const SYN = {
+  'فيديو': ['video'], 'موشن': ['motion'], 'تصميم': ['design'], 'بيانات': ['data'], 'امان': ['security'], 'أمان': ['security'],
+  'اختبار': ['test'], 'نشر': ['deploy'], 'تسويق': ['marketing'], 'مستندات': ['document', 'docx'], 'عرض': ['presentation', 'slides'],
+  'شرائح': ['slides'], 'جدول': ['spreadsheet', 'xlsx'], 'اكسل': ['excel', 'xlsx'], 'ترجمة': ['translate'], 'صور': ['image'],
+  'صوت': ['audio'], 'أتمتة': ['automation'], 'اتمتة': ['automation'], 'برمجة': ['code'], 'كود': ['code'], 'موقع': ['website', 'web'],
+  'ايميل': ['email'], 'بريد': ['email'], 'تقرير': ['report'], 'خطوط': ['font'], 'شعار': ['logo'], 'عربي': ['arabic'],
+  slides: ['presentation', 'pptx'], presentation: ['slides', 'pptx'], powerpoint: ['pptx'], word: ['docx'], excel: ['xlsx', 'spreadsheet'],
+  spreadsheet: ['xlsx', 'excel'], video: ['remotion', 'ffmpeg'], animation: ['motion'], database: ['sql', 'postgres'], db: ['database'],
+  k8s: ['kubernetes'], kubernetes: ['k8s'], test: ['testing', 'e2e'], email: ['gmail'], chart: ['visualization'], scrape: ['scraping', 'crawl'],
+};
 async function search(env, url, a) {
   const ws = words(a.query || '');
   if (!ws.length) throw new UserError('query needs at least one word of 2+ letters');
   const limit = Math.min(Math.max(parseInt(a.limit || 10, 10) || 10, 1), 20);
   const offset = Math.min(Math.max(parseInt(a.cursor || '0', 10) || 0, 0), 200);
-  const shards = await Promise.all(ws.map((w) => asset(env, url, `/hub/mcp/t/${pad(fnv32(w) % TERM_SHARDS, 3)}.json`)));
+  // each typed word is a group: the word itself, then its synonyms (worth a little less); at most 14 term lookups
+  const groups = ws.map((w) => [w, ...(SYN[w] || [])]);
+  const lookups = [...new Set(groups.flat())].slice(0, 14);
+  const shardOfTerm = new Map(await Promise.all(lookups.map(async (t) => [t, (await asset(env, url, `/hub/mcp/t/${pad(fnv32(t) % TERM_SHARDS, 3)}.json`))?.[t] || []])));
   const score = new Map();
-  ws.forEach((w, n) => (shards[n]?.[w] || []).forEach((id, rank) => {
-    const s = score.get(id) || 0;
-    score.set(id, s + 1000 - Math.min(rank, 999) / 1000);
-  }));
+  groups.forEach((g) => {
+    const best = new Map();
+    g.forEach((t, gi) => (shardOfTerm.get(t) || []).forEach((id, rank) => {
+      const v = 1000 - Math.min(rank, 999) / 1000 - (gi ? 1 : 0) / 10;
+      if (v > (best.get(id) || 0)) best.set(id, v);
+    }));
+    best.forEach((v, id) => score.set(id, (score.get(id) || 0) + v));
+  });
   const ranked = [...score.entries()].sort((x, y) => y[1] - x[1]).slice(0, 160).map((e) => e[0]);
   // read cards for the best candidates (at most 40 shards), then rank: matched words, title hits, quality
   const cache = new Map(); const cands = [];

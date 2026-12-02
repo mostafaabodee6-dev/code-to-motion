@@ -1,13 +1,18 @@
 ---
 import HubPage from '../../components/HubPage.astro';
 import HubExplorer from '../../components/HubExplorer.tsx';
-import { buildMeta } from '../../lib/hub-build';
+import { buildMeta, hubJSON, hubFiles } from '../../lib/hub-build';
+import { decode, rankKey, defaultOrder, type SearchFile, type Entry } from '../../lib/hub';
 export const prerender = true;
 const m = buildMeta();
+// First page of results built here with the same order the browser uses, so cards show before the index loads
+const all: Entry[] = hubFiles(/^search-.+\.json$/).flatMap((f) => decode(hubJSON<SearchFile>(f, { t: [], c: [], s: [], l: [], r: [], x: [], rows: [] })));
+const ranked = all.map((e) => [rankKey(e), e] as const).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map((x) => x[1]);
+const first = defaultOrder(ranked.filter((e) => !e.w)).slice(0, 48);
 ---
-<HubPage wide ascii="explore" title="Explore — Skilo" description={`Search ${m.total} skills, prompts, agents, MCP servers and workflows from ${m.sources} sources, in Arabic and English.`}
+<HubPage wide title="Explore — Skilo" description={`Search ${m.total} skills, prompts, agents, MCP servers and workflows from ${m.sources} sources, in Arabic and English.`}
   en="Explore everything" ar="استكشف كل شي"
   introEn={`${m.total.toLocaleString('en')} items from ${m.sources} sources. Filter by type, category, tool and source.`}
   introAr={`${m.total.toLocaleString('en')} عنصر من ${m.sources} مصدر. فلتر حسب النوع والتصنيف والأداة والمصدر.`}>
-  <HubExplorer client:load initialTypeCounts={m.by_type} />
+  <HubExplorer client:load initialTypeCounts={m.by_type} initialEntries={first} />
 </HubPage>

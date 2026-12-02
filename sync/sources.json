@@ -4023,6 +4023,24 @@
    "classification": "COMMUNITY_CURATED",
    "added": "2026-12-02",
    "scope": {}
+  },
+  {
+   "id": "184",
+   "name": "Community submissions",
+   "repo": "",
+   "publisher": "Skilo community",
+   "trust": "community",
+   "adapters": [
+    "skill_md"
+   ],
+   "enabled": true,
+   "group": "K · Community submissions",
+   "classification": "COMMUNITY_SUBMISSION",
+   "added": "2026-12-02",
+   "repos_from": "community",
+   "scope": {},
+   "note": "Skills people sent through skilo.site/submit/. Each link is approved by hand first, then imported like any source: license check, static security scan, review. Nothing from a submission is run.",
+   "website": "https://skilo.site/submit/"
   }
  ]
 }

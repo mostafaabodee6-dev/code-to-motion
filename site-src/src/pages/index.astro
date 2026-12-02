@@ -44,6 +44,7 @@ const arabicCount = hubFiles(/^search-.*\.json$/).reduce((n, f) => {
 }, 0);
 const scan = hubMeta.scan || {};
 const statsFixed = { items: hub.total, sources: hub.sources, scanned: (scan.clean || 0) + (scan.warn || 0) + (scan.blocked || 0), arabic: arabicCount, tools: hub.tools.length };
+const homePacks = hubJSON<{ id: string; en: string; ar: string; den: string; dar: string; items: unknown[] }[]>('packs.json', []);
 const hubGoals = hubJSON<{ id: string; en: string; ar: string }[]>('goals.json', []);
 const hubCols = hubJSON<{ id: string; en: string; ar: string; den: string; dar: string; items: unknown[] }[]>('collections.json', []);
 const meta = homePageMeta(counted);
@@ -158,11 +159,9 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
     "url": "https://skilo.site/",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Windows, macOS, Linux",
-    "downloadUrl": "https://www.npmjs.com/package/claude-code-templates",
-    "installUrl": "https://www.npmjs.com/package/claude-code-templates",
     "author": { "@type": "Person", "name": "Abdulrahman Mostafa" },
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "softwareRequirements": "Node.js 18+, Claude Code CLI",
+    
     "license": "https://opensource.org/licenses/MIT"
   })} />
   <TopBar />
@@ -203,6 +202,24 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
         {/* Paid slot (CCT Ads): outside every shelf, labeled, renders nothing while PUBLIC_ADS_ENABLED is off. */}
         
 
+
+        {homePacks.length > 0 && (
+          <section aria-labelledby="home-packs">
+            <div class="flex items-baseline justify-between gap-3 mb-3">
+              <h2 id="home-packs" class="text-[18px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">Ready packs for your role</span><span class="ctm-ar">حزم جاهزة حسب دورك</span></h2>
+              <a href="/packs/" class="shrink-0 text-[12.5px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]"><span class="ctm-en">All packs</span><span class="ctm-ar">كل الحزم</span></a>
+            </div>
+            <ul class="hub-pack-grid" style="margin:0">
+              {homePacks.map((p) => (
+                <li><a href={`/packs/${p.id}/`} class="hub-pack-link">
+                  <h3 style="margin:0;font-size:16px"><span class="ctm-en">{p.en}</span><span class="ctm-ar">{p.ar}</span></h3>
+                  <p><span class="ctm-en">{p.den}</span><span class="ctm-ar">{p.dar}</span></p>
+                  <span class="hub-pack-count"><span class="ctm-en">{p.items.length} skills · one command</span><span class="ctm-ar">{p.items.length} سكل · بأمر واحد</span></span>
+                </a></li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section aria-labelledby="home-goals">
           <div class="flex items-baseline justify-between gap-3 mb-3">

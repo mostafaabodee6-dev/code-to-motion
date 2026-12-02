@@ -1,5 +1,5 @@
 {
- "generated": 1796218171,
+ "generated": 1796221500,
  "total": 27320,
  "blocked": 0,
  "scan": {
@@ -9,7 +9,7 @@
  },
  "translations_folded": 965,
  "low_quality": 1148,
- "raw": 33436,
+ "raw": 28634,
  "by_type": {
   "agent": 894,
   "command": 534,
@@ -362,7 +362,7 @@
  "sources": 183,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 20743,
+ "indexable": 12584,
  "shards": 1024,
  "arabic": 3573,
  "reviewed": 0,

@@ -29,7 +29,7 @@ SYNC = ROOT / "sync"
 HUB = ROOT / "hub"
 CACHE = Path(os.environ.get("SKILO_CACHE", SYNC / ".cache"))
 STATE = CACHE / "state"
-ADAPTER_VERSION = "6"
+ADAPTER_VERSION = "7"
 MAX_CONTENT = 60_000          # characters kept per item
 SHARDS = 1024                  # item shards (FNV-1a of the id; the Worker computes the same)
 csv.field_size_limit(10**9)
@@ -129,6 +129,18 @@ def fetch_repo(repo: str, sid: str, extra=()) -> Path:
             subprocess.run(["rm", "-rf", str(d)])
             time.sleep(5 * (attempt + 1))
     raise last
+
+SUPABASE_URL = "https://jymqwpfiecacwzpkjmjc.supabase.co"
+SUPABASE_PUBLISHABLE = "sb_publishable_O88OJ8myJEClZWvWmV_R2Q_XrDRrn-S"   # public key; RLS and the function decide what it can read
+def community_submissions():
+    """Approved skill links from skilo.site/submit/ (only the URLs; notes and emails stay in Supabase)."""
+    try:
+        req = urllib.request.Request(f"{SUPABASE_URL}/rest/v1/rpc/ctm_approved_submissions", data=b"{}", method="POST",
+                                     headers={"apikey": SUPABASE_PUBLISHABLE, "Authorization": f"Bearer {SUPABASE_PUBLISHABLE}", "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return [row["url"] for row in json.loads(r.read().decode())][:200]
+    except Exception as e:
+        log(f"community submissions not available: {e}"); return []
 
 def repo_meta(repo: str):
     """GitHub API facts (needs GITHUB_TOKEN, as in Actions): moved/renamed, archived, last push, license, homepage."""
@@ -337,6 +349,8 @@ def compat_for(kind: str):
 # ───────────── item builder ─────────────
 def make_item(src, kind, name, path, text, desc="", title=None, lic=None, extra_tags=(), install=None, url=None, hint="", meta=None):
     title = title or name.replace("-", " ").replace("_", " ").strip().title()
+    # titles from Markdown headings: drop emphasis marks, quotes and stray symbols around them
+    title = re.sub(r"(\*\*|__|`)", "", title).strip().strip('"\u201c\u201d').strip() or name
     desc = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", desc or "")
     desc = re.sub(r"\[([^\]]+)\]\((?:https?:|/|\.)[^)]*\)", r"\1", desc)          # [text](url) → text
     desc = re.sub(r"(\*\*|__|`)", "", desc)
@@ -349,7 +363,7 @@ def make_item(src, kind, name, path, text, desc="", title=None, lic=None, extra_
     repo = src.get("repo")
     url = url or (f"https://github.com/{repo}/blob/HEAD/{path}" if repo and path else src.get("website"))
     item = {
-        "id": f"{src['id']}-{kind}-{slugify(path or name)}"[:110],
+        "id": f"{src['id']}-{kind}-{slugify(src.get('_id_prefix', '') + (path or name))}"[:110],
         "type": kind, "name": name, "title": title, "description": desc,
         "category": cat, "subcategories": subcats, "tags": tags_for(blob, extra_tags),
         "source": {"id": src["id"], "name": src["name"], "repo": repo, "path": path, "url": url},
@@ -875,6 +889,15 @@ def run(only=None):
         t0 = time.time()
         CTX["discovered"] = 0; CTX["excluded"] = {}
         try:
+            subs_scope = {}
+            if src.get("repos_from") == "community":
+                src = dict(src, repos=[]); 
+                for u in community_submissions():
+                    m = re.match(r"^https://github\.com/([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)(?:/(?:tree|blob)/[^/]+/(.+?))?/?$", u)
+                    if not m or m.group(1) in src["repos"]: continue
+                    src["repos"].append(m.group(1)); subs_scope[m.group(1)] = m.group(2)
+                if not src["repos"]:
+                    rep.update({"status": "empty", "indexed": 0, "note": src.get("note")}); report.append(rep); continue
             repos = src.get("repos") or ([src["repo"]] if src.get("repo") else [])
             commits = []; items = []; changed = False; notes = []
             dynamic = any(a in ("mcp_registry", "originals", "aitmpl_catalog") for a in src["adapters"])
@@ -886,6 +909,9 @@ def run(only=None):
                 meta_first = repo_meta(src.get("repo"))
                 for n, repo in enumerate(repos):
                     sub = dict(src, repo=repo, _repo_meta=meta_first if n == 0 else None)
+                    if src.get("repos_from") == "community":   # each submitted repo: its own id space and only the submitted folder
+                        sub["_id_prefix"] = slugify(repo) + "-"
+                        if subs_scope.get(repo): sub["scope"] = {"include": ["^" + re.escape(subs_scope[repo].strip("/").removesuffix("/SKILL.md")) + "/"]}
                     base = fetch_repo(repo, src["id"] + ("" if n == 0 else f"-{n}"), sparse_for(src))
                     commit = git("rev-parse", "HEAD", cwd=base).strip(); commits.append(commit)
                     if n == 0: rep["commit_date"] = git("log", "-1", "--format=%cI", cwd=base).strip()
@@ -982,7 +1008,10 @@ def indexable(i):
     and enough text of its own (the copied content, or a real description)."""
     if i.get("caution") or i.get("blocked") or i.get("local_page") or i.get("original") or i.get("deprecated"): return False
     if i.get("policy") in ("METADATA_ONLY", "LINK_ONLY") and not i.get("content"): return False   # discovery entries stay out of the index
-    return bool(i.get("content")) or len(i.get("description") or "") >= 60
+    if i.get("content"): return True
+    # no copied text: only a strong, well-described entry gets an indexable page; the rest stay reachable
+    # (links, search, sitemap-free) with noindex, so thin description-only pages do not dilute the site in search
+    return i.get("q", 0) >= 60 and len(i.get("description") or "") >= 120
 
 SITE = "https://skilo.site"
 def write_sitemaps(primary, report):
@@ -1016,6 +1045,13 @@ def write_sitemaps(primary, report):
 
 def write(report, items, only_partial=False):
     primary = dedupe(items)
+    # trust signals from GitHub (fetched with the source): repository stars and last push, shown on item pages
+    rmeta = {r["id"]: r.get("repo_meta") for r in report if r.get("repo_meta")}
+    for it in primary:
+        m = rmeta.get(it["source"]["id"])
+        if m and m.get("full_name", "").lower() == (it["source"].get("repo") or "").lower():
+            it["source"]["stars"] = m.get("stars"); it["source"]["pushed"] = (m.get("pushed_at") or "")[:10] or None
+            it["source"]["archived"] = bool(m.get("archived"))
     # translated copies (docs/ja-jp/…, docs/zh-cn/…) carry no English words to categorize: they take the
     # category of the item with the same name in the same source
     known = {}
@@ -1095,6 +1131,22 @@ def write(report, items, only_partial=False):
     AR = json.loads(ar_path.read_text()) if ar_path.exists() else {}
     for it in primary:
         if AR.get(it["id"]): it["ar"] = AR[it["id"]]
+    # full Arabic translations (sync/translations/<id>.ar.md): shown next to the original, never installed in its
+    # place. Only for licenses that allow changed copies; marked outdated when the original text changed since.
+    tdir = SYNC / "translations"; tidx = json.loads((tdir / "index.json").read_text()) if (tdir / "index.json").exists() else {}
+    conv = (tdir / "_conventions.ar.md").read_text() if (tdir / "_conventions.ar.md").exists() else ""
+    DERIV = re.compile(r"^(Skilo Original|MIT|Apache-2\.0|BSD-[23]-Clause|ISC|CC-BY-4\.0|CC-BY-SA-4\.0|CC0-1\.0|Unlicense|0BSD|MPL-2\.0)$")
+    for it in primary:
+        f = tdir / f"{it['id']}.ar.md"
+        if not f.exists() or not it.get("content") or not DERIV.match(it["license"]["spdx"]): continue
+        body = f.read_text()
+        if conv and "## Project conventions" in it["content"]: body = body.rstrip() + "\n\n" + conv
+        meta = tidx.get(it["id"], {})
+        it["content_ar"] = body
+        it["translation"] = {"by": meta.get("by", "Skilo"), "date": meta.get("translated"), "reviewed": bool(meta.get("reviewed")),
+                             "outdated": meta.get("source_sha12") != hashlib.sha256(it["content"].encode()).hexdigest()[:12]}
+    (HUB / "translated.json").write_text(json.dumps([{"id": i["id"], "n": i["title"] or i["name"], "y": i["type"], "d": i["description"][:160],
+        "a": i.get("ar") or 0, "s": i["source"]["name"], "l": i["license"]["spdx"]} for i in primary if i.get("content_ar")], ensure_ascii=False))
     # per-item dates as seen by Skilo (sync/dates.json): first day the item appeared in Skilo, and the last
     # day its title, description, content or license changed. These are Skilo's own observations, not
     # upstream commit dates. Rows: id -> [first_seen "YYYY-MM-DD", changed "YYYY-MM-DD", fingerprint]
@@ -1332,6 +1384,20 @@ def write(report, items, only_partial=False):
             if picks: slots.append({"type": sl["type"], "q": sl["q"], "items": picks})
         goals.append({k: g[k] for k in ("id", "en", "ar", "den", "dar")} | {"slots": slots})
     (HUB / "goals.json").write_text(json.dumps(goals, ensure_ascii=False))
+    # role packs (sync/packs.json): hand-picked skills that install together with `skilo add-pack <id>`.
+    # Only items that still exist, have copied text, passed the scan without a block and are not deprecated are kept.
+    packs = []
+    for pk in json.loads((SYNC / "packs.json").read_text()):
+        keep = []
+        for pid in pk["items"]:
+            i = byid_all.get(pid)
+            if not i or not i.get("content") or i.get("blocked") or i.get("deprecated"):
+                log(f"pack {pk['id']}: {pid} missing or not installable, skipped"); continue
+            keep.append({"id": i["id"], "n": i["title"] or i["name"], "d": i["description"][:160], "a": i.get("ar") or 0,
+                         "s": i["source"]["name"], "l": i["license"]["spdx"], "k": (i.get("scan") or {}).get("s", "unscanned"),
+                         "x": sorted(k for k, v in i["compat"].items() if v in ("native", "compatible"))})
+        if len(keep) >= 3: packs.append({k: pk[k] for k in ("id", "en", "ar", "den", "dar")} | {"items": keep})
+    (HUB / "packs.json").write_text(json.dumps(packs, ensure_ascii=False))
     review = [{"id": i["id"], "title": i["title"], "type": i["type"], "source": i["source"]["id"], "h": i["shard"], "p": 1 if i.get("static") else 0,
                "c": i.get("category"), "d": i["description"][:160], "url": i["source"]["url"], "tags": i["tags"][:8],
                "lic": i["license"]["spdx"], "r": i["review"],

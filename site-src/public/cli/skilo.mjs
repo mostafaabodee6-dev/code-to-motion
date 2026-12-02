@@ -4,6 +4,8 @@
 //   node skilo.mjs search pdf --tool cursor
 //   node skilo.mjs info 01-skill-skills-pdf-skill-md
 //   node skilo.mjs add 01-skill-skills-pdf-skill-md --tool claude-code      (shows the plan, asks before writing)
+//   node skilo.mjs packs                       (role packs: designer, marketer, arabic-content…)
+//   node skilo.mjs add-pack designer --tool claude-code   (one plan for the whole pack, one confirmation)
 //   node skilo.mjs list | update [id] | remove <id> | doctor
 //
 // Safety: the CLI only writes one SKILL.md per skill, inside the tool's documented skills folder, after you
@@ -17,7 +19,7 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import readline from 'node:readline/promises';
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const BASE = (process.env.SKILO_URL || 'https://skilo.site').replace(/\/$/, '');
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
 const NAME_RE = /^[a-z0-9][a-z0-9._-]{0,79}$/i;
@@ -131,8 +133,38 @@ async function install(id, { update = false } = {}) {
   out(`installed → ${target}`);
 }
 
+async function getPacks() {
+  const r = await fetch(`${BASE}/hub/packs.json`);
+  if (!r.ok) die(`could not read packs (${r.status})`);
+  return r.json();
+}
+
+async function addPack(packId) {
+  const tool = flags.tool || die('pass --tool <id>, e.g. --tool claude-code');
+  const pk = (await getPacks()).find((x) => x.id === packId) || die(`no pack ${packId}; run \`packs\` to see them`);
+  out(`\n${pk.en} pack — ${pk.items.length} skills for ${tool}`);
+  const ok = [];
+  for (const i of pk.items) {
+    if (!i.x.includes(tool)) { out(`  - ${i.n}: not marked native or compatible with ${tool}, skipped`); continue; }
+    ok.push(i); out(`  + ${i.n}  (${i.l}, scan: ${i.k})`);
+  }
+  if (!ok.length) die('nothing in this pack works with that tool');
+  if (flags['dry-run']) { out('\n(dry run: nothing written)'); return; }
+  if (!(await confirm(`\nShow and write these ${ok.length} skills one by one?`))) { out('cancelled'); return; }
+  const prev = flags.yes; flags.yes = true;      // one confirmation for the pack; each file still shows its plan
+  for (const i of ok) { try { await install(i.id); } catch (e) { out(`  ! ${i.n}: ${e.message}`); } }
+  flags.yes = prev;
+}
+
 async function main() {
   switch (cmd) {
+    case 'packs': {
+      const ps = await getPacks();
+      if (flags.json) return out(JSON.stringify(ps, null, 2));
+      for (const p of ps) out(`${p.id.padEnd(16)} ${p.en} · ${p.items.length} skills — ${p.den}`);
+      return out('\nInstall one: node skilo.mjs add-pack <id> --tool <tool>');
+    }
+    case 'add-pack': return addPack(args[0] || die('usage: add-pack <pack> --tool <tool>'));
     case 'search': {
       if (!args.length) die('usage: search <words> [--tool id] [--type skill]');
       const r = await mcp('search_resources', { query: args.join(' '), ...(flags.tool ? { tool: flags.tool } : {}), ...(flags.type ? { type: flags.type } : {}), limit: 15 });
@@ -201,7 +233,7 @@ async function main() {
     }
     case '--version': case 'version': return out(VERSION);
     default:
-      out(`skilo ${VERSION} — find and install AI skills from skilo.site\n\nUsage:\n  node skilo.mjs search <words> [--tool id] [--type skill]\n  node skilo.mjs info <id>\n  node skilo.mjs add <id> --tool <id> [--user] [--dry-run] [--yes] [--force]\n  node skilo.mjs list | update [id] | remove <id> | doctor\n\nNothing is written without your confirmation, and nothing from a skill is ever run.`);
+      out(`skilo ${VERSION} — find and install AI skills from skilo.site\n\nUsage:\n  node skilo.mjs search <words> [--tool id] [--type skill]\n  node skilo.mjs info <id>\n  node skilo.mjs add <id> --tool <id> [--user] [--dry-run] [--yes] [--force]\n  node skilo.mjs packs | add-pack <pack> --tool <id>\n  node skilo.mjs list | update [id] | remove <id> | doctor\n\nNothing is written without your confirmation, and nothing from a skill is ever run.`);
   }
 }
 main().catch((e) => die(e.message));

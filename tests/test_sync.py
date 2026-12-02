@@ -168,17 +168,17 @@ class Registry(unittest.TestCase):
     def test_86_sources(self):
         reg = json.loads((ROOT / "sync" / "sources.json").read_text())["sources"]
         ids = [s["id"] for s in reg]
-        self.assertEqual(len(ids), 183); self.assertEqual(len(set(ids)), 183)
-        self.assertEqual(ids, [f"{n:02d}" for n in range(1, 184)])
+        self.assertEqual(len(ids), 184); self.assertEqual(len(set(ids)), 184)
+        self.assertEqual(ids, [f"{n:02d}" for n in range(1, 185)])   # 01–183 + 184 community submissions
         for s in reg:   # every source has a classification, and policies are valid
-            self.assertIn(s.get("classification"), ("OFFICIAL_VENDOR", "OFFICIAL_MARKETPLACE", "OFFICIAL_COMMUNITY_INDEX", "COMMUNITY_CURATED", "DISCOVERY_INDEX"), s["id"])
+            self.assertIn(s.get("classification"), ("OFFICIAL_VENDOR", "OFFICIAL_MARKETPLACE", "OFFICIAL_COMMUNITY_INDEX", "COMMUNITY_CURATED", "DISCOVERY_INDEX", "COMMUNITY_SUBMISSION"), s["id"])
             self.assertIn(s.get("policy", "FULL_IMPORT"), ("FULL_IMPORT", "METADATA_ONLY", "LINK_ONLY", "BLOCKED"), s["id"])
         for s in reg:
             for a in s["adapters"]:
                 self.assertTrue(a == "reference" or a in S.ADAPTERS, f"{s['id']}: unknown adapter {a}")
             if "card" in s: self.assertIn(s["card"].get("kind", "tool"), ("tool", "mcp", "template"))
             for r in s.get("docs", []): self.assertIn(r["kind"], ("example", "tutorial", "mcp", "tool", "template", "instruction", "workflow", "prompt", "power"))
-            self.assertIn(s.get("classification"), ("OFFICIAL_VENDOR", "OFFICIAL_MARKETPLACE", "OFFICIAL_COMMUNITY_INDEX", "COMMUNITY_CURATED", "DISCOVERY_INDEX"), s["id"])
+            self.assertIn(s.get("classification"), ("OFFICIAL_VENDOR", "OFFICIAL_MARKETPLACE", "OFFICIAL_COMMUNITY_INDEX", "COMMUNITY_CURATED", "DISCOVERY_INDEX", "COMMUNITY_SUBMISSION"), s["id"])
             self.assertIn(s.get("policy", "FULL_IMPORT"), ("FULL_IMPORT", "METADATA_ONLY", "LINK_ONLY", "BLOCKED"), s["id"])
 
     def test_compat_statuses(self):

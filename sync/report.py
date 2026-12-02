@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Source audit from the last sync: one row per registry record (sync/sources.json, all 183 + Skilo Originals),
+"""Source audit from the last sync: one row per registry record (sync/sources.json, all records + Skilo Originals),
 merged with the real numbers in hub/sources.json. Writes reports/sources-audit.md, .json and .csv,
 and keeps reports/SOURCES-REPORT.md as a pointer. Nothing here is estimated: a missing number is left empty."""
 import csv, json, time
@@ -62,7 +62,7 @@ with open(out_dir / "sources-audit.csv", "w", newline="") as f:
         w.writerow([x[c] for c in cols] + [json.dumps(x["by_type"]), json.dumps(x["excluded_reasons"], ensure_ascii=False),
                                          ";".join(x["scope_excludes"]), " | ".join(x["errors"])])
 cell = lambda v: str(v).replace("|", "/").replace("\n", " ")
-md = ["# Skilo — sources audit (183 registry records + Skilo Originals)", "",
+md = [f"# Skilo — sources audit ({len(reg)} registry records + Skilo Originals)", "",
       f"Generated from the sync of {summary['generated']} (UTC). Machine-readable: `reports/sources-audit.json`, `reports/sources-audit.csv`. "
       "Live: https://skilo.site/sources/", "",
       f"- Published items: **{summary['published_total']:,}** (after removing duplicates and folding translations; "

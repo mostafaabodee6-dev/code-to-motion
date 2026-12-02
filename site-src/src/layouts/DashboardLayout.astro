@@ -222,7 +222,7 @@ const schemaData = JSON.stringify({
       initAuth();
       initDownloads();
       initViews();
-      document.getElementById('ctm-lang-toggle')?.addEventListener('click', toggleLang);
+      document.querySelectorAll('[data-lang-toggle]').forEach((b) => b.addEventListener('click', toggleLang));
       import { subscribe, isArabic } from '../lib/ctm-supabase';
       const nf = document.getElementById('skiloNews') as HTMLFormElement | null;
       nf?.addEventListener('submit', async (e) => {

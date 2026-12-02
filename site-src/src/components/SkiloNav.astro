@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from './ThemeToggle.tsx';
 // Desktop top navigation (from 1024px up). Smaller screens use the side drawer (Sidebar.astro).
 const path = Astro.url.pathname.replace(/^\/code-to-motion/, '') || '/';
 const main: Array<{ href: string; en: string; ar: string }> = [
@@ -7,7 +8,7 @@ const main: Array<{ href: string; en: string; ar: string }> = [
   { href: '/best/', en: 'Best', ar: 'الأفضل' },
   { href: '/new/', en: "What's new", ar: 'الجديد' },
   { href: '/categories/', en: 'Categories', ar: 'التصنيفات' },
-  { href: '/collections/', en: 'Collections', ar: 'المجموعات' },
+  { href: '/packs/', en: 'Packs', ar: 'حزم جاهزة' },
   { href: '/my-library/', en: 'My Library', ar: 'مكتبتي' },
 ];
 const more: Array<[string, Array<{ href: string; en: string; ar: string }>]> = [
@@ -25,6 +26,7 @@ const more: Array<[string, Array<{ href: string; en: string; ar: string }>]> = [
   ]],
   ['Browse|تصفح', [
     { href: '/originals/', en: 'Skilo Originals', ar: 'من Skilo' },
+    { href: '/collections/', en: 'Collections', ar: 'المجموعات' },
     { href: '/prompts/', en: 'Prompts', ar: 'البرومبتات' },
     { href: '/prompt-builder/', en: 'Prompt Builder', ar: 'منشئ البرومبت' },
     { href: '/workflows/', en: 'Workflows', ar: 'سير العمل' },
@@ -45,6 +47,7 @@ const more: Array<[string, Array<{ href: string; en: string; ar: string }>]> = [
     { href: '/sources/', en: 'Sources', ar: 'المصادر' },
     { href: '/design-system/', en: 'Design system', ar: 'نظام التصميم' },
     { href: '/about', en: 'About', ar: 'عن Skilo' },
+    { href: '/submit/', en: 'Submit your skill', ar: 'ارفع السكل حقك' },
     { href: '/suggest/', en: 'Suggest', ar: 'اقترح' },
     { href: '/report/', en: 'Report an issue', ar: 'بلّغ عن مشكلة' },
     { href: '/licenses/', en: 'Licenses', ar: 'التراخيص' },
@@ -78,6 +81,14 @@ const on = (h: string) => path.replace(/\/$/, '').startsWith(h.replace(/\/$/, ''
       ))}
     </div>
   </details>
+  <div class="skilo-nav-actions">
+    {path !== '/' && <button type="button" class="skilo-nav-search" data-hub-search aria-label="Search / بحث">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      <span class="ctm-en">Search</span><span class="ctm-ar">ابحث</span><kbd>Ctrl K</kbd>
+    </button>}
+    <button type="button" class="skilo-nav-btn" data-lang-toggle data-no-i18n><span class="ctm-lang-en">English</span><span class="ctm-lang-ar">العربية</span></button>
+    <ThemeToggle client:idle />
+  </div>
 </nav>
 <script>
   // close the More menu on outside click or Escape

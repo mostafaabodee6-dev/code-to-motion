@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { getIndexProgressive, getMeta, search, isAr, L, TYPE_LABEL, REVIEW_LABEL, entryUrl, toggleFav, lib, saveLib, setPreferredTool, type Entry, type Meta } from '../lib/hub';
+import { getIndexProgressive, getMeta, search, defaultOrder, isAr, L, TYPE_LABEL, REVIEW_LABEL, entryUrl, toggleFav, lib, saveLib, setPreferredTool, type Entry, type Meta } from '../lib/hub';
 import ToolLogo from './ToolLogo';
 
 type Preset = { type?: string; category?: string; original?: boolean; types?: string[]; src?: string; arabic?: boolean };
@@ -79,7 +79,7 @@ export function Card({ e, meta, ar }: { e: Entry; meta: Meta | null; ar: boolean
   );
 }
 
-export default function HubExplorer({ preset = {}, showTypes = true, toolFirst = false, tools, initialTypeCounts }: { preset?: Preset; showTypes?: boolean; toolFirst?: boolean; tools?: { id: string; name: string }[]; initialTypeCounts?: Record<string, number> }) {
+export default function HubExplorer({ preset = {}, showTypes = true, toolFirst = false, tools, initialTypeCounts, initialEntries }: { preset?: Preset; showTypes?: boolean; toolFirst?: boolean; tools?: { id: string; name: string }[]; initialTypeCounts?: Record<string, number>; initialEntries?: Entry[] }) {
   const [ar, setAr] = useState(true);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [all, setAll] = useState<Entry[] | null>(null);
@@ -92,6 +92,8 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
   const [picked, setPicked] = useState(!toolFirst);
   const [loading, setLoading] = useState(true);
   const [partial, setPartial] = useState(0);
+  // Explore ships its first page from the build, so cards are visible before the full index arrives
+  const [partialList] = useState<Entry[] | null>(initialEntries || null);
   const [lic, setLic] = useState('');
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [rev, setRev] = useState(preset.original ? 'skilo-original' : '');
@@ -99,6 +101,8 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
   const [weak, setWeak] = useState(false);
   const [lang, setLang] = useState('');
   const [sort, setSort] = useState('');
+  const [moreTypes, setMoreTypes] = useState(false);
+  const missTimer = useRef<any>(null);
   const [n, setN] = useState(PAGE);
   const [sources, setSources] = useState<{ id: string; name: string }[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -132,17 +136,28 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
     setN(PAGE);
   }, [q, type, cat, tool, src, rev, full, sort, lang, weak]);
 
+  // while the larger types still load, show what has arrived (same card sizes, so nothing jumps)
+  const base = all || partialList;
   const results = useMemo(() => {
-    if (!all) return [];
-    const pool = all.filter((e) => (!type || e.t === type) && (!cat || e.c === cat || (cat === 'none' && !e.c)) && (!tool || e.x.includes(tool))
+    if (!base) return [];
+    const pool = base.filter((e) => (!type || e.t === type) && (!cat || e.c === cat || (cat === 'none' && !e.c)) && (!tool || e.x.includes(tool))
       && (!src || e.s === src) && statusOk(e, rev) && (!full || e.f) && (!lic || e.l === lic) && (!preset.arabic || e.g)
       && (weak || !e.w) && (!lang || (lang === 'ar' ? e.g : !e.g)));
     const hits = q.trim() ? search(pool, q, 100000) : pool;
     // newest first: stable sort keeps the relevance/rank order inside the same day
     if (sort === 'new') return [...hits].sort((a, b) => (b.fs || 0) - (a.fs || 0));
     if (sort === 'updated') return [...hits].sort((a, b) => (b.up || 0) - (a.up || 0));
-    return hits;
-  }, [all, q, type, cat, tool, src, rev, full, lic, sort, lang, weak]);
+    if (q.trim() || src) return hits;
+    // default browse order: best first, but take turns between sources so one publisher does not fill the page
+    return defaultOrder(hits);
+  }, [base, q, type, cat, tool, src, rev, full, lic, sort, lang, weak]);
+  // a search that finds nothing (with no other filters) is counted, words only, after the user stops typing
+  useEffect(() => {
+    clearTimeout(missTimer.current);
+    if (!all || results.length || q.trim().length < 2 || type || cat || tool || src || lic || lang) return;
+    missTimer.current = setTimeout(() => import('../lib/ctm-supabase').then((m) => m.logSearchMiss(q)), 1500);
+    return () => clearTimeout(missTimer.current);
+  }, [all, results.length, q]);
   const licenses = useMemo(() => {
     const c: Record<string, number> = {};
     (all || []).forEach((e) => { c[e.l] = (c[e.l] || 0) + 1; });
@@ -192,11 +207,17 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
       {showTypes && (
         <div className="hub-chips" role="group" aria-label={ar ? 'النوع' : 'Type'}>
           <button type="button" className={!type ? 'is-on' : ''} onClick={() => setType('')}>{ar ? 'الكل' : 'All'}</button>
-          {Object.keys(TYPE_LABEL).filter((t) => typeCounts[t]).map((t) => (
+          {Object.keys(TYPE_LABEL).filter((t) => typeCounts[t]).sort((a, b) => typeCounts[b] - typeCounts[a])
+            .filter((t, i) => moreTypes || i < 6 || t === type).map((t) => (
             <button type="button" key={t} className={type === t ? 'is-on' : ''} onClick={() => setType(type === t ? '' : t)}>
               {L(TYPE_LABEL[t], ar)} <small>{typeCounts[t]}</small>
             </button>
           ))}
+          {Object.keys(TYPE_LABEL).filter((t) => typeCounts[t]).length > 6 && (
+            <button type="button" className="hub-chip-more" aria-expanded={moreTypes} onClick={() => setMoreTypes(!moreTypes)}>
+              {moreTypes ? (ar ? 'أقل' : 'Less') : (ar ? 'أنواع أكثر' : 'More types')}
+            </button>
+          )}
         </div>
       )}
 
@@ -216,6 +237,16 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
             {meta?.tools.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
           </select>
         </label>
+        <label><span>{ar ? 'الترتيب' : 'Sort'}</span>
+          <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            <option value="">{ar ? 'الأنسب' : 'Best match'}</option>
+            <option value="new">{ar ? 'الأحدث إضافة' : 'Newest added'}</option>
+            <option value="updated">{ar ? 'آخر تحديث' : 'Recently updated'}</option>
+          </select>
+        </label>
+        <details className="hub-morefilters" open={!!(src && !preset.src) || !!rev && !preset.original || !!lic || !!lang || weak || full || undefined}>
+        <summary>{ar ? 'فلاتر أكثر' : 'More filters'}</summary>
+        <div className="hub-morefilters-body">
         {!preset.src && <label><span>{ar ? 'المصدر' : 'Source'}</span>
           <select value={src} onChange={(e) => setSrc(e.target.value)}>
             <option value="">{ar ? 'كل المصادر' : 'All sources'}</option>
@@ -234,13 +265,6 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
             {licenses.map(([l, n]) => <option key={l} value={l}>{l} ({n})</option>)}
           </select>
         </label>
-        <label><span>{ar ? 'الترتيب' : 'Sort'}</span>
-          <select value={sort} onChange={(e) => setSort(e.target.value)}>
-            <option value="">{ar ? 'الأنسب' : 'Best match'}</option>
-            <option value="new">{ar ? 'الأحدث إضافة' : 'Newest added'}</option>
-            <option value="updated">{ar ? 'آخر تحديث' : 'Recently updated'}</option>
-          </select>
-        </label>
         <label><span>{ar ? 'اللغة' : 'Language'}</span>
           <select value={lang} onChange={(e) => setLang(e.target.value)}>
             <option value="">{ar ? 'الكل' : 'All'}</option><option value="ar">{ar ? 'عربي أصلي' : 'Arabic original'}</option><option value="en">{ar ? 'غير عربي' : 'Not Arabic'}</option>
@@ -248,6 +272,8 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
         </label>
         <label className="hub-check" title={ar ? 'عناصر بدون نص أو بوصف قصير أو مكرر أو ترخيص غير معروف' : 'Entries without text, with a short or repeated description, or an unknown license'}><input type="checkbox" checked={weak} onChange={(e) => setWeak(e.target.checked)} /><span>{ar ? 'أظهر العناصر الأضعف' : 'Show weaker entries'}</span></label>
         <label className="hub-check"><input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} /><span>{ar ? 'المحتوى متاح هنا' : 'Content shown here'}</span></label>
+        </div>
+        </details>
         <button type="button" className="hub-reset" onClick={reset}>{ar ? 'مسح الفلاتر' : 'Clear filters'}</button>
         <div className="hub-viewtoggle" role="group" aria-label={ar ? 'طريقة العرض' : 'View'}>
           <button type="button" aria-pressed={view === 'grid'} onClick={() => setView('grid')}>{ar ? 'شبكة' : 'Grid'}</button>
@@ -256,9 +282,9 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
       </div>
       {tool && <p className="hub-note">{ar ? 'يظهر فقط ما حالته «دعم أصلي» أو «متوافق» مع هذه الأداة حسب الوثائق الرسمية.' : 'Only items marked Native support or Compatible for this tool, based on official docs.'} <a href="/docs/#compatibility">{ar ? 'كيف نحدد التوافق' : 'How compatibility is decided'}</a></p>}
 
-      {!all ? (
+      {!base ? (
         <div className="hub-grid" aria-busy="true">{Array.from({ length: 6 }).map((_, i) => <div key={i} className="hub-card hub-skel" />)}</div>
-      ) : results.length === 0 ? (
+      ) : results.length === 0 && all ? (
         <div className="hub-empty">
           <p>{ar ? 'ما لقينا نتائج.' : 'No results.'}</p>
           <button type="button" className="hub-reset" onClick={reset}>{ar ? 'مسح الفلاتر' : 'Clear filters'}</button>

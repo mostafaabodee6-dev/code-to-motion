@@ -36,6 +36,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
   const [tool, setTool] = useState('claude-code');
   const [fav, setFav] = useState(false);
   const [raw, setRaw] = useState(false);
+  const [showAr, setShowAr] = useState(false);
 
   useEffect(() => {
     setAr(isAr()); setTool(preferredTool());
@@ -66,6 +67,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
   }, []);
 
   const html = useMemo(() => (item?.content && item.type !== 'workflow' && !(item.type === 'tool' && item.platform === 'Flowise') ? renderMarkdown(item.content) : ''), [item]);
+  const htmlAr = useMemo(() => ((item as any)?.content_ar ? renderMarkdown((item as any).content_ar) : ''), [item]);
   if (item === undefined) return <div className="hub-item hub-skel" style={{ minHeight: 320 }} aria-busy="true" />;
   if (item === null) return (
     <div className="hub-empty" data-no-i18n>
@@ -137,17 +139,36 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
       ) : (
       <section className="hub-panel" aria-labelledby="use-h">
         <h2 id="use-h">{ar ? 'استخدمه مع' : 'Use it with'}</h2>
-        <div className="hub-tools" role="radiogroup" aria-label={ar ? 'الأداة' : 'Tool'}>
-          {meta?.tools.map((t) => {
-            const st = item.compat[t.id] || 'unknown';
-            return (
-              <button type="button" role="radio" aria-checked={tool === t.id} key={t.id} className={`hub-tool st-${st}${tool === t.id ? ' is-on' : ''}`}
-                onClick={() => { setTool(t.id); setPreferredTool(t.id); }}>
-                <span className="hub-tool-name"><ToolLogo id={t.id} name={t.name} />{t.name}</span><small>{L(STATUS_LABEL[st], ar)}</small>
-              </button>
-            );
-          })}
-        </div>
+        {(() => {
+          // the tool you use first, then up to 5 with native support; every other tool sits in one menu
+          const all = meta?.tools || [];
+          const rank: Record<string, number> = { native: 0, compatible: 1, adapt: 2, experimental: 3, unknown: 4, unsupported: 5 };
+          const sorted = [...all].sort((a, b) => (a.id === tool ? -1 : b.id === tool ? 1 : 0) || (rank[item.compat[a.id] || 'unknown'] - rank[item.compat[b.id] || 'unknown']));
+          const shown = sorted.slice(0, 6); const rest = sorted.slice(6);
+          const choose = (id: string) => { setTool(id); setPreferredTool(id); };
+          return (
+            <div className="hub-tools" role="radiogroup" aria-label={ar ? 'الأداة' : 'Tool'}>
+              {shown.map((t) => {
+                const st = item.compat[t.id] || 'unknown';
+                return (
+                  <button type="button" role="radio" aria-checked={tool === t.id} key={t.id} className={`hub-tool st-${st}${tool === t.id ? ' is-on' : ''}`}
+                    onClick={() => choose(t.id)}>
+                    <span className="hub-tool-name"><ToolLogo id={t.id} name={t.name} />{t.name}</span><small>{L(STATUS_LABEL[st], ar)}</small>
+                  </button>
+                );
+              })}
+              {rest.length > 0 && (
+                <label className="hub-tool-more">
+                  <span className="sr-only">{ar ? 'أداة أخرى' : 'Another tool'}</span>
+                  <select value={rest.some((t) => t.id === tool) ? tool : ''} onChange={(e) => e.target.value && choose(e.target.value)}>
+                    <option value="">{ar ? `أدوات أخرى (${rest.length})` : `Other tools (${rest.length})`}</option>
+                    {rest.map((t) => <option key={t.id} value={t.id}>{t.name} · {L(STATUS_LABEL[item.compat[t.id] || 'unknown'], ar)}</option>)}
+                  </select>
+                </label>
+              )}
+            </div>
+          );
+        })()}
         <div className={`hub-status st-${status}`}>
           <strong>{toolObj?.name}: {L(STATUS_LABEL[status], ar)}</strong>
           {status === 'unknown' && <span>{ar ? ' — ما لقينا توثيق رسمي يؤكد الدعم. جرّبه على مسؤوليتك.' : ' — no official documentation confirms support yet.'}</span>}
@@ -176,6 +197,12 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
           <h2 id="content-h">{ar ? 'المحتوى' : 'Content'}</h2>
           {item.content && (
             <div className="hub-actions">
+              {htmlAr && (
+                <div className="hub-viewtoggle" role="group" aria-label={ar ? 'لغة المحتوى' : 'Content language'}>
+                  <button type="button" aria-pressed={!showAr} onClick={() => setShowAr(false)}>{ar ? 'الأصل' : 'Original'}</button>
+                  <button type="button" aria-pressed={showAr} onClick={() => setShowAr(true)}>{ar ? 'ترجمة عربية' : 'Arabic translation'}</button>
+                </div>
+              )}
               <button type="button" className="hub-btn hub-btn-soft" onClick={() => setRaw(!raw)}>{raw ? (ar ? 'عرض منسق' : 'Formatted') : (ar ? 'النص الخام' : 'Raw text')}</button>
               <CopyBtn text={item.content} ar={ar} label={ar ? 'نسخ المحتوى' : 'Copy content'} />
               <button type="button" className="hub-btn hub-btn-soft" onClick={() => download(fileName, item.content!)}>{ar ? `تنزيل ${fileName}` : `Download ${fileName}`}</button>
@@ -187,6 +214,13 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
           <p className="hub-muted">
             {ar ? 'ترخيص هذا العنصر لا يسمح لنا بإعادة نشر محتواه هنا، لذلك نعرض وصفه ورابط المصدر فقط.' : "This item's license does not let us republish its content here, so we only show its description and a link to the source."}
           </p>
+        ) : showAr && htmlAr ? (
+          <>
+            <p className="hub-note" role="note">{ar
+              ? `ترجمة عربية من Skilo بمساعدة الذكاء الاصطناعي${(item as any).translation?.reviewed ? ' وراجعها شخص' : '، ما راجعها شخص بعد'}. للقراءة والفهم بس: أداتك تستخدم النص الأصلي، وهو اللي ينسخ ويتنزل ويتثبت.${(item as any).translation?.outdated ? ' الأصل تغيّر بعد الترجمة، فارجع له.' : ''}`
+              : `Arabic translation by Skilo, AI-assisted${(item as any).translation?.reviewed ? ' and reviewed' : ', not yet reviewed by a person'}. For reading only: your tool uses the original, which is what is copied, downloaded and installed.${(item as any).translation?.outdated ? ' The original changed after this translation.' : ''}`}</p>
+            <div className="markdown-body hub-md" dir="rtl" lang="ar" tabIndex={0} dangerouslySetInnerHTML={{ __html: htmlAr }} />
+          </>
         ) : raw || !html ? (
           <pre className="hub-raw" dir="ltr" tabIndex={0}><code>{item.content}</code></pre>
         ) : (
@@ -199,6 +233,8 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
         <h2 id="src-h">{ar ? 'المصدر والترخيص' : 'Source and license'}</h2>
         <dl>
           <dt>{ar ? 'المصدر' : 'Source'}</dt><dd><a href={`/sources/${item.source.id}/`}>{item.source.name}</a></dd>
+          {typeof (item.source as any).stars === 'number' && <><dt>{ar ? 'نجوم المستودع على GitHub' : 'Repository stars on GitHub'}</dt><dd className="font-ui-mono">★ {(item.source as any).stars.toLocaleString('en-US')}</dd></>}
+          {(item.source as any).pushed && <><dt>{ar ? 'آخر تحديث للمستودع' : 'Repository last updated'}</dt><dd className="font-ui-mono">{(item.source as any).pushed}{(item.source as any).archived ? (ar ? ' · مؤرشف (متوقف)' : ' · archived') : ''}</dd></>}
           <dt>{ar ? 'الملف' : 'File'}</dt><dd><a href={item.source.url} target="_blank" rel="noopener noreferrer" dir="ltr">{item.source.repo ? `${item.source.repo}/${item.source.path}` : item.source.url}</a></dd>
           <dt>{ar ? 'الترخيص' : 'License'}</dt><dd>{item.license.spdx}{item.license.file ? ` (${item.license.file})` : ''}{(item.license as any).checked ? (ar ? ' · راجعه Skilo' : ' · checked by Skilo') : ''}</dd>
           {(item as any).first_seen && <><dt>{ar ? 'أول ظهور في Skilo' : 'First seen by Skilo'}</dt><dd className="font-ui-mono">{(item as any).first_seen}</dd></>}

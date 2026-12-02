@@ -1491,6 +1491,12 @@ html[lang="ar"] .ctm-en, html:not([lang="ar"]) .ctm-ar { display: none; }
   /* the old per-page top bar: hide its menu button, keep search and actions */
   #mobile-menu-toggle, [aria-label="Toggle menu"], [aria-label="القائمة"] { display: none !important; }
 }
+.skilo-nav-actions { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.skilo-nav-search { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--color-border); background: var(--color-surface-1); color: var(--color-text-tertiary); font-size: 13px; cursor: pointer; }
+.skilo-nav-search:hover { border-color: #7b2cff; color: var(--color-text-primary); }
+.skilo-nav-search kbd { font-size: 10px; padding: 1px 6px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-surface-2); }
+.skilo-nav-btn { padding: 7px 11px; border-radius: 10px; border: 1px solid var(--color-border); font-size: 13px; font-weight: 600; color: var(--color-text-secondary); background: transparent; cursor: pointer; }
+.skilo-nav-btn:hover { border-color: #7b2cff; color: var(--color-text-primary); }
 .skilo-nav-brand { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
 .skilo-nav-links { display: flex; align-items: center; gap: 2px; flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
 .skilo-nav-links::-webkit-scrollbar { display: none; }
@@ -1536,7 +1542,7 @@ html[lang="ar"] .skilo-hero-title { line-height: 1.35; }
 .skilo-tracks i:nth-child(2)::after { width: 24%; animation-delay: -1.6s; opacity: .8; }
 .skilo-tracks i:nth-child(3)::after { width: 52%; animation-delay: -3.1s; opacity: .6; }
 @keyframes skilo-clip { from { transform: translateX(0); } to { transform: translateX(160%); } }
-@media (max-width: 860px) { .skilo-hero-card { grid-template-columns: 1fr; } .skilo-hero-art { order: -1; } .skilo-orbit { width: 140px; height: 140px; } .skilo-orbit img { width: 100px; height: auto; } }
+@media (max-width: 860px) { .skilo-hero-card { grid-template-columns: 1fr; } .skilo-hero-art { display: none; } }   /* phones: headline and search first; the art is decorative */
 
 /* Buttons */
 .skilo-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600;
@@ -1950,3 +1956,31 @@ html.light .hub-badge-off { color: #2449b8; }
 .hub-fb-list { margin-top: 10px; display: grid; gap: 6px; font-size: 13.5px; }
 .hub-code { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 13px; }
 .hub-table { width: 100%; border-collapse: collapse; font-size: 13.5px; } .hub-table td { border-top: 1px solid var(--color-border); padding: 8px 6px; vertical-align: top; }
+
+/* ── 2026-12 visual cleanup ───────────────────────────── */
+/* Inner pages: one clear heading instead of a pixel banner above it */
+.hub-page > .ctm-ascii-wrap { display: none; }
+.hub-h1 { margin-top: 4px; }
+html[lang="ar"] .hub-h1 { line-height: 1.4; }
+.hub-intro { max-width: 68ch; }
+.hub-chip-more { border-style: dashed !important; color: var(--color-accent) !important; }
+.hub-morefilters { flex-basis: 100%; order: 5; }
+.hub-morefilters > summary { cursor: pointer; font-size: 13px; color: var(--color-accent); list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; }
+.hub-morefilters > summary::-webkit-details-marker { display: none; }
+.hub-morefilters > summary::before { content: '+'; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; border: 1px solid var(--color-border); font-size: 12px; }
+.hub-morefilters[open] > summary::before { content: '−'; }
+.hub-morefilters-body { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; padding-top: 10px; }
+.hub-morefilters-body label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--color-text-tertiary); }
+.hub-morefilters-body .hub-check { flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--color-text-secondary); padding-bottom: 8px; }
+.hub-filters .hub-reset, .hub-filters .hub-viewtoggle { order: 4; }
+.hub-tool-more select { padding: 9px 12px; border-radius: 10px; border: 1px dashed var(--color-border-strong); background: var(--color-surface-0); color: var(--color-text-secondary); font-size: 12.5px; height: 100%; }
+/* pixel banners only in the home hero */
+#main-content .ctm-ascii-wrap { display: none; }
+#main-content .skilo-hero-art .ctm-ascii-wrap { display: block; }
+/* role packs */
+.hub-pack-grid { list-style: none; padding: 0; margin: 18px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.hub-pack-link { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--color-border); background: var(--color-surface-1); text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+.hub-pack-link:hover { border-color: #7b2cff; transform: translateY(-2px); }
+.hub-pack-link h2 { margin: 0; font-size: 18px; }
+.hub-pack-link p { margin: 0; font-size: 13.5px; color: var(--color-text-secondary); }
+.hub-pack-count { margin-top: auto; font-size: 12px; font-weight: 700; color: #7b2cff; }

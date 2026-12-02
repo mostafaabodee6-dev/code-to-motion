@@ -11,6 +11,8 @@ export const prerender = true;
       <li><b>العدادات:</b> عدد الزيارات والتحميلات والإعجابات. بدل عنوان IP نخزن بصمة مشفرة (SHA-256) منه عشان نمنع التكرار، وما نقدر نرجعها لعنوانك.</li>
       <li><b>النشرة البريدية:</b> بريدك ولغتك لو اشتركت. نستخدمه للنشرة فقط.</li>
       <li><b>الاقتراحات:</b> النص والرابط والبريد (اختياري) اللي ترسله في صفحة الاقتراح.</li>
+      <li><b>بحث بدون نتيجة:</b> لو بحثت في صفحة الاستكشاف وما طلع شي، نحفظ الكلمات نفسها وعددها في اليوم بس، بدون أي بيانات عنك. الكلمات اللي شكلها إيميل أو رابط أو رقم طويل ما نحفظها.</li>
+      <li><b>تقييم «يعمل/لا يعمل»:</b> لو قيّمت عنصر وأنت مسجل، نحفظ تقييمك والأداة والتعليق. يبان للناس العدد والتعليق بدون اسمك أو بريدك.</li>
       <li><b>تسجيل الدخول (اختياري):</b> لو سجلت برابط البريد لحفظ المجموعات، نخزن بريدك ومجموعاتك.</li>
     </ul>
     <h2>خدمات خارجية</h2>
@@ -26,6 +28,8 @@ export const prerender = true;
       <li><b>Counters:</b> visits, downloads and likes. Instead of your IP address we store a one-way SHA-256 fingerprint of it to stop repeats; it cannot be turned back into your address.</li>
       <li><b>Newsletter:</b> your email and language if you subscribe, used only for the newsletter.</li>
       <li><b>Suggestions:</b> the text, link and optional email you send on the Suggest page.</li>
+      <li><b>Searches with no result:</b> if a search on Explore finds nothing, we keep only the words and a daily count, nothing about you. Words that look like an email, a link or a long number are not kept.</li>
+      <li><b>"Works / doesn't work" ratings:</b> if you rate an item while signed in, we keep your rating, tool and comment. Others see the counts and comments, not your name or email.</li>
       <li><b>Sign-in (optional):</b> if you sign in with an email link to keep collections, we store your email and collections.</li>
     </ul>
     <h2>Third parties</h2>

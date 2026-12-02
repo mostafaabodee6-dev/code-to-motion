@@ -34,7 +34,7 @@ async function start(session) {
   $('#me').textContent = session.user.email; $('#out').hidden = false;
   const {data: ok} = await sb.rpc('is_admin');
   if (!ok) { show2('denied'); return; }
-  show2('panel'); loadWorks(); loadSubs(); loadNext(); counts(); loadStats(); loadSugg(); loadReview();
+  show2('panel'); loadWorks(); loadSubs(); loadNext(); counts(); loadStats(); loadSugg(); loadReview(); loadSubm(); loadPost();
 }
 sb.auth.onAuthStateChange((ev, session) => { if (ev === 'PASSWORD_RECOVERY') { show2('setpw'); return; } start(session); });
 
@@ -146,7 +146,15 @@ async function loadStats() {
     <h4 style="margin:16px 0 6px">أكثر الصفحات زيارة (30 يوم)</h4>
     ${data.top_pages.length ? `<table><thead><tr><th>الصفحة</th><th>الزيارات</th></tr></thead><tbody>${data.top_pages.map(r => `<tr><td class="mono" dir="ltr">${esc(r.path.replace('/code-to-motion', '') || '/')}</td><td>${n(r.views)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه بيانات للحين</div>'}
     <h4 style="margin:16px 0 6px">أكثر المكونات تحميلًا</h4>
-    ${data.top_downloads.length ? `<table><thead><tr><th>المكون</th><th>التحميلات</th></tr></thead><tbody>${data.top_downloads.map(r => `<tr><td class="mono" dir="ltr">${esc(r.key)}</td><td>${n(r.n)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه تحميلات للحين</div>'}`;
+    ${data.top_downloads.length ? `<table><thead><tr><th>المكون</th><th>التحميلات</th></tr></thead><tbody>${data.top_downloads.map(r => `<tr><td class="mono" dir="ltr">${esc(r.key)}</td><td>${n(r.n)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه تحميلات للحين</div>'}
+    <h4 style="margin:16px 0 6px">كلمات بحثوا عنها وما لقوا شي (30 يوم)</h4>
+    <div id="misses"><div class="empty">جاري التحميل…</div></div>`;
+  const m = await sb.rpc('ctm_search_misses_top', {p_days: 30});
+  const mb = $('#misses');
+  if (m.error) { mb.innerHTML = '<div class="empty">ما قدرنا نجيبها</div>'; return; }
+  mb.innerHTML = (m.data || []).length
+    ? `<p class="mute" style="margin:0 0 6px">نحفظ الكلمات بس، بدون أي بيانات عن الزائر. كل كلمة هنا فرصة: محتوى ناقص أو مرادف نضيفه للبحث.</p><table><thead><tr><th>الكلمة</th><th>عدد المرات</th><th>آخر يوم</th></tr></thead><tbody>${m.data.map(r => `<tr><td dir="auto">${esc(r.q)}</td><td>${n(r.n)}</td><td class="mono">${esc(r.last_day)}</td></tr>`).join('')}</tbody></table>`
+    : '<div class="empty">ما فيه للحين</div>';
 }
 document.addEventListener('click', e => { if (e.target.closest('#statsReload')) loadStats(); });
 
@@ -176,6 +184,49 @@ document.addEventListener('click', async e => {
   if (error) alertMsg(error.message);
   loadSugg();
 });
+
+// ── سكلات مرفوعة (ctm_skill_submissions: القراءة والتعديل للمشرف فقط عبر RLS)
+async function loadSubm() {
+  const box = $('#subm');
+  const {data, error} = await sb.from('ctm_skill_submissions').select('id,url,note,email,status,reason,created_at,decided_at').order('created_at', {ascending: false}).limit(200);
+  if (error) { box.innerHTML = '<div class="empty">ما قدرنا نجيبها</div>'; return; }
+  const fresh = data.filter(s => s.status === 'pending').length;
+  $('#cSubm').textContent = fresh ? ` ${fresh}` : '';
+  const label = {pending: 'بانتظارك', approved: 'مقبول', rejected: 'مرفوض'};
+  box.innerHTML = data.length ? `<table><thead><tr><th>الرابط</th><th>ملاحظة</th><th>الإيميل</th><th>الحالة</th><th></th></tr></thead><tbody>${data.map(s => `<tr>
+    <td><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(s.url.replace('https://github.com/', ''))}</a><br><small>${fmt(s.created_at)}</small></td>
+    <td>${esc(s.note || '—')}</td><td class="mono">${esc(s.email || '—')}</td><td>${label[s.status] || s.status}${s.reason ? `<br><small>${esc(s.reason)}</small>` : ''}</td>
+    <td style="white-space:nowrap"><button class="btn sm" data-subm="${s.id}" data-st="approved">اقبل</button> <button class="btn sm" data-subm="${s.id}" data-st="rejected">ارفض</button></td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه للحين</div>';
+}
+document.addEventListener('click', async e => {
+  if (e.target.closest('#submReload')) return loadSubm();
+  const b = e.target.closest('[data-subm]'); if (!b) return;
+  const reason = b.dataset.st === 'rejected' ? (prompt('سبب الرفض (اختياري، يوصله إذا ترك إيميل):') || null) : null;
+  b.disabled = true;
+  const {error} = await sb.from('ctm_skill_submissions').update({status: b.dataset.st, reason, decided_at: new Date().toISOString()}).eq('id', b.dataset.subm);
+  if (error) alertMsg(error.message);
+  loadSubm();
+});
+
+// ── منشور الأسبوع: مسودة من /hub/new.json (أرقام حقيقية من آخر أسبوع)
+async function loadPost() {
+  const box = $('#post');
+  try {
+    const r = await fetch('/hub/new.json', {cache: 'no-store'}); const d = await r.json();
+    const w = (d.weeks || [])[0]; if (!w) { box.innerHTML = '<div class="empty">ما فيه بيانات أسبوع للحين</div>'; return; }
+    const added = w.added || 0, top = (w.top || []).slice(0, 3);
+    const names = top.map(x => '• ' + (x.n || x.id)).join('\n');
+    const first = added > 5000;   // the first recorded week lists the whole catalog as new
+    if (first) { box.innerHTML = '<div class="empty">هذا أول أسبوع مسجل، فكل الكتالوج محسوب «جديد». المسودة تطلع صح من الأسبوع الجاي.</div>'; return; }
+    const ar = `جديد Skilo هالأسبوع 👇\nأضفنا ${added.toLocaleString('en-US')} عنصر جديد (سكلات وبرومبتات ووكلاء و MCP)، كلها فيها الترخيص والأدوات اللي تشتغل معها.\n\nأبرزها:\n${names}\n\nالقائمة كاملة: https://skilo.site/new/`;
+    const en = `New on Skilo this week 👇\n${added.toLocaleString('en-US')} new skills, prompts, agents and MCP servers, each with its license and the tools it works with.\n\nHighlights:\n${names}\n\nFull list: https://skilo.site/new/`;
+    box.innerHTML = `<p class="mute">أسبوع ${esc(w.week || '')}</p>
+      <label>عربي (${ar.length} حرف)<textarea class="f" rows="9" style="width:100%" dir="rtl">${esc(ar)}</textarea></label>
+      <label>English (${en.length} chars)<textarea class="f" rows="9" style="width:100%" dir="ltr">${esc(en)}</textarea></label>
+      <p class="mute">حد X هو 280 حرف للحسابات العادية؛ قصّر لو احتجت.</p>`;
+  } catch { box.innerHTML = '<div class="empty">ما قدرنا نجيب new.json</div>'; }
+}
+document.addEventListener('click', e => { if (e.target.closest('#postReload')) loadPost(); });
 
 // ── مراجعة عناصر Skilo Hub
 // القرارات تنحفظ في Supabase (ctm_hub_decisions، الكتابة للمشرفين فقط عبر RLS) وتنطبق في كل مزامنة يومية.

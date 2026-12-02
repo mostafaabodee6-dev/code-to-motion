@@ -300,3 +300,12 @@ export async function subscribe(email: string): Promise<string | null> {
   if (!error) return null;
   return /duplicate|unique/i.test(error.message) ? null : error.message;
 }
+
+// Searches that found nothing: only the words go to Skilo (no user or IP), once per query per page view.
+const missSent = new Set<string>();
+export function logSearchMiss(q: string) {
+  const v = q.trim().toLowerCase().replace(/\s+/g, ' ');
+  if (v.length < 2 || v.length > 80 || missSent.has(v)) return;
+  missSent.add(v);
+  try { sb().rpc('ctm_log_search_miss', { p_q: v }).then(() => {}, () => {}); } catch {}
+}

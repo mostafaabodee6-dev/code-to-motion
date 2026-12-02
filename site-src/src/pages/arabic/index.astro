@@ -14,6 +14,7 @@ for (const f of hubFiles(/^search-.+\.json$/)) {
     (groups[t] ||= []).push({ id: r[0], n: r[1], y: t, d: r[3], a: r[13] || 0, s: d.s[r[6]], l: d.l[r[7]], o: r[11] & 1 });
   }
 }
+const fullAr = hubJSON<any[]>('translated.json', []);
 const total = Object.values(groups).reduce((n, g) => n + g.length, 0);
 const order = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
 const TYPE_AR: Record<string, string> = { skill: 'سكلز', prompt: 'برومبتات', agent: 'وكلاء', command: 'أوامر', example: 'أمثلة', tool: 'أدوات', mcp: 'سيرفرات MCP', tutorial: 'شروحات' };
@@ -23,6 +24,13 @@ const TYPE_AR: Record<string, string> = { skill: 'سكلز', prompt: 'برومب
   introEn={`${total} items written in Arabic from the start, and ${translated.toLocaleString('en')} more with an Arabic description (machine-assisted, marked on each page).`}
   introAr={`${total} عنصر مكتوب بالعربي من الأساس، و${translated.toLocaleString('en')} عنصر ثاني له وصف عربي (بمساعدة الذكاء الاصطناعي، ومكتوب هذا على صفحته).`}>
   <p class="hub-note" style="margin-top:12px"><a href="/explore/?lang=ar"><span class="ctm-en">Arabic items in Explore</span><span class="ctm-ar">العناصر العربية في الاستكشاف</span></a> · <a href="/sources/?group=I"><span class="ctm-en">Arabic sources</span><span class="ctm-ar">المصادر العربية</span></a></p>
+  {fullAr.length > 0 && (
+    <section class="hub-col" id="translated">
+      <header><h2><span class="ctm-en">Fully translated skills ({fullAr.length})</span><span class="ctm-ar">سكلات مترجمة بالكامل ({fullAr.length})</span></h2>
+        <p class="hub-small"><span class="ctm-en">Skilo's AI-assisted Arabic translation of the whole text, shown next to the original. Your tool still installs the original.</span><span class="ctm-ar">ترجمة Skilo للنص كامل بمساعدة الذكاء الاصطناعي، تنعرض جنب الأصل. أداتك تثبّت الأصل.</span></p></header>
+      <ItemCards items={fullAr} />
+    </section>
+  )}
   {order.map((t) => (
     <section class="hub-col" id={t}>
       <header><h2><span class="ctm-en" data-no-i18n>{t} ({groups[t].length})</span><span class="ctm-ar">{TYPE_AR[t] || t} ({groups[t].length})</span></h2></header>

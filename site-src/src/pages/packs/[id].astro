@@ -1,0 +1,24 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import ItemCards from '../../components/ItemCards.astro';
+import { hubJSON } from '../../lib/hub-build';
+export const prerender = true;
+type Pack = { id: string; en: string; ar: string; den: string; dar: string; items: { id: string; n: string; d: string; a?: string | 0; s: string; l: string; k: string; x: string[] }[] };
+export function getStaticPaths() {
+  return hubJSON<Pack[]>('packs.json', []).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props as { p: Pack };
+const tools = [...new Set(p.items.flatMap((i) => i.x))];
+const common = tools.filter((t) => p.items.every((i) => i.x.includes(t)));
+const cmd = `curl -fsSLO https://skilo.site/cli/skilo.mjs\nnode skilo.mjs add-pack ${p.id} --tool claude-code --dry-run\nnode skilo.mjs add-pack ${p.id} --tool claude-code`;
+---
+<HubPage wide title={`${p.en} skill pack — Skilo`} description={`${p.items.length} AI skills for ${p.en.toLowerCase()} work: ${p.den} Install them together with one command.`}
+  en={`${p.en} pack`} ar={`حزمة ${p.ar}`} introEn={p.den} introAr={p.dar} canonical={`/packs/${p.id}/`}>
+  <div class="hub-code"><pre dir="ltr"><code>{cmd}</code></pre></div>
+  <p class="hub-small">
+    <span class="ctm-en">The first command only shows the plan. Swap <code>claude-code</code> for your tool. {common.length ? `Every skill here is marked as working with: ${common.length} tools.` : ''} Nothing from a skill is ever run.</span>
+    <span class="ctm-ar">الأمر الأول يعرض الخطة بس. غيّر <code>claude-code</code> لأداتك. {common.length ? `كل السكلات هنا مذكور إنها تشتغل مع ${common.length} أداة.` : ''} وما ننفذ أي شي من داخل السكل.</span>
+  </p>
+  <section class="hub-col"><ItemCards items={p.items.map((i) => ({ ...i, y: 'skill', f: i.k === 'clean' ? 'scan ✓' : i.k }))} /></section>
+  <p><a href="/packs/"><span class="ctm-en">All packs</span><span class="ctm-ar">كل الحزم</span></a></p>
+</HubPage>

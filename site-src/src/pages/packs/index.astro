@@ -1,0 +1,28 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { hubJSON } from '../../lib/hub-build';
+export const prerender = true;
+type Pack = { id: string; en: string; ar: string; den: string; dar: string; items: { id: string; n: string }[] };
+const packs = hubJSON<Pack[]>('packs.json', []);
+---
+<HubPage wide title="Skill packs by role — Skilo" description={`${packs.length} ready packs of AI skills for designers, video creators, Arabic content creators, marketers, developers and data work. Install a whole pack with one command.`}
+  en="Packs by role" ar="حزم جاهزة حسب دورك"
+  introEn="Hand-picked skills that work well together. Each pack installs with one command and one confirmation; only skills whose text Skilo can copy and that passed the scan are included."
+  introAr="سكلات مختارة يدويًا تشتغل مع بعض. كل حزمة تتثبت بأمر واحد وتأكيد واحد، وما ندخل فيها إلا سكلات نقدر ننسخ نصها وعدّت الفحص.">
+  <ul class="hub-pack-grid">
+    {packs.map((p) => (
+      <li class="hub-pack">
+        <a href={`/packs/${p.id}/`} class="hub-pack-link">
+          <h2><span class="ctm-en">{p.en}</span><span class="ctm-ar">{p.ar}</span></h2>
+          <p><span class="ctm-en">{p.den}</span><span class="ctm-ar">{p.dar}</span></p>
+          <small class="hub-muted" data-no-i18n>{p.items.slice(0, 3).map((i) => i.n).join(' · ')}…</small>
+          <span class="hub-pack-count"><span class="ctm-en">{p.items.length} skills</span><span class="ctm-ar">{p.items.length} سكل</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="hub-small"><span class="ctm-en">Install from your project folder:</span><span class="ctm-ar">ثبّت من مجلد مشروعك:</span></p>
+  <div class="hub-code"><pre dir="ltr"><code>curl -fsSLO https://skilo.site/cli/skilo.mjs
+node skilo.mjs packs
+node skilo.mjs add-pack designer --tool claude-code --dry-run</code></pre></div>
+</HubPage>

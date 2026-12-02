@@ -1,6 +1,6 @@
 {
   "name": "skilo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Find and install AI skills from skilo.site into Claude Code, Codex, Cursor, Copilot and other tools. One file, no dependencies, never runs downloaded code.",
   "type": "module",
   "bin": { "skilo": "skilo.mjs" },
