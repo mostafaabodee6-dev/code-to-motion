@@ -75,6 +75,18 @@ if not (ROOT / "sitemap.xml").read_text().startswith("<?xml") or "sitemapindex" 
 deployable = sum(1 for f in ROOT.rglob("*") if f.is_file() and ".git" not in f.parts and not ignored(str(f.relative_to(ROOT))))
 if deployable > 19000: errors.append(f"{deployable} deployable files: too close to Cloudflare's 20,000 file limit")
 
+# Worker invocations count against the free daily request limit; static assets do not. The Worker must
+# only run for the routes it handles, and asset headers must come from _headers.
+wr = _json.loads(re.sub(r"(?m)^\s*//.*$", "", (ROOT / "wrangler.jsonc").read_text()))
+rwf = wr["assets"].get("run_worker_first")
+if rwf is True: errors.append("wrangler.jsonc: run_worker_first is true (every asset request would invoke the Worker)")
+elif isinstance(rwf, list):
+    for need in ("/i/*", "/code-to-motion/*", "/item", "/mcp"):
+        if need not in rwf: errors.append(f"wrangler.jsonc: run_worker_first misses {need}")
+hdr = (ROOT / "_headers").read_text() if (ROOT / "_headers").exists() else ""
+for need in ("X-Content-Type-Options: nosniff", "/_astro/*", "/hub/*"):
+    if need not in hdr: errors.append(f"_headers misses {need}")
+
 print(f"checked {len(pages)} pages, {deployable} deployable files")
 if errors:
     print("\n".join(errors)); sys.exit(1)

@@ -1,0 +1,25 @@
+{
+ "commit": "b65d80f7d",
+ "total": 26463,
+ "by_type": {
+  "agent": 1040,
+  "command": 786,
+  "example": 1185,
+  "hook": 65,
+  "instruction": 206,
+  "loop": 18,
+  "mcp": 7104,
+  "mod": 51,
+  "plugin": 194,
+  "power": 29,
+  "prompt": 3598,
+  "setting": 88,
+  "skill": 11706,
+  "template": 2,
+  "tool": 103,
+  "tutorial": 212,
+  "workflow": 76
+ },
+ "arabic": 2978,
+ "review_queue": 1340
+}
