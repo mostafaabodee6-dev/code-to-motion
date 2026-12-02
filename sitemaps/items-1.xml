@@ -106,6 +106,7 @@
 <url><loc>https://skilo.site/i/05-agent-agents-clojure-interactive-programming-agent-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-agent-agents-cloud-saas-outage-triage-agent-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-agent-agents-code-tour-agent-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/05-agent-agents-comet-opik-agent-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/05-agent-agents-context-architect-agent-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-agent-agents-context7-agent-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-agent-agents-critical-thinking-agent-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -1570,6 +1571,7 @@
 <url><loc>https://skilo.site/i/117-skill-skills-summarize-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/117-skill-skills-things-mac-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/117-skill-skills-tmux-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/117-skill-skills-trello-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/117-skill-skills-visualize-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/117-skill-skills-weather-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/117-skill-skills-xurl-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1610,10 +1612,12 @@
 <url><loc>https://skilo.site/i/118-skill-optional-skills-creative-sketch-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-creative-social-media-content-calendar-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-creative-system-atlas-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/118-skill-optional-skills-creative-tldraw-offline-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-creative-unreal-mcp-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-data-science-jupyter-notebook-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-devops-docker-management-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-devops-hermes-s6-container-supervision-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/118-skill-optional-skills-devops-pinggy-tunnel-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-devops-setup-wizard-generator-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-devops-watchers-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-dogfood-adversarial-ux-test-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1629,10 +1633,12 @@
 <url><loc>https://skilo.site/i/118-skill-optional-skills-finance-stocks-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-gaming-minecraft-modpack-server-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-gaming-pokemon-player-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/118-skill-optional-skills-health-fitness-nutrition-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-health-neuroskill-bci-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-mcp-fastmcp-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-mcp-mcp-oauth-remote-gateway-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-mcp-mcporter-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/118-skill-optional-skills-media-gif-search-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-media-songsee-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-mlops-accelerate-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-mlops-chroma-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1641,6 +1647,7 @@
 <url><loc>https://skilo.site/i/118-skill-optional-skills-mlops-flash-attention-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-mlops-inference-llama-cpp-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-mlops-inference-serving-llms-vllm-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/118-skill-optional-skills-mlops-lambda-labs-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-mlops-modal-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-mlops-models-segment-anything-model-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-mlops-nemo-curator-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1659,6 +1666,7 @@
 <url><loc>https://skilo.site/i/118-skill-optional-skills-payments-stripe-link-cli-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-payments-stripe-projects-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-productivity-box-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/118-skill-optional-skills-productivity-canvas-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-productivity-decision-questionnaire-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-productivity-here-now-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-productivity-live-dashboard-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1694,6 +1702,7 @@
 <url><loc>https://skilo.site/i/118-skill-optional-skills-software-development-node-inspect-debugger-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-software-development-pr-lens-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-software-development-python-debugpy-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/118-skill-optional-skills-software-development-rest-graphql-debug-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-software-development-subagent-driven-development-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-web-development-cloudflare-temporary-deploy-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-optional-skills-web-development-har-derived-api-client-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1739,6 +1748,7 @@
 <url><loc>https://skilo.site/i/118-skill-skills-software-development-spike-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-skills-software-development-systematic-debugging-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/118-skill-skills-software-development-test-driven-development-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/118-skill-skills-web-blocked-page-recovery-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/12-skill-readme-md-gemini-cli-extensions-gemini-cli-extensions-bigquery-conversational-an/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/12-skill-readme-md-gemini-cli-extensions-gemini-cli-extensions-datacommons/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/12-skill-readme-md-gemini-cli-extensions-gemini-cli-extensions-flutter/</loc><lastmod>2026-12-01</lastmod></url>
@@ -1962,6 +1972,7 @@
 <url><loc>https://skilo.site/i/121-skill-saudi-pay-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/121-skill-saudi-procurement-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/121-skill-saudi-shipping-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/121-skill-saudi-stocks-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/121-skill-saudi-telecom-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/121-skill-saudi-tourism-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/121-skill-saudi-tts-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
@@ -2284,6 +2295,7 @@
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-aws-cost-operations-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-aws-cost-optimizer-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-aws-mcp-setup-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-aws-penetration-testing-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-aws-serverless-eda-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-aws-serverless-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-aws-skills-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -2521,6 +2533,7 @@
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-closed-loop-delivery-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-cloud-architect-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-cloud-devops-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-cloud-penetration-testing-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-cloudflare-security-audit-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-cloudflare-workers-expert-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-cloudformation-best-practices-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -2576,6 +2589,7 @@
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-conductor-validator-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-confluence-automation-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-constant-time-analysis-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-container-security-hardening-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-content-creator-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-content-marketer-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-content-strategy-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -3023,6 +3037,7 @@
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-hugging-face-model-trainer-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-hugging-face-paper-publisher-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-hugging-face-papers-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-hugging-face-tool-builder-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-hugging-face-trackio-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-hugging-face-vision-trainer-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-huggingface-best-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -3691,6 +3706,7 @@
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-squirrel-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-sred-project-organizer-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-sred-work-summary-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-ssh-penetration-testing-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-sshepherd-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-stability-ai-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-startup-analyst-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -3767,6 +3783,7 @@
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-telegram-automation-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-telegram-bot-builder-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-telegram-mini-app-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-telegram-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-temporal-golang-pro-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-temporal-python-pro-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-temporal-python-testing-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -3970,6 +3987,7 @@
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-youtube-notetaker-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-youtube-seo-optimizer-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-youtube-summarizer-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-youtube-transcript-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-zapier-make-patterns-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-zendesk-automation-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-zeroize-audit-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -9982,22 +10000,4 @@
 <url><loc>https://skilo.site/i/18-prompt-prompts-csv-typescript-library-taste/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/18-prompt-prompts-csv-typescript-type-expert-agent-role/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/18-prompt-prompts-csv-typescript-unit-testing-with-vitest/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-typical-90-s-teen-boy/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-typing-speed-test/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-typographic-portrait-artwork-creation/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ubuntu-audio-input-output-loop-virtual-connection-specialist/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ugc-style-tiktok-script-generator-for-gen-z-skincare/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ui-architect-agent-role/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ui-designer-role/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-uipath-xaml-code-review-specialist/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ukiyo-e-woodblock-print-of-a-river-ferry-crossing-in-autumn-rain/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ukiyo-e-woodblock-print-of-a-spring-kite-festival/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ukrainian-petrykivka-folk-painting-of-twin-firebirds-above-a-sunflow/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ultimate-2025-2026-ai-life-strategist-retrospective/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ultimate-inpainting-reference-prompt/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ultimate-seedance-2-0-prompt-engineering/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ultimate-stake-us-dice-strategy-builder-all-risk-levels-bankrolls/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ultimate-stake-us-dice-wagering-strategy-builder-rollover-playthroug/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ultra-brief-one-sentence-answers/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/18-prompt-prompts-csv-ultra-detailed-vintage-photo-restoration-and-colorization/</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>

@@ -1,19 +1,19 @@
 {
- "generated": 1796209953,
- "total": 27290,
- "blocked": 38,
+ "generated": 1796212116,
+ "total": 27321,
+ "blocked": 0,
  "scan": {
-  "clean": 12467,
-  "unscanned": 14619,
-  "warn": 242
+  "clean": 12493,
+  "unscanned": 14581,
+  "warn": 247
  },
  "translations_folded": 965,
  "low_quality": 1148,
- "raw": 28642,
+ "raw": 33435,
  "by_type": {
-  "agent": 893,
+  "agent": 894,
   "command": 534,
-  "example": 1220,
+  "example": 1221,
   "hook": 65,
   "instruction": 206,
   "loop": 18,
@@ -21,86 +21,86 @@
   "mod": 51,
   "plugin": 301,
   "power": 29,
-  "prompt": 3596,
+  "prompt": 3598,
   "setting": 88,
-  "skill": 12789,
+  "skill": 12816,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
   "workflow": 76
  },
  "by_category": {
-  "video-motion": 881,
-  "design": 1292,
-  "ai": 9577,
-  "data": 1587,
-  "security": 2478,
-  "automation": 2894,
-  "business": 1689,
-  "productivity": 2096,
-  "education": 720,
-  "development": 4032
+  "video-motion": 882,
+  "design": 1295,
+  "ai": 9580,
+  "data": 1588,
+  "security": 2479,
+  "automation": 2899,
+  "business": 1690,
+  "productivity": 2099,
+  "education": 721,
+  "development": 4044
  },
  "categories": [
   {
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 881
+   "count": 882
   },
   {
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1292
+   "count": 1295
   },
   {
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9577
+   "count": 9580
   },
   {
    "id": "data",
    "en": "Data & Analytics",
    "ar": "البيانات والتحليل",
-   "count": 1587
+   "count": 1588
   },
   {
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 2478
+   "count": 2479
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2894
+   "count": 2899
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1689
+   "count": 1690
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2096
+   "count": 2099
   },
   {
    "id": "education",
    "en": "Education & Research",
    "ar": "التعليم والأبحاث",
-   "count": 720
+   "count": 721
   },
   {
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 4032
+   "count": 4044
   }
  ],
  "tools": [
@@ -358,13 +358,13 @@
    "checked": "2026-12-02"
   }
  ],
- "review_queue": 1474,
- "sources": 181,
+ "review_queue": 1439,
+ "sources": 183,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 20716,
+ "indexable": 20744,
  "shards": 1024,
- "arabic": 2978,
+ "arabic": 2970,
  "reviewed": 0,
  "sources_ok": 180,
  "sources_error": 0
