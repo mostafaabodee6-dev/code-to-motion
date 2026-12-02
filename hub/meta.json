@@ -1,5 +1,5 @@
 {
- "generated": 1796182121,
+ "generated": 1796182968,
  "total": 26516,
  "raw": 31444,
  "by_type": {
@@ -356,7 +356,7 @@
  "rejected_by_review": 0,
  "indexable": 20184,
  "shards": 1024,
- "arabic": 429,
+ "arabic": 626,
  "reviewed": 0,
  "sources_ok": 123,
  "sources_error": 1

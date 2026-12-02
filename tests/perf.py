@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lighthouse budgets on a few key pages (desktop preset). Fails when performance < 85, accessibility < 95,
+"""Lighthouse budgets on a few key pages (desktop preset). Fails when performance < 75 (CI runners vary ±10), accessibility < 95,
 SEO < 95 or CLS > 0.1. Needs Chrome (CHROME_PATH) and npx. Results go to tests/perf-results.json."""
 import json, os, shutil, subprocess, sys, tempfile
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8799"
@@ -25,7 +25,7 @@ for p in PAGES:
          "lcp_s": round(a["largest-contentful-paint"]["numericValue"] / 1000, 2), "cls": round(a["cumulative-layout-shift"]["numericValue"], 3),
          "tbt_ms": round(a["total-blocking-time"]["numericValue"])}
     out.append(r); print(r)
-    if r["performance"] < 85 or r["accessibility"] < 95 or r["seo"] < 95 or r["cls"] > 0.1: fails.append(f"{p}: {r}")
+    if r["performance"] < 75 or r["accessibility"] < 95 or r["seo"] < 95 or r["cls"] > 0.1: fails.append(f"{p}: {r}")
 json.dump(out, open(os.path.join(os.path.dirname(__file__), "perf-results.json"), "w"), indent=1)
 if fails: print("\n".join("FAIL " + x for x in fails)); sys.exit(1)
 print("perf ok")

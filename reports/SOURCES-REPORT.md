@@ -13,7 +13,7 @@ Columns: found = candidate files the adapters looked at · indexed = items on Sk
 | 02 | OpenAI Skills | OpenAI |  |  | openai/skills | No root license | ok | 44 | 44 | 36 | 0 | 0 | 10 | skill 44 | 2026-12-01 |  |
 | 03 | Agent Skills (specification) | Agent Skills project |  |  | agentskills/agentskills | Apache-2.0 | ok | 0 | 0 | 0 | 0 | 0 | 0 |  | 2026-12-01 | The SKILL.md open standard and its list of supporting tools; used for compatibility, not as a component source. Reference source (compatibility/docs), no components. |
 | 04 | Vercel Skills (CLI) | Vercel |  |  | vercel-labs/skills | MIT | ok | 5 | 4 | 4 | 1 | 0 | 0 | skill 4 | 2026-12-01 | Also provides the cross-tool installer (npx skills add) and each tool's skills folder. Reference source (compatibility/docs), no components. |
-| 05 | GitHub Awesome Copilot | GitHub |  |  | github/awesome-copilot | MIT | ok | 487 | 912 | 912 | 0 | 0 | 7 | skill 487, agent 228, instruction 197 | 2026-12-01 |  |
+| 05 | GitHub Awesome Copilot | GitHub | OFFICIAL_VENDOR | FULL_IMPORT | github/awesome-copilot | MIT | ok | 487 | 912 | 912 | 0 | 0 | 7 | skill 487, agent 228, instruction 197 | 2026-12-02 |  |
 | 06 | Model Context Protocol servers | Model Context Protocol |  |  | modelcontextprotocol/servers | MIT | ok | 7 | 7 | 7 | 0 | 0 | 0 | mcp 7 | 2026-12-01 |  |
 | 07 | Google Gemini CLI | Google |  |  | google-gemini/gemini-cli | Apache-2.0 | ok | 4 | 4 | 4 | 0 | 0 | 1 | skill 4 | 2026-12-01 | Its SKILL.md files sit in .gemini/skills and help develop Gemini CLI itself; they are excluded as internal. |
 | 08 | Claude Plugins Official | Anthropic |  |  | anthropics/claude-plugins-official | Apache-2.0 | ok | 200 | 198 | 174 | 2 | 0 | 3 | skill 60, plugin 57, agent 48, command 33 | 2026-12-01 |  |
