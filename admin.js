@@ -210,6 +210,7 @@ function reviewList() {
     if (f === 'done') return d && d.action !== 'pending';
     if (d && d.action !== 'pending') return false;
     if (f === 'caution') return i.why.some(w => w !== 'no category' && w !== 'license unknown');
+    if (/^p[0-3]$/.test(f)) return (i.p ?? 3) === Number(f[1]);
     return i.why.some(w => w.includes(f));
   });
 }
@@ -219,7 +220,14 @@ function renderReview() {
   $('#cReview').textContent = open ? ` ${open}` : '';
   const page = list.slice(reviewPage * 40, reviewPage * 40 + 40);
   const catOpts = sel => '<option value="">صنّفه…</option>' + Object.entries(HUB_CATS).map(([k, v]) => `<option value="${k}" ${sel === k ? 'selected' : ''}>${v}</option>`).join('');
-  box.innerHTML = `<p class="msg">${list.length} عنصر · القرارات تنطبق في المزامنة الجاية (يوميًا) أو لما تشغلها من GitHub Actions.${reviewV2 ? '' : ' <b>نسخة قاعدة البيانات قديمة: شغّل site-src/supabase-hub-review-v2.sql لتفعيل الوسوم والتوافق والسجل.</b>'}</p>
+  // triage summary: what is open, by priority and by source (click to filter)
+  const openItems = reviewItems.filter(i => !reviewDec[i.id] || reviewDec[i.id].action === 'pending');
+  const P = ['تنبيه أمان', 'ترخيص غير معروف (رسمي)', 'ترخيص غير معروف (مجتمعي)', 'بدون تصنيف فقط'];
+  const byP = [0, 1, 2, 3].map(k => openItems.filter(i => (i.p ?? 3) === k).length);
+  const bySrc = Object.entries(openItems.reduce((a, i) => (a[i.source] = (a[i.source] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const triage = `<div class="bar" style="flex-wrap:wrap;gap:6px">${byP.map((n, k) => n ? `<button class="btn sm" data-revp="${k}" type="button">${P[k]}: ${n}</button>` : '').join('')}
+    <span style="opacity:.7">· أكثر المصادر:</span> ${bySrc.map(([s, n]) => `<button class="btn sm" data-revsrc="${esc(s)}" type="button">${esc(s)}: ${n}</button>`).join('')}</div>`;
+  box.innerHTML = triage + `<p class="msg">${list.length} عنصر · القرارات تنطبق في المزامنة الجاية (يوميًا) أو لما تشغلها من GitHub Actions.${reviewV2 ? '' : ' <b>نسخة قاعدة البيانات قديمة: شغّل site-src/supabase-hub-review-v2.sql لتفعيل الوسوم والتوافق والسجل.</b>'}</p>
   <div class="bar"><label><input type="checkbox" id="revAll"> تحديد الصفحة</label> <span id="revSelN">${reviewSel.size} محدد</span>
     <select class="f" id="revBulkCat" style="max-width:160px">${catOpts('')}</select>
     <button class="btn sm" data-bulk="approve" type="button">اعتمد المحدد</button>
@@ -229,7 +237,7 @@ function renderReview() {
   (page.length ? `<table><thead><tr><th></th><th>العنصر</th><th>السبب</th><th>القرار</th></tr></thead><tbody>${page.map(i => {
     const d = reviewDec[i.id]; const decided = d && d.action !== 'pending';
     return `<tr><td><input type="checkbox" data-revsel="${esc(i.id)}" ${reviewSel.has(i.id) ? 'checked' : ''} aria-label="تحديد"></td>
-    <td><a href="i/${encodeURIComponent(i.id)}/" target="_blank" rel="noopener"><b>${esc(i.title)}</b></a><br><small>${esc(i.type)} · المصدر ${esc(i.source)} · ${esc(i.lic || '')} · ${esc(i.d || '')}</small><br>
+    <td><a href="i/${encodeURIComponent(i.id)}/" target="_blank" rel="noopener"><b>${esc(i.title)}</b></a><br><small>${esc(i.type)} · المصدر ${esc(i.source)} · ${esc(i.lic || '')}${i.decl ? ' (مكتوب في الملف: ' + esc(i.decl) + ')' : ''} · ${esc(i.d || '')}</small><br>
       <a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" dir="ltr"><small>الملف الأصلي</small></a></td>
     <td>${i.why.map(esc).join('<br>')}</td>
     <td>${decided ? `<small>${ACT[d.action] || esc(d.action)}${d.category ? ': ' + esc(HUB_CATS[d.category] || d.category) : ''}${d.tags && d.tags.length ? ' · ' + d.tags.map(esc).join('، ') : ''}${d.license_checked ? ' · الترخيص مراجع' : ''}</small><br>
@@ -268,12 +276,21 @@ async function saveDecisions(rows) {
 document.addEventListener('click', async e => {
   if (e.target.closest('#reviewReload')) return loadReview();
   if (e.target.closest('#reviewLogBtn')) return loadReviewLog();
+  const rp = e.target.closest('[data-revp]'); if (rp) { $('#revFilter').value = 'p' + rp.dataset.revp; reviewPage = 0; return renderReview(); }
+  const rs = e.target.closest('[data-revsrc]'); if (rs) { $('#revSrc').value = rs.dataset.revsrc; reviewPage = 0; return renderReview(); }
   const pg = e.target.closest('[data-rpage]'); if (pg) { reviewPage += Number(pg.dataset.rpage); return renderReview(); }
   const bulk = e.target.closest('[data-bulk]');
   if (bulk) {
     if (!reviewSel.size) return alertMsg('حدد عناصر أول');
     const act = bulk.dataset.bulk, cat = $('#revBulkCat').value;
     if (act === 'category' && !cat) return alertMsg('اختر التصنيف أول');
+    if (act === 'approve') {
+      // risky items are approved one by one after reading the file; never in bulk
+      const risky = [...reviewSel].filter(id => (reviewItems.find(i => i.id === id) || {}).p === 0);
+      if (risky.length) return alertMsg(`${risky.length} من المحدد فيها تنبيه أمان. افتح كل واحد واقرأ الملف واعتمده لحاله.`);
+      const unk = [...reviewSel].filter(id => ((reviewItems.find(i => i.id === id) || {}).why || []).includes('license unknown')).length;
+      if (unk && !confirm(`${unk} عنصر ترخيصه غير معروف. الاعتماد ما ينسخ محتواها، تبقى رابط للمصدر فقط. تكمل؟`)) return;
+    }
     if ((act === 'reject' || act === 'hide') && !confirm(`${act === 'reject' ? 'رفض' : 'إخفاء'} ${reviewSel.size} عنصر؟`)) return;
     const now = new Date().toISOString();
     const rows = [...reviewSel].map(id => ({item_id: id, action: act, category: act === 'category' ? cat : ((reviewItems.find(i => i.id === id) || {}).c || null), updated_at: now}));

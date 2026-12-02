@@ -27,6 +27,36 @@ class Sharding(unittest.TestCase):
         self.assertTrue(all(0 <= S.shard_of(f"x{i}") < S.SHARDS for i in range(500)))
 
 
+class LicenseDetection(unittest.TestCase):
+    def test_declared_field(self):
+        self.assertTrue(S.declared_license("Apache-2.0", "a/SKILL.md")["redistributable"])
+        self.assertTrue(S.declared_license('"Apache-2.0 AND CC-BY-4.0"', "a/SKILL.md")["redistributable"])
+        self.assertFalse(S.declared_license("NVIDIA Proprietary", "a/SKILL.md")["redistributable"])
+        self.assertEqual(S.declared_license("Complete terms in LICENSE.txt", "a/SKILL.md")["spdx"], "Unknown")
+        self.assertFalse(S.declared_license("GPL-3.0", "a/SKILL.md")["redistributable"])
+
+    def test_split_license_files(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d); (base / "skills" / "x").mkdir(parents=True)
+            (base / "LICENSE-APACHE").write_text("Apache License, Version 2.0")
+            (base / "LICENSE-CC-BY-4.0").write_text("Attribution 4.0 International")
+            lic = S.LicenseResolver(base).for_path("skills/x/SKILL.md")
+            self.assertEqual(lic["spdx"], "Apache-2.0 AND CC-BY-4.0"); self.assertTrue(lic["redistributable"])
+            (base / "LICENSE-NC").write_text("Attribution-NonCommercial 4.0")
+            self.assertFalse(S.LicenseResolver(base).for_path("skills/x/SKILL.md")["redistributable"])
+
+    def test_placeholder(self):
+        self.assertTrue(S.PLACEHOLDER.search("日本語翻訳：このファイルは x 用の日本語翻訳が必要です"))
+        self.assertFalse(S.PLACEHOLDER.search("Translate documents between languages"))
+
+    def test_review_priority(self):
+        base = {"license": {"spdx": "Unknown"}, "review": "official"}
+        self.assertEqual(S.review_priority(dict(base, caution=["x"])), 0)
+        self.assertEqual(S.review_priority(base), 1)
+        self.assertEqual(S.review_priority(dict(base, review="community")), 2)
+        self.assertEqual(S.review_priority({"license": {"spdx": "MIT"}, "review": "community"}), 3)
+
 class Scope(unittest.TestCase):
     def test_default_skips(self):
         src = {"scope": {}}

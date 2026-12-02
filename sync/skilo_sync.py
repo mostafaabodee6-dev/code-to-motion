@@ -171,11 +171,21 @@ class LicenseResolver:
                 continue
             found = None
             if d.is_dir():
-                for f in sorted(d.iterdir()):
+                files = sorted(d.iterdir())
+                for f in files:
                     if re.match(r"^(LICENSE|LICENCE|COPYING)(\.(txt|md))?$", f.name, re.I) and f.is_file():
                         spdx, ok = classify_license(f.read_text("utf-8", "ignore"))
                         found = {"spdx": spdx, "redistributable": ok, "file": str(f.relative_to(self.base))}
                         break
+                if not found:
+                    # split licenses such as LICENSE-APACHE + LICENSE-CC-BY-4.0 (code and docs): all of them apply
+                    parts = [f for f in files if f.is_file() and re.match(r"^(LICENSE|LICENCE|COPYING)[-_.][\w.-]+$", f.name, re.I)
+                             and not re.search(r"\.(py|js|ts|json|ya?ml|sh)$", f.name, re.I)]
+                    got = [(classify_license(f.read_text("utf-8", "ignore")), f) for f in parts[:4]]
+                    got = [(x, f) for x, f in got if x[0] != "Unknown"]
+                    if got:
+                        found = {"spdx": " AND ".join(sorted({x[0] for x, _ in got})), "redistributable": all(x[1] for x, _ in got),
+                                 "file": ", ".join(str(f.relative_to(self.base)) for _, f in got)}
             self.cache[d] = found
             if found: return found
         return {"spdx": "Unknown", "redistributable": False, "file": None}
@@ -188,7 +198,7 @@ CATEGORIES = [
     ("data", "Data & Analytics", "البيانات والتحليل", r"\bdata\b|database|sql|postgres|mysql|sqlite|supabase|mongo|redis|analytics|analys|spreadsheet|excel|xlsx|csv|bigquery|snowflake|etl|dashboard|chart|visuali|pandas|scrap|crawl|statistic|metric"),
     ("security", "Security & Quality", "الأمان والجودة", r"secur|vulnerab|audit|pentest|owasp|secret|auth|threat|compliance|test|qa\b|quality|lint|review|debug|bug|performance|monitor|sentry|observab|coverage|e2e|playwright|cypress"),
     ("automation", "Automation & Deployment", "الأتمتة والنشر", r"deploy|ci/cd|\bci\b|pipeline|devops|docker|kubernetes|k8s|terraform|aws|azure|gcp|cloud|vercel|netlify|railway|git\b|github action|workflow|automat|n8n|zapier|cron|release|infra|serverless|ansible|helm"),
-    ("business", "Business & Marketing", "الأعمال والتسويق", r"market|seo|sales|crm|business|startup|product manag|finance|invoice|account|pricing|customer|ads?\b|campaign|email marketing|copywrit|social media|brand voice|career|resume|interview|hr\b|legal|contract|e-?commerce|shopify|stripe|growth"),
+    ("business", "Business & Marketing", "الأعمال والتسويق", r"market|seo|sales|crm|business|shop\b|shopping|retail|grocer|discount|real.?estate|propert|restaurant|travel|hotel|booking|startup|product manag|finance|invoice|account|pricing|customer|ads?\b|campaign|email marketing|copywrit|social media|brand voice|career|resume|interview|hr\b|legal|contract|e-?commerce|shopify|stripe|growth"),
     ("productivity", "Productivity & Documents", "الإنتاجية والمستندات", r"productiv|document|docx|pdf|pptx|slides|presentation|word\b|notion|obsidian|calendar|email|gmail|google workspace|drive|meeting|notes?\b|todo|task|project manag|jira|linear|slack|organi[sz]|writing|translat|summar|markdown|file"),
     ("education", "Education & Research", "التعليم والأبحاث", r"research|scien|academ|paper|arxiv|study|learn|teach|tutor|student|course|education|math|physic|chemi|biolog|bioinf|genom|medic|clinic|citation|literature|explain"),
     ("development", "Development", "البرمجة والتطوير", r"code|program|develop|engineer|react|next\.?js|vue|svelte|angular|node|typescript|javascript|python|rust|golang|\bgo\b|java\b|kotlin|swift|flutter|php|laravel|django|rails|api|backend|frontend|fullstack|mobile|ios|android|refactor|architect|sdk|cli\b|game|unity|godot|web\b|html"),
@@ -315,7 +325,10 @@ def a_skill_md(src, base: Path):
         md = f.read_text("utf-8", "ignore"); meta, body = frontmatter(md)
         name = meta.get("name") or f.parent.name
         desc = meta.get("description") or first_paragraph(body)
+        if PLACEHOLDER.search(f"{name} {desc} {first_heading(body) or ''}"): excluded("untranslated placeholder"); continue
         lic = lr.for_path(rel); upstream = None
+        if lic["spdx"] == "Unknown" and meta.get("license"):
+            lic = declared_license(meta["license"], rel)
         if src.get("item_source_field"):
             lic, upstream = item_source_license(meta.get("source", ""), lic)
         it = make_item(src, "skill", name, rel, md, desc, first_heading(body), lic,
@@ -323,6 +336,21 @@ def a_skill_md(src, base: Path):
         if upstream: it["upstream"] = upstream
         items.append(it)
     return items
+
+# translation stubs that only say "this file still needs translating"
+PLACEHOLDER = re.compile(r"翻訳進行中|日本語翻訳が必要|翻译进行中|需要翻译|translation (?:in progress|needed|pending)|TODO:? translate", re.I)
+PERMISSIVE_SPDX = {"MIT", "Apache-2.0", "ISC", "BSD-2-Clause", "BSD-3-Clause", "0BSD", "CC0-1.0", "CC-BY-4.0", "Unlicense", "MIT-0"}
+def declared_license(field: str, rel: str):
+    """The Agent Skills `license:` field, used only when no LICENSE file covers the skill. A plain SPDX
+    expression of permissive licenses counts; anything else ("Complete terms in LICENSE.txt", proprietary,
+    copyleft, free text) is recorded as declared but the content is not copied."""
+    f = field.strip().strip('"').strip("'")
+    ids = [x.strip("() ") for x in re.split(r"\s+(?:AND|OR)\s+", f)] if f else []
+    if ids and all(x in PERMISSIVE_SPDX for x in ids):
+        return {"spdx": f, "redistributable": True, "file": f"{rel} (license field)"}
+    if not f or re.search(r"LICEN[CS]E|terms|\bsee\b", f, re.I):   # points at a file that is not there: still unknown
+        return {"spdx": "Unknown", "redistributable": False, "file": None, "declared": f[:80]}
+    return {"spdx": "Declared: " + f[:60], "redistributable": False, "file": f"{rel} (license field)"}
 
 def item_source_license(field: str, repo_lic):
     """Aggregator repos (e.g. agentic-awesome-skills) mark each skill's origin in a `source:` field.
@@ -345,6 +373,7 @@ def _md_items(src, base, pattern, kind, skip=lambda r: False):
         if why: excluded(why); continue
         md = f.read_text("utf-8", "ignore"); meta, body = frontmatter(md)
         name = meta.get("name") or f.stem
+        if PLACEHOLDER.search(f"{name} {meta.get('description') or ''} {first_heading(body) or ''}"): excluded("untranslated placeholder"); continue
         items.append(make_item(src, kind, name, rel, md, meta.get("description") or first_paragraph(body),
                                first_heading(body), lr.for_path(rel), install={"file": f.name}))
     return items
@@ -877,6 +906,13 @@ def review_decisions():
 def needs_review(i):
     return not i.get("reviewed") and (not i.get("category") or i["review"] == "requires-caution" or i["license"]["spdx"] == "Unknown")
 
+def review_priority(i):
+    """Order of the admin review queue: 0 risky content, 1 unknown license from an official source,
+    2 unknown license elsewhere, 3 only missing a category. Nothing here is approved automatically."""
+    if i.get("caution"): return 0
+    if i["license"]["spdx"] == "Unknown": return 1 if i["review"] == "official" else 2
+    return 3
+
 def indexable(i):
     """An item page Google may index: no caution flags, not a copy of a page that already exists on the site,
     and enough text of its own (the copied content, or a real description)."""
@@ -916,6 +952,15 @@ def write_sitemaps(primary, report):
 
 def write(report, items, only_partial=False):
     primary = dedupe(items)
+    # translated copies (docs/ja-jp/…, docs/zh-cn/…) carry no English words to categorize: they take the
+    # category of the item with the same name in the same source
+    known = {}
+    for it in primary:
+        if it.get("category"): known.setdefault((it["source"]["id"], slugify(it["name"])), it["category"])
+    for it in primary:
+        if not it.get("category"):
+            c = known.get((it["source"]["id"], slugify(it["name"])))
+            if c: it["category"] = c
     DEC = review_decisions()
     hidden = 0; rejected = 0
     for it in primary:
@@ -1065,8 +1110,10 @@ def write(report, items, only_partial=False):
     review = [{"id": i["id"], "title": i["title"], "type": i["type"], "source": i["source"]["id"], "h": i["shard"], "p": 1 if i.get("static") else 0,
                "c": i.get("category"), "d": i["description"][:160], "url": i["source"]["url"], "tags": i["tags"][:8],
                "lic": i["license"]["spdx"], "r": i["review"],
-               "why": (["no category"] if not i.get("category") else []) + (["license unknown"] if i["license"]["spdx"] in ("Unknown",) else []) + i.get("caution", [])}
+               "why": (["no category"] if not i.get("category") else []) + (["license unknown"] if i["license"]["spdx"] in ("Unknown",) else []) + i.get("caution", []),
+               "p": review_priority(i), **({"decl": i["license"]["declared"]} if i["license"].get("declared") else {})}
               for i in primary if needs_review(i)]
+    review.sort(key=lambda x: (x["p"], x["source"], x["id"]))
     (HUB / "review.json").write_text(json.dumps(review, ensure_ascii=False))
     counts = {t: sum(1 for i in primary if i["type"] == t) for t in types}
     cats = {c[0]: sum(1 for i in primary if i["category"] == c[0]) for c in CATEGORIES}
