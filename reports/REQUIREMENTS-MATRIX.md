@@ -31,14 +31,14 @@ Previous "completed" claims were re-checked, not copied. Numbers: reports/baseli
 
 | Feature | Status | Evidence / gap |
 |---|---|---|
-| 20.1 MCP server | COMPLETED (tested locally) | /mcp, six read-only tools, size/length/result limits, tests/worker.test.mjs + official @modelcontextprotocol/sdk client test. GET on production redirects to /docs/mcp/. A POST from a real client against production was not run from here (network blocked); no client is claimed as "tested" in the docs. |
-| 20.2 CLI | PARTIAL | /cli/skilo.mjs + /docs/cli/; tests/cli.test.mjs (install, dry run, list, doctor, remove, symlink and path refusal). Not on npm: needs your approval and a name you own. |
+| 20.1 MCP server | COMPLETED | /mcp, six read-only tools, size/length/result limits, tests/worker.test.mjs + official @modelcontextprotocol/sdk client test. Production tested with the official SDK client by .github/workflows/production-check.yml (run 46890937956: initialize, tools/list, search, get, security report, bad id rejected); runs after each deploy and daily. |
+| 20.2 CLI | PARTIAL | /cli/skilo.mjs + /docs/cli/; tests/cli.test.mjs (install, dry run, list, doctor, remove, symlink and path refusal). npm package `skilo` prepared (npm/, workflow npm-publish.yml with provenance). Publishing needs the NPM_TOKEN repository secret from the owner's npm account. |
 | 20.3 Security badges | COMPLETED | Static scan rules 2026.12-1 on every copied file: clean 12,493 · caution 247 · not scanned 14,581 (text not copied) · blocked 0. Scope, date, rules version and hash on each item; /docs/security-scan/. Never says "safe". |
-| 20.4 Best of | PARTIAL | /best/, /best/<category>/, /best/tool/<tool>/: up to 20, criteria published, no filler. Automatic by criteria; no human editorial review yet. |
+| 20.4 Best of | PARTIAL | /best/, /best/<category>/, /best/tool/<tool>/: up to 20, criteria published, no filler. Automatic by criteria + editor review 2026-12-02 (sync/best-review.json): category must appear in the title, duplicates merged, wrong-category items removed. |
 | 20.5 Quality-first search | COMPLETED | Quality score per item; 1,148 weak items hidden by default in Explore, "show all" toggle; MCP search ranks by quality. |
 | 20.6 SEO tool × goal pages | PARTIAL | Tool × category pages only when they differ ≥50% from the generic list (no thin duplicates); hreflang and sitemap. Indexing by Google not verified (needs Search Console). |
-| 20.7 What's new + RSS + email | PARTIAL / BLOCKED | /new/ weekly archive and /new/rss.xml (50 items) live. Email digest BLOCKED: needs a sending service; none enabled (free tier rule). |
-| 20.8 Arabic page | COMPLETED | /arabic/: Arabic-language items and Arabic descriptions (2,970 items). Does not claim "first bilingual platform". |
+| 20.7 What's new + RSS + email | PARTIAL / BLOCKED | /new/ weekly archive and /new/rss.xml (50 items) live. Email: optional, through a free third-party RSS-to-email service the reader signs up to (Skilo stores no email). A Skilo-run newsletter still needs a sending service. |
+| 20.8 Arabic page | COMPLETED | /arabic/: Arabic-language items and Arabic descriptions (3,573 items, +603 NVIDIA). Does not claim "first bilingual platform". |
 | 20.9 Community feedback | COMPLETED | Works / doesn't work + tool + version + comment, sign-in required, one vote per user per item (primary key), 30/day limit, admin hide, summary without names (Supabase table ctm_item_feedback with RLS). No seeded data. |
 | 20.10 Creator profiles | PARTIAL | /publishers/ (95 publishers) from real data; claim via GitHub issue with proof; no verified badges. Claim review is manual. |
 
@@ -51,5 +51,5 @@ Previous "completed" claims were re-checked, not copied. Numbers: reports/baseli
 | Cloudflare static-first (§21) | COMPLETED | run_worker_first only for /i/*, /item, /code-to-motion/*, /mcps, /mcp: static files no longer count toward the 100,000 Worker requests/day. Real traffic numbers: BLOCKED (no dashboard/API access). |
 | Old links kept | COMPLETED | /code-to-motion/*, /item/?id=, /mcps/ redirects (worker tests). GitHub Pages left running. |
 | Secrets and repo safety | COMPLETED | Secret scan in CI; publishable Supabase key only; tracked __pycache__ removed. |
-| Supabase advisor warnings (pre-existing) | PARTIAL | SECURITY DEFINER functions callable by anon and leaked-password protection off: need your decision before changing. |
+| Supabase advisor warnings | COMPLETED | 42 warnings → 0: definer functions moved to a private schema with invoker wrappers, brute-force and rate limits, input limits (site-src/supabase-security-2026-12.md). Leaked-password protection needs the Pro plan; the site signs in by email link. |
 | Tests in CI | COMPLETED | Site checks run 46872565427 and sync run 46873526963 passed: unit (32), worker (7), CLI (2), data/links/sitemaps/sizes, e2e 23 pages, Lighthouse budgets. |
