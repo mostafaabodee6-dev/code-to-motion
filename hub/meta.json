@@ -1,15 +1,15 @@
 {
- "generated": 1796221500,
- "total": 27320,
+ "generated": 1796223961,
+ "total": 27318,
  "blocked": 0,
  "scan": {
-  "clean": 12493,
-  "unscanned": 14580,
+  "clean": 12496,
+  "unscanned": 14575,
   "warn": 247
  },
  "translations_folded": 965,
  "low_quality": 1148,
- "raw": 28634,
+ "raw": 33432,
  "by_type": {
   "agent": 894,
   "command": 534,
@@ -17,13 +17,13 @@
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7103,
+  "mcp": 7098,
   "mod": 51,
   "plugin": 301,
   "power": 29,
   "prompt": 3598,
   "setting": 88,
-  "skill": 12816,
+  "skill": 12819,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
@@ -32,14 +32,14 @@
  "by_category": {
   "video-motion": 882,
   "design": 1295,
-  "ai": 9580,
+  "ai": 9575,
   "data": 1588,
   "security": 2479,
   "automation": 2899,
   "business": 1690,
   "productivity": 2098,
-  "education": 721,
-  "development": 4044
+  "education": 722,
+  "development": 4046
  },
  "categories": [
   {
@@ -58,7 +58,7 @@
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9580
+   "count": 9575
   },
   {
    "id": "data",
@@ -94,13 +94,13 @@
    "id": "education",
    "en": "Education & Research",
    "ar": "التعليم والأبحاث",
-   "count": 721
+   "count": 722
   },
   {
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 4044
+   "count": 4046
   }
  ],
  "tools": [
@@ -359,10 +359,10 @@
   }
  ],
  "review_queue": 1439,
- "sources": 183,
+ "sources": 184,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 12584,
+ "indexable": 12587,
  "shards": 1024,
  "arabic": 3573,
  "reviewed": 0,
