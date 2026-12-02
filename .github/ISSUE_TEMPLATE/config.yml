@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Suggest a source or a resource
+    url: https://skilo.site/suggest/
+    about: Send a link to add to Skilo.

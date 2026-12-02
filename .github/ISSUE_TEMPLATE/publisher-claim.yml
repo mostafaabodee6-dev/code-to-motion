@@ -1,0 +1,42 @@
+name: Claim a publisher profile
+description: You own or maintain a publisher listed on skilo.site/publishers/ and want to manage how it appears.
+title: "Claim publisher profile: "
+labels: ["publisher-claim"]
+body:
+  - type: input
+    id: profile
+    attributes:
+      label: Profile URL
+      description: The Skilo page you are claiming.
+      placeholder: https://skilo.site/publishers/<name>/
+    validations:
+      required: true
+  - type: dropdown
+    id: proof_kind
+    attributes:
+      label: How you will prove it
+      options:
+        - A comment or commit in the official repository that links to this issue
+        - A file or page on the official website that links to this issue
+        - I am listed as owner/maintainer of the GitHub organization or repository
+    validations:
+      required: true
+  - type: input
+    id: proof
+    attributes:
+      label: Link to the proof
+      description: Skilo only approves a claim it can check from a public link. No private documents, please.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+      description: For example a shorter description, the official website, items to remove, or a contact link.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you send
+      options:
+        - label: I understand Skilo does not show a "verified" badge, and that approved changes are applied by hand.
+          required: true

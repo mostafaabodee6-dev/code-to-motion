@@ -1,0 +1,33 @@
+name: Production check
+
+# Checks the live site after each deploy and once a day: pages, feeds, old links, and the MCP server
+# through the official MCP SDK client (Streamable HTTP). Read-only.
+on:
+  workflow_run:
+    workflows: ["Site checks", "Skilo source sync"]
+    types: [completed]
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22.23.5"
+      - name: Wait for the Cloudflare deploy
+        if: github.event_name == 'workflow_run'
+        run: sleep 150
+      - name: Install the MCP SDK client (no install scripts)
+        working-directory: tests/prod
+        run: npm install --no-save --ignore-scripts --no-audit --no-fund @modelcontextprotocol/sdk@1.32.2
+      - name: Smoke test https://skilo.site
+        run: node tests/prod/smoke.mjs https://skilo.site

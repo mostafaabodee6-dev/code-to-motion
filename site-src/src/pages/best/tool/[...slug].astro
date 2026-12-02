@@ -9,12 +9,12 @@ export function getStaticPaths() {
   const b = hubJSON<Best>('best.json', { criteria_v: 1, date: '', all: [], cats: {}, tools: {} });
   const out: any[] = [];
   for (const [id, t] of Object.entries(b.tools)) {
-    out.push({ params: { slug: id }, props: { id, t, cat: null, items: t.top, date: b.date } });
-    for (const [c, items] of Object.entries(t.cats)) out.push({ params: { slug: `${id}/${c}` }, props: { id, t, cat: c, items, date: b.date } });
+    out.push({ params: { slug: id }, props: { id, t, cat: null, items: t.top, date: b.date, reviewed: b.reviewed } });
+    for (const [c, items] of Object.entries(t.cats)) out.push({ params: { slug: `${id}/${c}` }, props: { id, t, cat: c, items, date: b.date, reviewed: b.reviewed } });
   }
   return out;
 }
-const { id, t, cat, items, date } = Astro.props as any;
+const { id, t, cat, items, date, reviewed } = Astro.props as any;
 const [cen, car] = cat ? CAT[cat] || [cat, cat] : ['', ''];
 const en = cat ? `Best ${cen} skills for ${t.name}` : `Best skills, agents and MCP servers for ${t.name}`;
 const ar = cat ? `أفضل ${car} لـ ${t.name}` : `الأفضل لمستخدمي ${t.name}`;
@@ -31,7 +31,7 @@ const ar = cat ? `أفضل ${car} لـ ${t.name}` : `الأفضل لمستخدم
       <code dir="ltr" data-no-i18n>node skilo.mjs add &lt;id&gt; --tool {id}</code>
     </div>
   )}
-  <BestCriteria date={date} />
+  <BestCriteria date={date} reviewed={reviewed} />
   <section class="hub-col"><ItemCards items={items} /></section>
   {!cat && Object.keys(t.cats).length > 0 && <nav class="hub-chips">{Object.keys(t.cats).map((c) => <a href={`/best/tool/${id}/${c}/`}><span class="ctm-en">{CAT[c]?.[0]}</span><span class="ctm-ar">{CAT[c]?.[1]}</span></a>)}</nav>}
   <p class="hub-note"><a href="/best/"><span class="ctm-en">All best-of lists</span><span class="ctm-ar">كل قوائم الأفضل</span></a> · <a href={`/skills/?tool=${id}`}><span class="ctm-en">All skills for {t.name}</span><span class="ctm-ar">كل السكلز لـ {t.name}</span></a></p>

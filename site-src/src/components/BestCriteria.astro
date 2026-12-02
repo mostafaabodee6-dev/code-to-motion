@@ -1,9 +1,9 @@
 ---
 import { CRITERIA } from '../lib/best';
-const { date } = Astro.props as { date: string };
+const { date, reviewed } = Astro.props as { date: string; reviewed?: string };
 ---
 <details class="hub-note" style="margin-top:14px">
-  <summary><span class="ctm-en">How this list is chosen (automatic, updated {date})</span><span class="ctm-ar">كيف نختار القائمة (آليًا، آخر تحديث {date})</span></summary>
+  <summary><span class="ctm-en">How this list is chosen (automatic, updated {date}{reviewed ? `; editor review ${reviewed}` : ''})</span><span class="ctm-ar">كيف نختار القائمة (آليًا، آخر تحديث {date}{reviewed ? `، ومراجعة يدوية ${reviewed}` : ''})</span></summary>
   <ul style="margin:8px 0 0;padding-inline-start:18px;list-style:disc">
     {CRITERIA.map(([en, ar]) => <li><span class="ctm-en">{en}</span><span class="ctm-ar">{ar}</span></li>)}
   </ul>

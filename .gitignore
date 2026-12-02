@@ -4,3 +4,5 @@ node_modules/
 __pycache__/
 *.pyc
 npm/skilo.mjs
+tests/prod/node_modules/
+tests/prod/package*.json

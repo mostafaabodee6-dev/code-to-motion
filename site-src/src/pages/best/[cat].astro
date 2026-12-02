@@ -7,15 +7,15 @@ import { CAT, type Best } from '../../lib/best';
 export const prerender = true;
 export function getStaticPaths() {
   const b = hubJSON<Best>('best.json', { criteria_v: 1, date: '', all: [], cats: {}, tools: {} });
-  return Object.entries(b.cats).map(([cat, items]) => ({ params: { cat }, props: { cat, items, date: b.date } }));
+  return Object.entries(b.cats).map(([cat, items]) => ({ params: { cat }, props: { cat, items, date: b.date, reviewed: b.reviewed } }));
 }
-const { cat, items, date } = Astro.props as any;
+const { cat, items, date, reviewed } = Astro.props as any;
 const [en, ar] = CAT[cat] || [cat, cat];
 ---
 <HubPage wide title={`Best ${en} skills, agents and MCP servers — Skilo`} description={`The strongest ${en.toLowerCase()} items in Skilo: scanned, licensed and from official publishers.`}
   en={`Best of ${en}`} ar={`الأفضل في ${ar}`}
   introEn={`${items.length} items in ${en} that pass every check.`} introAr={`${items.length} عنصر في ${ar} عدّت كل الفحوص.`}>
-  <BestCriteria date={date} />
+  <BestCriteria date={date} reviewed={reviewed} />
   <section class="hub-col"><ItemCards items={items} /></section>
   <p class="hub-note"><a href="/best/"><span class="ctm-en">All best-of lists</span><span class="ctm-ar">كل قوائم الأفضل</span></a> · <a href={`/explore/?cat=${cat}`}><span class="ctm-en">Everything in this category</span><span class="ctm-ar">كل عناصر المجال</span></a></p>
 </HubPage>

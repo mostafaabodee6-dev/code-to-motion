@@ -7,7 +7,7 @@ export function getStaticPaths() {
   return hubJSON<any[]>('publishers.json', []).filter((p) => p.items > 0).map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as any;
-const claim = `https://github.com/mostafaabodee6-dev/code-to-motion/issues/new?title=${encodeURIComponent(`Claim publisher profile: ${p.name}`)}&body=${encodeURIComponent(`Profile: https://skilo.site/publishers/${p.slug}/\n\nProof that I own or maintain it (e.g. a link to this issue from the official repository or website):\n\nWhat should change:\n`)}`;
+const claim = `https://github.com/mostafaabodee6-dev/code-to-motion/issues/new?template=publisher-claim.yml&title=${encodeURIComponent(`Claim publisher profile: ${p.name}`)}&profile=${encodeURIComponent(`https://skilo.site/publishers/${p.slug}/`)}`;
 ---
 <HubPage wide title={`${p.name} — skills, agents and MCP servers on Skilo`} description={`${p.items} items from ${p.name} on Skilo, from ${p.sources.length} source(s).`}
   en={p.name} ar={p.name}>

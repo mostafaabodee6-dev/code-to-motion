@@ -1206,26 +1206,36 @@ def write(report, items, only_partial=False):
     def best_rank(i, tool=None): return (-best_score(i, tool), (i["title"] or i["name"]).lower())
     def card(i): return {"id": i["id"], "n": i["title"] or i["name"], "y": i["type"], "d": i["description"][:180], "a": i.get("ar") or 0,
                          "s": i["source"]["name"], "l": i["license"]["spdx"], "c": i.get("category"), "o": 1 if i.get("original") else 0}
-    def pick(pool, n=20, per_src=3):
-        seen_src = {}; top = []
-        for i in pool:                       # at most 4 per source so one publisher does not fill the list
+    review = json.loads((SYNC / "best-review.json").read_text())   # editorial exclusions (sync/best-review.json)
+    rx_all = set(review.get("exclude") or [])
+    def pick(pool, n=20, per_src=3, cat=None):
+        seen_src = {}; top = []; titles = set()
+        skip = rx_all | set((review.get("exclude_from_category") or {}).get(cat or "", []))
+        for i in pool:                       # at most 3 per source so one publisher does not fill the list
+            if i["id"] in skip or re.match(r"(?i)deprecated\b", i["title"] or ""): continue
+            tkey = re.sub(r"[^a-z0-9\u0600-\u06ff]+", "", (i["title"] or i["name"]).lower())
+            if tkey in titles: continue      # the same skill published by two sources is listed once
             if seen_src.get(i["source"]["id"], 0) >= per_src: continue
+            titles.add(tkey)
             seen_src[i["source"]["id"]] = seen_src.get(i["source"]["id"], 0) + 1; top.append(i)
             if len(top) == n: break
         return top
-    best = {"criteria_v": 1, "date": today, "all": [], "cats": {}, "tools": {}}
+    best = {"criteria_v": 2, "date": today, "reviewed": review.get("reviewed"), "all": [], "cats": {}, "tools": {}}
     generic = sorted([i for i in primary if best_ok(i, "claude-code") or best_ok(i, "cursor")], key=best_rank)
     best["all"] = [card(i) for i in pick(generic)]
+    CAT_RX = {cid: re.compile(pat) for cid, _en, _ar, pat in CATEGORIES}
+    def in_cat(i, c):   # Best of category lists: the category must show in the item's own title or name, not only in its description
+        return i.get("category") == c and bool(CAT_RX[c].search(((i["title"] or "") + " " + i["name"]).lower()))
     gen_cat = {}
     for c in CATEGORY_IDS:
-        cp = pick([i for i in generic if i.get("category") == c])
+        cp = pick([i for i in generic if in_cat(i, c)], cat=c)
         if len(cp) >= 8: best["cats"][c] = [card(i) for i in cp]; gen_cat[c] = {i["id"] for i in cp}
     for t in COMPAT["tools"]:
         pool = sorted([i for i in primary if best_ok(i, t["id"])], key=lambda i: best_rank(i, t["id"]))
         if len(pool) < 10: continue
         cats = {}
         for c in CATEGORY_IDS:   # a tool × category page only when its list really differs from the general one
-            cp = pick([i for i in pool if i.get("category") == c])
+            cp = pick([i for i in pool if in_cat(i, c)], cat=c)
             if len(cp) >= 8 and len({i["id"] for i in cp} & gen_cat.get(c, set())) <= len(cp) // 2: cats[c] = [card(i) for i in cp]
         best["tools"][t["id"]] = {"name": t["name"], "eligible": len(pool), "skills_dir": t.get("skills_dir"), "top": [card(i) for i in pick(pool)], "cats": cats}
     (HUB / "best.json").write_text(json.dumps(best, ensure_ascii=False, separators=(",", ":")))

@@ -11,7 +11,7 @@ const n = hubJSON<{ date: string; weeks: W[] }>('new.json', { date: '', weeks: [
   introEn="Each week: what Skilo added, what changed at its source and what was removed. Dates are when Skilo saw the change, not the publisher's release date."
   introAr="كل أسبوع: وش أضاف Skilo، ووش تغير في مصدره، ووش انحذف. التواريخ هي يوم ما رصد Skilo التغيير، مو تاريخ إصدار الناشر.">
   <p class="hub-note" style="margin-top:12px"><a href="/new/rss.xml">RSS</a> · <a href="/explore/?sort=new"><span class="ctm-en">Newest in Explore</span><span class="ctm-ar">الأحدث في الاستكشاف</span></a> ·
-    <span class="ctm-en">Email updates are not available yet (no free mail service is set up).</span><span class="ctm-ar">التحديثات بالإيميل غير متاحة حاليًا (ما فيه خدمة بريد مجانية مجهزة).</span></p>
+    <span class="ctm-en">Want it by email? Paste <code dir="ltr">https://skilo.site/new/rss.xml</code> into a free RSS-to-email service such as <a href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">Blogtrottr</a>. You subscribe there and can stop any time; Skilo never sees your email. That service is run by someone else and shows ads on its free plan.</span><span class="ctm-ar">تبيها بالإيميل؟ حط الرابط <code dir="ltr">https://skilo.site/new/rss.xml</code> في خدمة مجانية تحوّل RSS لإيميل مثل <a href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">Blogtrottr</a>. تشترك عندهم وتقدر توقف متى ما بغيت، و Skilo ما يشوف إيميلك. الخدمة لجهة ثانية وفيها إعلانات في الخطة المجانية.</span></p>
   {n.weeks.map((w) => (
     <section class="hub-col" id={w.week}>
       <header><h2 data-no-i18n>{w.week}</h2>

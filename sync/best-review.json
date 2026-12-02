@@ -1,0 +1,54 @@
+{
+ "_doc": "Editorial review of the Best of lists. 'exclude' removes an item from every Best of list; 'exclude_from_category' removes it only from that category's list (wrong category). Items with the same title are listed once. Reviewed lists are marked with this date.",
+ "reviewed": "2026-12-02",
+ "exclude": [],
+ "exclude_from_category": {
+  "video-motion": [
+   "05-skill-skills-automate-this-skill-md",
+   "36-skill-github-plugins-azure-sdk-java-skills-azure-ai-voicelive-java-skill-md",
+   "34-skill-plugins-expo-experiments-skills-expo-mascot-skill-md"
+  ],
+  "design": [
+   "103-mcp-atlassian-mcp-server",
+   "05-skill-skills-pr-artifact-explorer-skill-md",
+   "05-skill-skills-cloud-design-patterns-skill-md"
+  ],
+  "ai": [
+   "67-mcp-src-mysql-mcp-server",
+   "67-mcp-src-postgres-mcp-server",
+   "66-mcp-github-mcp-server",
+   "69-mcp-supabase-mcp",
+   "95-skill-plugins-aem-6-5-lts-skills-aem-replication-configure-replication-agent-skill-md",
+   "87-skill-partner-built-zoom-plugin-skills-zoom-mcp-whiteboard-skill-md"
+  ],
+  "security": [
+   "66-skill-pkg-skills-catalog-skills-pull-request-authoring-skill-md",
+   "95-skill-plugins-aem-cloud-service-skills-dispatcher-skill-md",
+   "66-skill-pkg-skills-catalog-skills-issue-authoring-skill-md",
+   "108-skill-plugins-security-skills-generate-security-sample-data-skill-md"
+  ],
+  "business": [
+   "66-skill-pkg-skills-catalog-skills-pull-request-review-feedback-skill-md",
+   "66-skill-pkg-skills-catalog-skills-discussion-participation-skill-md",
+   "05-skill-skills-bench-read-skill-md",
+   "37-skill-skills-stripe-docs-skill-md",
+   "31-skill-skills-cloud-gke-workload-identity-skill-md"
+  ],
+  "education": [
+   "05-skill-skills-roundup-setup-skill-md",
+   "88-plugin-plugins-vertical-plugins-equity-research",
+   "88-command-plugins-partner-built-lseg-commands-research-equity-md"
+  ],
+  "automation": [
+   "31-skill-skills-cloud-google-cloud-solution-agentic-ai-data-science-workflow-skill-md",
+   "87-skill-human-resources-skills-recruiting-pipeline-skill-md"
+  ],
+  "productivity": [
+   "05-skill-skills-from-the-other-side-anitta-skill-md",
+   "88-skill-plugins-vertical-plugins-investment-banking-skills-strip-profile-skill-md"
+  ],
+  "development": [
+   "04-skill-automations-pr-labeling-skills-pr-labeling-skill-md"
+  ]
+ }
+}
