@@ -7,6 +7,7 @@ import { FilterXSS } from 'xss';
 export type Entry = {
   id: string; n: string; k: string; d: string; c: string | null; g: string[]; s: string; l: string; r: string;
   x: string[]; h: number; u: string | null; o: 0 | 1; f: 0 | 1; t?: string; p?: 0 | 1; a?: string;
+  fs?: number; /* first seen by Skilo, days since 1970-01-01 */ up?: number; /* last change seen by Skilo */
   v?: 0 | 1; /* reviewed by Skilo */ z?: 0 | 1; /* deprecated at the source */ g?: 0 | 1; /* written in Arabic */
 };
 export type Tool = { id: string; name: string; agent: string | null; skills_dir: string | null; docs: string; manual?: string };
@@ -36,6 +37,8 @@ export const TYPES = ['skill', 'prompt', 'agent', 'mcp', 'command', 'plugin', 'h
 // Types that are installed into an AI tool (the rest are examples, lessons and libraries you open at the source).
 export const INSTALLABLE = ['skill', 'agent', 'command', 'plugin', 'hook', 'setting', 'mod', 'loop', 'mcp', 'prompt', 'instruction', 'power', 'workflow'];
 export const SHARDS = 1024;
+/** days since 1970-01-01 -> 'YYYY-MM-DD' */
+export const dayStr = (d?: number) => (d ? new Date(d * 86400000).toISOString().slice(0, 10) : '');
 /** FNV-1a over the UTF-8 id, same as sync/skilo_sync.py and cloudflare/worker.js. */
 export function shardOf(id: string): number {
   let h = 0x811c9dc5;
@@ -49,7 +52,7 @@ function decode(f: SearchFile): Entry[] {
     f.x.forEach((tool, i) => { if (r[9] & (1 << i)) x.push(tool); });
     return { id: r[0], n: r[1], k: r[2] || r[1], d: r[3], t: f.t[r[4]], c: r[5] >= 0 ? f.c[r[5]] : null, g: [], s: f.s[r[6]], l: f.l[r[7]],
       r: f.r[r[8]], x, h: r[10], o: (r[11] & 1) as 0 | 1, f: ((r[11] >> 1) & 1) as 0 | 1, p: ((r[11] >> 2) & 1) as 0 | 1,
-      v: ((r[11] >> 3) & 1) as 0 | 1, z: ((r[11] >> 4) & 1) as 0 | 1, g: ((r[11] >> 5) & 1) as 0 | 1, u: r[12] || null, a: r[13] || undefined };
+      v: ((r[11] >> 3) & 1) as 0 | 1, z: ((r[11] >> 4) & 1) as 0 | 1, g: ((r[11] >> 5) & 1) as 0 | 1, u: r[12] || null, a: r[13] || undefined, fs: r[14] || 0, up: r[15] || 0 };
   });
 }
 export async function getIndex(types: string[] = TYPES): Promise<Entry[]> {

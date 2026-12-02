@@ -200,6 +200,8 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
           <dt>{ar ? 'المصدر' : 'Source'}</dt><dd><a href={`/sources/${item.source.id}/`}>{item.source.name}</a></dd>
           <dt>{ar ? 'الملف' : 'File'}</dt><dd><a href={item.source.url} target="_blank" rel="noopener noreferrer" dir="ltr">{item.source.repo ? `${item.source.repo}/${item.source.path}` : item.source.url}</a></dd>
           <dt>{ar ? 'الترخيص' : 'License'}</dt><dd>{item.license.spdx}{item.license.file ? ` (${item.license.file})` : ''}{(item.license as any).checked ? (ar ? ' · راجعه Skilo' : ' · checked by Skilo') : ''}</dd>
+          {(item as any).first_seen && <><dt>{ar ? 'أول ظهور في Skilo' : 'First seen by Skilo'}</dt><dd className="font-ui-mono">{(item as any).first_seen}</dd></>}
+          {(item as any).updated && (item as any).updated !== (item as any).first_seen && <><dt>{ar ? 'آخر تغيير رصده Skilo' : 'Last change seen by Skilo'}</dt><dd className="font-ui-mono">{(item as any).updated}</dd></>}
           {item.rev && <><dt>{ar ? 'الإصدار' : 'Version'}</dt><dd dir="ltr"><code>{item.rev}</code></dd></>}
           {item.upstream && <><dt>{ar ? 'الأصل' : 'Upstream'}</dt><dd dir="ltr">{item.upstream}</dd></>}
           {item.also_in && item.also_in.length > 0 && <><dt>{ar ? 'موجود أيضًا في' : 'Also in'}</dt><dd>{item.also_in.map((a, i) => <span key={i}>{i ? '، ' : ''}<a href={a.url} target="_blank" rel="noopener noreferrer">{a.name}</a></span>)}</dd></>}

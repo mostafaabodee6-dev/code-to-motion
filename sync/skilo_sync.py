@@ -37,6 +37,11 @@ csv.field_size_limit(10**9)
 def log(*a): print("[sync]", *a, flush=True)
 def sha(s: str) -> str: return hashlib.sha256(s.encode("utf-8", "ignore")).hexdigest()
 def slugify(s: str) -> str: return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:80] or "item"
+def epoch_day(d: str) -> int:
+    """'YYYY-MM-DD' -> days since 1970-01-01 (compact sort key for search rows)."""
+    import datetime
+    return (datetime.date.fromisoformat(d) - datetime.date(1970, 1, 1)).days
+
 def shard_of(item_id: str) -> int:
     """FNV-1a (32 bit) over the UTF-8 id. cloudflare/worker.js and src/lib/hub.ts use the same function."""
     h = 0x811C9DC5
@@ -884,7 +889,7 @@ def write_sitemaps(primary, report):
     """sitemap.xml (index) → sitemap-pages.xml (built by Astro) + sitemaps/items-N.xml (≤ 10,000 URLs each)."""
     from xml.sax.saxutils import escape
     dates = {r["id"]: (r.get("commit_date") or "")[:10] for r in report}
-    urls = sorted((i["id"], dates.get(i["source"]["id"]) or "") for i in primary if i.get("static"))
+    urls = sorted((i["id"], i.get("updated") or dates.get(i["source"]["id"]) or "") for i in primary if i.get("static"))
     out = ROOT / "sitemaps"; out.mkdir(exist_ok=True)
     for old in out.glob("items-*.xml"): old.unlink()
     per = 10000; files = []
@@ -909,7 +914,7 @@ def write_sitemaps(primary, report):
     src.append("</urlset>")
     (out / "sources.xml").write_text("\n".join(src) + "\n")
 
-def write(report, items):
+def write(report, items, only_partial=False):
     primary = dedupe(items)
     DEC = review_decisions()
     hidden = 0; rejected = 0
@@ -966,6 +971,22 @@ def write(report, items):
     AR = json.loads(ar_path.read_text()) if ar_path.exists() else {}
     for it in primary:
         if AR.get(it["id"]): it["ar"] = AR[it["id"]]
+    # per-item dates as seen by Skilo (sync/dates.json): first day the item appeared in Skilo, and the last
+    # day its title, description, content or license changed. These are Skilo's own observations, not
+    # upstream commit dates. Rows: id -> [first_seen "YYYY-MM-DD", changed "YYYY-MM-DD", fingerprint]
+    dates_path = SYNC / "dates.json"
+    DATES = json.loads(dates_path.read_text()) if dates_path.exists() else {}
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    for it in primary:
+        fp = sha("\x1f".join([it.get("title") or "", it.get("description") or "", it.get("content") or "", it["license"]["spdx"]]))[:12]
+        row = DATES.get(it["id"])
+        if not row: row = [today, today, fp]
+        elif row[2] != fp: row = [row[0], today, fp]
+        DATES[it["id"]] = row
+        it["first_seen"], it["updated"] = row[0], row[1]
+    if not only_partial:
+        DATES = {k: v for k, v in DATES.items() if k in {i["id"] for i in primary}}
+    dates_path.write_text(json.dumps(dict(sorted(DATES.items())), separators=(",", ":")))
     for it in primary:
         it.pop("_src_order", None); it.pop("norm", None)
         # every item has a page at /i/<id>/ (rendered by the Worker from its shard); `static` now means
@@ -998,7 +1019,7 @@ def write(report, items):
         u = i["source"]["url"] if (i.get("local_page") or i.get("original")) else 0
         rows.append([i["id"], title, i["name"] if slugify(i["name"]) != slugify(title) else 0, i["description"][:120],
                      ix["t"][i["type"]], ix["c"].get(i["category"], -1), ix["s"][i["source"]["id"]], ix["l"][i["license"]["spdx"]],
-                     ix["r"][i["review"]], mask, i["shard"], flags, u, i.get("ar") or 0])
+                     ix["r"][i["review"]], mask, i["shard"], flags, u, i.get("ar") or 0, epoch_day(i["first_seen"]), epoch_day(i["updated"])])
     for old in HUB.glob("search*.json"): old.unlink()
     for ti, t in enumerate(types):
         part = [r for r in rows if r[4] == ti]
@@ -1022,6 +1043,25 @@ def write(report, items):
             {"id": x, "n": byid[x]["title"] or byid[x]["name"], "t": byid[x]["type"], "d": byid[x]["description"][:160], "h": byid[x]["shard"],
              "s": byid[x]["source"]["name"], "o": 1 if byid[x].get("original") else 0, "p": 1 if byid[x].get("static") else 0} for x in ids]})
     (HUB / "collections.json").write_text(json.dumps(cols, ensure_ascii=False))
+    # goals: "I want to ..." pages. Items are hand-picked (sync/goals.json) from real ids; a pick that no
+    # longer exists, or was hidden by review, is dropped here rather than shown broken.
+    byid_all = {i["id"]: i for i in primary}
+    goals = []
+    for g in json.loads((SYNC / "goals.json").read_text()):
+        slots = []
+        for sl in g["slots"]:
+            picks = []
+            for pid in sl["pin"]:
+                i = byid_all.get(pid)
+                if not i or i["type"] != sl["type"]:
+                    log(f"goal {g['id']}: pick {pid} is gone, skipped"); continue
+                picks.append({"id": i["id"], "n": i["title"] or i["name"], "d": i["description"][:180], "a": i.get("ar") or 0,
+                              "h": i["shard"], "s": i["source"]["name"], "si": i["source"]["id"], "o": 1 if i.get("original") else 0,
+                              "r": i["review"], "l": i["license"]["spdx"], "f": 1 if i.get("content") else 0,
+                              "x": sorted(k for k, v in i["compat"].items() if v in ("native", "compatible"))})
+            if picks: slots.append({"type": sl["type"], "q": sl["q"], "items": picks})
+        goals.append({k: g[k] for k in ("id", "en", "ar", "den", "dar")} | {"slots": slots})
+    (HUB / "goals.json").write_text(json.dumps(goals, ensure_ascii=False))
     review = [{"id": i["id"], "title": i["title"], "type": i["type"], "source": i["source"]["id"], "h": i["shard"], "p": 1 if i.get("static") else 0,
                "c": i.get("category"), "d": i["description"][:160], "url": i["source"]["url"], "tags": i["tags"][:8],
                "lic": i["license"]["spdx"], "r": i["review"],
@@ -1064,6 +1104,6 @@ if __name__ == "__main__":
             if (prev and prev.get("items")) or sid in old_rep:
                 rep.append(old_rep.get(sid) or {"id": sid, "name": sid, "status": "ok", "errors": []})
         rep.sort(key=lambda r: r["id"])
-    meta = write(rep, items)
+    meta = write(rep, items, only_partial=bool(only))
     bad = [r for r in rep if r["status"] == "error"]
     print(json.dumps({"total": meta["total"], "by_type": meta["by_type"], "errors": len(bad)}, indent=1))

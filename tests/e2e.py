@@ -13,7 +13,7 @@ from playwright.async_api import async_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8799"
 AXE = Path(sys.argv[2]) if len(sys.argv) > 2 else None
 VIEWPORTS = {"mobile": (390, 844), "tablet": (820, 1180), "desktop": (1366, 900)}
-PAGES = ["/", "/explore/", "/skills/", "/mcp-servers/", "/prompts/", "/tools/", "/sources/", "/sources/01/",
+PAGES = ["/", "/explore/", "/skills/", "/mcp-servers/", "/prompts/", "/tools/", "/sources/", "/sources/01/", "/goals/", "/goals/motion-video/",
          "/i/01-skill-skills-pdf-skill-md/", "/design-system/", "/categories/", "/collections/", "/my-library/"]
 fails, notes = [], []
 
@@ -72,6 +72,16 @@ async def main():
         await pg.goto(BASE + f"/i/{ex}/", wait_until="networkidle")
         await pg.wait_for_selector(".hub-item h1")
         check(await pg.locator(".hub-tools").count() == 0, "example item: tool picker shown")
+        # goal page: picking a tool hides items not marked as working with it
+        await pg.goto(BASE + "/goals/motion-video/", wait_until="networkidle")
+        total = await pg.locator(".hub-goal-list li").count()
+        await pg.select_option("#goalTool", "flowise")
+        shown = await pg.locator(".hub-goal-list li:visible").count()
+        check(total > 0 and shown <= total, f"goal: filter {shown}/{total}")
+        # explore: newest-first sort is shareable in the URL
+        await pg.goto(BASE + "/explore/?sort=new", wait_until="networkidle")
+        await pg.wait_for_selector(".hub-card")
+        check("sort=new" in pg.url, "explore: sort not kept in URL")
         # theme: system → light → dark
         await pg.goto(BASE + "/", wait_until="networkidle")
         modes = []

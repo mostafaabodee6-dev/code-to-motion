@@ -3,6 +3,8 @@ import type { APIRoute } from 'astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import { FEATURED_ITEMS } from '../lib/constants';
+import { hubJSON } from '../lib/hub-build';
+const hubGoalIds = () => hubJSON<{ id: string }[]>('goals.json', []).map((g) => g.id);
 
 export const prerender = true;
 
@@ -102,6 +104,8 @@ export const GET: APIRoute = () => {
   for (const p of ['/explore/', '/categories/', '/collections/', '/originals/', '/prompts/', '/workflows/', '/prompt-builder/', '/sources/', '/docs/', '/faq/', '/changelog/', '/licenses/', '/privacy/', '/terms/', '/report/', '/start/']) {
     urls.push(buildUrl(p, { priority: p === '/explore/' ? '0.9' : '0.6', changefreq: ['/explore/', '/sources/', '/collections/'].includes(p) ? 'daily' : 'monthly' }));
   }
+  for (const g of hubGoalIds()) urls.push(buildUrl(`/goals/${g}/`, { priority: '0.8', changefreq: 'weekly' }));
+  urls.push(buildUrl('/goals/', { priority: '0.8', changefreq: 'weekly' }));
   for (const c of ['video-motion', 'design', 'ai', 'data', 'security', 'automation', 'business', 'productivity', 'education', 'development']) {
     urls.push(buildUrl(`/categories/${c}/`, { priority: '0.8', changefreq: 'daily' }));
   }

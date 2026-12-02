@@ -48,7 +48,7 @@ jobs:
 
       - name: Commit if changed (triggers the Cloudflare deploy through site-check → production)
         run: |
-          git add hub sitemaps sitemap.xml sync/decisions.json
+          git add hub sitemaps sitemap.xml sync/decisions.json sync/dates.json
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name "skilo-sync[bot]"
           git config user.email "skilo-sync@users.noreply.github.com"

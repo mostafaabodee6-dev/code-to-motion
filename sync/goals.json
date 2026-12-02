@@ -1,0 +1,542 @@
+[
+ {
+  "id": "motion-video",
+  "en": "Make a motion video with code",
+  "ar": "أبغى أسوي فيديو موشن بالكود",
+  "den": "Skills that write Remotion or animation code, MCP servers that render or edit video, and prompts for scenes and scripts.",
+  "dar": "سكلز تكتب كود Remotion والأنيميشن، وسيرفرات MCP تصنع أو تعدل الفيديو، وبرومبتات للمشاهد والسكربت.",
+  "slots": [
+   {
+    "type": "skill",
+    "q": "remotion",
+    "pin": [
+     "00-skill-kit-06-ai-skills-zip-remotion-expert",
+     "00-skill-kit-06-ai-skills-zip-kinetic-typography",
+     "00-skill-kit-06-ai-skills-zip-arabic-typography",
+     "56-skill-packages-skills-skills-remotion-best-practices-skill-md",
+     "56-skill-packages-skills-skills-remotion-create-skill-md",
+     "56-skill-packages-skills-skills-remotion-captions-skill-md",
+     "118-skill-skills-creative-manim-video-skill-md",
+     "05-skill-skills-gsap-framer-scroll-animation-skill-md"
+    ]
+   },
+   {
+    "type": "agent",
+    "q": "motion",
+    "pin": [
+     "00-agent-kit-07-ai-agents-zip-creative-director",
+     "00-agent-kit-07-ai-agents-zip-motion-designer",
+     "00-agent-kit-07-ai-agents-zip-remotion-developer",
+     "00-agent-kit-07-ai-agents-zip-script-writer"
+    ]
+   },
+   {
+    "type": "mcp",
+    "q": "video",
+    "pin": [
+     "24-mcp-readme-md-art-culture-ahujasid-blender-mcp",
+     "24-mcp-readme-md-multimedia-process-video-creator-ffmpeg-mcp",
+     "24-mcp-readme-md-art-culture-burningion-video-editing-mcp"
+    ]
+   },
+   {
+    "type": "prompt",
+    "q": "animation",
+    "pin": [
+     "00-prompt-kit-08-prompt-library-zip-01-kinetic-typography",
+     "00-prompt-kit-08-prompt-library-zip-02-logo-animation",
+     "00-prompt-kit-08-prompt-library-zip-03-saas-product",
+     "00-prompt-kit-08-prompt-library-zip-04-animated-infographic",
+     "00-prompt-kit-08-prompt-library-zip-13-arabic-motion",
+     "18-prompt-prompts-csv-casual-code-explanation-video-script"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "jira",
+  "en": "Connect Jira to my AI tool",
+  "ar": "أبغى أربط Jira",
+  "den": "The Atlassian MCP server and others that read and update Jira issues, skills that turn notes into tickets, and prompts for planning work.",
+  "dar": "سيرفر Atlassian الرسمي وغيره لقراءة وتحديث تذاكر Jira، وسكلز تحول الملاحظات لتذاكر، وبرومبتات لتخطيط الشغل.",
+  "slots": [
+   {
+    "type": "mcp",
+    "q": "jira",
+    "pin": [
+     "103-mcp-atlassian-mcp-server",
+     "24-mcp-readme-md-developer-tools-aashari-mcp-server-atlassian-jira",
+     "24-mcp-readme-md-support-service-management-nguyenvanduocit-jira-mcp",
+     "24-mcp-readme-md-developer-tools-hainanzhao-mcp-gitlab-jira"
+    ]
+   },
+   {
+    "type": "skill",
+    "q": "jira",
+    "pin": [
+     "103-skill-skills-jira-sprint-dashboard-skill-md",
+     "103-skill-skills-capture-tasks-from-meeting-notes-skill-md",
+     "17-skill-skills-jira-integration-skill-md",
+     "119-skill-skills-atlassian-rovo-mcp-server-skill-md"
+    ]
+   },
+   {
+    "type": "prompt",
+    "q": "user story",
+    "pin": [
+     "20-prompt-data-patterns-create-user-story-system-md",
+     "20-prompt-data-patterns-agility-story-system-md",
+     "18-prompt-prompts-csv-product-planner-agent-role",
+     "18-prompt-prompts-csv-ticket-to-pr"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "github",
+  "en": "Work with GitHub issues and pull requests",
+  "ar": "أبغى أشتغل على GitHub (تذاكر وطلبات دمج)",
+  "den": "GitHub MCP servers, skills for reviewing pull requests and writing commits, and commands for the review flow.",
+  "dar": "سيرفرات MCP لـ GitHub، وسكلز لمراجعة طلبات الدمج وكتابة الكومِتات، وأوامر لدورة المراجعة.",
+  "slots": [
+   {
+    "type": "mcp",
+    "q": "github",
+    "pin": [
+     "66-mcp-github-mcp-server",
+     "09-mcp-devtools-github-official"
+    ]
+   },
+   {
+    "type": "skill",
+    "q": "pull request",
+    "pin": [
+     "66-skill-pkg-skills-catalog-skills-pull-request-authoring-skill-md",
+     "66-skill-pkg-skills-catalog-skills-pull-request-review-feedback-skill-md",
+     "05-skill-github-skills-code-review-skill-md",
+     "05-skill-skills-git-commit-skill-md",
+     "87-skill-engineering-skills-code-review-skill-md"
+    ]
+   },
+   {
+    "type": "command",
+    "q": "review",
+    "pin": [
+     "08-command-plugins-code-review-commands-code-review-md",
+     "08-command-plugins-pr-review-toolkit-commands-review-pr-md",
+     "08-command-plugins-commit-commands-commands-commit-md",
+     "08-command-plugins-commit-commands-commands-commit-push-pr-md"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "figma",
+  "en": "Turn a Figma design into code",
+  "ar": "أبغى أحول تصميم Figma لكود",
+  "den": "Figma MCP servers that read frames and tokens, skills for design systems and UI implementation, and UI agents.",
+  "dar": "سيرفرات MCP لـ Figma تقرأ الفريمات والتوكنز، وسكلز لأنظمة التصميم وتنفيذ الواجهات، ووكلاء متخصصين بالواجهات.",
+  "slots": [
+   {
+    "type": "mcp",
+    "q": "figma",
+    "pin": [
+     "61-mcp-figma-context-mcp",
+     "09-mcp-devtools-figma-dev-mode",
+     "24-mcp-readme-md-developer-tools-dannote-figma-use"
+    ]
+   },
+   {
+    "type": "skill",
+    "q": "figma",
+    "pin": [
+     "02-skill-skills-curated-figma-implement-design-skill-md",
+     "02-skill-skills-curated-figma-skill-md",
+     "02-skill-skills-curated-figma-create-design-system-rules-skill-md",
+     "01-skill-skills-frontend-design-skill-md",
+     "87-skill-design-skills-design-system-skill-md",
+     "90-skill-plugins-stitch-design-skills-extract-design-md-skill-md"
+    ]
+   },
+   {
+    "type": "agent",
+    "q": "frontend",
+    "pin": [
+     "05-agent-agents-se-ux-ui-designer-agent-md",
+     "05-agent-agents-expert-react-frontend-engineer-agent-md",
+     "05-agent-agents-vuejs-expert-agent-md"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "documents",
+  "en": "Make documents, slides and PDFs",
+  "ar": "أبغى أسوي مستندات وعروض وملفات PDF",
+  "den": "Skills that create Word, PowerPoint, Excel and PDF files, MCP servers for Google Drive and Notion, and prompts for presentations.",
+  "dar": "سكلز تصنع ملفات Word و PowerPoint و Excel و PDF، وسيرفرات MCP لـ Google Drive و Notion، وبرومبتات للعروض.",
+  "slots": [
+   {
+    "type": "skill",
+    "q": "pptx",
+    "pin": [
+     "01-skill-skills-pptx-skill-md",
+     "01-skill-skills-docx-skill-md",
+     "01-skill-skills-xlsx-skill-md",
+     "01-skill-skills-pdf-skill-md",
+     "113-skill-slidev-skill-md",
+     "05-skill-skills-md-to-docx-skill-md"
+    ]
+   },
+   {
+    "type": "mcp",
+    "q": "notion",
+    "pin": [
+     "73-mcp-notion-mcp-server",
+     "24-mcp-readme-md-workplace-productivity-a1-x-tech-mcp-google-docs",
+     "24-mcp-readme-md-file-systems-a1-x-tech-mcp-google-drive"
+    ]
+   },
+   {
+    "type": "prompt",
+    "q": "presentation",
+    "pin": [
+     "20-prompt-data-patterns-create-slides-system-md",
+     "18-prompt-prompts-csv-master-pitch-deck-creation",
+     "20-prompt-data-patterns-analyze-presentation-system-md",
+     "18-prompt-prompts-csv-academic-powerpoint-presentation-designer"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "database",
+  "en": "Connect a database (Postgres, Supabase)",
+  "ar": "أبغى أربط قاعدة بيانات (Postgres أو Supabase)",
+  "den": "Database MCP servers, SQL and schema skills, and database agents.",
+  "dar": "سيرفرات MCP لقواعد البيانات، وسكلز لـ SQL وتصميم الجداول، ووكلاء متخصصين بقواعد البيانات.",
+  "slots": [
+   {
+    "type": "mcp",
+    "q": "postgres",
+    "pin": [
+     "69-mcp-supabase-mcp",
+     "67-mcp-src-postgres-mcp-server",
+     "67-mcp-src-mysql-mcp-server",
+     "09-mcp-database-mongodb-official",
+     "24-mcp-readme-md-databases-jparkerweb-mcp-sqlite"
+    ]
+   },
+   {
+    "type": "skill",
+    "q": "postgres",
+    "pin": [
+     "35-skill-skills-supabase-skill-md",
+     "35-skill-skills-supabase-postgres-best-practices-skill-md",
+     "112-skill-prisma-postgres-setup-skill-md",
+     "05-skill-skills-sql-object-impact-analysis-skill-md"
+    ]
+   },
+   {
+    "type": "agent",
+    "q": "database",
+    "pin": [
+     "05-agent-agents-postgresql-dba-agent-md",
+     "17-agent-agents-database-reviewer-md",
+     "05-agent-agents-neon-migration-specialist-agent-md"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "browser",
+  "en": "Automate a browser or scrape a site",
+  "ar": "أبغى أتحكم بالمتصفح أو أسحب بيانات من موقع",
+  "den": "Browser MCP servers (Playwright, Puppeteer), skills for web testing and scraping.",
+  "dar": "سيرفرات MCP للمتصفح (Playwright و Puppeteer)، وسكلز لاختبار المواقع وسحب البيانات.",
+  "slots": [
+   {
+    "type": "mcp",
+    "q": "playwright",
+    "pin": [
+     "65-mcp-playwright-mcp",
+     "75-mcp-firecrawl-mcp-server",
+     "68-mcp-apps-browser-rendering"
+    ]
+   },
+   {
+    "type": "skill",
+    "q": "playwright",
+    "pin": [
+     "113-skill-playwright-skill-md",
+     "113-skill-webapp-testing-skill-md",
+     "05-skill-skills-playwright-generate-test-skill-md",
+     "05-skill-skills-playwright-explore-website-skill-md",
+     "05-skill-skills-playwright-automation-fill-in-form-skill-md"
+    ]
+   },
+   {
+    "type": "command",
+    "q": "e2e",
+    "pin": [
+     "09-command-testing-e2e-setup"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arabic-content",
+  "en": "Write Arabic content and marketing copy",
+  "ar": "أبغى أكتب محتوى عربي وتسويقي",
+  "den": "Arabic items, copywriting and content skills, and writing prompts.",
+  "dar": "عناصر بالعربي، وسكلز كتابة المحتوى والتسويق، وبرومبتات للكتابة.",
+  "slots": [
+   {
+    "type": "skill",
+    "q": "arabic",
+    "pin": [
+     "00-skill-kit-06-ai-skills-zip-arabic-typography",
+     "121-skill-khalas-skill-md",
+     "121-skill-sarih-skill-md",
+     "121-skill-voxtral-tts-skill-md",
+     "13-skill-plugins-agentic-awesome-skills-skills-seo-content-writer-skill-md",
+     "96-skill-plugins-canva-skills-canva-social-media-campaign-skill-md"
+    ]
+   },
+   {
+    "type": "prompt",
+    "q": "arabic",
+    "pin": [
+     "122-prompt-examples-arabic-life-formal-arabic-email-md",
+     "122-prompt-examples-arabic-life-paperwork-guide-md",
+     "00-prompt-kit-08-prompt-library-zip-13-arabic-motion",
+     "122-prompt-examples-content-instagram-captions-md"
+    ]
+   },
+   {
+    "type": "agent",
+    "q": "content",
+    "pin": [
+     "09-agent-business-marketing-content-marketer",
+     "87-agent-partner-built-brand-voice-agents-content-generation-md",
+     "05-agent-agents-technical-content-evaluator-agent-md"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "slack",
+  "en": "Connect Slack to my AI tool",
+  "ar": "أبغى أربط Slack",
+  "den": "Slack MCP servers and skills that read channels, post messages and summarize threads.",
+  "dar": "سيرفرات MCP لـ Slack وسكلز تقرأ القنوات وترسل رسائل وتلخص النقاشات.",
+  "slots": [
+   {
+    "type": "mcp",
+    "q": "slack",
+    "pin": [
+     "24-mcp-readme-md-communication-korotovsky-slack-mcp-server",
+     "24-mcp-readme-md-communication-jtalk22-slack-mcp-server"
+    ]
+   },
+   {
+    "type": "skill",
+    "q": "slack",
+    "pin": [
+     "87-skill-partner-built-slack-skills-slack-search-skill-md",
+     "87-skill-partner-built-slack-skills-slack-messaging-skill-md",
+     "01-skill-skills-slack-gif-creator-skill-md"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "deploy",
+  "en": "Deploy a website (Cloudflare, Vercel, Netlify)",
+  "ar": "أبغى أنشر موقع (Cloudflare أو Vercel أو Netlify)",
+  "den": "Hosting MCP servers, deployment skills and deploy commands.",
+  "dar": "سيرفرات MCP للاستضافة، وسكلز النشر، وأوامر النشر.",
+  "slots": [
+   {
+    "type": "mcp",
+    "q": "cloudflare",
+    "pin": [
+     "68-mcp-apps-workers-bindings",
+     "68-mcp-apps-workers-builds",
+     "68-mcp-apps-workers-observability",
+     "24-mcp-readme-md-developer-tools-vercel-next-devtools-mcp"
+    ]
+   },
+   {
+    "type": "skill",
+    "q": "deploy",
+    "pin": [
+     "02-skill-skills-curated-cloudflare-deploy-skill-md",
+     "10-skill-skills-deploy-to-vercel-skill-md",
+     "02-skill-skills-curated-netlify-deploy-skill-md",
+     "10-skill-skills-vercel-cli-with-tokens-skill-md"
+    ]
+   },
+   {
+    "type": "command",
+    "q": "deploy",
+    "pin": [
+     "09-command-nextjs-vercel-vercel-deploy-optimize",
+     "09-command-deployment-ci-setup",
+     "09-command-deployment-rollback-deploy",
+     "09-command-deployment-prepare-release"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "testing",
+  "en": "Write and run tests",
+  "ar": "أبغى أكتب اختبارات لكودي",
+  "den": "Testing skills (TDD, unit, end-to-end), test agents and test commands.",
+  "dar": "سكلز الاختبارات (TDD والوحدات والاختبار الشامل)، ووكلاء وأوامر للاختبار.",
+  "slots": [
+   {
+    "type": "skill",
+    "q": "tdd",
+    "pin": [
+     "118-skill-skills-software-development-test-driven-development-skill-md",
+     "09-skill-development-tdd-workflow",
+     "113-skill-webapp-testing-skill-md",
+     "05-skill-skills-playwright-generate-test-skill-md",
+     "05-skill-skills-java-junit-skill-md"
+    ]
+   },
+   {
+    "type": "agent",
+    "q": "test",
+    "pin": [
+     "05-agent-agents-tdd-red-agent-md",
+     "05-agent-agents-playwright-tester-agent-md",
+     "05-agent-agents-diffblue-cover-agent-md"
+    ]
+   },
+   {
+    "type": "command",
+    "q": "test",
+    "pin": [
+     "17-command-commands-test-coverage-md",
+     "17-command-commands-react-test-md",
+     "09-command-testing-e2e-setup"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "security",
+  "en": "Review my code for security issues",
+  "ar": "أبغى أراجع كودي من ناحية الأمان",
+  "den": "Security review skills, security agents and audit commands.",
+  "dar": "سكلز مراجعة الأمان، ووكلاء الأمان، وأوامر التدقيق.",
+  "slots": [
+   {
+    "type": "skill",
+    "q": "security",
+    "pin": [
+     "113-skill-security-best-practices-skill-md",
+     "05-skill-skills-security-review-skill-md",
+     "05-skill-skills-mcp-implementation-security-review-skill-md"
+    ]
+   },
+   {
+    "type": "agent",
+    "q": "security",
+    "pin": [
+     "05-agent-agents-se-security-reviewer-agent-md",
+     "08-agent-plugins-code-modernization-agents-security-auditor-md",
+     "17-agent-agents-security-reviewer-md"
+    ]
+   },
+   {
+    "type": "command",
+    "q": "security",
+    "pin": [
+     "09-command-security-security-audit",
+     "09-command-security-dependency-audit",
+     "09-command-security-secrets-scanner",
+     "17-command-commands-security-scan-md"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "data-analysis",
+  "en": "Analyze data and make charts",
+  "ar": "أبغى أحلل بيانات وأسوي رسوم بيانية",
+  "den": "Data analysis and chart skills, data MCP servers, and analysis prompts.",
+  "dar": "سكلز تحليل البيانات والرسوم البيانية، وسيرفرات MCP للبيانات، وبرومبتات للتحليل.",
+  "slots": [
+   {
+    "type": "skill",
+    "q": "chart",
+    "pin": [
+     "87-skill-data-skills-data-visualization-skill-md",
+     "87-skill-data-skills-create-viz-skill-md",
+     "01-skill-skills-xlsx-skill-md",
+     "00-skill-kit-06-ai-skills-zip-data-visualization"
+    ]
+   },
+   {
+    "type": "mcp",
+    "q": "bigquery",
+    "pin": [
+     "24-mcp-readme-md-databases-ergut-mcp-bigquery-server",
+     "24-mcp-readme-md-databases-snowflake-labs-mcp",
+     "24-mcp-readme-md-databases-henilcalagiya-google-sheets-mcp",
+     "24-mcp-readme-md-developer-tools-haris-musa-excel-mcp-server"
+    ]
+   },
+   {
+    "type": "prompt",
+    "q": "data analyst",
+    "pin": [
+     "18-prompt-prompts-csv-lead-data-analyst-for-actionable-insights",
+     "18-prompt-prompts-csv-autonomous-research-data-analysis-agent",
+     "18-prompt-prompts-csv-lead-data-analyst-with-data-engineering-expertise"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "seo",
+  "en": "Improve my site's SEO",
+  "ar": "أبغى أحسن SEO موقعي",
+  "den": "SEO skills and agents, and prompts for keywords and meta descriptions.",
+  "dar": "سكلز ووكلاء SEO، وبرومبتات للكلمات المفتاحية ووصف الصفحات.",
+  "slots": [
+   {
+    "type": "skill",
+    "q": "seo",
+    "pin": [
+     "87-skill-marketing-skills-seo-audit-skill-md",
+     "87-skill-small-business-skills-seo-ai-visibility-skill-md",
+     "17-skill-skills-seo-skill-md",
+     "13-skill-plugins-agentic-awesome-skills-skills-seo-aeo-schema-generator-skill-md"
+    ]
+   },
+   {
+    "type": "agent",
+    "q": "seo",
+    "pin": [
+     "17-agent-agents-seo-specialist-md",
+     "09-agent-web-tools-seo-analyzer",
+     "09-agent-business-marketing-seo-specialist"
+    ]
+   },
+   {
+    "type": "prompt",
+    "q": "seo",
+    "pin": [
+     "18-prompt-prompts-csv-seo-specialist",
+     "18-prompt-prompts-csv-url-title-and-description-analysis-tool-with-lsi-keywords",
+     "18-prompt-prompts-csv-seo-optimization-agent-role"
+    ]
+   }
+  ]
+ }
+]

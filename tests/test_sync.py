@@ -160,6 +160,26 @@ class PublishedData(unittest.TestCase):
         for it in self.items.values():
             if it.get("card"): self.assertIn(it["type"], ("tool", "mcp", "template"), it["id"])
 
+    def test_goal_picks_exist(self):
+        """Every pick on a /goals/ page is a real, published item of the slot's type."""
+        goals = json.loads((ROOT / "hub" / "goals.json").read_text())
+        self.assertGreaterEqual(len(goals), 10)
+        for g in goals:
+            self.assertTrue(g["slots"], g["id"])
+            for sl in g["slots"]:
+                for p in sl["items"]:
+                    self.assertIn(p["id"], self.items, g["id"])
+                    self.assertEqual(self.items[p["id"]]["type"], sl["type"], p["id"])
+                    self.assertNotEqual(self.items[p["id"]]["review"], "requires-caution", p["id"])
+
+    def test_dates(self):
+        """first_seen / updated are Skilo's own observation dates: valid, ordered, and not in the future."""
+        import datetime
+        today = datetime.date.today().isoformat()
+        for it in list(self.items.values())[:5000]:
+            self.assertRegex(it.get("first_seen", ""), r"^\d{4}-\d{2}-\d{2}$", it["id"])
+            self.assertLessEqual(it["first_seen"], it["updated"], it["id"])
+            self.assertLessEqual(it["updated"], today, it["id"])
 
 if __name__ == "__main__":
     unittest.main()

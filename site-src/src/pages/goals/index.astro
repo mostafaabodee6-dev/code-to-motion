@@ -1,0 +1,22 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { hubJSON } from '../../lib/hub-build';
+import { SLOT_LABEL, type Goal } from '../../lib/goals';
+export const prerender = true;
+const goals = hubJSON<Goal[]>('goals.json', []);
+---
+<HubPage wide title="What do you want to do? Skills, MCP servers and prompts by goal — Skilo" description={`${goals.length} goals, each with the skills, MCP servers and prompts that do the job, from real sources, filtered by the AI tool you use.`}
+  en="What do you want to do?" ar="وش تبغى تسوي؟"
+  introEn="Pick a goal. Each page puts together the skills, MCP servers and prompts for it, hand-picked from real sources, and shows only what works with your AI tool."
+  introAr="اختر هدفك. كل صفحة تجمع لك السكلز وسيرفرات MCP والبرومبتات اللي تخدمه، مختارة يدويًا من مصادر حقيقية، وتعرض فقط اللي يشتغل مع أداتك.">
+  <div class="hub-goals">
+    {goals.map((g) => (
+      <a class="hub-goal" href={`/goals/${g.id}/`}>
+        <strong><span class="ctm-ar" dir="rtl">{g.ar}</span><span class="ctm-en">{g.en}</span></strong>
+        <span class="hub-goal-desc"><span class="ctm-ar" dir="rtl">{g.dar}</span><span class="ctm-en">{g.den}</span></span>
+        <span class="hub-goal-meta" data-no-i18n><span class="ctm-en">{g.slots.map((s) => `${s.items.length} ${SLOT_LABEL[s.type]?.[0] || s.type}`).join(' · ')}</span><span class="ctm-ar" dir="rtl">{g.slots.map((s) => `${s.items.length} ${SLOT_LABEL[s.type]?.[1] || s.type}`).join(' · ')}</span></span>
+      </a>
+    ))}
+  </div>
+  <p class="hub-note"><span class="ctm-en">Missing a goal? <a href="/suggest/">Suggest one</a>.</span><span class="ctm-ar">ما لقيت هدفك؟ <a href="/suggest/">اقترحه</a>.</span></p>
+</HubPage>

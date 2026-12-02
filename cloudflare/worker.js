@@ -130,6 +130,7 @@ function jsonLd(it, url) {
         provider: { '@type': 'Organization', name: it.source.name },
         isPartOf: { '@type': 'WebSite', name: 'Skilo', url: SITE },
         inLanguage: it.ar ? ['en', 'ar'] : 'en',
+        datePublished: it.first_seen || undefined, dateModified: it.updated || undefined,
       },
       {
         '@type': 'BreadcrumbList',

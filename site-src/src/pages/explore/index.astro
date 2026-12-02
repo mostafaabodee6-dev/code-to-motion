@@ -9,5 +9,5 @@ const m = buildMeta();
   en="Explore everything" ar="استكشف كل شي"
   introEn={`${m.total.toLocaleString('en')} items from ${m.sources} sources. Filter by type, category, tool and source.`}
   introAr={`${m.total.toLocaleString('en')} عنصر من ${m.sources} مصدر. فلتر حسب النوع والتصنيف والأداة والمصدر.`}>
-  <HubExplorer client:load />
+  <HubExplorer client:load initialTypeCounts={m.by_type} />
 </HubPage>

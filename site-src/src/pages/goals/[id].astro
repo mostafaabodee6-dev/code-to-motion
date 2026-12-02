@@ -1,0 +1,74 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { hubJSON, buildMeta } from '../../lib/hub-build';
+import { SLOT_LABEL, type Goal } from '../../lib/goals';
+export const prerender = true;
+export function getStaticPaths() {
+  return hubJSON<Goal[]>('goals.json', []).map((g) => ({ params: { id: g.id }, props: { g } }));
+}
+const { g } = Astro.props as { g: Goal };
+const m = buildMeta();
+const others = hubJSON<Goal[]>('goals.json', []).filter((x) => x.id !== g.id);
+const count = g.slots.reduce((n, s) => n + s.items.length, 0);
+---
+<HubPage wide title={`${g.en} — skills, MCP servers and prompts — Skilo`} description={`${g.den} ${count} picks from real sources.`}
+  en={g.en} ar={g.ar} introEn={g.den} introAr={g.dar}>
+  <div class="hub-goal-bar">
+    <label><span class="ctm-en">I use</span><span class="ctm-ar">أستخدم</span>
+      <select id="goalTool" data-no-i18n>
+        <option value="">Any tool · أي أداة</option>
+        {m.tools.map((t) => <option value={t.id}>{t.name}</option>)}
+      </select>
+    </label>
+    <span class="hub-muted" id="goalHidden" hidden><span class="ctm-en"><b></b> hidden: not marked as working with this tool.</span><span class="ctm-ar"><b></b> مخفي لأنه غير مذكور أنه يشتغل مع هذي الأداة.</span></span>
+  </div>
+  {g.slots.map((s, si) => (
+    <section class="hub-col" id={s.type}>
+      <header>
+        <h2><span class="font-ui-mono hub-muted">{si + 1}.</span> <span class="ctm-en">{SLOT_LABEL[s.type]?.[0] || s.type}</span><span class="ctm-ar">{SLOT_LABEL[s.type]?.[1] || s.type}</span></h2>
+        <p><span class="ctm-en">{SLOT_LABEL[s.type]?.[2]}</span><span class="ctm-ar">{SLOT_LABEL[s.type]?.[3]}</span></p>
+      </header>
+      <ul class="hub-goal-list">
+        {s.items.map((i) => (
+          <li data-x={i.x.join(' ')}>
+            <div class="hub-goal-head">
+              <a href={`/i/${i.id}/`} dir="auto" data-no-i18n>{i.n}</a>
+              {i.o ? <span class="hub-badge hub-badge-orig">Skilo</span> : i.r === 'official' ? <span class="hub-badge hub-badge-off"><span class="ctm-en">Official</span><span class="ctm-ar">رسمي</span></span> : null}
+            </div>
+            {i.a ? <><p class="ctm-ar" dir="rtl">{i.a}</p><p class="ctm-en" dir="auto" data-no-i18n>{i.d}</p></> : <p dir="auto" data-no-i18n>{i.d}</p>}
+            <small class="hub-muted" data-no-i18n>{i.s} · {i.l}{i.f ? '' : ' · link to source'}</small>
+          </li>
+        ))}
+      </ul>
+      <a class="hub-more" href={`/explore/?type=${s.type}&q=${encodeURIComponent(s.q)}`}><span class="ctm-en">More {SLOT_LABEL[s.type]?.[0].toLowerCase()} for “{s.q}”</span><span class="ctm-ar">المزيد من {SLOT_LABEL[s.type]?.[1]} عن «{s.q}»</span></a>
+    </section>
+  ))}
+  <p class="hub-note"><span class="ctm-en">Picks are chosen by hand from real items and checked on every daily sync; an item that disappears from its source is removed here. Read each file before installing it.</span><span class="ctm-ar">الاختيارات يدوية من عناصر حقيقية وتنفحص مع كل مزامنة يومية، وأي عنصر ينشال من مصدره ينشال من هنا. اقرأ كل ملف قبل ما تثبته.</span></p>
+  <section class="hub-col">
+    <header><h2><span class="ctm-en">Other goals</span><span class="ctm-ar">أهداف ثانية</span></h2></header>
+    <nav class="hub-chips">{others.map((o) => <a href={`/goals/${o.id}/`}><span class="ctm-ar">{o.ar}</span><span class="ctm-en">{o.en}</span></a>)}</nav>
+  </section>
+</HubPage>
+<script>
+  const sel = document.getElementById('goalTool') as HTMLSelectElement | null;
+  const KEY = 'skilo-library-v1';
+  const apply = () => {
+    const t = sel?.value || '';
+    let hidden = 0;
+    document.querySelectorAll<HTMLElement>('.hub-goal-list li').forEach((li) => {
+      const ok = !t || (li.dataset.x || '').split(' ').includes(t);
+      li.hidden = !ok; if (!ok) hidden++;
+    });
+    const h = document.getElementById('goalHidden');
+    if (h) { h.hidden = !hidden; h.querySelectorAll('b').forEach((b) => (b.textContent = String(hidden))); }
+  };
+  try {
+    const l = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (sel && l.tool && l.tool !== '*' && [...sel.options].some((o) => o.value === l.tool)) sel.value = l.tool;
+  } catch {}
+  sel?.addEventListener('change', () => {
+    try { const l = JSON.parse(localStorage.getItem(KEY) || '{"fav":{}}'); l.tool = sel.value || '*'; if (!l.fav) l.fav = {}; localStorage.setItem(KEY, JSON.stringify(l)); } catch {}
+    apply();
+  });
+  apply();
+</script>

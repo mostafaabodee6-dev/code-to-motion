@@ -1639,6 +1639,7 @@ html[lang="ar"] .skilo-hero-title { line-height: 1.35; }
 .hub-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin: 12px 0 6px; padding: 12px 0; border-bottom: 1px solid var(--color-border); }
 .hub-filters label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--color-text-tertiary); }
 .hub-filters select, .hub-field input, .hub-field select, .hub-field textarea { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--color-border); background: var(--color-surface-1); color: var(--color-text-primary); font-size: 13.5px; max-width: 220px; }
+@media (min-width: 768px) { .hub-filters select { width: 170px; } }
 .hub-filters .hub-check { flex-direction: row; align-items: center; gap: 6px; font-size: 13px; color: var(--color-text-secondary); padding-bottom: 8px; }
 .hub-reset { background: none; border: 0; color: var(--color-text-tertiary); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 8px 4px; }
 .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px; margin-top: 18px; }
@@ -1909,3 +1910,22 @@ html.light .hub-badge-off { color: #2449b8; }
 .hub-grid.is-list .hub-card-top { grid-row: span 2; align-self: start; }
 .hub-grid.is-list .hub-card-desc { -webkit-line-clamp: 1; }
 @media (max-width: 640px) { .hub-grid.is-list .hub-card { grid-template-columns: 1fr; } .hub-grid.is-list .hub-card-top { grid-row: auto; } }
+
+/* goal pages (/goals/) */
+.hub-goals { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 18px; }
+.hub-goal { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface-1); color: var(--color-text-primary); text-decoration: none; transition: border-color .2s; }
+.hub-goal:hover, .hub-goal:focus-visible { border-color: var(--color-border-strong); }
+.hub-goal strong { font-size: 16px; font-weight: 650; }
+.hub-goal-desc { font-size: 13.5px; color: var(--color-text-secondary); }
+.hub-goal-meta { font-size: 11.5px; color: var(--color-text-secondary); margin-top: auto; }
+.hub-goal-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.hub-goal-bar label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.hub-goal-bar select { min-height: 40px; padding: 0 10px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface-1); color: var(--color-text-primary); }
+.hub-goal-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 10px; }
+.hub-goal-list li { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface-1); }
+.hub-goal-list li[hidden] { display: none; }
+.hub-goal-head { display: flex; align-items: center; gap: 8px; }
+.hub-goal-head a { font-weight: 600; color: var(--color-text-primary); overflow-wrap: anywhere; }
+.hub-goal-list p { font-size: 13.5px; color: var(--color-text-secondary); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hub-goal-list small { font-size: 11.5px; }
+.hub-more { display: inline-block; margin-top: 10px; font-size: 13.5px; }

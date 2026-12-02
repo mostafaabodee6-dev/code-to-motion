@@ -79,7 +79,7 @@ export function Card({ e, meta, ar }: { e: Entry; meta: Meta | null; ar: boolean
   );
 }
 
-export default function HubExplorer({ preset = {}, showTypes = true, toolFirst = false, tools }: { preset?: Preset; showTypes?: boolean; toolFirst?: boolean; tools?: { id: string; name: string }[] }) {
+export default function HubExplorer({ preset = {}, showTypes = true, toolFirst = false, tools, initialTypeCounts }: { preset?: Preset; showTypes?: boolean; toolFirst?: boolean; tools?: { id: string; name: string }[]; initialTypeCounts?: Record<string, number> }) {
   const [ar, setAr] = useState(true);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [all, setAll] = useState<Entry[] | null>(null);
@@ -96,6 +96,7 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
   const [view, setView] = useState<'grid' | 'list'>('grid');
   const [rev, setRev] = useState(preset.original ? 'skilo-original' : '');
   const [full, setFull] = useState(false);
+  const [sort, setSort] = useState('');
   const [n, setN] = useState(PAGE);
   const [sources, setSources] = useState<{ id: string; name: string }[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -110,6 +111,7 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
     else if (toolFirst) { const l = lib() as any; if (l.toolChosen && l.tool) { setTool(l.tool === '*' ? '' : l.tool); setPicked(true); } }
     if (p.get('src')) setSrc(p.get('src')!);
     if (p.get('status') && STATUS[p.get('status')!]) setRev(p.get('status')!);
+    if (p.get('sort') === 'new' || p.get('sort') === 'updated') setSort(p.get('sort')!);
     getMeta().then(setMeta).catch((e) => setErr(String(e)));
     getIndexProgressive(preset.types, (list, done) => { if (done) setAll(list); else setPartial(list.length); setLoading(!done); }, p.get('type') || preset.type).catch((e) => setErr(String(e)));
     fetch('/hub/sources.json').then((r) => r.json()).then((s) => setSources(s.filter((x: any) => x.indexed).map((x: any) => ({ id: x.id, name: `${x.id} · ${x.name}` })))).catch(() => {});
@@ -120,18 +122,22 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
     if (!all) return;
     const p = new URLSearchParams();
     if (q) p.set('q', q); if (type && !preset.type) p.set('type', type); if (cat && !preset.category) p.set('cat', cat);
-    if (tool) p.set('tool', tool); if (src && !preset.src) p.set('src', src); if (rev && !preset.original) p.set('status', rev);
+    if (tool) p.set('tool', tool); if (src && !preset.src) p.set('src', src); if (rev && !preset.original) p.set('status', rev); if (sort) p.set('sort', sort);
     const s = p.toString();
     history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
     setN(PAGE);
-  }, [q, type, cat, tool, src, rev, full]);
+  }, [q, type, cat, tool, src, rev, full, sort]);
 
   const results = useMemo(() => {
     if (!all) return [];
     const pool = all.filter((e) => (!type || e.t === type) && (!cat || e.c === cat || (cat === 'none' && !e.c)) && (!tool || e.x.includes(tool))
       && (!src || e.s === src) && statusOk(e, rev) && (!full || e.f) && (!lic || e.l === lic) && (!preset.arabic || e.g));
-    return q.trim() ? search(pool, q, 100000) : pool;
-  }, [all, q, type, cat, tool, src, rev, full, lic]);
+    const hits = q.trim() ? search(pool, q, 100000) : pool;
+    // newest first: stable sort keeps the relevance/rank order inside the same day
+    if (sort === 'new') return [...hits].sort((a, b) => (b.fs || 0) - (a.fs || 0));
+    if (sort === 'updated') return [...hits].sort((a, b) => (b.up || 0) - (a.up || 0));
+    return hits;
+  }, [all, q, type, cat, tool, src, rev, full, lic, sort]);
   const licenses = useMemo(() => {
     const c: Record<string, number> = {};
     (all || []).forEach((e) => { c[e.l] = (c[e.l] || 0) + 1; });
@@ -139,6 +145,8 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
   }, [all]);
 
   const typeCounts = useMemo(() => {
+    // before the index loads, show the build-time counts so the chip row does not grow (layout shift)
+    if (!all && initialTypeCounts) return initialTypeCounts;
     const c: Record<string, number> = {};
     (all || []).forEach((e) => { c[e.t!] = (c[e.t!] || 0) + 1; });
     return c;
@@ -219,6 +227,13 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
           <select value={lic} onChange={(e) => setLic(e.target.value)}>
             <option value="">{ar ? 'كل التراخيص' : 'All licenses'}</option>
             {licenses.map(([l, n]) => <option key={l} value={l}>{l} ({n})</option>)}
+          </select>
+        </label>
+        <label><span>{ar ? 'الترتيب' : 'Sort'}</span>
+          <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            <option value="">{ar ? 'الأنسب' : 'Best match'}</option>
+            <option value="new">{ar ? 'الأحدث إضافة' : 'Newest added'}</option>
+            <option value="updated">{ar ? 'آخر تحديث' : 'Recently updated'}</option>
           </select>
         </label>
         <label className="hub-check"><input type="checkbox" checked={full} onChange={(e) => setFull(e.target.checked)} /><span>{ar ? 'المحتوى متاح هنا' : 'Content shown here'}</span></label>

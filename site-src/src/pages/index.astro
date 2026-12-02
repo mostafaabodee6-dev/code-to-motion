@@ -36,6 +36,7 @@ try {
 } catch {}
 const total = counted ?? 2000;
 const hub = buildMeta();
+const hubGoals = hubJSON<{ id: string; en: string; ar: string }[]>('goals.json', []);
 const hubCols = hubJSON<{ id: string; en: string; ar: string; den: string; dar: string; items: unknown[] }[]>('collections.json', []);
 const meta = homePageMeta(counted);
 
@@ -194,6 +195,17 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
         {/* Paid slot (CCT Ads): outside every shelf, labeled, renders nothing while PUBLIC_ADS_ENABLED is off. */}
         
 
+
+        <section aria-labelledby="home-goals">
+          <div class="flex items-baseline justify-between gap-3 mb-3">
+            <h2 id="home-goals" class="text-[18px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">What do you want to do?</span><span class="ctm-ar">وش تبغى تسوي؟</span></h2>
+            <a href="/goals/" class="shrink-0 text-[12.5px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]"><span class="ctm-en">All goals</span><span class="ctm-ar">كل الأهداف</span></a>
+          </div>
+          <div class="hub-chips">
+            {hubGoals.map((g) => <a href={`/goals/${g.id}/`}><span class="ctm-en">{g.en}</span><span class="ctm-ar">{g.ar}</span></a>)}
+            <a href="/explore/?sort=new"><span class="ctm-en">Newest added</span><span class="ctm-ar">الأحدث إضافة</span></a>
+          </div>
+        </section>
 
         <section aria-labelledby="home-cats">
           <div class="flex items-baseline justify-between gap-3 mb-1">
