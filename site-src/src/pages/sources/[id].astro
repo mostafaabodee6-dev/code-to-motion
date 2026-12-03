@@ -1,4 +1,5 @@
 ---
+import { HUB_REPO_ROOT } from '../../lib/hub-build';
 // One page per source / publisher. Numbers are baked in at build time and refreshed in the browser from
 // /hub/sources.json after every daily sync (HubLive). The list below is the live hub filtered to this source.
 import HubPage from '../../components/HubPage.astro';
@@ -9,7 +10,7 @@ import path from 'node:path';
 export const prerender = true;
 type Src = { id: string; name: string; website?: string; repo?: string; repos?: string[]; publisher?: string; group?: string; trust?: string; note?: string; adapters: string[]; alias_of?: string };
 export function getStaticPaths() {
-  const reg = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), '../code-to-motion/sync/sources.json'), 'utf-8')).sources as Src[];
+  const reg = JSON.parse(fs.readFileSync(path.resolve(HUB_REPO_ROOT, 'sync/sources.json'), 'utf-8')).sources as Src[];
   const all: Src[] = [{ id: '00', name: 'Skilo Originals', repo: 'mostafaabodee6-dev/code-to-motion', website: 'https://skilo.site/originals/', publisher: 'Skilo (Abdulrahman Mostafa)', group: 'Skilo', trust: 'skilo', adapters: ['originals'] }, ...reg];
   return all.map((s) => ({ params: { id: s.id }, props: { s } }));
 }

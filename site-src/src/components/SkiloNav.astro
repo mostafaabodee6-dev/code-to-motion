@@ -16,7 +16,7 @@ const on = (h: string) => path.replace(/\/$/, '').startsWith(h.replace(/\/$/, ''
   </a>
   <div class="skilo-nav-links">
     {main.map((i) => (
-      <a href={i.href} class:list={['skilo-nav-link', on(i.href) && 'is-on']} aria-current={on(i.href) ? 'page' : undefined}>
+      <a href={i.href} class:list={['skilo-nav-link', i.href === '/connect/' && 'connect-nav-link', on(i.href) && 'is-on']} aria-current={on(i.href) ? 'page' : undefined}>
         <span class="ctm-en">{i.en}</span><span class="ctm-ar">{i.ar}</span>
       </a>
     ))}
@@ -34,6 +34,7 @@ const on = (h: string) => path.replace(/\/$/, '').startsWith(h.replace(/\/$/, ''
     </div>
   </details>
   <div class="skilo-nav-actions">
+    <a href="/connect/" class="skilo-btn connect-mobile-nav"><span class="ctm-en">Connect MCP</span><span class="ctm-ar">اربط MCP</span></a>
     {path !== '/' && <button type="button" class="skilo-nav-search" data-hub-search aria-label="Search / بحث">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       <span class="ctm-en">Search</span><span class="ctm-ar">ابحث</span><kbd>Ctrl K</kbd>
@@ -47,3 +48,12 @@ const on = (h: string) => path.replace(/\/$/, '').startsWith(h.replace(/\/$/, ''
   document.addEventListener('click', (e) => { document.querySelectorAll('details.skilo-more[open]').forEach((d) => { if (!d.contains(e.target as Node)) d.removeAttribute('open'); }); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('details.skilo-more[open]').forEach((d) => d.removeAttribute('open')); });
 </script>
+
+<style is:global>
+/* Public MCP entry point stays visible on the first visit, including phones. */
+.skilo-nav-link.connect-nav-link { border: 1px solid var(--color-accent); color: var(--color-accent); }
+.connect-mobile-nav { display: none; font-size: 12px; padding: 7px 10px; white-space: nowrap; }
+@media (max-width: 1023px) { .connect-mobile-nav { display: inline-flex; } }
+@media (max-width: 420px) { .skilo-nav-actions { gap: 4px; } .connect-mobile-nav { font-size: 11px; padding: 6px; } }
+
+</style>

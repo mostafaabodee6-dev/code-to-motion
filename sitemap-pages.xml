@@ -431,6 +431,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://skilo.site/connect/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/docs/autoskills/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/docs/mcp/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

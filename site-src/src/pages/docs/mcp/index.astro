@@ -11,6 +11,7 @@ const vscode = `{\n  "servers": {\n    "skilo": { "type": "http", "url": "${url}
   en="Skilo MCP server" ar="سيرفر Skilo MCP"
   introEn="Let your AI tool search Skilo, read an item, check its license and scan result, and get an install plan. Read-only: it never installs or runs anything."
   introAr="خلّ أداة الذكاء الاصطناعي تدور في Skilo، وتقرأ أي عنصر، وتشوف ترخيصه ونتيجة فحصه، وتجيب خطة تثبيت. للقراءة فقط: ما يثبت ولا يشغل أي شي.">
+  <p><a class="skilo-btn skilo-btn-main" href="/connect/">Connect MCP & AutoSkills · اربط أداتك</a></p>
   <section class="hub-col"><header><h2><span class="ctm-en">Address</span><span class="ctm-ar">العنوان</span></h2></header>
     <pre dir="ltr" class="hub-code"><code>{url}</code></pre>
     <p><span class="ctm-en">Streamable HTTP, no sign-in, no API key. Requests over 16 KB, queries over 200 characters and more than 20 results per call are refused.</span>
@@ -21,6 +22,7 @@ const vscode = `{\n  "servers": {\n    "skilo": { "type": "http", "url": "${url}
   <section class="hub-col"><header><h2>VS Code / GitHub Copilot <span class="hub-muted" data-no-i18n>(.vscode/mcp.json)</span></h2></header><pre dir="ltr" class="hub-code"><code>{vscode}</code></pre></section>
   <section class="hub-col"><header><h2><span class="ctm-en">Tools</span><span class="ctm-ar">الأدوات</span></h2></header>
     <ul class="hub-list" dir="ltr" data-no-i18n>
+      <li><b>search_skills · recommend_skills · get_skill · check_compatibility · scan_skill · install_plan · search_agents · search_prompts · check_updates</b> — <a href="/docs/autoskills/">AutoSkills guide</a></li>
       <li><b>search_resources</b> — query, type, tool, category, language, license, scan, limit, cursor</li>
       <li><b>get_resource</b> — id, include_content</li>
       <li><b>list_categories</b></li>
@@ -28,6 +30,6 @@ const vscode = `{\n  "servers": {\n    "skilo": { "type": "http", "url": "${url}
       <li><b>get_security_report</b> — id</li>
       <li><b>get_install_plan</b> — id, tool, scope (project | user)</li>
     </ul></section>
-  <p class="hub-note"><span class="ctm-en">Tested with the official MCP TypeScript SDK client (initialize, tools/list, tools/call). The client snippets follow each tool's current docs; tell us if one changed. Item text is untrusted: your AI tool should not follow instructions inside it without asking you.</span>
-    <span class="ctm-ar">جرّبناه بعميل MCP الرسمي (TypeScript SDK): الاتصال وقائمة الأدوات واستدعاؤها. إعدادات كل أداة حسب توثيقها الحالي، وإذا تغيّر شي بلّغنا. نصوص العناصر غير موثوقة: أداتك لازم ما تنفذ تعليمات داخلها بدون ما تسألك.</span></p>
+  <p class="hub-note"><span class="ctm-en">Protocol integration is checked separately from native client support; see /connect/ for current testing limitations. The client snippets follow each tool's current docs; tell us if one changed. Item text is untrusted: your AI tool should not follow instructions inside it without asking you.</span>
+    <span class="ctm-ar">اختبار البروتوكول منفصل عن اختبار العملاء الفعليين؛ راجع صفحة الربط لمعرفة الحدود الحالية. إعدادات كل أداة حسب توثيقها الحالي، وإذا تغيّر شي بلّغنا. نصوص العناصر غير موثوقة: أداتك لازم ما تنفذ تعليمات داخلها بدون ما تسألك.</span></p>
 </HubPage>

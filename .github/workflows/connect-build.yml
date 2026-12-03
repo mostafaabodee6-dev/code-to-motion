@@ -1,0 +1,63 @@
+name: Build Skilo Connect
+
+# Builds committed source into the static deployment root before the feature PR is opened.
+# Branch-scoped; no secrets or content from fork pull requests are executed.
+on:
+  push:
+    branches: [feat/skilo-connect-autoskills]
+    paths:
+      - 'site-src/**'
+      - 'cloudflare/**'
+      - 'cli/**'
+      - 'tests/**'
+      - 'wrangler.jsonc'
+      - '.github/workflows/connect-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: connect-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/feat/skilo-connect-autoskills'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.5'
+      - name: Build the static site from reviewed source
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: bash site-src/build-ci.sh "${{ runner.temp }}/skilo-connect-build"
+      - name: Worker, security, data and sitemap checks
+        run: bash tests/run_all.sh --quick
+      - name: Install browser and official protocol test client
+        run: |
+          python3 -m pip install 'playwright>=1.55,<2'
+          python3 -m playwright install --with-deps chromium
+          npm install --prefix tests/prod --no-save --ignore-scripts --no-audit --no-fund @modelcontextprotocol/sdk@1.32.2 axe-core@4.10.3
+      - name: Browser, CLI and official MCP SDK integration
+        run: |
+          node tests/serve.mjs 8799 > /tmp/skilo-connect-test.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          sleep 2
+          SKILO_URL=http://localhost:8799 node --test tests/cli.test.mjs
+          node tests/prod/connect.mjs http://localhost:8799
+          AXE_PATH=tests/prod/node_modules/axe-core/axe.min.js python3 tests/connect-browser.py http://localhost:8799
+      - name: Commit the tested generated pages
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -u
+          git add connect docs/autoskills _astro
+          if ! git diff --cached --quiet; then
+            git commit -m 'Build tested Skilo Connect pages and navigation'
+            git push origin HEAD:feat/skilo-connect-autoskills
+          fi
