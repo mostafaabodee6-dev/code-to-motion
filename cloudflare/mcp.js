@@ -259,6 +259,7 @@ async function installPlan(env, url, a) {
   if (!security.installable) return { ...base, installable: false, reason: security.reasons.join(' '), security, approval_required: true };
   const dir = (a.scope === 'user' ? '~/' : '') + `${tool.skills_dir}/${it.name}`;
   return { ...base, installable: true, approval_required: true, security,
+    local_metadata: { lockfile: a.scope === 'user' ? '~/.skilo/skilo-lock.json' : 'skilo-lock.json', backup_if_replacing: `${a.scope === 'user' ? '~/' : ''}.skilo-backup/<unique-id>/${it.name}-SKILL.md` },
     warning: scan === 'warn' ? SCAN_TEXT.warn : undefined,
     files: [{ path: `${dir}/SKILL.md`, sha256: security.sha256, sha256_12: security.sha256.slice(0,12), bytes: new TextEncoder().encode(it.content).length }],
     command: `node skilo.mjs add ${it.id} --tool ${a.tool}${a.scope === 'user' ? ' --user' : ''}`,

@@ -22,6 +22,7 @@ import readline from 'node:readline/promises';
 const VERSION = '1.2.0';
 const BASE = (process.env.SKILO_URL || 'https://skilo.site').replace(/\/$/, '');
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
+const TOOL_DIRS = { 'claude-code': '.claude/skills', codex: '.agents/skills', cursor: '.agents/skills', copilot: '.agents/skills', 'gemini-cli': '.agents/skills', opencode: '.agents/skills', amp: '.agents/skills', roo: '.roo/skills', kiro: '.kiro/skills', goose: '.goose/skills', junie: '.junie/skills', trae: '.trae/skills', cline: '.agents/skills', continue: '.continue/skills', antigravity: '.agents/skills', windsurf: '.windsurf/skills', augment: '.augment/skills', 'qwen-code': '.qwen/skills' };
 const NAME_RE = /^[a-z0-9][a-z0-9._-]{0,79}$/i;
 
 const argv = process.argv.slice(2);
@@ -56,7 +57,7 @@ async function mcp(name, args) {
 }
 async function item(id) {
   if (!ID_RE.test(id)) die('that is not a Skilo id (see `search`)');
-  const r = await fetch(`${BASE}/hub/items/${String(shardOf(id)).padStart(4, '0')}.json`);
+  const r = await fetch(`${BASE}/hub/items/${String(shardOf(id)).padStart(4, '0')}.json`, { signal: AbortSignal.timeout(20000) });
   if (!r.ok) die(`could not read item data (${r.status})`);
   const it = (await r.json())[id];
   if (!it) die(`no item ${id}`);
@@ -73,12 +74,12 @@ function readLock(user) {
   try { lock = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { die('invalid lockfile: review it before continuing'); }
   if (lock?.version !== 1 || !lock.items || typeof lock.items !== 'object' || Array.isArray(lock.items)) die('invalid lockfile format');
   for (const [id, e] of Object.entries(lock.items)) {
-    if (!ID_RE.test(id) || !validSkillPath(e.path) || typeof e.tool !== 'string' || !/^[a-f0-9]{12}$/.test(e.sha256_12 || '')) die('unsafe lockfile entry');
+    if (!ID_RE.test(id) || !validSkillPath(e.path) || typeof e.tool !== 'string' || !TOOL_DIRS[e.tool] || !e.path.startsWith(TOOL_DIRS[e.tool] + '/') || !/^[a-f0-9]{12}$/.test(e.sha256_12 || '')) die('unsafe lockfile entry');
   }
   return lock;
 }
 function validSkillPath(rel) {
-  return typeof rel === 'string' && /^\.(?:claude|agents|roo|kiro|goose|junie|trae|continue)\/skills\/[a-z0-9][a-z0-9_-]{0,79}\/SKILL\.md$/i.test(rel);
+  return typeof rel === 'string' && /^\.(?:claude|agents|roo|kiro|goose|junie|trae|continue|windsurf|augment|qwen)\/skills\/[a-z0-9][a-z0-9_-]{0,79}\/SKILL\.md$/i.test(rel);
 }
 function writeLock(user, lock) {
   const root = user ? os.homedir() : process.cwd();
@@ -126,7 +127,7 @@ async function plan(id, tool, user) {
   if (source.protocol !== 'https:' || source.username || source.password || !['github.com','gitlab.com','bitbucket.org','huggingface.co','skilo.site'].includes(source.hostname)) die('unreviewed source URL');
   if (it.blocked || it.scan?.s === 'blocked' || !it.scan?.h || sha12(it.content) !== it.scan.h || /ignore\s+(all\s+)?(previous|prior|above)\s+instructions|disregard\s+(your|the)\s+(system|previous)\s+prompt|base64[^\n]{0,100}\|\s*(ba|z)?sh\b|(?:curl|wget)[^\n|]{0,200}\|\s*(?:sudo\s+)?(?:ba|z)?sh\b|--dangerously-skip-permissions|bypassPermissions|--yolo\b|[\u202a-\u202e\u2066-\u2069]/i.test(it.content)) die('security review required; installation refused');
   const rel = p.files[0].path.replace(/^~\//, '');
-  if (!validSkillPath(rel) || rel.split('/')[2] !== it.name) die('unsafe install plan path');
+  if (!validSkillPath(rel) || rel !== `${TOOL_DIRS[tool]}/${it.name}/SKILL.md`) die('unsafe install plan path');
   return { p, it };
 }
 
@@ -148,10 +149,12 @@ async function install(id, { update = false } = {}) {
   out(`  will write: ${target}  (${p.files[0].bytes} bytes, sha256 ${p.files[0].sha256_12}…)`);
   if (same) { out('  already installed and up to date'); return; }
   if (exists) out(`  replaces an existing file (a backup goes to ${path.join(root, '.skilo-backup')})${flags.force || update ? '' : ' — pass --force to allow'}`);
-  out('  nothing else is written and nothing is run.');
+  out(`  metadata: update ${lockPath(user)}`);
+  if (exists) out(`  backup: ${path.join(root, '.skilo-backup', '<unique-id>', it.name + '-SKILL.md')}`);
+  out('  only the listed skill file, lockfile and any replacement backup are written; no skill code is run.');
   if (flags['dry-run']) { out('\n(dry run: nothing written)'); return; }
   if (exists && !flags.force && !update) die('a different file is already there');
-  if (!(await confirm('\nWrite this file?'))) { out('cancelled'); return; }
+  if (!(await confirm('\nApprove these file and metadata changes?'))) { out('cancelled'); return; }
   if (exists) {
     backup(root, target, it.name);
   }
@@ -163,7 +166,7 @@ async function install(id, { update = false } = {}) {
 }
 
 async function getPacks() {
-  const r = await fetch(`${BASE}/hub/packs.json`);
+  const r = await fetch(`${BASE}/hub/packs.json`, { signal: AbortSignal.timeout(20000) });
   if (!r.ok) die(`could not read packs (${r.status})`);
   return r.json();
 }
@@ -239,7 +242,7 @@ async function main() {
       const lock = readLock(user); const e = lock.items[id] || die(`${id} is not in ${lockPath(user)}`);
       const root = user ? os.homedir() : process.cwd();
       const target = safeTarget(root, e.path);
-      out(`will remove ${target} (a backup is kept in .skilo-backup)`);
+      out(`will remove ${target}; save a backup under ${path.join(root, '.skilo-backup')}; update ${lockPath(user)}`);
       if (flags['dry-run']) return;
       if (!(await confirm('Remove it?'))) return out('cancelled');
       if (fs.existsSync(target)) {
@@ -253,7 +256,7 @@ async function main() {
     case 'doctor': {
       out(`skilo ${VERSION} · node ${process.version} · ${process.platform}`);
       if (Number(process.versions.node.split('.')[0]) < 18) out('! Node 18 or newer is needed');
-      try { const r = await fetch(`${BASE}/hub/mcp/index.json`); const ix = await r.json(); out(`server: ${BASE} ok`); out(`tools: ${ix.tools.filter((t) => t.skills_dir).map((t) => `${t.id} (${t.skills_dir})`).join(', ')}`); } catch (e) { out(`! cannot reach ${BASE}: ${e.message}`); }
+      try { const r = await fetch(`${BASE}/hub/mcp/index.json`, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(`catalog HTTP ${r.status}`); const ix = await r.json(); out(`server: ${BASE} ok`); out(`tools: ${ix.tools.filter((t) => t.skills_dir).map((t) => `${t.id} (${t.skills_dir})`).join(', ')}`); } catch (e) { out(`! cannot reach ${BASE}: ${e.message}`); }
       for (const user of [false, true]) {
         const lock = readLock(user); const root = user ? os.homedir() : process.cwd();
         for (const [id, e] of Object.entries(lock.items)) {

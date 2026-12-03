@@ -29,6 +29,7 @@ test('full hashes, exact plan and read-only update comparison', async () => {
   assert.equal(plan.installable,true); assert.equal(plan.approval_required,true);
   assert.match(plan.files[0].sha256,/^[a-f0-9]{64}$/);
   assert.equal(plan.files[0].path,'.claude/skills/pdf/SKILL.md');
+  assert.equal(plan.local_metadata.lockfile,'skilo-lock.json');
   const updates=await call('check_updates',{installed:[{id,sha256:plan.files[0].sha256},{id,sha256:'0'.repeat(64)},{id:'missing-item',sha256:'0'.repeat(64)}]});
   assert.deepEqual(updates.structuredContent.results.map(x=>x.status),['current','update_available','not_found']);
   const compat=await call('check_compatibility',{id}); assert.ok(compat.structuredContent.compatibility);

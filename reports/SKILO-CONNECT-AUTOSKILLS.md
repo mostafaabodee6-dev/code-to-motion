@@ -68,7 +68,7 @@ Primary documentation reviewed:
 
 - 32 existing Python sync/data unit tests: pass.
 - 13 Node Worker/MCP/security tests: pass, including typed searches, recommendations, all new tools, full hashes/update detection, strict schemas, unsafe paths, known injection, hostile origins, Unicode byte-size limits, rate rejection/failure and failed health probes.
-- 4 CLI integration tests: pass, including install/dry-run/no-approval refusal, lock hashes, symlinks, removal, tampered lock paths, backup containment, update approval, local edit detection and update checks.
+- 5 CLI integration tests: pass, including install/dry-run/no-approval refusal, lock hashes, symlinks, removal, tampered lock paths, backup containment, update approval, local edit detection, update checks and Windsurf folder/metadata plan verification.
 - Official MCP SDK: initialize/listTools/all nine new tools/invalid path: pass against local Worker.
 - Playwright/Chromium 158: public page without login, all nine client selectors, copying, real recommendations, exact-plan display, health failure/recovery, homepage CTA, public docs, no page exceptions, horizontal containment at 375/768/1440 pixels in RTL and LTR: pass.
 - Additional verification: existing browser suite passes 26 pages × 3 viewports; Connect passes axe WCAG 2 A/AA serious/critical checks and theme switching.

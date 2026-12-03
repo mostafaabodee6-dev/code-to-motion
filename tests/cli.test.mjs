@@ -70,3 +70,11 @@ test('cli: update requires approval, verifies full hash and doctor detects edits
   assert.notEqual(fs.readFileSync(f,'utf8'),'local changes');
   assert.match(run(['check-updates'],dir).out,/current/);
 });
+
+
+test('cli: documented Windsurf folder and metadata are included in the approval plan', () => {
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'skilo-windsurf-'));
+  const dry=run(['add',ID,'--tool','windsurf','--dry-run'],dir);
+  assert.ok(dry.ok,dry.out);assert.match(dry.out,/\.windsurf[/\\]skills/);assert.match(dry.out,/metadata: update .*skilo-lock.json/);
+  assert.ok(!fs.existsSync(path.join(dir,'.windsurf')));
+});
