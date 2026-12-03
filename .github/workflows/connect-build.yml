@@ -41,7 +41,7 @@ jobs:
         run: |
           python3 -m pip install 'playwright>=1.55,<2'
           python3 -m playwright install --with-deps chromium
-          npm install --prefix tests/prod --no-save --ignore-scripts --no-audit --no-fund @modelcontextprotocol/sdk@1.32.2
+          npm install --prefix tests/prod --no-save --ignore-scripts --no-audit --no-fund @modelcontextprotocol/sdk@1.32.2 axe-core@4.10.3
       - name: Browser, CLI and official MCP SDK integration
         run: |
           node tests/serve.mjs 8799 > /tmp/skilo-connect-test.log 2>&1 &
@@ -50,7 +50,7 @@ jobs:
           sleep 2
           SKILO_URL=http://localhost:8799 node --test tests/cli.test.mjs
           node tests/prod/connect.mjs http://localhost:8799
-          python3 tests/connect-browser.py http://localhost:8799
+          AXE_PATH=tests/prod/node_modules/axe-core/axe.min.js python3 tests/connect-browser.py http://localhost:8799
       - name: Commit the tested generated pages
         run: |
           git config user.name 'github-actions[bot]'

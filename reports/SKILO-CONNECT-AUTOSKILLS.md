@@ -71,9 +71,11 @@ Primary documentation reviewed:
 - 4 CLI integration tests: pass, including install/dry-run/no-approval refusal, lock hashes, symlinks, removal, tampered lock paths, backup containment, update approval, local edit detection and update checks.
 - Official MCP SDK: initialize/listTools/all nine new tools/invalid path: pass against local Worker.
 - Playwright/Chromium 158: public page without login, all nine client selectors, copying, real recommendations, exact-plan display, health failure/recovery, homepage CTA, public docs, no page exceptions, horizontal containment at 375/768/1440 pixels in RTL and LTR: pass.
+- Additional verification: existing browser suite passes 26 pages × 3 viewports; Connect passes axe WCAG 2 A/AA serious/critical checks and theme switching.
+- Lighthouse 12, local Chromium 158, desktop/provided throttling: `/connect/` and `/docs/autoskills/` each score 100 performance / 100 accessibility / 100 SEO; CLS 0.0011 / 0.0066. A non-scoring accessible-name/visible-label manual audit remains in the inherited shared chrome. These are local lab values, not field performance.
 - Astro production build: 2,628 pages successfully built.
 - Static site validation: 2,633 HTML pages checked; data, licenses, internal links and sitemap: pass.
-- Wrangler 4.170.0 dry-run: Worker bundles successfully with rate-limit and asset bindings. Final binding verification is part of deployment.
+- Wrangler 4.170.0 dry-run: Worker bundles successfully with rate-limit, Analytics Engine and asset bindings. Final binding verification is part of deployment.
 
 These are local implementation checks, not a claim that all native editors were installed and tested or that the new version is already live.
 

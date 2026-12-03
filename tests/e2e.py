@@ -6,7 +6,7 @@ item pages (server copy replaced by the interactive view, install steps per tool
 no horizontal overflow on mobile / tablet / desktop, and axe-core accessibility checks (serious/critical = fail).
 Usage: python3 tests/e2e.py [base_url] [path to axe.min.js]
 """
-import asyncio, json, sys
+import asyncio, json, sys, os
 from pathlib import Path
 from playwright.async_api import async_playwright
 
@@ -23,7 +23,7 @@ def check(cond, msg):
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch()
+        b = await p.chromium.launch(executable_path=os.environ.get('CHROME_PATH') or None, args=['--no-sandbox'])
         for vp, (w, h) in VIEWPORTS.items():
             ctx = await b.new_context(viewport={"width": w, "height": h})
             pg = await ctx.new_page()

@@ -12,6 +12,11 @@ with sync_playwright() as p:
  page.goto(BASE+'/connect/',wait_until='networkidle')
  page.locator('#connect-health').filter(has_text='الخادم والكتالوج استجابوا').wait_for()
  assert page.locator('#connect-cli').get_attribute('aria-disabled')=='false'
+ # Verify the inherited theme control works in both modes.
+ page.locator('[data-theme-toggle]:visible').first.click()
+ page.locator('[data-theme-toggle]:visible').first.click()
+ assert page.evaluate('document.documentElement.classList.contains("dark")')
+ page.locator('[data-theme-toggle]:visible').first.click()
  assert not page.locator('input[type=password]').count()
  for width in [375,768,1440]:
   for lang in ['ar','en']:
@@ -34,7 +39,11 @@ with sync_playwright() as p:
  page.locator('#auto-results article button').first.click()
  page.locator('#auto-results article pre').first.wait_for()
  assert 'approval_required' in page.locator('#auto-results article pre').first.inner_text()
- page.screenshot(path='/tmp/skilo-connect-desktop.png',full_page=True)
+ page.screenshot(path=str(Path(os.environ.get('SCREENSHOT_DIR','/tmp'))/'skilo-connect-desktop.png'),full_page=True)
+ if os.environ.get('AXE_PATH'):
+  page.add_script_tag(path=os.environ['AXE_PATH'])
+  violations=page.evaluate("async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}})).violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>v.id+': '+v.nodes.map(n=>n.target.join(' ')).join(', '))")
+  assert not violations,violations
  # A failed health request must disable actions, even following a previous success.
  page.route('**/mcp/health',lambda route: route.fulfill(status=503,content_type='application/json',body='{"status":"unavailable"}'))
  page.locator('#connect-check').click()
@@ -46,7 +55,7 @@ with sync_playwright() as p:
  page.locator('#connect-health').filter(has_text='Server and catalog responded').wait_for()
  page.set_viewport_size({'width':375,'height':900})
  page.evaluate("document.documentElement.lang='ar';document.documentElement.dir='rtl'")
- page.screenshot(path='/tmp/skilo-connect-mobile.png',full_page=True)
+ page.screenshot(path=str(Path(os.environ.get('SCREENSHOT_DIR','/tmp'))/'skilo-connect-mobile.png'),full_page=True)
  page.goto(BASE+'/',wait_until='domcontentloaded')
  assert page.locator('.skilo-hero a[href="/connect/"]').is_visible()
  page.goto(BASE+'/docs/autoskills/',wait_until='domcontentloaded')

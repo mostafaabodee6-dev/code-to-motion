@@ -19,6 +19,8 @@ test('new tools search real typed records and explain recommendations', async ()
   assert.equal(r.isError,false); assert.ok(r.structuredContent.results.length);
   assert.ok(r.structuredContent.results.every(x=>x.reasons.length && x.tools.includes('cursor')));
   assert.equal(r.structuredContent.approval_required,true);
+  assert.ok(r.structuredContent.results[0].stack_matches.length, 'stack-specific recommendations must outrank unrelated generic task matches');
+  assert.ok(r.structuredContent.results[0].task_matches.length, 'matching the stated task must affect recommendation order');
 });
 
 test('full hashes, exact plan and read-only update comparison', async () => {

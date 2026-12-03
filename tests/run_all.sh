@@ -14,7 +14,7 @@ for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:$PORT/ && break;
 AXE_DIR=$(mktemp -d); (cd "$AXE_DIR" && npm pack axe-core@4.10.3 --silent >/dev/null && tar xzf axe-core-*.tgz)
 echo "== browser: pages, search, tool picker, item pages, theme, responsive (mobile/tablet/desktop), accessibility (axe)"
 python3 tests/e2e.py http://localhost:$PORT "$AXE_DIR/package/axe.min.js"
-python3 tests/connect-browser.py http://localhost:$PORT
+AXE_PATH="$AXE_DIR/package/axe.min.js" python3 tests/connect-browser.py http://localhost:$PORT
 echo "== Skilo CLI against the local server"
 SKILO_URL=http://localhost:$PORT node --test tests/cli.test.mjs
 echo "== performance budgets (Lighthouse, desktop)"

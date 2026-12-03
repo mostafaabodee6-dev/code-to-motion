@@ -138,18 +138,33 @@ function validate(schema, value, name = 'arguments') {
 }
 
 async function recommend(env, url, a) {
-  const terms = [...(a.frameworks || []), ...(a.languages || []), ...words(a.requirements || '')].map(t => t.toLowerCase().trim()).filter(Boolean);
-  const queries = [...new Set(terms)].slice(0, 4).map(t => words(t).slice(0,2).join(' ')).filter(Boolean);
+  const signals = [...(a.frameworks || []).map(term => ({ term, weight: 400 })), ...(a.languages || []).map(term => ({ term, weight: 300 })), ...words(a.requirements || '').map(term => ({ term, weight: 100 }))];
+  const seen = new Set();
+  const selected = signals.map(s => ({ ...s, term: words(s.term).slice(0,2).join(' ') })).filter(s => s.term && !seen.has(s.term) && seen.add(s.term)).slice(0,4);
+  const queries = selected.map(s => s.term);
   if (!queries.length) throw new UserError('Provide frameworks, languages or requirements.');
   const all = await Promise.all(queries.map(query => search(env, url, { query, type: 'skill', tool: a.tool, limit: 20, _shards: 6 })));
   const candidates = new Map();
   all.forEach((r, i) => r.results.forEach((x, rank) => {
     if (!x.has_text || !x.license || x.scan === 'blocked') return;
     const entry = candidates.get(x.id) || { ...x, score: 0, reasons: [] };
-    entry.score += 100 - rank + (x.quality || 0) / 10;
+    entry.score += selected[i].weight - rank + (x.quality || 0) / 10;
     entry.reasons.push(`Catalog match: ${queries[i]}; documented compatibility: ${a.tool}`);
     candidates.set(x.id, entry);
   }));
+  // Prefer candidates that match the supplied stack, rather than unrelated high-quality task matches.
+  const stack = [...(a.frameworks || []), ...(a.languages || [])].map(t => t.toLowerCase().replace(/[^a-z0-9]/g, ''));
+  const tasks = words(a.requirements || '');
+  for (const candidate of candidates.values()) {
+    const text = `${candidate.title} ${candidate.description} ${candidate.id}`.toLowerCase();
+    const normalized = text.replace(/[^a-z0-9]/g, '');
+    candidate.stack_matches = stack.filter(t => t.length > 1 && normalized.includes(t));
+    const taskAliases = { testing: ['testing','test','jest','vitest','playwright','rtl'], test: ['test','testing','jest','vitest','playwright'], deployment: ['deploy','deployment','hosting'] };
+    candidate.task_matches = tasks.filter(t => (taskAliases[t] || [t]).some(word => text.includes(word)));
+    candidate.score += candidate.stack_matches.length * 500 + candidate.task_matches.length * 600;
+    if (candidate.task_matches.length) candidate.reasons.push(`Requirements: ${candidate.task_matches.join(', ')}`);
+    if (candidate.stack_matches.length) candidate.reasons.push(`Project stack: ${candidate.stack_matches.join(', ')}`);
+  }
   return { results: [...candidates.values()].sort((a,b) => b.score - a.score || a.id.localeCompare(b.id)).slice(0, a.limit || 5), considered_signals: queries, approval_required: true, note: 'Deterministic term and quality ranking, not an AI model. Run scan_skill and install_plan before presenting a plan for user approval. This server never installs files.' };
 }
 
