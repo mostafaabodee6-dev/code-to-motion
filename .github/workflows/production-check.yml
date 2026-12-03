@@ -30,4 +30,6 @@ jobs:
         working-directory: tests/prod
         run: npm install --no-save --ignore-scripts --no-audit --no-fund @modelcontextprotocol/sdk@1.32.2
       - name: Smoke test https://skilo.site
-        run: node tests/prod/smoke.mjs https://skilo.site
+        run: |
+          node tests/prod/smoke.mjs https://skilo.site
+          node tests/prod/connect.mjs https://skilo.site

@@ -30,3 +30,8 @@ sync/
 
 # Reports (repository only)
 reports/
+
+# Development and package staging are never public assets
+tests/
+npm/
+**/node_modules/

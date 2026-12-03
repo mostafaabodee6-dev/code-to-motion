@@ -1,4 +1,5 @@
 ---
+import { HUB_REPO_ROOT } from '../lib/hub-build';
 // One page per content type (Skills, Agents, MCP servers, …), built on the live hub data.
 // For installable types the visitor first picks the AI tool they use; the list then only shows items marked
 // Native or Compatible for that tool, and item pages give install steps for it.
@@ -19,7 +20,7 @@ const live = types.length === 1 ? `type:${types[0]}` : '';
 let pickTools: { id: string; name: string }[] | undefined;
 if (toolFirst) {
   try {
-    const c = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), '../code-to-motion/sync/compat.json'), 'utf-8'));
+    const c = JSON.parse(fs.readFileSync(path.resolve(HUB_REPO_ROOT, 'sync/compat.json'), 'utf-8'));
     const ok = (t: string) => types.some((k) => { const r = c.by_type[k]; if (!r || r === 'none') return false; const v = r[t] ?? r['*']; return v === 'native' || v === 'compatible'; });
     pickTools = c.tools.filter((t: any) => ok(t.id)).map((t: any) => ({ id: t.id, name: t.name }));
   } catch { pickTools = undefined; }

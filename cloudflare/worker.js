@@ -207,7 +207,7 @@ export default {
       url.pathname = p.slice(PREFIX.length) || '/';
       return Response.redirect(url.toString(), 301);
     }
-    if (p === '/mcp' || p === '/mcp/') return handleMcp(request, env);
+    if (p === '/mcp' || p === '/mcp/' || p === '/mcp/health') return handleMcp(request, env);
     if ((p === '/item/' || p === '/item') && url.searchParams.get('id')) {
       const id = url.searchParams.get('id').toLowerCase();
       if (ID_RE.test(id)) return Response.redirect(`${url.origin}/i/${id}/`, 301);

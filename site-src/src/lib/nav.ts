@@ -1,6 +1,7 @@
 // Shared site navigation: the top bar (SkiloNav.astro) and the phone drawer (Sidebar.astro) use the same lists.
 export type NavLink = { href: string; en: string; ar: string };
 export const MAIN_NAV: NavLink[] = [
+  { href: '/connect/', en: 'Connect MCP', ar: 'اربط MCP' },
   { href: '/explore/', en: 'Explore', ar: 'استكشف' },
   { href: '/goals/', en: 'By goal', ar: 'حسب هدفك' },
   { href: '/best/', en: 'Best', ar: 'الأفضل' },

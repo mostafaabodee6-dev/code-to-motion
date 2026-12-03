@@ -1,0 +1,76 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { clients, endpoint, discoveryEn, discoveryAr } from '../../lib/connect-clients';
+export const prerender = true;
+---
+<HubPage title="Skilo Connect & AutoSkills — Connect MCP without sign-in" description="Connect your AI tool to Skilo. Discover relevant skills, review compatibility, licenses and security, and approve local installation. ربط Skilo واختيار السكلز بدون تسجيل دخول." en="Connect & AutoSkills" ar="اربط أداتك. واختَر السكلز المناسبة." introEn="One public catalog inside your AI tool. Discover, review, then approve. No Skilo account or API key." introAr="كتالوج Skilo داخل أداتك: اكتشف، راجع، ثم وافق. بدون حساب Skilo أو مفتاح API." canonical="https://skilo.site/connect/" wide>
+  <div class="connect-shell">
+    <section class="connect-card connect-status" aria-labelledby="health-title">
+      <div><h2 id="health-title"><span class="ctm-en">Live server check</span><span class="ctm-ar">فحص الخادم الآن</span></h2>
+        <p id="connect-health" role="status" aria-live="polite"><span class="ctm-en">Not checked yet.</span><span class="ctm-ar">لم يُفحص بعد.</span></p>
+        <p class="connect-muted"><span class="ctm-en">This checks the server from this browser. It cannot detect a connection inside your editor.</span><span class="ctm-ar">الفحص من متصفحك للخادم؛ لا يثبت اتصال المحرر عندك.</span></p></div>
+      <button id="connect-check" class="skilo-btn" type="button"><span class="ctm-en">Check again</span><span class="ctm-ar">إعادة الفحص</span></button>
+    </section>
+    <div class="connect-steps"><span><b>01</b> <span class="ctm-en">Choose your tool</span><span class="ctm-ar">اختَر أداتك</span></span><span><b>02</b> <span class="ctm-en">Connect MCP</span><span class="ctm-ar">اربط MCP</span></span><span><b>03</b> <span class="ctm-en">Review & approve</span><span class="ctm-ar">راجع ووافق</span></span></div>
+    <section class="connect-card" aria-labelledby="client-title">
+      <h2 id="client-title"><span class="ctm-en">Choose your AI tool</span><span class="ctm-ar">أداة الذكاء الاصطناعي اللي تستخدمها</span></h2>
+      <div class="connect-clients" role="group" aria-label="AI clients / أدوات الذكاء الاصطناعي">
+        {clients.map((c, i) => <button type="button" class="connect-client" data-client={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>)}
+      </div>
+      <noscript><p>JavaScript is needed for live checks and tool selection. / فعّل JavaScript للفحص واختيار الأداة.</p></noscript>
+      {clients.map((c, i) => <article data-client-panel={c.id} hidden={i !== 0} class="connect-client-panel">
+        <div class="connect-panel-head"><h3>{c.name}</h3><span class="connect-tag"><span class="ctm-en">Client not tested end to end</span><span class="ctm-ar">العميل لم يُختبر بالكامل</span></span></div>
+        <p class="connect-muted" dir="ltr">{c.file}</p>
+        <div class="connect-code"><pre dir="ltr"><code>{c.code}</code></pre><button type="button" data-copy={c.code} class="skilo-btn"><span class="ctm-en">Copy</span><span class="ctm-ar">نسخ</span></button></div>
+        <p><span class="ctm-en">{c.en}</span><span class="ctm-ar">{c.ar}</span></p>
+        <div class="connect-links"><a href={c.docs} target="_blank" rel="noopener noreferrer"><span class="ctm-en">Official instructions ↗</span><span class="ctm-ar">التوثيق الرسمي ↗</span></a>
+          {'link' in c && <a href={c.link} class="skilo-btn" data-one-click aria-disabled="true" tabindex="-1"><span class="ctm-en">Open in {c.name}</span><span class="ctm-ar">افتح في {c.name}</span></a>}
+        </div>
+        {c.verify && <p class="connect-muted" dir="ltr">{c.verify}</p>}
+      </article>)}
+      <p class="connect-muted"><span class="ctm-en">Configuration formats reviewed against official documentation on 3 Dec 2026. One-click links open the client's approval flow; they do not prove a connection. Merge JSON instead of replacing existing settings.</span><span class="ctm-ar">راجعنا الإعدادات مقابل التوثيق الرسمي في 3 ديسمبر 2026. روابط الربط تفتح نافذة الموافقة داخل الأداة ولا تعني نجاح الاتصال. ادمج JSON مع إعداداتك الحالية.</span></p>
+    </section>
+    <section class="connect-card" aria-labelledby="auto-title">
+      <div class="connect-panel-head"><h2 id="auto-title">AutoSkills</h2><span class="connect-tag"><span class="ctm-en">No project upload</span><span class="ctm-ar">بدون رفع المشروع</span></span></div>
+      <p><span class="ctm-en">Preview recommendations with a few technology names. The form sends only what you type, and never reads local files.</span><span class="ctm-ar">جرّب الترشيحات بأسماء التقنيات. نرسل فقط النص الذي تكتبه هنا، ولا نقرأ ملفات جهازك.</span></p>
+      <form id="autoskills-form">
+        <div class="connect-fields">
+          <label><span class="ctm-en">Frameworks (comma separated)</span><span class="ctm-ar">الأطر — افصل بفاصلة</span><input name="frameworks" maxlength="200" placeholder="Next.js, React, Tailwind" /></label>
+          <label><span class="ctm-en">Languages (comma separated)</span><span class="ctm-ar">اللغات — افصل بفاصلة</span><input name="languages" maxlength="200" placeholder="TypeScript, Python" /></label>
+          <label><span class="ctm-en">Development tool</span><span class="ctm-ar">أداة التطوير</span><select name="tool">{clients.filter(c => !['claude', 'other'].includes(c.id)).map(c => <option value={c.id}>{c.name}</option>)}</select></label>
+        </div>
+        <label><span class="ctm-en">Requirements (no secrets)</span><span class="ctm-ar">الاحتياجات — بدون أسرار</span><textarea name="requirements" maxlength="200" rows="2" placeholder="Testing, accessibility, deployment… / اختبارات، إتاحة، نشر…"></textarea></label>
+        <button type="submit" class="skilo-btn skilo-btn-main"><span class="ctm-en">Find my skills</span><span class="ctm-ar">رشّح لي السكلز</span></button>
+      </form>
+      <p id="auto-status" role="status" aria-live="polite"></p><div id="auto-results"></div>
+      <p class="connect-muted"><span class="ctm-en">Ranked by catalog matches, compatibility and quality; no language model. A recommendation is not a security approval.</span><span class="ctm-ar">الترتيب حسب التطابق والتوافق والجودة، بدون نموذج لغوي. الترشيح لا يعني اعتمادًا أمنيًا.</span></p>
+    </section>
+    <section class="connect-card" aria-labelledby="prompt-title">
+      <h2 id="prompt-title"><span class="ctm-en">Let your AI choose — with your approval</span><span class="ctm-ar">خلّ الذكاء الاصطناعي يختار — بموافقتك</span></h2>
+      <p><span class="ctm-en">After connecting, paste this into your AI tool. It inspects the project locally and requests approval for the exact installation plan.</span><span class="ctm-ar">بعد الربط، انسخ البرومبت لأداتك. تفحص المشروع محليًا وتطلب موافقتك على خطة التثبيت المحددة.</span></p>
+      <div class="connect-code ctm-en"><pre dir="ltr"><code>{discoveryEn}</code></pre><button type="button" data-copy={discoveryEn} class="skilo-btn">Copy prompt</button></div>
+      <div class="connect-code ctm-ar"><pre dir="rtl"><code>{discoveryAr}</code></pre><button type="button" data-copy={discoveryAr} class="skilo-btn">نسخ البرومبت</button></div>
+    </section>
+    <section class="connect-card" aria-labelledby="cli-title"><h2 id="cli-title"><span class="ctm-en">Local installation with Skilo CLI</span><span class="ctm-ar">التثبيت المحلي باستخدام Skilo CLI</span></h2>
+      <p><span class="ctm-en">Node.js 18+. Download the official CLI, review it, then run it locally. Each change needs your approval. The npm package returned 404 on 3 Dec 2026; npm installation is not advertised.</span><span class="ctm-ar">يتطلب Node.js 18 أو أحدث. نزّل CLI الرسمي وراجعه ثم شغّله محليًا. كل تغيير يحتاج موافقتك. حزمة npm رجعت 404 في 3 ديسمبر 2026، لذلك لا نعرض أمر تثبيت npm.</span></p>
+      <a class="skilo-btn" id="connect-cli" href="/cli/skilo.mjs" download="skilo.mjs" aria-disabled="true" tabindex="-1"><span class="ctm-en">Download official CLI</span><span class="ctm-ar">تنزيل CLI الرسمي</span></a>
+      <p class="connect-muted"><span class="ctm-en">Example: first review the dry run; installation, updates and removal ask again.</span><span class="ctm-ar">مثال: راجع المعاينة أولًا؛ التثبيت والتحديث والحذف يطلبون الموافقة.</span></p>
+      <div class="connect-code"><pre dir="ltr"><code>{`node skilo.mjs search pdf --tool claude-code
+node skilo.mjs add 01-skill-skills-pdf-skill-md --tool claude-code --dry-run
+node skilo.mjs add 01-skill-skills-pdf-skill-md --tool claude-code
+node skilo.mjs check-updates
+node skilo.mjs update
+node skilo.mjs doctor
+node skilo.mjs remove 01-skill-skills-pdf-skill-md`}</code></pre></div>
+      <p><a href="/docs/autoskills/"><span class="ctm-en">Read the safety, privacy and troubleshooting guide →</span><span class="ctm-ar">دليل الأمان والخصوصية وحل المشاكل ←</span></a></p>
+    </section>
+    <p id="connect-copy-status" role="status" aria-live="polite"></p>
+  </div>
+</HubPage>
+<style>
+.connect-shell{display:grid;gap:24px;margin-top:28px;min-width:0}.connect-card{padding:clamp(18px,3vw,32px);border:1px solid var(--color-border);border-radius:20px;background:var(--color-surface-1);min-width:0}.connect-card h2{font-size:clamp(19px,2vw,25px);font-weight:700;margin-bottom:12px}.connect-card p{line-height:1.85;margin-block:12px}.connect-muted{color:var(--color-text-secondary);font-size:13px}.connect-status,.connect-panel-head,.connect-links{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.connect-status{background:var(--agentry-glow),var(--color-surface-1)}.connect-steps{display:flex;flex-wrap:wrap;gap:16px 30px;color:var(--color-text-secondary)}.connect-steps b{color:var(--color-accent);font-family:var(--font-mono);margin-inline-end:8px}.connect-clients{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.connect-client{padding:10px 14px;border:1px solid var(--color-border);border-radius:10px;cursor:pointer;background:var(--color-surface-2);font-size:14px}.connect-client[aria-pressed=true]{border-color:var(--color-accent);background:var(--color-accent-light);color:var(--color-text-primary)}.connect-client:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}.connect-client-panel h3{font-size:20px;font-weight:700}.connect-tag{font-size:12px;padding:5px 10px;background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:24px}.connect-code{margin-block:16px;position:relative;min-width:0}.connect-code pre{max-height:300px;overflow:auto;padding:18px;border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface-0);font:13px/1.9 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}.connect-code button{margin-top:10px}.connect-links a:not(.skilo-btn),.connect-card>p>a{color:var(--color-accent);text-decoration:underline}.connect-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.connect-card label{display:grid;gap:8px;font-size:14px;margin-block:16px}.connect-card input,.connect-card select,.connect-card textarea{width:100%;min-width:0;padding:12px;border:1px solid var(--color-border);border-radius:10px;color:var(--color-text-primary);background:var(--color-surface-0)}.connect-card textarea{resize:vertical}#auto-results{display:grid;gap:14px}#auto-results article{border:1px solid var(--color-border);border-radius:12px;padding:18px}#auto-results a{color:var(--color-accent);text-decoration:underline}#auto-results pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}[aria-disabled=true]{opacity:.55;cursor:not-allowed}@media(max-width:640px){.connect-fields{grid-template-columns:1fr}.connect-card{border-radius:14px}.connect-client{flex-grow:1}.connect-links{justify-content:flex-start}}
+</style>
+<script>
+  import { initConnect } from '../../lib/connect-browser';
+  initConnect();
+</script>

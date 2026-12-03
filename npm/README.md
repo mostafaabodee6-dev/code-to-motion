@@ -24,3 +24,7 @@ What it does and does not do:
 
 The security report is a static text check with listed rules, not a guarantee that an item is safe.
 Docs: https://skilo.site/docs/cli/ · Rules: https://skilo.site/docs/security-scan/
+
+## AutoSkills (1.2.0)
+
+`node skilo.mjs recommend "React testing" --tool cursor` previews recommendations. `check <id> --tool <tool>` reviews compatibility and the full install plan; `check-updates` compares installed hashes without changing files. See https://skilo.site/connect/ and https://skilo.site/docs/autoskills/. npm publication is a separate manual release; do not assume this package is on the registry.

@@ -1,7 +1,8 @@
 // Build-time access to the synced data (hub/ at the repo root). Set SKILO_HUB to point elsewhere.
 import fs from 'node:fs';
 import path from 'node:path';
-const DIR = process.env.SKILO_HUB || path.resolve(process.cwd(), '../code-to-motion/hub');
+const DIR = process.env.SKILO_HUB || (fs.existsSync(path.resolve(process.cwd(), '../hub/meta.json')) ? path.resolve(process.cwd(), '../hub') : path.resolve(process.cwd(), '../code-to-motion/hub'));
+export const HUB_REPO_ROOT = path.resolve(DIR, '..');
 export function hubJSON<T>(file: string, fallback: T): T {
   try { return JSON.parse(fs.readFileSync(path.join(DIR, file), 'utf-8')) as T; } catch { return fallback; }
 }

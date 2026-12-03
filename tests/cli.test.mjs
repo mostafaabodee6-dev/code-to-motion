@@ -39,3 +39,34 @@ test('cli: refuses symlinks and items without copied text', () => {
   assert.equal(m.ok, false);
   assert.equal(run(['add', '../../etc', '--tool', 'cursor', '--yes'], dir).ok, false);
 });
+
+test('cli: refuses tampered lock paths, symlinked lockfiles and backup directories', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'skilo-lock-'));
+  const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'skilo-outside-'));
+  const victim = path.join(outside, 'victim.md'); fs.writeFileSync(victim, 'keep');
+  const malicious = {version:1,items:{[ID]:{path:victim,tool:'cursor',sha256_12:'0'.repeat(12)}}};
+  fs.writeFileSync(path.join(dir,'skilo-lock.json'),JSON.stringify(malicious));
+  assert.equal(run(['remove',ID,'--yes'],dir).ok,false); assert.equal(fs.readFileSync(victim,'utf8'),'keep');
+  fs.unlinkSync(path.join(dir,'skilo-lock.json'));
+  fs.symlinkSync(victim,path.join(dir,'skilo-lock.json'));
+  const result=run(['add',ID,'--tool','cursor','--yes'],dir);
+  assert.equal(result.ok,false);assert.match(result.out,/symlink/);assert.equal(fs.readFileSync(victim,'utf8'),'keep');
+  fs.unlinkSync(path.join(dir,'skilo-lock.json'));
+  fs.symlinkSync(outside,path.join(dir,'.skilo-backup'));
+  assert.equal(run(['add',ID,'--tool','cursor','--yes'],dir).ok,false);
+  assert.equal(fs.existsSync(path.join(dir,'.agents')),false);
+});
+
+test('cli: update requires approval, verifies full hash and doctor detects edits', () => {
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'skilo-update-'));
+  assert.ok(run(['add',ID,'--tool','claude-code','--yes'],dir).ok);
+  const f=path.join(dir,'.claude/skills/pdf/SKILL.md');
+  const lock=JSON.parse(fs.readFileSync(path.join(dir,'skilo-lock.json'),'utf8'));
+  assert.match(lock.items[ID].sha256,/^[a-f0-9]{64}$/);
+  fs.writeFileSync(f,'local changes');
+  assert.equal(run(['update',ID],dir).ok,false);assert.equal(fs.readFileSync(f,'utf8'),'local changes');
+  assert.equal(run(['doctor'],dir).ok,false);
+  assert.ok(run(['update',ID,'--yes'],dir).ok);
+  assert.notEqual(fs.readFileSync(f,'utf8'),'local changes');
+  assert.match(run(['check-updates'],dir).out,/current/);
+});

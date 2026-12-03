@@ -11,7 +11,7 @@ rm -rf "$WORK/dash"; mkdir -p "$WORK"
 ln -sfn "$ROOT" "$WORK/code-to-motion"
 cp -a "$ROOT/site-src" "$WORK/dash"
 cd "$WORK/dash"
-while IFS= read -r f; do mkdir -p "public/$(dirname "$f")"; cp "$ROOT/$f" "public/$f"; done < public-manifest.txt
+while IFS= read -r f; do mkdir -p "public/$(dirname "$f")"; if [ "$f" != "cli/skilo.mjs" ]; then cp "$ROOT/$f" "public/$f"; fi; done < public-manifest.txt
 npm ci --no-audit --no-fund --ignore-scripts >/dev/null
 npx astro build > /tmp/skilo-astro.log 2>&1 || { tail -40 /tmp/skilo-astro.log; exit 1; }
 grep -E "page\(s\) built" /tmp/skilo-astro.log

@@ -69,7 +69,8 @@ test('mcp: handshake, tools/list and notifications', async () => {
   assert.equal(r.status, 202);
   j = await (await rpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' })).json();
   const names = j.result.tools.map((t) => t.name).sort();
-  assert.deepEqual(names, ['get_compatibility', 'get_install_plan', 'get_resource', 'get_security_report', 'list_categories', 'search_resources']);
+  assert.equal(names.length, 15);
+  assert.ok(['search_skills', 'recommend_skills', 'get_skill', 'check_compatibility', 'scan_skill', 'install_plan', 'search_agents', 'search_prompts', 'check_updates'].every(n => names.includes(n)));
   assert.ok(j.result.tools.every((t) => t.annotations.readOnlyHint === true));
   j = await (await rpc({ jsonrpc: '2.0', id: 3, method: 'nope' })).json();
   assert.equal(j.error.code, -32601);
