@@ -136,3 +136,27 @@ Validation after the configuration fix: 13 Worker/MCP/security tests passed, and
 A live protocol check initialized MCP successfully but `search_skills` returned JSON-RPC internal error HTTP 500. The catalog wrapper added `cache.match` and `cache.put` around every Static Assets read. Cloudflare counts Cache API calls against subrequest limits, while Static Assets already provides its own version-aware edge cache. The wrapper now relies on native asset caching, deduplicates concurrent reads within the request and caps asset reads at 45. Recommendation fan-out is capped at five card shards per signal to remain within that budget. Sanitized error logging records only an error class, never request text or identifiers.
 
 Validation: 14 Worker/MCP/security tests, six CLI tests, the official SDK's nine-tool integration and static link/data/sitemap validation pass locally. The regression test simulates cache-call overhead, verifies no redundant Cache API calls occur, checks concurrent read deduplication and enforces the hard read budget. A fresh production SDK check follows rollout; native editor certification remains separate.
+
+## Guided setup and project plans — 2026-12-03
+
+The public `/connect/` flow now guides client selection, configuration and a read-only test run inside the chosen client. A manual success confirmation is labeled as the user's report, resets when the client changes, and is never persisted or included in shared links. The browser health check remains independent. The evidence panel distinguishes documentation review, official SDK protocol coverage and incomplete native-client testing.
+
+Editable presets cover Next.js, Expo, Remotion and UI design. Recommendations default to three, deduplicate normalized titles and penalize already-covered stack/task signals. Each suggestion explains overlap; deterministic lexical ranking is still bounded to four signals and five card shards per signal. Presets are search summaries, not pre-vetted or automatically installed bundles.
+
+Installation plans show compatibility, license, source, destination files, metadata/backup paths and warnings in readable text. Full SHA-256 and JSON remain expandable. Selection and personalized prompts never authorize installation. No local write, download, install, update or removal is triggered by these controls.
+
+Local saving is explicit and uses `skilo-connect-plan-v1` in localStorage. Shared plans carry versioned bounded data in a URL fragment: three editable summary fields, an allowlisted client and at most three validated IDs. Unknown properties are stripped; malformed, oversized and unsafe IDs are rejected. The fragment is not sent in HTTP requests, but browser history, recipients and browser extensions can read it. Existing copied links cannot be revoked. Never include credentials. Restoring a plan does not automatically send the summary to MCP; health checks run independently. Fresh source/license/hash/compatibility checks and explicit human approval are required before installation.
+
+Deployment uses the existing GitHub Actions build, generated static assets and Cloudflare Worker. `bash site-src/build-ci.sh` builds pages; `bash tests/run_all.sh` validates them. The Connect feature workflow is scoped to `feat/connect-guided-setup` and commits tested generated output before merge. Production health and the official SDK smoke scripts verify the deployed endpoint after rollout. Analytics Engine remains optional and disabled; npm publication and native-client certification remain separate limitations.
+
+### Guided setup validation results
+
+- Production build: 2,628 pages; generated data/link/sitemap validator: 2,633 HTML pages and 7,646 deployable files passed.
+- Node Worker/MCP/security/share-state tests: 17 passed. Python catalog/sync tests: 32 passed. CLI integration: six passed.
+- Official MCP SDK: initialize, listTools, all nine AutoSkills tools and invalid-path handling passed locally against the Worker.
+- Connect Chromium tests: all nine client selectors, clipboard, recommendations, readable plans, manual confirmation reset, local save/restore/delete, share-link restore including same-tab fragment navigation, inert injected HTML, Arabic/English at three widths, theme changes, failed-health recovery and axe serious/critical checks passed.
+- Existing browser regression suite: 26 pages × three viewports passed, including catalog search, tool picker, item pages and themes.
+
+Native-client end-to-end certification remains unavailable. A manually confirmed client test is never represented as an automated result. Aggregate analytics remain disabled. npm publication has not been performed. Live rollout checks are recorded after merge; local results alone do not establish production status.
+
+The existing account currently deploys successful main-branch builds and receives an additional production-branch promotion. A later secondary Cloudflare build previously failed, while the live main deployment and production protocol tests succeeded. The connected Cloudflare credentials do not grant Workers CI Read or Workers script permissions, so those Cloudflare build logs/settings cannot currently be inspected or changed through this connection. This is a deployment-administration limitation, separate from the working public endpoint; no root cause is asserted without the failed build log.

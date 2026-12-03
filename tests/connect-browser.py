@@ -35,10 +35,46 @@ with sync_playwright() as p:
  page.locator('[name=requirements]').fill('testing')
  page.locator('#autoskills-form [type=submit]').click()
  page.locator('#auto-results article').first.wait_for()
- assert 0<page.locator('#auto-results article').count()<=5
- page.locator('#auto-results article button').first.click()
- page.locator('#auto-results article pre').first.wait_for()
- assert 'approval_required' in page.locator('#auto-results article pre').first.inner_text()
+ assert 0<page.locator('#auto-results article').count()<=3
+ page.locator('#auto-results article [data-review]').first.click()
+ page.locator('#auto-results article details').first.wait_for()
+ assert 'approval_required' in page.locator('#auto-results article pre').first.text_content()
+ # No browser server response may automatically certify a native client.
+ assert page.locator('#client-confirm').is_disabled()
+ page.locator('#client-test-copy').click()
+ assert 'search_skills' in page.evaluate('navigator.clipboard.readText()')
+ page.locator('#client-confirm').click()
+ assert 'your report' in page.locator('#client-test-status').inner_text()
+ page.locator('[data-client="codex"]').click()
+ assert page.locator('#client-confirm').is_disabled()
+ page.locator('#auto-results input[type=checkbox]').first.check()
+ page.locator('#plan-save').click()
+ page.locator('#plan-share').click()
+ shared=page.evaluate('navigator.clipboard.readText()')
+ assert '#plan=' in shared
+ page.locator('#plan-prompt').click()
+ prompt=page.evaluate('navigator.clipboard.readText()')
+ assert 'explicit approval' in prompt and 'React' in prompt and 'selected' in prompt
+ page.locator('[data-preset="remotion"]').click()
+ assert 'Remotion' in page.locator('[name=frameworks]').input_value()
+ page.locator('#plan-restore').click()
+ assert page.locator('[name=frameworks]').input_value()=='React, Next.js'
+ page.goto(shared,wait_until='networkidle')
+ page.evaluate("document.documentElement.lang='en';document.documentElement.dir='ltr'")
+ page.locator('#plan-restore').click()
+ assert page.locator('[name=frameworks]').input_value()=='React, Next.js'
+ assert page.locator('#client-confirm').is_disabled()
+ assert 'Selected: 1/3' in page.locator('#plan-selection').inner_text()
+ page.locator('#plan-clear').click()
+ assert page.evaluate('localStorage.getItem("skilo-connect-plan-v1")') is None
+ assert not page.evaluate('location.hash')
+ # Shared input is displayed as inert data, never inserted as HTML or executed.
+ import json, urllib.parse
+ attack={'v':1,'tool':'cursor','frameworks':'<img src=x onerror=alert(1)>','languages':'','requirements':'','skills':[]}
+ page.goto(BASE+'/connect/#plan='+urllib.parse.quote(json.dumps(attack)),wait_until='networkidle')
+ page.wait_for_function("value=>document.querySelector('[name=frameworks]').value===value",arg=attack['frameworks'])
+ assert page.locator('img[src=x]').count()==0
+ page.evaluate("document.documentElement.lang='en';document.documentElement.dir='ltr'")
  page.screenshot(path=str(Path(os.environ.get('SCREENSHOT_DIR','/tmp'))/'skilo-connect-desktop.png'),full_page=True)
  if os.environ.get('AXE_PATH'):
   page.add_script_tag(path=os.environ['AXE_PATH'])

@@ -165,7 +165,30 @@ async function recommend(env, url, a) {
     if (candidate.task_matches.length) candidate.reasons.push(`Requirements: ${candidate.task_matches.join(', ')}`);
     if (candidate.stack_matches.length) candidate.reasons.push(`Project stack: ${candidate.stack_matches.join(', ')}`);
   }
-  return { results: [...candidates.values()].sort((a,b) => b.score - a.score || a.id.localeCompare(b.id)).slice(0, a.limit || 5), considered_signals: queries, approval_required: true, note: 'Deterministic term and quality ranking, not an AI model. Run scan_skill and install_plan before presenting a plan for user approval. This server never installs files.' };
+  // Greedy diversity ranking: penalize repeated titles and repeated stack/task coverage.
+  const ranked = [...candidates.values()].sort((a,b) => b.score - a.score || a.id.localeCompare(b.id));
+  const results = [], titles = new Set(), covered = new Set();
+  while (ranked.length && results.length < (a.limit || 3)) {
+    let best = -1, bestScore = -Infinity;
+    ranked.forEach((item, i) => {
+      const title = item.title.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, '');
+      if (titles.has(title)) return;
+      const signals = [...item.stack_matches, ...item.task_matches];
+      const overlap = signals.filter(s => covered.has(s));
+      if (results.length && !item.task_matches.length && !signals.some(s => !covered.has(s))) return;
+      const score = item.score - overlap.length * 350;
+      if (score > bestScore) { best = i; bestScore = score; }
+    });
+    if (best < 0) break;
+    const item = ranked.splice(best, 1)[0];
+    const signals = [...item.stack_matches, ...item.task_matches];
+    item.overlap = signals.filter(s => covered.has(s));
+    item.new_coverage = signals.filter(s => !covered.has(s));
+    signals.forEach(s => covered.add(s));
+    titles.add(item.title.toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g, ''));
+    results.push(item);
+  }
+  return { results, considered_signals: queries, approval_required: true, note: 'Deterministic term and quality ranking, not an AI model. Run scan_skill and install_plan before presenting a plan for user approval. This server never installs files.' };
 }
 
 export async function getItem(env, url, id) {
