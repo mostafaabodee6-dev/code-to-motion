@@ -175,6 +175,7 @@ async function recommend(env, url, a) {
       if (titles.has(title)) return;
       const signals = [...item.stack_matches, ...item.task_matches];
       const overlap = signals.filter(s => covered.has(s));
+      if (results.length && !item.task_matches.length && !signals.some(s => !covered.has(s))) return;
       const score = item.score - overlap.length * 350;
       if (score > bestScore) { best = i; bestScore = score; }
     });

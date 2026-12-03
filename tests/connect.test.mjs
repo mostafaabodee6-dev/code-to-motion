@@ -99,5 +99,6 @@ test('recommendations default to three diverse, explained titles without weakeni
  assert.ok(items.length>0 && items.length<=3);
  assert.equal(new Set(items.map(i=>i.title.toLowerCase().replace(/[^a-z0-9]/g,''))).size,items.length);
  assert.ok(items.every(i=>Array.isArray(i.overlap)&&Array.isArray(i.new_coverage)));
+ assert.ok(items.slice(1).every(i=>i.task_matches.length || i.new_coverage.length),'later suggestions must add coverage or match the requested task');
  assert.equal(r.structuredContent.approval_required,true);
 });
