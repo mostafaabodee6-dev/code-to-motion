@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Skilo CLI — find and install AI skills from https://skilo.site, one file, no dependencies (Node 18+).
+// Skilo CLI and local MCP — catalog discovery plus approval-gated local installation.
+// Terminal commands work standalone; MCP needs the complete official package (Node 20.19+).
 //
 //   node skilo.mjs search pdf --tool cursor
 //   node skilo.mjs info 01-skill-skills-pdf-skill-md
@@ -18,8 +19,9 @@ import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
 import readline from 'node:readline/promises';
+import { fileURLToPath } from 'node:url';
 
-const VERSION = '1.2.0';
+export const VERSION = '2.0.0';
 const BASE = (process.env.SKILO_URL || 'https://skilo.site').replace(/\/$/, '');
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
 const TOOL_DIRS = { 'claude-code': '.claude/skills', codex: '.agents/skills', cursor: '.agents/skills', copilot: '.agents/skills', 'gemini-cli': '.agents/skills', opencode: '.agents/skills', amp: '.agents/skills', roo: '.roo/skills', kiro: '.kiro/skills', goose: '.goose/skills', junie: '.junie/skills', trae: '.trae/skills', cline: '.agents/skills', continue: '.continue/skills', antigravity: '.agents/skills', windsurf: '.windsurf/skills', augment: '.augment/skills', 'qwen-code': '.qwen/skills' };
@@ -31,12 +33,12 @@ for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a.startsWith('--')) {
     const k = a.slice(2);
-    if (['tool', 'type'].includes(k)) flags[k] = argv[++i]; else flags[k] = true;
+    if (['tool', 'type', 'project'].includes(k)) flags[k] = argv[++i]; else flags[k] = true;
   } else args.push(a);
 }
 const cmd = args.shift();
 const out = (...x) => console.log(...x);
-const die = (msg, code = 1) => { console.error(`skilo: ${msg}`); process.exit(code); };
+const die = (msg) => { throw new Error(msg); };
 
 function shardOf(id) {
   let h = 0x811c9dc5;
@@ -193,7 +195,18 @@ async function addPack(packId) {
 }
 
 async function main() {
+  if (flags.version) return out(VERSION);
   switch (cmd) {
+    case 'mcp': {
+      if (flags.yes || flags.user || flags.force) die('MCP does not allow --yes, --user or --force. Approval is requested in the client for each exact plan.');
+      if (!flags.project || !path.isAbsolute(flags.project)) die('mcp requires --project with an absolute project directory');
+      const root = fs.realpathSync(flags.project);
+      if (!fs.statSync(root).isDirectory() || root === path.parse(root).root || root === os.homedir()) die('choose a specific project directory, not the filesystem root or home');
+      process.chdir(root);
+      let startLocalMcp;
+      try { ({startLocalMcp} = await import('./mcp-local.mjs')); } catch { die('Local MCP requires the complete official Skilo package and its dependencies. Install the verified package from /connect; the single-file CLI download supports terminal commands only.'); }
+      return startLocalMcp();
+    }
     case 'recommend': return out(JSON.stringify(await mcp('recommend_skills', { requirements: args.join(' '), tool: flags.tool || die('pass --tool') }), null, 2));
     case 'check': return out(JSON.stringify(await mcp('install_plan', { id: args[0] || die('pass a skill id'), tool: flags.tool || die('pass --tool') }), null, 2));
     case 'check-updates': {
@@ -278,4 +291,78 @@ async function main() {
       out(`skilo ${VERSION} — find and install AI skills from skilo.site\n\nUsage:\n  node skilo.mjs search <words> [--tool id] [--type skill]\n  node skilo.mjs info <id>\n  node skilo.mjs add <id> --tool <id> [--user] [--dry-run] [--yes] [--force]\n  node skilo.mjs packs | add-pack <pack> --tool <id>\n  node skilo.mjs list | check-updates | update [id] | remove <id> | doctor\n  node skilo.mjs recommend <requirements> --tool <id>\n  node skilo.mjs check <id> --tool <id>\n\nNothing is written without your confirmation, and nothing from a skill is ever run.`);
   }
 }
-main().catch((e) => die(e.message));
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) main().catch(e => { console.error(`skilo: ${e.message}`); process.exitCode = 1; });
+
+
+// Shared local execution boundary: metadata and paths stay on the user's machine.
+const snapshot = (root, rel) => {
+  const target = safeTarget(root, rel);
+  if (!fs.existsSync(target)) return { exists: false, hash: null, data: null };
+  const stat = fs.lstatSync(target);
+  if (!stat.isFile() || stat.size > 2 * 1024 * 1024) die('expected a regular file of at most 2 MiB');
+  const data = fs.readFileSync(target);
+  return { exists:true, hash:crypto.createHash('sha256').update(data).digest('hex'), data, ino:stat.ino, dev:stat.dev };
+};
+export function localStatus() {
+  const root = fs.realpathSync(process.cwd()), lock = readLock(false);
+  return { project: root, version: VERSION, installed: Object.entries(lock.items).map(([id, entry]) => {
+    const current = snapshot(root, entry.path);
+    return { id, ...entry, status: !current.exists ? 'missing' : (entry.sha256 ? current.hash === entry.sha256 : current.hash.slice(0,12) === entry.sha256_12) ? 'current' : 'edited' };
+  }) };
+}
+export async function prepareLocalChange({action, id, tool, replace = false}) {
+  if (!['install','update','remove'].includes(action) || !ID_RE.test(id || '')) die('invalid action or skill ID');
+  const root=fs.realpathSync(process.cwd()), lock=readLock(false), old=lock.items[id];
+  safeTarget(root,'.skilo-backup/check');
+  const beforeLock=snapshot(root,'skilo-lock.json');
+  let p, it, rel;
+  if (action==='remove') {
+    if (!old) die('skill is not installed in this project');
+    rel=old.path; tool=old.tool;
+    p={ title:id, license:old.license, source:old.source, compatibility:'installed record', files:[{path:rel}], approval_required:true };
+  } else {
+    if(action==='update') {if(!old) die('skill is not installed in this project');tool=old.tool;}
+    if(!TOOL_DIRS[tool]) die('unknown development tool');
+    ({p,it}=await plan(id,tool,false));rel=p.files[0].path;
+    if(old && (old.path!==rel || old.tool!==tool)) die('skill is already tracked at another destination; remove it first');
+  }
+  const before=snapshot(root,rel);
+  const noChange=action==='remove' ? !before.exists && !old : before.exists && before.hash===p.files[0].sha256 && !!old && old.sha256===before.hash;
+  if(action==='install' && before.exists && before.hash!==p.files[0].sha256 && !replace) die('a different file exists; review a new plan with replace: true');
+  const summary={action,id,project:root,tool,title:p.title,license:p.license,source:p.source,compatibility:p.compatibility,scan:p.scan,
+    files:[{path:rel,before_sha256:before.hash,after_sha256:action==='remove'?null:p.files[0].sha256,bytes:action==='remove'?0:p.files[0].bytes}],
+    metadata:'skilo-lock.json',backup:before.exists?'.skilo-backup/'+crypto.randomUUID()+'/'+path.basename(path.dirname(rel))+'-SKILL.md':null,
+    warning:p.warning||'Static checks cannot guarantee safety. No skill scripts are executed.',approval_required:true,no_change:noChange};
+  const digest=sha256(JSON.stringify(summary));
+  return {summary:{...summary,plan_sha256:digest},root,lock,beforeLock,before,rel,it};
+}
+const assertUnchanged=(root,rel,before)=>{const now=snapshot(root,rel);if(now.exists!==before.exists || now.hash!==before.hash || (before.exists && (now.ino!==before.ino || now.dev!==before.dev))) die('local files changed after review; request a fresh plan and approval');};
+function atomicFile(root,rel,data) {
+  const target=safeTarget(root,rel);fs.mkdirSync(path.dirname(target),{recursive:true});safeTarget(root,rel);
+  const tmpRel=rel+'.skilo-'+crypto.randomUUID()+'.tmp', tmp=safeTarget(root,tmpRel);
+  try { fs.writeFileSync(tmp,data,{flag:'wx',mode:0o600}); safeTarget(root,rel);fs.renameSync(tmp,target); }
+  finally {if(fs.existsSync(tmp))fs.unlinkSync(tmp);}
+}
+// Caller must obtain protocol elicitation approval for exactly summary.plan_sha256.
+export function applyLocalChange(prepared, approvedDigest) {
+  const {summary,root,lock,beforeLock,before,rel,it}=prepared;
+  if(approvedDigest!==summary.plan_sha256 || sha256(JSON.stringify(Object.fromEntries(Object.entries(summary).filter(([k])=>k!=='plan_sha256'))))!==approvedDigest) die('approval does not match this plan');
+  if(fs.realpathSync(process.cwd())!==root)die('project changed');
+  assertUnchanged(root,rel,before);assertUnchanged(root,'skilo-lock.json',beforeLock);safeTarget(root,'.skilo-backup/check');
+  if(summary.no_change) return {changed:false,...summary};
+  let backupPath=null;
+  if(before.exists){backupPath=summary.backup;atomicFile(root,backupPath,before.data);}
+  if(summary.action==='remove') {if(before.exists)fs.unlinkSync(safeTarget(root,rel));delete lock.items[summary.id];}
+  else {
+    if(sha256(it.content)!==summary.files[0].after_sha256)die('content changed after approval');
+    atomicFile(root,rel,it.content);
+    lock.items[summary.id]={tool:summary.tool,path:rel,sha256:summary.files[0].after_sha256,sha256_12:summary.files[0].after_sha256.slice(0,12),license:summary.license,source:summary.source,installed:new Date().toISOString()};
+  }
+  try {atomicFile(root,'skilo-lock.json',JSON.stringify(lock,null,2)+'\n');}
+  catch(error) {
+    try {if(before.exists)atomicFile(root,rel,before.data);else if(fs.existsSync(safeTarget(root,rel)))fs.unlinkSync(safeTarget(root,rel));}catch{}
+    throw new Error('Could not commit install metadata; inspect the skill and backup before retrying. '+error.message);
+  }
+  return {changed:true,action:summary.action,id:summary.id,files:summary.files,metadata:summary.metadata,backup:backupPath,approved_plan_sha256:approvedDigest,scripts_executed:false};
+}
+export {mcp as remoteTool};

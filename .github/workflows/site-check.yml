@@ -26,7 +26,11 @@ jobs:
       - name: Install test tools (Playwright for Python + Chromium)
         run: |
           python3 -m pip install --quiet --break-system-packages "playwright>=1.55,<2" || python3 -m pip install --quiet "playwright>=1.55,<2"
-          python3 -m playwright install --with-deps chromium
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            python3 -m playwright install --with-deps chromium
+          fi
       - name: Unit, data, license, link, sitemap, size and secret checks; browser, responsive, accessibility and performance tests
         run: bash tests/run_all.sh
       - name: Dependency audit (site source; reviewed build-time exceptions in tests/audit-allow.json)

@@ -1,18 +1,19 @@
 {
   "name": "skilo",
-  "version": "1.2.0",
-  "description": "Find and install AI skills from skilo.site into Claude Code, Codex, Cursor, Copilot and other tools. One file, no dependencies, never runs downloaded code.",
+  "version": "2.0.0",
+  "description": "Skilo CLI and local MCP: discover, verify, install, update and remove AI skills with exact-plan human approval.",
   "type": "module",
   "bin": {
     "skilo": "skilo.mjs"
   },
   "files": [
     "skilo.mjs",
+    "mcp-local.mjs",
     "README.md",
     "LICENSE"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=20.19"
   },
   "license": "MIT",
   "homepage": "https://skilo.site/docs/cli/",
@@ -34,5 +35,9 @@
     "cursor",
     "mcp",
     "cli"
-  ]
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
 }
