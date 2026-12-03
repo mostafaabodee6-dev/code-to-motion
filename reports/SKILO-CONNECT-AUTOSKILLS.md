@@ -148,3 +148,15 @@ Installation plans show compatibility, license, source, destination files, metad
 Local saving is explicit and uses `skilo-connect-plan-v1` in localStorage. Shared plans carry versioned bounded data in a URL fragment: three editable summary fields, an allowlisted client and at most three validated IDs. Unknown properties are stripped; malformed, oversized and unsafe IDs are rejected. The fragment is not sent in HTTP requests, but browser history, recipients and browser extensions can read it. Existing copied links cannot be revoked. Never include credentials. Restoring a plan does not automatically send the summary to MCP; health checks run independently. Fresh source/license/hash/compatibility checks and explicit human approval are required before installation.
 
 Deployment uses the existing GitHub Actions build, generated static assets and Cloudflare Worker. `bash site-src/build-ci.sh` builds pages; `bash tests/run_all.sh` validates them. The Connect feature workflow is scoped to `feat/connect-guided-setup` and commits tested generated output before merge. Production health and the official SDK smoke scripts verify the deployed endpoint after rollout. Analytics Engine remains optional and disabled; npm publication and native-client certification remain separate limitations.
+
+### Guided setup validation results
+
+- Production build: 2,628 pages; generated data/link/sitemap validator: 2,633 HTML pages and 7,646 deployable files passed.
+- Node Worker/MCP/security/share-state tests: 17 passed. Python catalog/sync tests: 32 passed. CLI integration: six passed.
+- Official MCP SDK: initialize, listTools, all nine AutoSkills tools and invalid-path handling passed locally against the Worker.
+- Connect Chromium tests: all nine client selectors, clipboard, recommendations, readable plans, manual confirmation reset, local save/restore/delete, share-link restore including same-tab fragment navigation, inert injected HTML, Arabic/English at three widths, theme changes, failed-health recovery and axe serious/critical checks passed.
+- Existing browser regression suite: 26 pages × three viewports passed, including catalog search, tool picker, item pages and themes.
+
+Native-client end-to-end certification remains unavailable. A manually confirmed client test is never represented as an automated result. Aggregate analytics remain disabled. npm publication has not been performed. Live rollout checks are recorded after merge; local results alone do not establish production status.
+
+The existing account currently deploys successful main-branch builds and receives an additional production-branch promotion. A later secondary Cloudflare build previously failed, while the live main deployment and production protocol tests succeeded. The connected Cloudflare credentials do not grant Workers CI Read or Workers script permissions, so those Cloudflare build logs/settings cannot currently be inspected or changed through this connection. This is a deployment-administration limitation, separate from the working public endpoint; no root cause is asserted without the failed build log.
