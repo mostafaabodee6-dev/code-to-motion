@@ -27,7 +27,7 @@ test('new tools search real typed records and explain recommendations', async ()
 test('full hashes, exact plan and read-only update comparison', async () => {
   const r = await call('install_plan',{id,tool:'claude-code'});
   assert.equal(r.isError,false); const plan=r.structuredContent;
-  assert.equal(plan.installable,true); assert.equal(plan.approval_required,true);
+  assert.equal(plan.installable,true); assert.equal(plan.approval_required,true);assert.equal(plan.local_execution.transport,'stdio');assert.ok(plan.local_execution.tools.includes('install_skill'));
   assert.match(plan.files[0].sha256,/^[a-f0-9]{64}$/);
   assert.equal(plan.files[0].path,'.claude/skills/pdf/SKILL.md');
   assert.equal(plan.local_metadata.lockfile,'skilo-lock.json');
