@@ -1,106 +1,106 @@
 {
- "generated": 1796223961,
- "total": 27318,
+ "generated": 1796264652,
+ "total": 27370,
  "blocked": 0,
  "scan": {
-  "clean": 12496,
-  "unscanned": 14575,
+  "clean": 12551,
+  "unscanned": 14572,
   "warn": 247
  },
  "translations_folded": 965,
  "low_quality": 1148,
- "raw": 33432,
+ "raw": 33498,
  "by_type": {
   "agent": 894,
   "command": 534,
-  "example": 1221,
+  "example": 1222,
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7098,
+  "mcp": 7093,
   "mod": 51,
-  "plugin": 301,
+  "plugin": 305,
   "power": 29,
   "prompt": 3598,
   "setting": 88,
-  "skill": 12819,
+  "skill": 12871,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
   "workflow": 76
  },
  "by_category": {
-  "video-motion": 882,
-  "design": 1295,
-  "ai": 9575,
-  "data": 1588,
-  "security": 2479,
-  "automation": 2899,
-  "business": 1690,
-  "productivity": 2098,
-  "education": 722,
-  "development": 4046
+  "video-motion": 881,
+  "design": 1300,
+  "ai": 9582,
+  "data": 1589,
+  "security": 2481,
+  "automation": 2909,
+  "business": 1702,
+  "productivity": 2103,
+  "education": 724,
+  "development": 4055
  },
  "categories": [
   {
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 882
+   "count": 881
   },
   {
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1295
+   "count": 1300
   },
   {
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9575
+   "count": 9582
   },
   {
    "id": "data",
    "en": "Data & Analytics",
    "ar": "البيانات والتحليل",
-   "count": 1588
+   "count": 1589
   },
   {
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 2479
+   "count": 2481
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2899
+   "count": 2909
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1690
+   "count": 1702
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2098
+   "count": 2103
   },
   {
    "id": "education",
    "en": "Education & Research",
    "ar": "التعليم والأبحاث",
-   "count": 722
+   "count": 724
   },
   {
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 4046
+   "count": 4055
   }
  ],
  "tools": [
@@ -362,9 +362,9 @@
  "sources": 184,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 12587,
+ "indexable": 12643,
  "shards": 1024,
- "arabic": 3573,
+ "arabic": 3564,
  "reviewed": 0,
  "sources_ok": 180,
  "sources_error": 0

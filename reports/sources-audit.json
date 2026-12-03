@@ -1,6 +1,6 @@
 {
  "summary": {
-  "generated": "2026-12-02",
+  "generated": "2026-12-03",
   "registry_records": 184,
   "rows": 185,
   "states": {
@@ -9,40 +9,40 @@
    "NOTHING_ELIGIBLE": 6,
    "OK": 155
   },
-  "published_total": 27318,
+  "published_total": 27370,
   "blocked_by_scan": 0,
-  "raw_before_dedupe": 33432,
-  "discovered": 34733,
-  "eligible": 32467,
-  "published_sum": 27318,
-  "with_content": 12743,
-  "link_only": 14575,
-  "duplicates": 5149,
-  "excluded": 1737,
+  "raw_before_dedupe": 33498,
+  "discovered": 34800,
+  "eligible": 32533,
+  "published_sum": 27370,
+  "with_content": 12798,
+  "link_only": 14572,
+  "duplicates": 5163,
+  "excluded": 1738,
   "translations_folded": 965,
   "pending_review": 1439,
   "by_type": {
    "agent": 894,
    "command": 534,
-   "example": 1221,
+   "example": 1222,
    "hook": 65,
    "instruction": 206,
    "loop": 18,
-   "mcp": 7098,
+   "mcp": 7093,
    "mod": 51,
-   "plugin": 301,
+   "plugin": 305,
    "power": 29,
    "prompt": 3598,
    "setting": 88,
-   "skill": 12819,
+   "skill": 12871,
    "template": 3,
    "tool": 105,
    "tutorial": 212,
    "workflow": 76
   },
   "scan": {
-   "clean": 12496,
-   "unscanned": 14575,
+   "clean": 12551,
+   "unscanned": 14572,
    "warn": 247
   }
  },
@@ -78,7 +78,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -111,7 +111,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -144,7 +144,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -175,7 +175,7 @@
    "by_type": {},
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "The SKILL.md open standard and its list of supporting tools; used for compatibility, not as a component source."
   },
@@ -208,7 +208,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Also provides the cross-tool installer (npx skills add) and each tool's skills folder."
   },
@@ -243,7 +243,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -276,7 +276,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -309,7 +309,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Its SKILL.md files sit in .gemini/skills and help develop Gemini CLI itself; they are excluded as internal."
   },
@@ -345,7 +345,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -387,7 +387,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Already the base catalog of Skilo (components.json); linked to its existing pages."
   },
@@ -420,7 +420,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -453,7 +453,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -486,7 +486,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -519,7 +519,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": " Per-skill `source:` field decides reuse: original/community content is CC BY 4.0; third-party skills are copied only when the field names MIT/Apache, else linked."
   },
@@ -552,7 +552,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -585,7 +585,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -618,7 +618,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -655,7 +655,7 @@
     "untranslated placeholder": 32
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -688,7 +688,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -719,7 +719,7 @@
    "by_type": {},
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "A guide, not components: linked from Documentation."
   },
@@ -752,7 +752,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -785,7 +785,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -818,7 +818,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -836,22 +836,22 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 1907,
-   "eligible": 1907,
-   "published": 1828,
+   "discovered": 1899,
+   "eligible": 1899,
+   "published": 1820,
    "with_content": 0,
-   "link_only": 1828,
+   "link_only": 1820,
    "duplicates": 79,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 3,
    "indexable_pages": 0,
    "by_type": {
-    "mcp": 1828
+    "mcp": 1820
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -869,22 +869,22 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 5045,
-   "eligible": 5045,
-   "published": 4991,
+   "discovered": 5047,
+   "eligible": 5047,
+   "published": 4994,
    "with_content": 0,
-   "link_only": 4991,
-   "duplicates": 54,
+   "link_only": 4994,
+   "duplicates": 53,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 3,
    "indexable_pages": 0,
    "by_type": {
-    "mcp": 4991
+    "mcp": 4994
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -915,7 +915,7 @@
    "by_type": {},
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Sustainable Use License: no workflows are copied. Its .agents/skills are internal to the n8n repo. Linked to n8n.io/workflows."
   },
@@ -948,7 +948,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No license file in the repo: indexed with links only, nothing copied."
   },
@@ -979,7 +979,7 @@
    "by_type": {},
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Modified Apache license and app platform code; its .agents/skills are internal. Linked only."
   },
@@ -1013,7 +1013,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1031,25 +1031,25 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 672,
-   "eligible": 672,
-   "published": 606,
-   "with_content": 606,
+   "discovered": 719,
+   "eligible": 719,
+   "published": 644,
+   "with_content": 644,
    "link_only": 0,
-   "duplicates": 66,
+   "duplicates": 75,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 605,
+   "indexable_pages": 643,
    "by_type": {
-    "skill": 593,
-    "plugin": 6,
+    "skill": 630,
+    "plugin": 7,
     "agent": 5,
     "command": 2
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1083,7 +1083,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1117,7 +1117,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1151,7 +1151,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1184,7 +1184,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No license file in this repository; Remotion's own license applies. Skills are indexed and linked, not copied."
   },
@@ -1220,7 +1220,7 @@
     "contributor-only (hidden folder)": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1253,7 +1253,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1291,7 +1291,7 @@
     "outside the published folders": 13
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Microsoft publishes its plugins under .github/plugins/."
   },
@@ -1328,7 +1328,7 @@
    "scope_excludes": [
     "^providers/"
    ],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Same repository as source 74 (stripe/agent-toolkit now serves it). Skills are imported once, here; provider copies are skipped."
   },
@@ -1363,7 +1363,7 @@
     "contributor-only (hidden folder)": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1401,7 +1401,7 @@
     "outside the published folders": 37
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1434,7 +1434,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1467,7 +1467,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1501,7 +1501,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1537,7 +1537,7 @@
     "outside the published folders": 26
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1571,7 +1571,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1605,7 +1605,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1641,7 +1641,7 @@
     "outside the published folders": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1675,7 +1675,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1709,7 +1709,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1743,7 +1743,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1776,7 +1776,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1810,7 +1810,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1843,7 +1843,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Haystack's examples live in deepset-ai/haystack-cookbook (not in the source list); only the framework entry is indexed."
   },
@@ -1877,7 +1877,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1911,7 +1911,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1948,7 +1948,7 @@
     "outside the published folders": 37
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -1968,23 +1968,23 @@
    "sync_status": "ok",
    "discovered": 84,
    "eligible": 15,
-   "published": 9,
+   "published": 10,
    "with_content": 0,
-   "link_only": 9,
-   "duplicates": 6,
+   "link_only": 10,
+   "duplicates": 5,
    "excluded": 69,
    "translations_folded": 0,
    "pending_review": 0,
    "indexable_pages": 0,
    "by_type": {
     "tool": 1,
-    "skill": 8
+    "skill": 9
    },
    "excluded_reasons": {
     "outside the published folders": 69
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Remotion License (source-available; companies above a size need a license). Indexed and linked only."
   },
@@ -2017,7 +2017,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2050,7 +2050,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2083,7 +2083,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "From the Adobe organization only its MCP server template is taken here. adobe/skills is source 95 (not repeated under 59)."
   },
@@ -2114,7 +2114,7 @@
    "by_type": {},
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "GPL-3.0 from v2.4.0 (earlier versions MIT): indexed and linked only."
   },
@@ -2147,7 +2147,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2180,7 +2180,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "GPL-3.0: indexed and linked only."
   },
@@ -2216,7 +2216,7 @@
     "outside the published folders": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2252,7 +2252,7 @@
     "outside the published folders": 5
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2285,7 +2285,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2319,7 +2319,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2355,7 +2355,7 @@
    "scope_excludes": [
     "/tests?/"
    ],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2388,7 +2388,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2423,7 +2423,7 @@
     "outside the published folders": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2458,7 +2458,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2497,7 +2497,7 @@
    "scope_excludes": [
     "^plugins/(cursor|copilot|codex|antigravity|agent-plugins)/"
    ],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2530,7 +2530,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2563,7 +2563,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2596,7 +2596,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "stripe/agent-toolkit now serves the same repository as source 37 (stripe/ai). Only the MCP server entry is taken here; its skills are imported once under source 37."
   },
@@ -2629,7 +2629,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2662,7 +2662,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2695,7 +2695,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2730,7 +2730,7 @@
     "quiz, conclusion or community page": 10
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2763,7 +2763,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "CC BY-NC-SA 4.0: lessons are indexed and linked, not copied."
   },
@@ -2801,7 +2801,7 @@
     "outside the published folders": 24
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2835,7 +2835,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2868,7 +2868,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2901,7 +2901,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2919,23 +2919,23 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 35,
-   "eligible": 35,
-   "published": 35,
-   "with_content": 35,
+   "discovered": 36,
+   "eligible": 36,
+   "published": 36,
+   "with_content": 36,
    "link_only": 0,
    "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 4,
-   "indexable_pages": 31,
+   "indexable_pages": 32,
    "by_type": {
-    "example": 31,
+    "example": 32,
     "skill": 4
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -2968,7 +2968,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3002,7 +3002,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3038,7 +3038,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3076,7 +3076,7 @@
     "contributor-only (hidden folder)": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Professional and educational finance workflows. Not investment advice and no guarantee of results."
   },
@@ -3110,7 +3110,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Community plugins listed by Anthropic. Being listed is not a safety review: each plugin is checked and licensed on its own."
   },
@@ -3143,7 +3143,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3182,7 +3182,7 @@
    "scope_excludes": [
     "^harness/"
    ],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No root license; each plugin's own LICENSE decides. harness/ copies are skipped."
   },
@@ -3216,7 +3216,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Windsurf rules are instructions and its workflows are Cascade workflows (run in Windsurf only)."
   },
@@ -3251,7 +3251,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Databricks License (LicenseRef-Databricks): metadata and links only, no text is copied."
   },
@@ -3285,7 +3285,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3320,7 +3320,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Some skills need Creative Cloud, Adobe services, OAuth or an MCP connection; check each skill's requirements."
   },
@@ -3338,23 +3338,23 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 21,
-   "eligible": 21,
-   "published": 21,
-   "with_content": 21,
+   "discovered": 22,
+   "eligible": 22,
+   "published": 22,
+   "with_content": 22,
    "link_only": 0,
    "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 21,
+   "indexable_pages": 22,
    "by_type": {
     "skill": 20,
-    "plugin": 1
+    "plugin": 2
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3393,7 +3393,7 @@
    "scope_excludes": [
     "^skills-figquery/"
    ],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No license file: skills are listed with a link, not copied."
   },
@@ -3424,7 +3424,7 @@
    "by_type": {},
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "A link list of Figma community plugins and widgets (not AI components). Used for discovery only; nothing imported."
   },
@@ -3460,7 +3460,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Replaces the older elevenlabs/elevenlabs-mcp (kept as history, not a separate source). No license file: skills are link-only."
   },
@@ -3478,27 +3478,27 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 8,
-   "eligible": 7,
-   "published": 7,
-   "with_content": 7,
+   "discovered": 22,
+   "eligible": 21,
+   "published": 21,
+   "with_content": 21,
    "link_only": 0,
    "duplicates": 0,
    "excluded": 1,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 7,
+   "indexable_pages": 21,
    "by_type": {
     "mcp": 1,
-    "skill": 4,
-    "plugin": 1,
+    "skill": 16,
+    "plugin": 3,
     "power": 1
    },
    "excluded_reasons": {
     "contributor-only (hidden folder)": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3532,7 +3532,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3565,7 +3565,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3600,7 +3600,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3636,7 +3636,7 @@
     "outside the published folders": 9
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3671,7 +3671,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3705,7 +3705,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "MPL-2.0 (file-level copyleft): skills are linked, not copied."
   },
@@ -3739,7 +3739,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3773,7 +3773,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Elastic marks parts of this as a technical preview; behaviour may change."
   },
@@ -3808,7 +3808,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3841,7 +3841,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "GPL-2.0-or-later: skills are linked, not copied."
   },
@@ -3876,7 +3876,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3909,7 +3909,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -3942,7 +3942,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "A catalog: each skill keeps its own license file and upstream."
   },
@@ -3975,7 +3975,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Guidelines are rules for Junie (.junie/guidelines.md), not skills. No license file: linked, not copied."
   },
@@ -4009,7 +4009,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Powers are Kiro bundles (POWER.md + MCP + steering), kept as their own type, not turned into skills."
   },
@@ -4044,7 +4044,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4080,7 +4080,7 @@
     "outside the published folders": 85
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Only the skills shipped in skills/ are taken; the app and community add-ons are not imported."
   },
@@ -4114,7 +4114,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4132,24 +4132,24 @@
    "enabled": true,
    "state": "LINK_ONLY",
    "sync_status": "ok",
-   "discovered": 3330,
-   "eligible": 3326,
-   "published": 3326,
+   "discovered": 3331,
+   "eligible": 3327,
+   "published": 3327,
    "with_content": 0,
-   "link_only": 3326,
+   "link_only": 3327,
    "duplicates": 0,
    "excluded": 4,
    "translations_folded": 0,
    "pending_review": 3,
    "indexable_pages": 0,
    "by_type": {
-    "skill": 3326
+    "skill": 3327
    },
    "excluded_reasons": {
     "outside the published folders": 4
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "A discovery index of generated wrapper skills about upstream projects. Imported as metadata with links; each entry keeps its upstream. Not counted as indexable pages."
   },
@@ -4182,7 +4182,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4215,7 +4215,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4250,7 +4250,7 @@
     "index page": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4283,7 +4283,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4317,7 +4317,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4352,7 +4352,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "An atlas of Arabic AI models; its own skills and plugin are imported, the listed models are not counted as items."
   },
@@ -4386,7 +4386,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4420,7 +4420,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4454,7 +4454,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4488,7 +4488,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4530,7 +4530,7 @@
     "burpsuite-project-parser",
     "firebase-apk-scanner"
    ],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "CC BY-SA 4.0: copies keep attribution and the same license. Defensive code-review, fuzzing and audit skills only; tools aimed at other people's apps are left out."
   },
@@ -4564,7 +4564,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Hosted MCP endpoint: https://mcp.resend.com/mcp (Resend API key required)."
   },
@@ -4598,7 +4598,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4631,7 +4631,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -4666,7 +4666,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -4699,7 +4699,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -4717,13 +4717,13 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 16,
-   "eligible": 15,
+   "discovered": 24,
+   "eligible": 22,
    "published": 8,
    "with_content": 8,
    "link_only": 0,
-   "duplicates": 7,
-   "excluded": 1,
+   "duplicates": 14,
+   "excluded": 2,
    "translations_folded": 0,
    "pending_review": 0,
    "indexable_pages": 8,
@@ -4732,10 +4732,11 @@
     "plugin": 1
    },
    "excluded_reasons": {
-    "contributor-only (hidden folder)": 1
+    "contributor-only (hidden folder)": 1,
+    "test, fixture or translation copy": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4769,7 +4770,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4803,7 +4804,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4867,7 +4868,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4901,7 +4902,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -4937,7 +4938,7 @@
     "contributor-only (hidden folder)": 2
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -4970,7 +4971,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5004,7 +5005,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5037,7 +5038,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5072,7 +5073,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5106,7 +5107,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "MIT, but indexed only until each skill's license is checked."
   },
@@ -5140,7 +5141,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Community organisation, not marked official."
   },
@@ -5174,7 +5175,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied. Early release."
   },
@@ -5208,7 +5209,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5241,7 +5242,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Pipedream Source Available License: the component code is not copied; listed as a link."
   },
@@ -5274,7 +5275,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "MIT outside packages/ee (Enterprise license). Pieces are integrations, not skills; the piece READMEs are build notes, so one entry links to the catalog."
   },
@@ -5338,7 +5339,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -5371,7 +5372,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5404,7 +5405,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -5443,7 +5444,7 @@
     "venice-characters",
     "^template/"
    ],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Character/persona catalog skill left out (it carries adult-content flags)."
   },
@@ -5477,7 +5478,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Indexed only until each skill's license is checked."
   },
@@ -5514,7 +5515,7 @@
     "contributor-only (hidden folder)": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Some skills are marked experimental."
   },
@@ -5547,7 +5548,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5581,7 +5582,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Indexed only until each skill's license is checked."
   },
@@ -5616,7 +5617,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Hosted MCP endpoint: https://mcp.videodb.io/mcp (VideoDB API key required)."
   },
@@ -5650,7 +5651,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -5683,7 +5684,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5701,24 +5702,24 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 16,
-   "eligible": 16,
-   "published": 16,
-   "with_content": 16,
+   "discovered": 17,
+   "eligible": 17,
+   "published": 17,
+   "with_content": 17,
    "link_only": 0,
    "duplicates": 0,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 16,
+   "indexable_pages": 17,
    "by_type": {
-    "skill": 14,
+    "skill": 15,
     "plugin": 1,
     "agent": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5752,7 +5753,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5788,7 +5789,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5821,7 +5822,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5857,7 +5858,7 @@
     "contributor-only (hidden folder)": 4
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5892,7 +5893,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5925,7 +5926,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -5959,7 +5960,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Indexed only until each skill's license is checked."
   },
@@ -5993,7 +5994,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -6027,7 +6028,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -6061,7 +6062,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Docs under CC BY 4.0, code under MIT (LICENSE-CODE). Overlaps with source 116."
   },
@@ -6094,7 +6095,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -6129,7 +6130,7 @@
     "unfilled template": 1189
    },
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "1,500 SKILL.md files, of which about 1,189 are unfilled templates (\"اكتب هنا…\"); those are excluded."
   },
@@ -6162,7 +6163,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -6195,7 +6196,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -6230,7 +6231,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },
@@ -6263,7 +6264,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "Experimental."
   },
@@ -6296,7 +6297,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": "License is per folder (LICENSE_SCOPE.md) and studies of other people's work are not relicensed: indexed only."
   },
@@ -6329,7 +6330,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-02",
+   "last_success": "2026-12-03",
    "errors": [],
    "note": ""
   },

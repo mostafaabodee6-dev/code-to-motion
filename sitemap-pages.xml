@@ -701,12 +701,12 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/microsoft/</loc>
+    <loc>https://skilo.site/publishers/nvidia/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/nvidia/</loc>
+    <loc>https://skilo.site/publishers/microsoft/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -896,17 +896,17 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://skilo.site/publishers/mistral-ai/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/publishers/sentry/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://skilo.site/publishers/ziad-tarek/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/publishers/mistral-ai/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -986,6 +986,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://skilo.site/publishers/canva/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/publishers/figma/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1006,7 +1011,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/canva/</loc>
+    <loc>https://skilo.site/publishers/zapier/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1031,12 +1036,12 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/google-labs/</loc>
+    <loc>https://skilo.site/publishers/firebase-google/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/firebase-google/</loc>
+    <loc>https://skilo.site/publishers/google-labs/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1182,11 +1187,6 @@
   </url>
   <url>
     <loc>https://skilo.site/publishers/windsurf/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/publishers/zapier/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
