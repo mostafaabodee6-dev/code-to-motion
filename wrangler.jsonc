@@ -6,7 +6,8 @@
   "name": "code-to-motion",
   "main": "cloudflare/worker.js",
   "compatibility_date": "2026-11-29",
-  "analytics_engine_datasets": [{ "binding": "MCP_ANALYTICS", "dataset": "skilo_connect" }],
+  // Optional: enable Analytics Engine in the account before adding this binding.
+  // "analytics_engine_datasets": [{ "binding": "MCP_ANALYTICS", "dataset": "skilo_connect" }],
   "ratelimits": [{ "name": "MCP_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 120, "period": 60 } }],
   "observability": {
     "enabled": true,

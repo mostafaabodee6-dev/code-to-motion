@@ -89,7 +89,7 @@ Existing release path:
 2. Existing `Site checks` promotes the tested commit to `production`.
 3. Cloudflare Workers Builds must use `production`, repository root, and `wrangler.jsonc`; keep its existing domain routes.
 4. Ensure the account's rate-limit namespace `1001` is appropriate and not shared unintentionally. It is configured for 120 requests per 60 seconds per network key per Cloudflare location.
-5. `MCP_ANALYTICS` uses Analytics Engine dataset `skilo_connect`. If the account has Analytics Engine unavailable, omit the dataset binding; the feature works and health honestly reports analytics disabled. No third-party tracking or account is required.
+5. Analytics Engine is optional and its binding is disabled by default. Enable Analytics Engine in the Cloudflare account first, then uncomment `analytics_engine_datasets` in `wrangler.jsonc` to activate the `skilo_connect` dataset. Until then, the feature works and health honestly reports analytics disabled. No third-party tracking or account is required.
 6. Verify `GET https://skilo.site/mcp/health`: `status=ok`, `version=2.0.0`, `cli.download_available=true` and expected rate/analytics bindings.
 7. Run `node tests/prod/connect.mjs https://skilo.site` and `node tests/prod/smoke.mjs https://skilo.site`. Existing Production check now performs both.
 8. Open `/connect/` logged out and test an actual client connection before claiming native client certification.
@@ -120,3 +120,13 @@ Rollback: revert the feature merge, let required checks promote the reverted com
 - Cloudflare rate limits are approximate and local to an edge location, not a strict worldwide quota. Shared networks share their quota; development fallback is isolate-local.
 - Health is a real point-in-time asset check; no historical uptime SLA, synthetic tests from multiple regions, or external alert delivery is configured.
 - Aggregate analytics depend on the deployed Cloudflare binding. Hosting-provider metadata and retention follow the account's Cloudflare policy.
+
+## Deployment fix — Analytics Engine prerequisite
+
+The production build uploaded its assets successfully but Cloudflare rejected the Worker version with API error `10089`: Analytics Engine is not enabled on this account. The default configuration now leaves the optional `MCP_ANALYTICS` binding commented out. No account login, subscription activation or credential changes are needed for this deployment fix.
+
+The analytics implementation remains available for later activation. `/mcp/health` reports `analytics: "disabled"` while the binding is absent; no analytics statistics are fabricated. Rate limiting, live health checks, caching, read-only MCP tools and CLI approval protections remain active. Aggregate usage analytics are a remaining limitation until the account feature is enabled and the binding is restored.
+
+Validation after the configuration fix: 13 Worker/MCP/security tests passed, and Wrangler 4.170.0 dry-run successfully bundled the Worker with rate-limit and static-asset bindings, without requiring Analytics Engine. Live rollout is verified separately after the new deployment completes.
+
+سبب فشل النشر كان عدم تفعيل Analytics Engine في حساب Cloudflare، وليس فشل بناء الموقع. أصبح ربط التحليلات اختياريًا، وتُظهر صفحة الصحة أنه معطل إلى أن يفعّله مالك الحساب. بقية وظائف الربط والترشيح والأمان تستمر بالعمل.
