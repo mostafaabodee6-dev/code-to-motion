@@ -2,7 +2,6 @@ import mineItems from '../data/mine.json';
 import type { APIRoute } from 'astro';
 import fs from 'node:fs';
 import path from 'node:path';
-import { FEATURED_ITEMS } from '../lib/constants';
 import { hubJSON } from '../lib/hub-build';
 const hubGoalIds = () => hubJSON<{ id: string }[]>('goals.json', []).map((g) => g.id);
 
@@ -101,12 +100,12 @@ export const GET: APIRoute = () => {
   }
 
 
-  for (const p of ['/explore/', '/categories/', '/collections/', '/originals/', '/prompts/', '/workflows/', '/prompt-builder/', '/sources/', '/docs/', '/faq/', '/changelog/', '/licenses/', '/privacy/', '/terms/', '/report/', '/start/']) {
+  for (const p of ['/explore/', '/categories/', '/collections/', '/originals/', '/prompts/', '/workflows/', '/prompt-builder/', '/sources/', '/docs/', '/faq/', '/changelog/', '/licenses/', '/privacy/', '/terms/', '/report/']) {
     urls.push(buildUrl(p, { priority: p === '/explore/' ? '0.9' : '0.6', changefreq: ['/explore/', '/sources/', '/collections/'].includes(p) ? 'daily' : 'monthly' }));
   }
   for (const g of hubGoalIds()) urls.push(buildUrl(`/goals/${g}/`, { priority: '0.8', changefreq: 'weekly' }));
   urls.push(buildUrl('/goals/', { priority: '0.8', changefreq: 'weekly' }));
-  for (const u of ['/best/', '/new/', '/arabic/', '/publishers/', '/docs/mcp/', '/docs/cli/', '/docs/security-scan/', '/packs/', '/submit/']) urls.push(buildUrl(u, { priority: '0.7', changefreq: 'weekly' }));
+  for (const u of ['/best/', '/new/', '/publishers/', '/docs/mcp/', '/docs/cli/', '/docs/security-scan/', '/packs/', '/submit/']) urls.push(buildUrl(u, { priority: '0.7', changefreq: 'weekly' }));
   for (const pk of hubJSON<any[]>('packs.json', [])) urls.push(buildUrl(`/packs/${pk.id}/`, { priority: '0.7', changefreq: 'weekly' }));
   const best = hubJSON<any>('best.json', { cats: {}, tools: {} });
   for (const c of Object.keys(best.cats)) urls.push(buildUrl(`/best/${c}/`, { priority: '0.7', changefreq: 'weekly' }));
@@ -117,10 +116,6 @@ export const GET: APIRoute = () => {
   }
 
   // Item pages (/i/<id>/) are rendered by the Worker and listed in /sitemaps/items-N.xml, written by the daily sync.
-
-  for (const item of FEATURED_ITEMS) {
-    urls.push(buildUrl(item.url, { priority: '0.7', changefreq: 'monthly' }));
-  }
 
   const companies = safeReadJson<{ companies?: Array<{ slug: string; lastAdded?: string | null }> }>('companies.json', {}).companies ?? [];
   if (companies.length > 0) urls.push(buildUrl('/companies/', { priority: '0.7', changefreq: 'weekly' }));
@@ -142,7 +137,7 @@ export const GET: APIRoute = () => {
     for (const c of items) {
       if (!c.path) continue;
       const slug = c.path.replace(/\.(md|json)$/, '');
-      urls.push(buildUrl(`/component/${type}/${slug}`, { priority: '0.6', changefreq: 'monthly', lastmod: lastCommitDate(type, slug) }));
+      urls.push(buildUrl(`/component/${type}/${slug}/`, { priority: '0.6', changefreq: 'monthly', lastmod: lastCommitDate(type, slug) }));
     }
   }
 

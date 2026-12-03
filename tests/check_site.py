@@ -8,6 +8,8 @@
 """
 import re, subprocess, sys
 from pathlib import Path
+from urllib.parse import urlsplit
+from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parent.parent
 errors = []
 
@@ -62,7 +64,21 @@ for f in ROOT.rglob("*"):
             if len(set(body)) <= 3 or "ABCDEFGH" in body or "EXAMPLE" in body: continue  # documentation placeholders
             errors.append(f"secret-looking string in {rel}")
 
-# sitemaps: every item URL must be a known id; no file over 50,000 URLs
+# Static sitemap entries must point directly to published pages.
+static_locs = ElementTree.parse(ROOT / "sitemap-pages.xml").findall(
+    ".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc"
+)
+seen_locs = set()
+for loc in static_locs:
+    url = loc.text or ""
+    path = urlsplit(url).path
+    if url in seen_locs:
+        errors.append(f"sitemap-pages.xml: duplicate URL {url}")
+    seen_locs.add(url)
+    if not path.endswith("/") or not exists(path):
+        errors.append(f"sitemap-pages.xml: URL must point to a published directory page: {url}")
+
+# Item sitemaps: every item URL must be a known id; no file over 50,000 URLs
 for sm in (ROOT / "sitemaps").glob("items-*.xml"):
     locs = re.findall(r"<loc>https://skilo\.site/i/([^<]+)/</loc>", sm.read_text())
     if len(locs) > 50000: errors.append(f"{sm.name} has {len(locs)} URLs (limit 50,000)")
