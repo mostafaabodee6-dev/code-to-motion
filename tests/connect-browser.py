@@ -72,7 +72,7 @@ with sync_playwright() as p:
  import json, urllib.parse
  attack={'v':1,'tool':'cursor','frameworks':'<img src=x onerror=alert(1)>','languages':'','requirements':'','skills':[]}
  page.goto(BASE+'/connect/#plan='+urllib.parse.quote(json.dumps(attack)),wait_until='networkidle')
- assert page.locator('[name=frameworks]').input_value()==attack['frameworks']
+ page.wait_for_function("value=>document.querySelector('[name=frameworks]').value===value",arg=attack['frameworks'])
  assert page.locator('img[src=x]').count()==0
  page.evaluate("document.documentElement.lang='en';document.documentElement.dir='ltr'")
  page.screenshot(path=str(Path(os.environ.get('SCREENSHOT_DIR','/tmp'))/'skilo-connect-desktop.png'),full_page=True)

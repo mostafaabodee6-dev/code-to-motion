@@ -73,7 +73,7 @@ export function initConnect() {
         card.append(text('p', `${item.license} · ${item.scan} · ${item.reasons.join(' / ')}`));
         card.append(text('p', tr('Overlap with earlier suggestions: ', 'التداخل مع الترشيحات السابقة: ') + (item.overlap?.join(', ') || tr('None', 'لا يوجد'))));
         planner.addSelection(card, item.id);
-        const review = text('button', tr('Review installation plan', 'مراجعة خطة التثبيت')) as HTMLButtonElement; review.type = 'button'; review.className = 'skilo-btn'; review.dataset.review = ''; 
+        const review = text('button', tr('Review installation plan', 'مراجعة خطة التثبيت')) as HTMLButtonElement; review.type = 'button'; review.className = 'skilo-btn'; review.dataset.review = '';
         review.addEventListener('click', async () => {
           review.disabled = true;
           try {
