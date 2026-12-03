@@ -4,11 +4,13 @@ name: Build Skilo Connect
 # Branch-scoped; no secrets or content from fork pull requests are executed.
 on:
   push:
-    branches: [feat/connect-guided-setup]
+    branches: [feat/skilo-local-mcp]
     paths:
       - 'site-src/**'
       - 'cloudflare/**'
       - 'cli/**'
+      - 'npm/**'
+      - 'scripts/build-cli.mjs'
       - 'tests/**'
       - 'wrangler.jsonc'
       - '.github/workflows/connect-build.yml'
@@ -23,7 +25,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/feat/connect-guided-setup'
+    if: github.ref == 'refs/heads/feat/skilo-local-mcp'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -44,11 +46,12 @@ jobs:
           npm install --prefix tests/prod --no-save --ignore-scripts --no-audit --no-fund @modelcontextprotocol/sdk@1.32.2 axe-core@4.10.3
       - name: Browser, CLI and official MCP SDK integration
         run: |
+          npm ci --prefix npm --ignore-scripts --no-audit --no-fund
           node tests/serve.mjs 8799 > /tmp/skilo-connect-test.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           sleep 2
-          SKILO_URL=http://localhost:8799 node --test tests/cli.test.mjs
+          SKILO_URL=http://localhost:8799 node --test tests/cli.test.mjs tests/local-mcp.test.mjs
           node tests/prod/connect.mjs http://localhost:8799
           AXE_PATH=tests/prod/node_modules/axe-core/axe.min.js python3 tests/connect-browser.py http://localhost:8799
       - name: Commit the tested generated pages
@@ -56,8 +59,8 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -u
-          git add connect docs/autoskills _astro
+          git add connect docs/autoskills _astro cli site-src/public/cli/release.json site-src/public/cli/skilo-2.0.0.tgz
           if ! git diff --cached --quiet; then
             git commit -m 'Build tested Skilo Connect pages and navigation'
-            git push origin HEAD:feat/connect-guided-setup
+            git push origin HEAD:feat/skilo-local-mcp
           fi

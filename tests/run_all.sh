@@ -7,6 +7,8 @@ echo "== unit: sync engine and published data";  python3 -m unittest discover -s
 echo "== unit: worker (routing, item pages, escaping, SEO)"; node --test tests/worker.test.mjs tests/connect.test.mjs tests/connect-state.test.mjs
 echo "== data, licenses, links, sitemaps, file sizes, secrets"; python3 tests/check_site.py
 [ "${1:-}" = "--quick" ] && exit 0
+node scripts/build-cli.mjs
+npm ci --prefix npm --ignore-scripts --no-audit --no-fund
 PORT=8799
 node tests/serve.mjs $PORT > /tmp/skilo-serve.log 2>&1 & SERVER=$!
 trap 'kill $SERVER 2>/dev/null || true' EXIT
@@ -16,6 +18,6 @@ echo "== browser: pages, search, tool picker, item pages, theme, responsive (mob
 python3 tests/e2e.py http://localhost:$PORT "$AXE_DIR/package/axe.min.js"
 AXE_PATH="$AXE_DIR/package/axe.min.js" python3 tests/connect-browser.py http://localhost:$PORT
 echo "== Skilo CLI against the local server"
-SKILO_URL=http://localhost:$PORT node --test tests/cli.test.mjs
+SKILO_URL=http://localhost:$PORT node --test tests/cli.test.mjs tests/local-mcp.test.mjs
 echo "== performance budgets (Lighthouse, desktop)"
 python3 tests/perf.py http://localhost:$PORT

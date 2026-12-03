@@ -60,7 +60,7 @@ test('transport rejects cross origins, oversized UTF-8 payloads, unsupported ver
 
 test('health probes actual assets and reports failures without fake success',async()=>{
   let r=await worker.fetch(new Request(base+'/mcp/health'),env,{}); assert.equal(r.status,200);
-  let h=await r.json();assert.equal(h.status,'ok');assert.equal(h.authentication,'none');assert.equal(h.cli.npm.available,false);
+  let h=await r.json();assert.equal(h.status,'ok');assert.equal(h.authentication,'none');assert.equal(h.cli.npm.available,false);assert.equal(h.cli.local_mcp.available,true);assert.equal(h.cli.local_mcp.version,'2.0.0');assert.match(h.cli.local_mcp.sha256,/^[a-f0-9]{64}$/);
   r=await worker.fetch(new Request(base+'/mcp/health'),{...env,ASSETS:{async fetch(){return new Response('no',{status:503})}}},{});
   assert.equal(r.status,503); assert.equal((await r.json()).status,'unavailable');
 });
@@ -101,4 +101,9 @@ test('recommendations default to three diverse, explained titles without weakeni
  assert.ok(items.every(i=>Array.isArray(i.overlap)&&Array.isArray(i.new_coverage)));
  assert.ok(items.slice(1).every(i=>i.task_matches.length || i.new_coverage.length),'later suggestions must add coverage or match the requested task');
  assert.equal(r.structuredContent.approval_required,true);
+});
+
+test('local package health rejects modified tarballs without fabricating availability',async()=>{
+ const tampered={...env,ASSETS:{fetch(request){return new URL(request.url).pathname.endsWith('.tgz')?Promise.resolve(new Response('tampered')):ASSETS.fetch(request);}}};
+ const r=await worker.fetch(new Request(base+'/mcp/health'),tampered,{});const health=await r.json();assert.equal(health.cli.local_mcp.available,false);assert.equal(health.status,'ok');
 });

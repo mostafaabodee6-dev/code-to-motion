@@ -4,6 +4,8 @@ name: Publish CLI to npm
 # after the CLI tests pass, with npm provenance. Needs the repository secret NPM_TOKEN
 # (an npm "Automation" or granular token that can publish the package "skilo").
 on:
+  push:
+    branches: [release/skilo-cli]
   workflow_dispatch:
 
 permissions:
@@ -22,7 +24,9 @@ jobs:
           registry-url: "https://registry.npmjs.org"
       - name: Copy the CLI and check versions match
         run: |
-          cp site-src/public/cli/skilo.mjs npm/skilo.mjs
+          node scripts/build-cli.mjs
+          npm ci --prefix npm --ignore-scripts --no-audit --no-fund
+          npm audit --prefix npm --omit=dev --audit-level=low
           cli=$(grep -oP "const VERSION = '\K[^']+" npm/skilo.mjs)
           pkg=$(node -p "require('./npm/package.json').version")
           echo "cli $cli, package $pkg"; test "$cli" = "$pkg"
@@ -30,9 +34,15 @@ jobs:
       - name: CLI tests against a local copy of the site
         run: |
           node tests/serve.mjs 8799 & sleep 2
-          SKILO_URL=http://localhost:8799 node --test tests/cli.test.mjs
+          SKILO_URL=http://localhost:8799 node --test tests/cli.test.mjs tests/local-mcp.test.mjs
       - name: Publish
         working-directory: npm
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --provenance --access public
+        run: |
+          npm whoami
+          npm publish --provenance --access public --ignore-scripts
+          expected=$(node -p "require('./package.json').version")
+          actual=$(npm view "skilo@$expected" version)
+          test "$actual" = "$expected"
+          npm view "skilo@$expected" version repository dist.integrity --json

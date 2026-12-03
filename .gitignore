@@ -6,3 +6,7 @@ __pycache__/
 npm/skilo.mjs
 tests/prod/node_modules/
 tests/prod/package*.json
+
+# Generated package staging (canonical source is site-src/public/cli).
+npm/mcp-local.mjs
+npm/*.tgz

@@ -6,6 +6,7 @@
 # No imported content is executed: the build only reads hub JSON. npm runs with --ignore-scripts.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+node "$ROOT/scripts/build-cli.mjs"
 WORK=${1:-$(mktemp -d)}
 rm -rf "$WORK/dash"; mkdir -p "$WORK"
 ln -sfn "$ROOT" "$WORK/code-to-motion"
