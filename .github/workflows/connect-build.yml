@@ -42,7 +42,11 @@ jobs:
       - name: Install browser and official protocol test client
         run: |
           python3 -m pip install 'playwright>=1.55,<2'
-          python3 -m playwright install --with-deps chromium
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            python3 -m playwright install --with-deps chromium
+          fi
           npm install --prefix tests/prod --no-save --ignore-scripts --no-audit --no-fund @modelcontextprotocol/sdk@1.32.2 axe-core@4.10.3
       - name: Browser, CLI and official MCP SDK integration
         run: |

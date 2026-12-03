@@ -40,3 +40,7 @@ A trusted host must render and honor elicitation; a malicious client can forge r
 - npm production dependency audit: zero known vulnerabilities after updating Zod.
 - Anonymous Connect browser and axe checks passed, including real local package health, actual-path config generation, clipboard and absence of the project path from outgoing POST bodies, plus Arabic/English at three widths, theme controls, remote recommendations, readable plans and shared-state restore.
 - Native editor/Windows certification and registry publication are still unverified; no claim of either is made by these local results.
+
+## Registry publication attempt
+
+GitHub Actions `Publish CLI to npm` run 47179471346 built the allowlisted 2.0.0 package, completed the dependency audit, and passed all ten CLI/local-MCP integration tests, including npx package startup. The Publish step then failed at `npm whoami` with ENEEDAUTH; NODE_AUTH_TOKEN was empty. No package was published. A first-party interactive npm login or owner-configured repository publishing credential is required to continue; credentials must not be pasted into chat. This is an authentication blocker, not a package/test failure. The versioned website tarball is the independent installation channel.
