@@ -21,7 +21,7 @@ No database, identity provider or new user account is needed for this feature.
 3. `/docs/autoskills/`: bilingual tools, operation, privacy, threat boundaries, limits and troubleshooting.
 4. Added `search_skills`, `recommend_skills`, `get_skill`, `check_compatibility`, `scan_skill`, `install_plan`, `search_agents`, `search_prompts`, `check_updates`. All six legacy tools remain available: 15 tools total.
 5. Explainable deterministic ranking based on framework/language/requirement term matches, tool compatibility and catalog quality. At most four signals, bounded shard fan-out; no model API or project upload.
-6. CLI 1.2.0: full SHA-256 validation, source/license/compatibility validation, stricter path and lock validation, symlink checks covering lockfiles and backup directories, update checks, recommendations, compatibility/install-plan review. Existing install/update/remove/doctor functionality retained.
+6. CLI 1.2.0: full SHA-256 validation, source/license/compatibility validation, stricter path and lock validation, symlink/hard-link/special-file checks covering skill files, lockfiles and backup directories, update checks, recommendations, compatibility/install-plan review. Existing install/update/remove/doctor functionality retained.
 7. Known injection and execution patterns block automatic installation. Content is never executed. Source, license and compatibility checks fail closed.
 8. Real `/mcp/health`, catalog read budgets, byte-limited request streaming, strict tool schemas, Origin validation, Cloudflare rate-limit binding, edge caching and aggregate Analytics Engine hook/binding. No request text is logged by the application; invocation logs are disabled.
 9. SEO title, description, canonical URL and inherited Open Graph/structured metadata; connection and public documentation pages added to the static sitemap.
@@ -68,7 +68,7 @@ Primary documentation reviewed:
 
 - 32 existing Python sync/data unit tests: pass.
 - 13 Node Worker/MCP/security tests: pass, including typed searches, recommendations, all new tools, full hashes/update detection, strict schemas, unsafe paths, known injection, hostile origins, Unicode byte-size limits, rate rejection/failure and failed health probes.
-- 5 CLI integration tests: pass, including install/dry-run/no-approval refusal, lock hashes, symlinks, removal, tampered lock paths, backup containment, update approval, local edit detection, update checks and Windsurf folder/metadata plan verification.
+- 6 CLI integration tests: pass, including install/dry-run/no-approval refusal, lock hashes, symlinks, removal, tampered lock paths, backup containment, update approval, local edit detection, update checks and Windsurf folder/metadata plan verification and hard-link overwrite prevention.
 - Official MCP SDK: initialize/listTools/all nine new tools/invalid path: pass against local Worker.
 - Playwright/Chromium 158: public page without login, all nine client selectors, copying, real recommendations, exact-plan display, health failure/recovery, homepage CTA, public docs, no page exceptions, horizontal containment at 375/768/1440 pixels in RTL and LTR: pass.
 - Additional verification: existing browser suite passes 26 pages × 3 viewports; Connect passes axe WCAG 2 A/AA serious/critical checks and theme switching.

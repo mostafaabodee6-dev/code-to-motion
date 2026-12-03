@@ -101,7 +101,12 @@ function safeTarget(root, rel) {
   let p = path.resolve(root);
   for (const part of path.relative(root, target).split(path.sep)) {
     p = path.join(p, part);
-    try { if (fs.lstatSync(p).isSymbolicLink()) die(`refusing to write through a symlink: ${p}`); } catch { /* does not exist yet */ }
+    try {
+      const stat = fs.lstatSync(p);
+      if (stat.isSymbolicLink()) die(`refusing to write through a symlink: ${p}`);
+      if (stat.isFile() && stat.nlink > 1) die(`refusing a hard-linked file: ${p}`);
+      if (!stat.isFile() && !stat.isDirectory()) die(`refusing a special file: ${p}`);
+    } catch (e) { if (e.code !== 'ENOENT') throw e; }
   }
   return target;
 }

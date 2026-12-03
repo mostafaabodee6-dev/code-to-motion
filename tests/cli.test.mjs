@@ -78,3 +78,15 @@ test('cli: documented Windsurf folder and metadata are included in the approval 
   assert.ok(dry.ok,dry.out);assert.match(dry.out,/\.windsurf[/\\]skills/);assert.match(dry.out,/metadata: update .*skilo-lock.json/);
   assert.ok(!fs.existsSync(path.join(dir,'.windsurf')));
 });
+
+
+test('cli: hard-linked targets cannot overwrite files outside the approved skill folder', () => {
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'skilo-hardlink-'));
+  const outside=fs.mkdtempSync(path.join(os.tmpdir(),'skilo-hardlink-outside-'));
+  const victim=path.join(outside,'keep.md');fs.writeFileSync(victim,'untouched');
+  const skillDir=path.join(dir,'.claude/skills/pdf');fs.mkdirSync(skillDir,{recursive:true});
+  fs.linkSync(victim,path.join(skillDir,'SKILL.md'));
+  const result=run(['add',ID,'--tool','claude-code','--force','--yes'],dir);
+  assert.equal(result.ok,false);assert.match(result.out,/hard-linked/);
+  assert.equal(fs.readFileSync(victim,'utf8'),'untouched');
+});
