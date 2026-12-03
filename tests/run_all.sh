@@ -9,6 +9,7 @@ echo "== data, licenses, links, sitemaps, file sizes, secrets"; python3 tests/ch
 [ "${1:-}" = "--quick" ] && exit 0
 node scripts/build-cli.mjs
 npm ci --prefix npm --ignore-scripts --no-audit --no-fund
+npm audit --prefix npm --omit=dev --audit-level=low
 PORT=8799
 node tests/serve.mjs $PORT > /tmp/skilo-serve.log 2>&1 & SERVER=$!
 trap 'kill $SERVER 2>/dev/null || true' EXIT
