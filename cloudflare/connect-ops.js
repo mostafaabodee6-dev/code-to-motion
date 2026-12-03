@@ -45,25 +45,15 @@ export async function health(request, env) {
     return new Response(JSON.stringify({ status: 'unavailable', checked_at: new Date().toISOString() }), { status: 503, headers: cors });
   }
 }
-// Per-request deduplication and Cloudflare edge caching. A hard budget prevents catalog fan-out abuse.
+// ASSETS already has Cloudflare's version-aware edge cache. Only memoize within a request here.
+// Adding Cache API match/put to every shard can exhaust the free-tier subrequest quota.
 export function cachedAssets(binding) {
   const memo = new Map(); let reads = 0;
   return { fetch(request) {
     const key = request.url;
     if (memo.has(key)) return memo.get(key).then(r => r.clone());
     if (++reads > 45) throw new Error('Catalog read budget exceeded');
-    const pending = (async () => {
-      const cache = globalThis.caches?.default;
-      const hit = cache && await cache.match(request);
-      if (hit) return hit;
-      const response = await binding.fetch(request);
-      if (response.ok && cache && new URL(key).pathname.startsWith('/hub/')) {
-        const headers = new Headers(response.headers); headers.set('Cache-Control', 'public, max-age=60');
-        const stored = new Response(await response.arrayBuffer(), { status: response.status, headers });
-        await cache.put(request, stored.clone()); return stored;
-      }
-      return response;
-    })();
+    const pending = Promise.resolve().then(() => binding.fetch(request));
     memo.set(key, pending);
     return pending.then(r => r.clone());
   } };

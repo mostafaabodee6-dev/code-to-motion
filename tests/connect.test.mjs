@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ASSETS } from './serve.mjs';
 import worker from '../cloudflare/worker.js';
+import { cachedAssets } from '../cloudflare/connect-ops.js';
 import { assess, digest } from '../cloudflare/skill-security.js';
 const base = 'http://localhost';
 const env = { ASSETS, MCP_RATE_LIMITER: { async limit() { return { success: true }; } } };
@@ -73,4 +74,21 @@ test('install safety blocks unsafe hosts, licensing, mismatched hashes, paths an
     const s=await assess({...item,content,scan:{s:'clean',h:(await digest(content)).slice(0,12)}});assert.equal(s.installable,false,content);assert.ok(s.findings.length);
   }
   assert.equal((await assess(item,'cursor','../../outside')).installable,false);
+});
+
+
+test('catalog reads deduplicate concurrent shards and stay within the platform request budget without extra Cache API calls', async () => {
+  const previous = globalThis.caches;
+  let bindingReads = 0, cacheCalls = 0;
+  globalThis.caches = { default: { match() { cacheCalls++; throw Error('extra cache subrequest'); }, put() { cacheCalls++; throw Error('extra cache subrequest'); } } };
+  try {
+    const assets = cachedAssets({ async fetch() { bindingReads++; return new Response('{"ok":true}'); } });
+    const request = new Request('https://skilo.site/hub/mcp/index.json');
+    const [a,b] = await Promise.all([assets.fetch(request), assets.fetch(request)]);
+    assert.equal((await a.json()).ok,true); assert.equal((await b.json()).ok,true);
+    assert.equal(bindingReads,1);assert.equal(cacheCalls,0);
+    for(let i=0;i<44;i++) await assets.fetch(new Request(`https://skilo.site/hub/items/${i}.json`));
+    assert.equal(bindingReads,45);
+    assert.throws(()=>assets.fetch(new Request('https://skilo.site/hub/items/overflow.json')),/budget exceeded/);
+  } finally { if (previous === undefined) delete globalThis.caches; else globalThis.caches = previous; }
 });

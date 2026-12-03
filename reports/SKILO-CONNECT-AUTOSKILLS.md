@@ -23,7 +23,7 @@ No database, identity provider or new user account is needed for this feature.
 5. Explainable deterministic ranking based on framework/language/requirement term matches, tool compatibility and catalog quality. At most four signals, bounded shard fan-out; no model API or project upload.
 6. CLI 1.2.0: full SHA-256 validation, source/license/compatibility validation, stricter path and lock validation, symlink/hard-link/special-file checks covering skill files, lockfiles and backup directories, update checks, recommendations, compatibility/install-plan review. Existing install/update/remove/doctor functionality retained.
 7. Known injection and execution patterns block automatic installation. Content is never executed. Source, license and compatibility checks fail closed.
-8. Real `/mcp/health`, catalog read budgets, byte-limited request streaming, strict tool schemas, Origin validation, Cloudflare rate-limit binding, edge caching and aggregate Analytics Engine hook/binding. No request text is logged by the application; invocation logs are disabled.
+8. Real `/mcp/health`, catalog read budgets, byte-limited request streaming, strict tool schemas, Origin validation, Cloudflare rate-limit binding, native Static Assets edge caching and an optional aggregate Analytics Engine hook/binding. No request text is logged by the application; invocation logs are disabled.
 9. SEO title, description, canonical URL and inherited Open Graph/structured metadata; connection and public documentation pages added to the static sitemap.
 10. Build path discovery works both inside this repository and in the existing isolated CI build layout.
 
@@ -67,7 +67,7 @@ Primary documentation reviewed:
 ## Verified tests
 
 - 32 existing Python sync/data unit tests: pass.
-- 13 Node Worker/MCP/security tests: pass, including typed searches, recommendations, all new tools, full hashes/update detection, strict schemas, unsafe paths, known injection, hostile origins, Unicode byte-size limits, rate rejection/failure and failed health probes.
+- 14 Node Worker/MCP/security tests: pass, including typed searches, recommendations, all new tools, full hashes/update detection, strict schemas, unsafe paths, known injection, hostile origins, Unicode byte-size limits, rate rejection/failure and failed health probes.
 - 6 CLI integration tests: pass, including install/dry-run/no-approval refusal, lock hashes, symlinks, removal, tampered lock paths, backup containment, update approval, local edit detection, update checks and Windsurf folder/metadata plan verification and hard-link overwrite prevention.
 - Official MCP SDK: initialize/listTools/all nine new tools/invalid path: pass against local Worker.
 - Playwright/Chromium 158: public page without login, all nine client selectors, copying, real recommendations, exact-plan display, health failure/recovery, homepage CTA, public docs, no page exceptions, horizontal containment at 375/768/1440 pixels in RTL and LTR: pass.
@@ -130,3 +130,9 @@ The analytics implementation remains available for later activation. `/mcp/healt
 Validation after the configuration fix: 13 Worker/MCP/security tests passed, and Wrangler 4.170.0 dry-run successfully bundled the Worker with rate-limit and static-asset bindings, without requiring Analytics Engine. Live rollout is verified separately after the new deployment completes.
 
 سبب فشل النشر كان عدم تفعيل Analytics Engine في حساب Cloudflare، وليس فشل بناء الموقع. أصبح ربط التحليلات اختياريًا، وتُظهر صفحة الصحة أنه معطل إلى أن يفعّله مالك الحساب. بقية وظائف الربط والترشيح والأمان تستمر بالعمل.
+
+## Production runtime correction — catalog caching
+
+A live protocol check initialized MCP successfully but `search_skills` returned JSON-RPC internal error HTTP 500. The catalog wrapper added `cache.match` and `cache.put` around every Static Assets read. Cloudflare counts Cache API calls against subrequest limits, while Static Assets already provides its own version-aware edge cache. The wrapper now relies on native asset caching, deduplicates concurrent reads within the request and caps asset reads at 45. Recommendation fan-out is capped at five card shards per signal to remain within that budget. Sanitized error logging records only an error class, never request text or identifiers.
+
+Validation: 14 Worker/MCP/security tests, six CLI tests, the official SDK's nine-tool integration and static link/data/sitemap validation pass locally. The regression test simulates cache-call overhead, verifies no redundant Cache API calls occur, checks concurrent read deduplication and enforces the hard read budget. A fresh production SDK check follows rollout; native editor certification remains separate.

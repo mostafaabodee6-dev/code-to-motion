@@ -143,7 +143,7 @@ async function recommend(env, url, a) {
   const selected = signals.map(s => ({ ...s, term: words(s.term).slice(0,2).join(' ') })).filter(s => s.term && !seen.has(s.term) && seen.add(s.term)).slice(0,4);
   const queries = selected.map(s => s.term);
   if (!queries.length) throw new UserError('Provide frameworks, languages or requirements.');
-  const all = await Promise.all(queries.map(query => search(env, url, { query, type: 'skill', tool: a.tool, limit: 20, _shards: 6 })));
+  const all = await Promise.all(queries.map(query => search(env, url, { query, type: 'skill', tool: a.tool, limit: 20, _shards: 5 })));
   const candidates = new Map();
   all.forEach((r, i) => r.results.forEach((x, rank) => {
     if (!x.has_text || !x.license || x.scan === 'blocked') return;
@@ -384,7 +384,8 @@ export async function handleMcp(request, env) {
       case 'prompts/list': return ok({ prompts: [] });
       default: return json({ jsonrpc: '2.0', id, error: { code: -32601, message: `Method not found: ${msg.method}` } });
     }
-  } catch {
+  } catch (error) {
+    console.error(JSON.stringify({ event: 'skilo_mcp_error', kind: error instanceof Error ? error.name : 'UnknownError' }));
     return json({ jsonrpc: '2.0', id, error: { code: -32603, message: 'Internal error' } }, 500);
   }
 }
