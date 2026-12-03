@@ -92,3 +92,12 @@ test('catalog reads deduplicate concurrent shards and stay within the platform r
     assert.throws(()=>assets.fetch(new Request('https://skilo.site/hub/items/overflow.json')),/budget exceeded/);
   } finally { if (previous === undefined) delete globalThis.caches; else globalThis.caches = previous; }
 });
+
+test('recommendations default to three diverse, explained titles without weakening approval',async()=>{
+ const r=await call('recommend_skills',{frameworks:['React','Next.js'],languages:['TypeScript'],requirements:'testing',tool:'cursor'});
+ const items=r.structuredContent.results;
+ assert.ok(items.length>0 && items.length<=3);
+ assert.equal(new Set(items.map(i=>i.title.toLowerCase().replace(/[^a-z0-9]/g,''))).size,items.length);
+ assert.ok(items.every(i=>Array.isArray(i.overlap)&&Array.isArray(i.new_coverage)));
+ assert.equal(r.structuredContent.approval_required,true);
+});

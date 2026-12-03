@@ -1,3 +1,4 @@
+import { initPlan, renderPlan } from './connect-plan';
 const ar = () => document.documentElement.lang === 'ar';
 const tr = (en: string, arabic: string) => ar() ? arabic : en;
 async function rpc(name: string, args: Record<string, unknown>) {
@@ -8,6 +9,7 @@ async function rpc(name: string, args: Record<string, unknown>) {
   return result.result.structuredContent;
 }
 export function initConnect() {
+  const copy = async (value: string) => { await navigator.clipboard.writeText(value); document.querySelector('#connect-copy-status')!.textContent = tr('Copied.', 'تم النسخ.'); };
   const health = document.querySelector<HTMLElement>('#connect-health')!;
   const check = document.querySelector<HTMLButtonElement>('#connect-check')!;
   const cli = document.querySelector<HTMLAnchorElement>('#connect-cli')!;
@@ -47,6 +49,7 @@ export function initConnect() {
     try { await navigator.clipboard.writeText(button.dataset.copy || ''); status.textContent = tr('Copied.', 'تم النسخ.'); }
     catch { status.textContent = tr('Copy failed. Select and copy the text manually.', 'تعذر النسخ. حدد النص وانسخه يدويًا.'); }
   }));
+  const planner = initPlan(copy);
   const form = document.querySelector<HTMLFormElement>('#autoskills-form')!;
   const status = document.querySelector<HTMLElement>('#auto-status')!;
   const results = document.querySelector<HTMLElement>('#auto-results')!;
@@ -61,20 +64,22 @@ export function initConnect() {
     const submit = form.querySelector<HTMLButtonElement>('[type=submit]')!; submit.disabled = true;
     status.textContent = tr('Searching the real catalog…', 'جارٍ البحث في الكتالوج…');
     try {
-      const data = await rpc('recommend_skills', { frameworks, languages, requirements, tool: values.get('tool'), limit: 5 });
+      const data = await rpc('recommend_skills', { frameworks, languages, requirements, tool: values.get('tool'), limit: 3 });
       status.textContent = data.results.length ? tr(`${data.results.length} suggestions. Review before installing.`, `${data.results.length} ترشيحات. راجعها قبل التثبيت.`) : tr('No matching skills. Try broader technology names.', 'لا توجد سكلز مطابقة. جرّب أسماء تقنيات أوسع.');
       for (const item of data.results) {
         const card = document.createElement('article');
         const link = document.createElement('a'); link.href = `/i/${encodeURIComponent(item.id)}/`; link.textContent = item.title; card.append(link);
         card.append(text('p', ar() && item.description_ar ? item.description_ar : item.description));
         card.append(text('p', `${item.license} · ${item.scan} · ${item.reasons.join(' / ')}`));
-        const review = text('button', tr('Review installation plan', 'مراجعة خطة التثبيت')) as HTMLButtonElement; review.type = 'button'; review.className = 'skilo-btn';
+        card.append(text('p', tr('Overlap with earlier suggestions: ', 'التداخل مع الترشيحات السابقة: ') + (item.overlap?.join(', ') || tr('None', 'لا يوجد'))));
+        planner.addSelection(card, item.id);
+        const review = text('button', tr('Review installation plan', 'مراجعة خطة التثبيت')) as HTMLButtonElement; review.type = 'button'; review.className = 'skilo-btn'; review.dataset.review = ''; 
         review.addEventListener('click', async () => {
           review.disabled = true;
           try {
             const plan = await rpc('install_plan', { id: item.id, tool: values.get('tool') });
             const summary = plan.installable ? tr('Approval required in your AI tool or terminal. This page writes no files.', 'الموافقة مطلوبة داخل أداتك أو الطرفية. هذه الصفحة لا تعدّل ملفات.') : tr('Installation blocked: ', 'التثبيت مرفوض: ') + plan.reason;
-            const report = text('pre', JSON.stringify({ ...plan, note: summary }, null, 2)); report.dir = 'ltr'; card.append(report); review.remove();
+            renderPlan({ ...plan, note: summary }, card); review.remove();
           } catch (err) { card.append(text('p', (err as Error).message)); review.disabled = false; }
         });
         card.append(review); results.append(card);
