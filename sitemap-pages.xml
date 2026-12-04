@@ -986,11 +986,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/canva/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/publishers/figma/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1007,6 +1002,11 @@
   </url>
   <url>
     <loc>https://skilo.site/publishers/clerk/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/publishers/canva/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

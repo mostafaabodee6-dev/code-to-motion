@@ -1,29 +1,29 @@
 {
- "generated": 1796264652,
- "total": 27370,
+ "generated": 1796358306,
+ "total": 27367,
  "blocked": 0,
  "scan": {
-  "clean": 12551,
-  "unscanned": 14572,
-  "warn": 247
+  "clean": 12543,
+  "unscanned": 14580,
+  "warn": 244
  },
  "translations_folded": 965,
  "low_quality": 1148,
- "raw": 33498,
+ "raw": 33495,
  "by_type": {
   "agent": 894,
   "command": 534,
-  "example": 1222,
+  "example": 1223,
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7093,
+  "mcp": 7094,
   "mod": 51,
-  "plugin": 305,
+  "plugin": 304,
   "power": 29,
   "prompt": 3598,
   "setting": 88,
-  "skill": 12871,
+  "skill": 12867,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
@@ -31,15 +31,15 @@
  },
  "by_category": {
   "video-motion": 881,
-  "design": 1300,
-  "ai": 9582,
+  "design": 1299,
+  "ai": 9585,
   "data": 1589,
   "security": 2481,
-  "automation": 2909,
-  "business": 1702,
-  "productivity": 2103,
+  "automation": 2903,
+  "business": 1706,
+  "productivity": 2105,
   "education": 724,
-  "development": 4055
+  "development": 4050
  },
  "categories": [
   {
@@ -52,13 +52,13 @@
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1300
+   "count": 1299
   },
   {
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9582
+   "count": 9585
   },
   {
    "id": "data",
@@ -76,19 +76,19 @@
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2909
+   "count": 2903
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1702
+   "count": 1706
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2103
+   "count": 2105
   },
   {
    "id": "education",
@@ -100,7 +100,7 @@
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 4055
+   "count": 4050
   }
  ],
  "tools": [
@@ -358,13 +358,13 @@
    "checked": "2026-12-02"
   }
  ],
- "review_queue": 1439,
+ "review_queue": 1438,
  "sources": 184,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 12643,
+ "indexable": 12634,
  "shards": 1024,
- "arabic": 3564,
+ "arabic": 3549,
  "reviewed": 0,
  "sources_ok": 180,
  "sources_error": 0
