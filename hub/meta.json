@@ -1,15 +1,15 @@
 {
- "generated": 1796465163,
- "total": 27421,
+ "generated": 1796467696,
+ "total": 27412,
  "blocked": 0,
  "scan": {
-  "clean": 12561,
+  "clean": 12552,
   "unscanned": 14616,
   "warn": 244
  },
  "translations_folded": 965,
  "low_quality": 1148,
- "raw": 33549,
+ "raw": 33540,
  "by_type": {
   "agent": 894,
   "command": 534,
@@ -21,7 +21,7 @@
   "mod": 51,
   "plugin": 304,
   "power": 29,
-  "prompt": 3598,
+  "prompt": 3589,
   "setting": 88,
   "skill": 12897,
   "template": 3,
@@ -30,8 +30,8 @@
   "workflow": 76
  },
  "by_category": {
-  "video-motion": 883,
-  "design": 1300,
+  "video-motion": 875,
+  "design": 1299,
   "ai": 9603,
   "data": 1589,
   "security": 2482,
@@ -46,13 +46,13 @@
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 883
+   "count": 875
   },
   {
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1300
+   "count": 1299
   },
   {
    "id": "ai",
@@ -364,7 +364,7 @@
  "rejected_by_review": 0,
  "indexable": 12653,
  "shards": 1024,
- "arabic": 3556,
+ "arabic": 3547,
  "reviewed": 0,
  "sources_ok": 180,
  "sources_error": 0

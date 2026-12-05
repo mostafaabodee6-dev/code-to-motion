@@ -2,15 +2,15 @@
 
 Generated from the sync of 2026-12-05 (UTC). Machine-readable: `reports/sources-audit.json`, `reports/sources-audit.csv`. Live: https://skilo.site/sources/
 
-- Published items: **27,421** (after removing duplicates and folding translations; 0 more hidden by the security scan)
-- Discovered candidate files: 34,852 · eligible: 32,584 · with copied text: 12,805 · link/metadata only: 14,616 · duplicates merged: 5,163 · excluded: 1,739 · translations folded: 965 · waiting for review: 1,445
+- Published items: **27,412** (after removing duplicates and folding translations; 0 more hidden by the security scan)
+- Discovered candidate files: 34,843 · eligible: 32,575 · with copied text: 12,796 · link/metadata only: 14,616 · duplicates merged: 5,163 · excluded: 1,739 · translations folded: 965 · waiting for review: 1,445
 - Source states: DISABLED 2, LINK_ONLY 22, NOTHING_ELIGIBLE 6, OK 155
 
 States: OK = items published · LINK_ONLY = listed with description and link only (license or source policy) · NOTHING_ELIGIBLE = checked, nothing passed the rules · ONLY_DUPLICATES = everything already listed from another source · DISABLED = not synced (reason in notes) · FAILED_KEEPING_LAST_GOOD = last sync failed, previous data kept.
 
 | ID | Source | Publisher | Class | Policy | Repository | License | State | Found | Eligible | Published | Text | Link | Dup | Excl | Transl. | Review | Types | Last OK | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 00 | Skilo Originals | Skilo |  | FULL_IMPORT |  | Skilo Original | OK | 57 | 57 | 57 | 57 | 0 | 0 | 0 | 0 | 0 | prompt 29, skill 20, agent 8 | 2026-12-05 |  |
+| 00 | Skilo Originals | Skilo |  | FULL_IMPORT |  | Skilo Original | OK | 48 | 48 | 48 | 48 | 0 | 0 | 0 | 0 | 0 | skill 20, prompt 20, agent 8 | 2026-12-05 |  |
 | 01 | Anthropic Skills | Anthropic | OFFICIAL_VENDOR | FULL_IMPORT | anthropics/skills | No root license | OK | 20 | 20 | 20 | 18 | 2 | 0 | 0 | 0 | 2 | skill 20 | 2026-12-05 |  |
 | 02 | OpenAI Skills | OpenAI | OFFICIAL_VENDOR | FULL_IMPORT | openai/skills | No root license | OK | 44 | 44 | 44 | 36 | 8 | 0 | 0 | 0 | 10 | skill 44 | 2026-12-05 |  |
 | 03 | Agent Skills (specification) | Agent Skills project | OFFICIAL_VENDOR | LINK_ONLY | agentskills/agentskills | Apache-2.0 | NOTHING_ELIGIBLE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  | 2026-12-05 | The SKILL.md open standard and its list of supporting tools; used for compatibility, not as a component source. |

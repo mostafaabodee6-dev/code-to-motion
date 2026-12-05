@@ -946,17 +946,17 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/skilo-abdulrahman-mostafa/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/publishers/grafana-labs/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://skilo.site/publishers/openclaw/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/publishers/skilo-abdulrahman-mostafa/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

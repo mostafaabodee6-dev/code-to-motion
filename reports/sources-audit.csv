@@ -1,5 +1,5 @@
 id,name,publisher,classification,policy,repo,license,state,discovered,eligible,published,with_content,link_only,duplicates,excluded,translations_folded,pending_review,last_success,note,by_type,excluded_reasons,scope_excludes,errors
-00,Skilo Originals,Skilo,,FULL_IMPORT,,Skilo Original,OK,57,57,57,57,0,0,0,0,0,2026-12-05,,"{""skill"": 20, ""agent"": 8, ""prompt"": 29}",{},,
+00,Skilo Originals,Skilo,,FULL_IMPORT,,Skilo Original,OK,48,48,48,48,0,0,0,0,0,2026-12-05,,"{""skill"": 20, ""agent"": 8, ""prompt"": 20}",{},,
 01,Anthropic Skills,Anthropic,OFFICIAL_VENDOR,FULL_IMPORT,anthropics/skills,No root license,OK,20,20,20,18,2,0,0,0,2,2026-12-05,,"{""skill"": 20}",{},,
 02,OpenAI Skills,OpenAI,OFFICIAL_VENDOR,FULL_IMPORT,openai/skills,No root license,OK,44,44,44,36,8,0,0,0,10,2026-12-05,,"{""skill"": 44}",{},,
 03,Agent Skills (specification),Agent Skills project,OFFICIAL_VENDOR,LINK_ONLY,agentskills/agentskills,Apache-2.0,NOTHING_ELIGIBLE,0,0,0,0,0,0,0,0,0,2026-12-05,"The SKILL.md open standard and its list of supporting tools; used for compatibility, not as a component source.",{},{},,

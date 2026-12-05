@@ -9,13 +9,13 @@
    "NOTHING_ELIGIBLE": 6,
    "OK": 155
   },
-  "published_total": 27421,
+  "published_total": 27412,
   "blocked_by_scan": 0,
-  "raw_before_dedupe": 33549,
-  "discovered": 34852,
-  "eligible": 32584,
-  "published_sum": 27421,
-  "with_content": 12805,
+  "raw_before_dedupe": 33540,
+  "discovered": 34843,
+  "eligible": 32575,
+  "published_sum": 27412,
+  "with_content": 12796,
   "link_only": 14616,
   "duplicates": 5163,
   "excluded": 1739,
@@ -32,7 +32,7 @@
    "mod": 51,
    "plugin": 304,
    "power": 29,
-   "prompt": 3598,
+   "prompt": 3589,
    "setting": 88,
    "skill": 12897,
    "template": 3,
@@ -41,7 +41,7 @@
    "workflow": 76
   },
   "scan": {
-   "clean": 12561,
+   "clean": 12552,
    "unscanned": 14616,
    "warn": 244
   }
@@ -61,10 +61,10 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 57,
-   "eligible": 57,
-   "published": 57,
-   "with_content": 57,
+   "discovered": 48,
+   "eligible": 48,
+   "published": 48,
+   "with_content": 48,
    "link_only": 0,
    "duplicates": 0,
    "excluded": 0,
@@ -74,7 +74,7 @@
    "by_type": {
     "skill": 20,
     "agent": 8,
-    "prompt": 29
+    "prompt": 20
    },
    "excluded_reasons": {},
    "scope_excludes": [],
