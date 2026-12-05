@@ -1,64 +1,64 @@
 {
- "generated": 1796358306,
- "total": 27367,
+ "generated": 1796465163,
+ "total": 27421,
  "blocked": 0,
  "scan": {
-  "clean": 12543,
-  "unscanned": 14580,
+  "clean": 12561,
+  "unscanned": 14616,
   "warn": 244
  },
  "translations_folded": 965,
  "low_quality": 1148,
- "raw": 33495,
+ "raw": 33549,
  "by_type": {
   "agent": 894,
   "command": 534,
-  "example": 1223,
+  "example": 1224,
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7094,
+  "mcp": 7117,
   "mod": 51,
   "plugin": 304,
   "power": 29,
   "prompt": 3598,
   "setting": 88,
-  "skill": 12867,
+  "skill": 12897,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
   "workflow": 76
  },
  "by_category": {
-  "video-motion": 881,
-  "design": 1299,
-  "ai": 9585,
+  "video-motion": 883,
+  "design": 1300,
+  "ai": 9603,
   "data": 1589,
-  "security": 2481,
-  "automation": 2903,
-  "business": 1706,
-  "productivity": 2105,
-  "education": 724,
-  "development": 4050
+  "security": 2482,
+  "automation": 2908,
+  "business": 1714,
+  "productivity": 2110,
+  "education": 725,
+  "development": 4063
  },
  "categories": [
   {
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 881
+   "count": 883
   },
   {
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1299
+   "count": 1300
   },
   {
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9585
+   "count": 9603
   },
   {
    "id": "data",
@@ -70,37 +70,37 @@
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 2481
+   "count": 2482
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2903
+   "count": 2908
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1706
+   "count": 1714
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2105
+   "count": 2110
   },
   {
    "id": "education",
    "en": "Education & Research",
    "ar": "التعليم والأبحاث",
-   "count": 724
+   "count": 725
   },
   {
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 4050
+   "count": 4063
   }
  ],
  "tools": [
@@ -358,13 +358,13 @@
    "checked": "2026-12-02"
   }
  ],
- "review_queue": 1438,
+ "review_queue": 1445,
  "sources": 184,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 12634,
+ "indexable": 12653,
  "shards": 1024,
- "arabic": 3549,
+ "arabic": 3556,
  "reviewed": 0,
  "sources_ok": 180,
  "sources_error": 0

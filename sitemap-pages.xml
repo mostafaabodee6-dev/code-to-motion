@@ -811,12 +811,12 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/anthropic/</loc>
+    <loc>https://skilo.site/publishers/nvidia/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/nvidia/</loc>
+    <loc>https://skilo.site/publishers/anthropic/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -886,12 +886,12 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/jetbrains/</loc>
+    <loc>https://skilo.site/publishers/cursor/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/cursor/</loc>
+    <loc>https://skilo.site/publishers/jetbrains/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
