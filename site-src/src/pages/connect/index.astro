@@ -2,9 +2,22 @@
 import HubPage from '../../components/HubPage.astro';
 import { clients, endpoint, discoveryEn, discoveryAr } from '../../lib/connect-clients';
 export const prerender = true;
+// One-click links for the remote, read-only server (no sign-in, no keys).
+const remote = { type: 'http', url: 'https://skilo.site/mcp' };
+const cursorLink = `cursor://anysphere.cursor-deeplink/mcp/install?name=skilo&config=${Buffer.from(JSON.stringify(remote)).toString('base64')}`;
+const vscodeLink = `vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: 'skilo', ...remote }))}`;
 ---
 <HubPage title="Skilo Connect & AutoSkills — Connect MCP without sign-in" description="Connect your AI tool to Skilo. Discover relevant skills, review compatibility, licenses and security, and approve local installation. ربط Skilo واختيار السكلز بدون تسجيل دخول." en="Connect & AutoSkills" ar="اربط أداتك. واختَر السكلز المناسبة." introEn="One public catalog inside your AI tool. Discover, review, then approve. No Skilo account or API key." introAr="كتالوج Skilo داخل أداتك: اكتشف، راجع، ثم وافق. بدون حساب Skilo أو مفتاح API." canonical="https://skilo.site/connect/" wide>
   <div class="connect-shell">
+    <section class="connect-card connect-oneclick" aria-labelledby="oneclick-title">
+      <h2 id="oneclick-title"><span class="ctm-en">Add Skilo with one click</span><span class="ctm-ar">أضف Skilo بضغطة وحدة</span></h2>
+      <p><span class="ctm-en">The remote server is read-only: it searches the catalog and explains install plans. It never writes to your device and needs no account or key.</span><span class="ctm-ar">الخادم عن بُعد للقراءة بس: يدوّر في الكتالوج ويشرح خطة التثبيت. ما يكتب على جهازك أبدًا، وما يحتاج حساب ولا مفتاح.</span></p>
+      <div class="connect-oneclick-btns">
+        <a class="skilo-btn skilo-btn-main" href={cursorLink}><span class="ctm-en">Add to Cursor</span><span class="ctm-ar">أضفه لـ Cursor</span></a>
+        <a class="skilo-btn" href={vscodeLink}><span class="ctm-en">Add to VS Code</span><span class="ctm-ar">أضفه لـ VS Code</span></a>
+      </div>
+      <p class="hub-small"><span class="ctm-en">Listed in the official MCP Registry as </span><span class="ctm-ar">مسجّل في سجل MCP الرسمي باسم </span><a href="https://registry.modelcontextprotocol.io/v0/servers?search=site.skilo" target="_blank" rel="noopener noreferrer"><code dir="ltr">site.skilo/skilo</code></a>. <span class="ctm-en">Other tools: use the steps below with</span><span class="ctm-ar">الأدوات الثانية: اتبع الخطوات تحت بالرابط</span> <code dir="ltr">https://skilo.site/mcp</code>.</p>
+    </section>
     <section class="connect-card" aria-labelledby="local-title">
       <h2 id="local-title"><span class="ctm-en">Full local MCP — discover, install, update, remove</span><span class="ctm-ar">MCP المحلي الكامل — اكتشف وثبّت وحدّث واحذف</span></h2>
       <p><span class="ctm-en">For local Codex and other desktop clients: the official Skilo process combines nine catalog tools with install_skill, update_skill, remove_skill, preview_local_change and list_installed_skills. It changes only the project directory you select, after a client form asks you to approve the exact plan. The remote URL below provides discovery and plans; it cannot write to your device.</span><span class="ctm-ar">لكودكس المحلي وعملاء الكمبيوتر: عملية Skilo الرسمية تجمع أدوات الكتالوج التسع مع هذي الأدوات: <code dir="ltr">install_skill</code>، <code dir="ltr">update_skill</code>، <code dir="ltr">remove_skill</code>، <code dir="ltr">preview_local_change</code>، <code dir="ltr">list_installed_skills</code>. تعدّل مجلد المشروع الذي تختاره فقط، بعد طلب موافقتك داخل نموذج من العميل على الخطة المحددة. الرابط البعيد أدناه يوفر البحث والخطط؛ لا يكتب على جهازك.</span></p>

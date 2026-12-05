@@ -1,17 +1,24 @@
 name: Production check
 
-# Checks the live site after each deploy and once a day: pages, feeds, old links, and the MCP server
-# through the official MCP SDK client (Streamable HTTP). Read-only.
+# Checks the live site after each deploy and every hour: pages, feeds, old links, and the MCP server
+# through the official MCP SDK client (Streamable HTTP). Read-only on the site.
+# On a scheduled failure (after one retry) it opens an "outage" issue, which emails the repo owner;
+# the next passing run closes it.
 on:
   workflow_run:
     workflows: ["Site checks", "Skilo source sync"]
     types: [completed]
   schedule:
-    - cron: "41 6 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
+  issues: write   # open/close the outage issue
+
+concurrency:
+  group: production-check
+  cancel-in-progress: false
 
 jobs:
   check:
@@ -29,7 +36,27 @@ jobs:
       - name: Install the MCP SDK client (no install scripts)
         working-directory: tests/prod
         run: npm install --no-save --ignore-scripts --no-audit --no-fund @modelcontextprotocol/sdk@1.32.2
-      - name: Smoke test https://skilo.site
+      - name: Smoke test https://skilo.site (one retry for a passing network blip)
+        id: smoke
         run: |
-          node tests/prod/smoke.mjs https://skilo.site
-          node tests/prod/connect.mjs https://skilo.site
+          run() { node tests/prod/smoke.mjs https://skilo.site && node tests/prod/connect.mjs https://skilo.site; }
+          run || { echo "retrying in 60s"; sleep 60; run; }
+      - name: Open or update the outage issue
+        if: failure() && github.event_name != 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title Skilo production check failing" --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "Still failing: $url"
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "Skilo production check failing" \
+            --body "The hourly check of https://skilo.site (pages and the MCP server at /mcp) failed twice in a row. Log: $url
+          This issue closes itself when a check passes again."; fi
+      - name: Close the outage issue after recovery
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title Skilo production check failing" --json number -q '.[].number'); do
+            gh issue close "$n" --repo "$GITHUB_REPOSITORY" --comment "Recovered: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          done

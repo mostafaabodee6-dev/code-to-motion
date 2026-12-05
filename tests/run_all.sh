@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 echo "== unit: sync engine and published data";  python3 -m unittest discover -s tests -p 'test_*.py'
-echo "== unit: worker (routing, item pages, escaping, SEO)"; node --test tests/worker.test.mjs tests/connect.test.mjs tests/connect-state.test.mjs
+echo "== unit: worker (routing, item pages, escaping, SEO, MCP hardening)"; node --test tests/worker.test.mjs tests/connect.test.mjs tests/connect-state.test.mjs tests/mcp-hardening.test.mjs
 echo "== data, licenses, links, sitemaps, file sizes, secrets"; python3 tests/check_site.py
 [ "${1:-}" = "--quick" ] && exit 0
 node scripts/build-cli.mjs

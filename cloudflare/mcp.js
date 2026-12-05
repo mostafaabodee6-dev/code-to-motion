@@ -121,6 +121,24 @@ TOOLS.push({ name: 'recommend_skills', title: 'Recommend skills for a project', 
 TOOLS.push({ name: 'check_updates', title: 'Check installed hashes', description: 'Compare up to 20 explicitly provided installed skill hashes with the current catalog. No local paths, file contents or automatic updates. Legacy 12-character hashes supported. Full SHA-256 preferred.',
   inputSchema: { type: 'object', properties: { installed: { type: 'array', maxItems: 20, items: { type: 'object', properties: { id: { type: 'string', maxLength: 120 }, sha256: { type: 'string', pattern: '^(?:[a-f0-9]{12}|[a-f0-9]{64})$' } }, required: ['id', 'sha256'], additionalProperties: false } } }, required: ['installed'], additionalProperties: false }, annotations: { readOnlyHint: true, openWorldHint: false } });
 
+// Output schemas: what structuredContent always contains, so clients can rely on the shape. They list only the
+// fields every successful call returns (others may be added later); tests check every tool against them.
+const S = { type: 'string' }, N = { type: 'number' }, B = { type: 'boolean' }, SN = { type: ['string', 'null'] };
+const CARD = { type: 'object', required: ['id', 'title', 'type', 'url'], properties: { id: S, title: SN, type: S, description: SN, category: SN, source: SN, license: SN, review: SN, scan: SN, quality: N, tools: { type: 'array', items: S }, has_text: B, url: S } };
+const OUTPUT = {
+  search_resources: { type: 'object', required: ['query', 'results'], properties: { query: S, results: { type: 'array', items: CARD }, next_cursor: S, note: S } },
+  get_resource: { type: 'object', required: ['id', 'type', 'source', 'license'], properties: { id: S, type: S, name: SN, title: SN, description: SN, source: { type: 'object', required: ['url'], properties: { url: S, repo: SN } }, license: { type: 'object', required: ['spdx'], properties: { spdx: S, redistributable: B } }, review: SN, compat: { type: 'object' } } },
+  list_categories: { type: 'object', required: ['types', 'categories', 'tools'], properties: { types: { type: 'object' }, categories: { type: 'array', items: { type: 'object', required: ['id', 'count'], properties: { id: S, count: N } } }, tools: { type: 'array', items: { type: 'object', required: ['id', 'name'], properties: { id: S, name: S } } } } },
+  get_compatibility: { type: 'object', required: ['id', 'compatibility'], properties: { id: S, compatibility: { type: 'object' }, statuses: { type: 'object' }, note: S } },
+  get_security_report: { type: 'object', required: ['id', 'status'], properties: { id: S, status: { type: 'string', enum: ['clean', 'warn', 'unscanned', 'blocked'] }, meaning: S, findings: { type: 'array' }, license: { type: 'object' } } },
+  get_install_plan: { type: 'object', required: ['id', 'tool', 'installable'], properties: { id: S, tool: S, installable: B, approval_required: B, files: { type: 'array', items: { type: 'object', required: ['path', 'sha256'], properties: { path: S, sha256: S, bytes: N } } }, command: SN } },
+  recommend_skills: { type: 'object', required: ['results', 'approval_required'], properties: { results: { type: 'array', items: { ...CARD, properties: { ...CARD.properties, score: N, reasons: { type: 'array', items: S } } } }, approval_required: B, note: S } },
+  check_updates: { type: 'object', required: ['results', 'approval_required'], properties: { results: { type: 'array', items: { type: 'object', required: ['id', 'status'], properties: { id: S, sha256: SN, status: S, installable: B } } }, approval_required: B, note: S } },
+};
+const ALIAS_OF = { search_skills: 'search_resources', search_agents: 'search_resources', search_prompts: 'search_resources', get_skill: 'get_resource', check_compatibility: 'get_compatibility', scan_skill: 'get_security_report', install_plan: 'get_install_plan' };
+for (const t of TOOLS) t.outputSchema = OUTPUT[t.name] || OUTPUT[ALIAS_OF[t.name]];
+export { OUTPUT as MCP_OUTPUT_SCHEMAS };
+
 function validate(schema, value, name = 'arguments') {
   if (schema.type === 'object') {
     if (!value || typeof value !== 'object' || Array.isArray(value)) throw new UserError(`${name} must be an object`);
