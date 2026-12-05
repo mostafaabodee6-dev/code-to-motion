@@ -1,15 +1,15 @@
 {
- "generated": 1796467696,
- "total": 27412,
+ "generated": 1796472237,
+ "total": 27411,
  "blocked": 0,
  "scan": {
   "clean": 12552,
-  "unscanned": 14616,
+  "unscanned": 14615,
   "warn": 244
  },
  "translations_folded": 965,
  "low_quality": 1148,
- "raw": 33540,
+ "raw": 33539,
  "by_type": {
   "agent": 894,
   "command": 534,
@@ -17,7 +17,7 @@
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7117,
+  "mcp": 7116,
   "mod": 51,
   "plugin": 304,
   "power": 29,
@@ -30,14 +30,14 @@
   "workflow": 76
  },
  "by_category": {
-  "video-motion": 875,
+  "video-motion": 876,
   "design": 1299,
-  "ai": 9603,
+  "ai": 9600,
   "data": 1589,
   "security": 2482,
   "automation": 2908,
-  "business": 1714,
-  "productivity": 2110,
+  "business": 1713,
+  "productivity": 2112,
   "education": 725,
   "development": 4063
  },
@@ -46,7 +46,7 @@
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 875
+   "count": 876
   },
   {
    "id": "design",
@@ -58,7 +58,7 @@
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9603
+   "count": 9600
   },
   {
    "id": "data",
@@ -82,13 +82,13 @@
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1714
+   "count": 1713
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2110
+   "count": 2112
   },
   {
    "id": "education",
