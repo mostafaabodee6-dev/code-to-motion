@@ -37,3 +37,6 @@ npm/
 **/node_modules/
 
 scripts/
+
+# MCP Registry listing (published by .github/workflows/mcp-registry.yml)
+mcp-registry/

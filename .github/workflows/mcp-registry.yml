@@ -1,0 +1,107 @@
+name: Publish to the MCP Registry
+
+# Manual only. Lists the remote Skilo MCP server (https://skilo.site/mcp) in the official MCP Registry
+# as "site.skilo/skilo" (mcp-registry/server.json).
+#
+# Domain proof without stored secrets: each run makes a new Ed25519 key, publishes only its public half at
+# https://skilo.site/.well-known/mcp-registry-auth (commit to main, deployed by Cloudflare), waits until the
+# live file matches, logs in with the private half and publishes. The private key exists only inside this
+# job and is never written to the repository, logs or artifacts.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to commit the public key file
+
+concurrency:
+  group: mcp-registry
+  cancel-in-progress: false
+
+env:
+  MCP_PUBLISHER_VERSION: v1.8.21
+  # sha256 of mcp-publisher_linux_amd64.tar.gz for that version (also verified with its Sigstore bundle below)
+  MCP_PUBLISHER_SHA256: ca2e5b24e8fc2718be4bb58ab086b39b7d60c79840c24b2057bc3f36d6ab2a59
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          archive=mcp-publisher_linux_amd64.tar.gz
+          curl --fail --location --silent --show-error -o "$archive" "$base/$archive"
+          curl --fail --location --silent --show-error -o "$archive.sigstore.json" "$base/$archive.sigstore.json"
+          echo "${MCP_PUBLISHER_SHA256}  $archive" | sha256sum -c -
+          python3 -m pip install --quiet "sigstore>=3,<5"
+          python3 -m sigstore verify github --bundle "$archive.sigstore.json" \
+            --cert-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Check server.json and that the server answers
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          d = json.load(open('mcp-registry/server.json'))
+          assert d['name'] == 'site.skilo/skilo', d['name']
+          assert len(d['description']) <= 100
+          assert d['remotes'][0]['url'] == 'https://skilo.site/mcp'
+          print('server.json ok, version', d['version'])
+          PY
+          curl --fail --silent --show-error -X POST https://skilo.site/mcp \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"registry-check","version":"1"}}}' \
+            | python3 -c "import json,sys; r=json.load(sys.stdin)['result']; assert r['serverInfo']['name']=='skilo'; print('live server', r['serverInfo'])"
+
+      - name: Make a one-time key and publish its public half
+        run: |
+          set -euo pipefail
+          umask 077
+          openssl genpkey -algorithm Ed25519 -out "$RUNNER_TEMP/key.pem"
+          pub="$(openssl pkey -in "$RUNNER_TEMP/key.pem" -pubout -outform DER | tail -c 32 | base64)"
+          mkdir -p .well-known
+          echo "v=MCPv1; k=ed25519; p=${pub}" > .well-known/mcp-registry-auth
+          echo "EXPECTED=v=MCPv1; k=ed25519; p=${pub}" >> "$GITHUB_ENV"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .well-known/mcp-registry-auth
+          git commit -m "MCP Registry: domain proof key for skilo.site"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 10; done
+
+      - name: Wait until skilo.site serves the new key
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            live="$(curl --fail --silent "https://skilo.site/.well-known/mcp-registry-auth?t=$(date +%s)" || true)"
+            if [ "$(echo "$live" | tr -d '\r\n')" = "$(echo "$EXPECTED" | tr -d '\r\n')" ]; then echo "live after $((i*15))s"; exit 0; fi
+            sleep 15
+          done
+          echo "skilo.site did not serve the new key within 15 minutes"; exit 1
+
+      - name: Log in with the domain key and publish
+        run: |
+          set -euo pipefail
+          priv="$(openssl pkey -in "$RUNNER_TEMP/key.pem" -noout -text | grep -A3 'priv:' | tail -n +2 | tr -d ' :\n')"
+          echo "::add-mask::$priv"
+          ./mcp-publisher login http --domain skilo.site --private-key "$priv"
+          rm -f "$RUNNER_TEMP/key.pem"
+          cp mcp-registry/server.json server.json
+          ./mcp-publisher publish
+
+      - name: Confirm the listing
+        run: |
+          set -euo pipefail
+          sleep 10
+          curl --fail --silent --show-error "https://registry.modelcontextprotocol.io/v0/servers?search=site.skilo" \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); names=[s.get('server',s).get('name') for s in d.get('servers',[])]; print(names); assert 'site.skilo/skilo' in names"
+
+      - name: Clean up
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.pem" mcp-publisher server.json

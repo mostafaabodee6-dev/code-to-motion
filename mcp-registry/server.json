@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "site.skilo/skilo",
+  "title": "Skilo",
+  "description": "Find checked skills, agents, prompts and MCP servers for AI tools, with license and safety scan.",
+  "version": "2.0.0",
+  "websiteUrl": "https://skilo.site/connect/",
+  "repository": { "url": "https://github.com/mostafaabodee6-dev/code-to-motion", "source": "github" },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://skilo.site/mcp" }
+  ]
+}
