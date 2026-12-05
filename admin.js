@@ -34,7 +34,7 @@ async function start(session) {
   $('#me').textContent = session.user.email; $('#out').hidden = false;
   const {data: ok} = await sb.rpc('is_admin');
   if (!ok) { show2('denied'); return; }
-  show2('panel'); loadWorks(); loadSubs(); loadNext(); counts(); loadStats(); loadSugg(); loadReview(); loadSubm(); loadPost();
+  show2('panel'); loadSubs(); counts(); loadStats(); loadSugg(); loadReview(); loadSubm(); loadPost();
 }
 sb.auth.onAuthStateChange((ev, session) => { if (ev === 'PASSWORD_RECOVERY') { show2('setpw'); return; } start(session); });
 
@@ -107,22 +107,6 @@ $('#csv').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + rows.join('\n')], {type: 'text/csv'})); a.download = 'subscribers.csv'; a.click();
 });
 
-// ── الورشة الجاية
-const toLocal = iso => { if (!iso) return ''; const d = new Date(iso); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
-async function loadNext() {
-  const d = await B.getSettings().catch(() => null); if (!d) return;
-  $('#nTitle').value = d.next_title || ''; $('#nLink').value = d.next_link || ''; $('#nDate').value = toLocal(d.next_date);
-}
-async function saveNext(clear) {
-  const link = $('#nLink').value.trim();
-  if (link && !/^https:\/\//.test(link)) { $('#nMsg').textContent = 'الرابط لازم يبدأ بـ https://'; return; }
-  const next_date = clear || !$('#nDate').value ? null : new Date($('#nDate').value).toISOString();
-  const {error} = await sb.from('site_settings').update({next_title: $('#nTitle').value.trim() || null, next_date, next_link: link || null, updated_at: new Date().toISOString()}).eq('id', 1);
-  $('#nMsg').textContent = error ? 'ما انحفظ: ' + error.message : 'انحفظ ✓ يظهر في الموقع على طول.';
-  if (clear && !error) $('#nDate').value = '';
-}
-$('#nextForm').addEventListener('submit', e => { e.preventDefault(); saveNext(false); });
-$('#nClear').addEventListener('click', () => saveNext(true));
 }
 
 

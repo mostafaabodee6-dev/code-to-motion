@@ -12,14 +12,14 @@ const groups = [
   { id: 'agents', en: 'Agents', ar: 'الإيجنتس', list: agents, zip: '/kit/07-AI-Agents.zip' },
 ];
 ---
-<DashboardLayout ogImage="/og/mine.png" title="Made by Abdulrahman — Skilo" description="20 skills and 8 agents for motion graphics with Remotion and Claude Code, made by Abdulrahman Mostafa for the CODE TO MOTION workshop.">
+<DashboardLayout ogImage="/og/mine.png" title="Made by Abdulrahman — Skilo" description="20 skills and 8 agents for motion graphics with Remotion and Claude Code, made by Abdulrahman Mostafa.">
   <TopBar />
   <div class="px-4 sm:px-6 pt-5 max-w-7xl mx-auto"><AsciiTitle text="made by me" /></div>
   <div class="px-4 sm:px-6 pb-10 max-w-7xl mx-auto">
     <h1 class="text-2xl sm:text-3xl font-bold"><span class="ctm-en">Made by Abdulrahman</span><span class="ctm-ar">من صنع عبدالرحمن</span></h1>
     <p class="mt-2 max-w-[70ch] text-[14px] leading-relaxed text-[var(--color-text-secondary)]">
-      <span class="ctm-en">The {skills.length} skills and {agents.length} agents from the CODE TO MOTION workshop: motion graphics with Remotion and AI agents. Read each file, copy it, or download the whole set.</span>
-      <span class="ctm-ar">الـ {skills.length} سكل والـ {agents.length} إيجنت من ورشة CODE TO MOTION للموشن جرافيك بـ Remotion والإيجنتس. اقرأ كل ملف، أو انسخه، أو حمّل المجموعة كاملة.</span>
+      <span class="ctm-en">{skills.length} skills and {agents.length} agents for motion graphics with Remotion and AI agents. Read each file, copy it, or download the whole set.</span>
+      <span class="ctm-ar">{skills.length} سكل و{agents.length} إيجنت للموشن جرافيك بـ Remotion والإيجنتس. اقرأ كل ملف، أو انسخه، أو حمّل المجموعة كاملة.</span>
     </p>
     {groups.map((g) => (
       <section class="mt-8">
@@ -30,7 +30,7 @@ const groups = [
         <div class="home-grid">
           {g.list.map((i) => (
             <a href={`/mine/${i.kind}/${i.slug}/`} class="agentry-card flex flex-col gap-1.5 min-w-0 p-3.5">
-              <span class="font-ui-mono text-[10.5px] uppercase text-[var(--color-text-tertiary)]">{i.kind} · CODE TO MOTION</span>
+              <span class="font-ui-mono text-[10.5px] uppercase text-[var(--color-text-tertiary)]">{i.kind} · Skilo</span>
               <span class="text-[14px] font-semibold text-[var(--color-text-primary)]">{i.title}</span>
               <span class="text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)] line-clamp-3" dir="ltr">{i.description}</span>
             </a>

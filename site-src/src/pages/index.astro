@@ -250,170 +250,21 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
 
       <section class="px-4 sm:px-6 pt-6"><SkiloStats client:visible fixed={statsFixed} /></section>
 
-      <section class="px-4 sm:px-6 pt-8" aria-labelledby="home-start">
-        <h2 id="home-start" class="text-[18px] font-semibold mb-3"><span class="ctm-en">Start in two steps</span><span class="ctm-ar">ابدأ بخطوتين</span></h2>
-        <StartWizard client:visible tools={wizardTools} goals={hubGoals as any} />
-      </section>
-
-      <div class="home-shelves px-4 sm:px-6 pt-8 pb-4 flex flex-col gap-10">
-        {/* Paid slot (CCT Ads): outside every shelf, labeled, renders nothing while PUBLIC_ADS_ENABLED is off. */}
-        
-
-
-        {homePacks.length > 0 && (
-          <section aria-labelledby="home-packs">
-            <div class="flex items-baseline justify-between gap-3 mb-3">
-              <h2 id="home-packs" class="text-[18px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">Ready packs for your role</span><span class="ctm-ar">حزم جاهزة حسب دورك</span></h2>
-              <a href="/packs/" class="shrink-0 text-[12.5px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]"><span class="ctm-en">All packs</span><span class="ctm-ar">كل الحزم</span></a>
-            </div>
-            <ul class="hub-pack-grid" style="margin:0">
-              {homePacks.map((p) => (
-                <li><a href={`/packs/${p.id}/`} class="hub-pack-link">
-                  <h3 style="margin:0;font-size:16px"><span class="ctm-en">{p.en}</span><span class="ctm-ar">{p.ar}</span></h3>
-                  <p><span class="ctm-en">{p.den}</span><span class="ctm-ar">{p.dar}</span></p>
-                  <span class="hub-pack-count"><span class="ctm-en">{p.items.length} skills · one command</span><span class="ctm-ar">{p.items.length} سكل · بأمر واحد</span></span>
-                </a></li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        <section aria-labelledby="home-goals">
-          <div class="flex items-baseline justify-between gap-3 mb-3">
-            <h2 id="home-goals" class="text-[18px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">What do you want to do?</span><span class="ctm-ar">وش تبغى تسوي؟</span></h2>
-            <a href="/goals/" class="shrink-0 text-[12.5px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]"><span class="ctm-en">All goals</span><span class="ctm-ar">كل الأهداف</span></a>
-          </div>
-          <div class="hub-chips">
-            {hubGoals.map((g) => <a href={`/goals/${g.id}/`}><span class="ctm-en">{g.en}</span><span class="ctm-ar">{g.ar}</span></a>)}
-            <a href="/explore/?sort=new"><span class="ctm-en">Newest added</span><span class="ctm-ar">الأحدث إضافة</span></a>
-            <a href="/best/"><span class="ctm-en">Best of Skilo</span><span class="ctm-ar">الأفضل في Skilo</span></a>
-            <a href="/arabic/"><span class="ctm-en">Arabic skills</span><span class="ctm-ar">مهارات عربية</span></a>
-            <a href="/docs/mcp/"><span class="ctm-en">Use Skilo from your AI tool (MCP)</span><span class="ctm-ar">استخدم Skilo من داخل أداتك (MCP)</span></a>
-          </div>
-        </section>
-
-        <section aria-labelledby="home-cats">
-          <div class="flex items-baseline justify-between gap-3 mb-1">
-            <h2 id="home-cats" class="text-[18px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">Browse by category</span><span class="ctm-ar">تصفح حسب التصنيف</span></h2>
-            <a href="/categories/" class="shrink-0 text-[12.5px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]"><span class="ctm-en">All categories</span><span class="ctm-ar">كل التصنيفات</span></a>
-          </div>
-          <div class="hub-cats" style="margin-top:12px">
-            {hub.categories.map((c, i) => (
-              <a href={`/categories/${c.id}/`} class="hub-cat">
-                <span class="hub-cat-num font-ui-mono">{String(i + 1).padStart(2, '0')}</span>
-                <span class="hub-cat-name"><span class="ctm-en">{c.en}</span><span class="ctm-ar">{c.ar}</span></span>
-                <span class="hub-cat-desc"><span class="ctm-en">{CATEGORY_TEXT[c.id]?.en}</span><span class="ctm-ar">{CATEGORY_TEXT[c.id]?.ar}</span></span>
-                <span class="hub-cat-count font-ui-mono" data-hub={`cat:${c.id}`}>{c.count.toLocaleString('en')}</span>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="home-tools">
-          <h2 id="home-tools" class="text-[18px] font-semibold text-[var(--color-text-primary)] mb-3"><span class="ctm-en">Pick your tool</span><span class="ctm-ar">اختر أداتك</span></h2>
-          <div class="hub-chips">
-            {hub.tools.filter((t) => !['flowise', 'crewai'].includes(t.id)).map((t) => (
-              <a href={`/explore/?tool=${t.id}`} class="hub-toolchip"><ToolLogo id={t.id} name={t.name} size={15} /><span data-no-i18n>{t.name}</span></a>
-            ))}
-          </div>
-        </section>
-
-        <section aria-labelledby="home-kits">
-          <div class="flex items-baseline justify-between gap-3 mb-3">
-            <h2 id="home-kits" class="text-[18px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">Ready kits</span><span class="ctm-ar">عدد جاهزة</span></h2>
-            <a href="/collections/" class="shrink-0 text-[12.5px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]"><span class="ctm-en">All {hubCols.length} collections</span><span class="ctm-ar">كل المجموعات ({hubCols.length})</span></a>
-          </div>
-          <div class="hub-chips">
-            {hubCols.map((c) => <a href={`/collections/#${c.id}`}><span class="ctm-en">{c.en}</span><span class="ctm-ar">{c.ar}</span></a>)}
-          </div>
-        </section>
-
-        <section aria-labelledby="home-start" class="agentry-start">
-          <div class="flex items-baseline justify-between gap-3 mb-3">
-            <div>
-              <h2 id="home-start" class="text-[16px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">Start here: motion with code</span><span class="ctm-ar">ابدأ من هنا: الموشن بالكود</span></h2>
-              <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5"><span class="ctm-en">The path from the CODE TO MOTION workshop, step by step</span><span class="ctm-ar">نفس مسار ورشة CODE TO MOTION، خطوة بخطوة</span></p>
-            </div>
-            <a href="/library.html" class="shrink-0 text-[12px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]"><span class="ctm-en">Workshop library →</span><span class="ctm-ar">مكتبة الورشة ←</span></a>
-          </div>
-          <ol class="agentry-timeline">
-            {startSteps.map((s, i) => (
-              <li class="agentry-step">
-                <span class="agentry-step-dot font-ui-mono">{String(i + 1).padStart(2, '0')}</span>
-                <a href={s.c!.href} class="agentry-card agentry-step-card block p-3.5">
-                  <span class="block font-ui-mono text-[10.5px] uppercase text-[var(--color-text-tertiary)]">{s.c!.type.replace(/s$/, '')}</span>
-                  <span class="block text-[14px] font-semibold text-[var(--color-text-primary)] capitalize">{s.c!.name}</span>
-                  <span class="block mt-1 text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)]"><span class="ctm-en">{s.en}</span><span class="ctm-ar">{s.ar}</span></span>
-                </a>
-              </li>
-            ))}
-          </ol>
-          <button type="button" data-no-i18n
-            class="home-copy group mt-3 flex items-center gap-2 w-full min-w-0 rounded-md border border-[var(--color-border)] bg-[var(--color-surface-1)] px-2.5 py-2 font-ui-mono text-[11px] text-[var(--color-text-secondary)] hover:border-[var(--color-accent)] text-left"
-            data-copy={startCmd} aria-label="Copy the install command for the whole path" dir="ltr">
-            <span class="text-[var(--color-accent)]">$</span>
-            <span class="truncate min-w-0">{startCmd}</span>
-            <span class="home-copy-label ml-auto shrink-0 text-[10.5px] text-[var(--color-text-tertiary)] border border-[var(--color-border)] rounded px-1.5 group-hover:text-[var(--color-text-primary)]">Copy</span>
-          </button>
-        </section>
-
-        <section aria-labelledby="home-picks">
-          <div class="flex items-baseline justify-between gap-3 mb-3">
-            <div>
-              <h2 id="home-picks" class="text-[16px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">Abdulrahman's picks</span><span class="ctm-ar">اختيارات عبدالرحمن</span></h2>
-              <p class="text-[12px] text-[var(--color-text-tertiary)] mt-0.5"><span class="ctm-en">Components picked for designers and motion makers</span><span class="ctm-ar">مكونات مختارة للمصممين وصناع الموشن</span></p>
-            </div>
-          </div>
-          <div class="home-grid">
-            {picks.map((p) => (
-              <a href={p.c!.href} class="agentry-card flex flex-col gap-1.5 min-w-0 p-3.5">
-                <span class="font-ui-mono text-[10.5px] uppercase text-[var(--color-text-tertiary)]">{p.c!.type.replace(/s$/, '')}</span>
-                <span class="text-[14px] font-semibold text-[var(--color-text-primary)] capitalize truncate">{p.c!.name}</span>
-                {p.note
-                  ? <span class="text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)]"><span class="ctm-en">{p.noteEn || p.note}</span><span class="ctm-ar">{p.note}</span></span>
-                  : <span class="home-card-desc text-[12.5px] leading-[1.45] text-[var(--color-text-secondary)]">{p.c!.description}</span>}
-              </a>
-            ))}
-          </div>
-        </section>
-
-      </div>
-
-      <section class="px-4 sm:px-6 pt-10" aria-labelledby="home-who">
-        <div class="skilo-who">
-          <img src="/agentry-mascot.svg" alt="" width="56" height="56" loading="lazy" />
-          <div>
-            <h2 id="home-who" class="text-[17px] font-semibold"><span class="ctm-en">Who is behind Skilo</span><span class="ctm-ar">من وراء Skilo</span></h2>
-            <p class="mt-1 text-[14px] leading-relaxed text-[var(--color-text-secondary)]">
-              <span class="ctm-en">Abdulrahman Mostafa: graphic designer, video editor and builder of digital projects with AI, member of the Madinah AI Alliance (MAIA). Skilo grew out of his CODE TO MOTION workshop. The site and its code are open on GitHub.</span>
-              <span class="ctm-ar">عبدالرحمن مصطفى: مصمم جرافيك ومونتير ومطور مشاريع رقمية بالذكاء الاصطناعي، وعضو في تحالف المدينة المنورة للذكاء الاصطناعي (MAIA). Skilo طلع من ورشته CODE TO MOTION، والموقع وكوده مفتوحين على GitHub.</span>
-            </p>
-            <p class="skilo-who-links">
-              <a href="/about"><span class="ctm-en">About Skilo</span><span class="ctm-ar">عن Skilo</span></a>
-              <a href="https://github.com/mostafaabodee6-dev/code-to-motion" target="_blank" rel="noopener" dir="ltr">GitHub</a>
-              <a href="https://x.com/mostafaabodee8" target="_blank" rel="noopener" dir="ltr">X @mostafaabodee8</a>
-              <a href="https://abodee.site" target="_blank" rel="noopener" dir="ltr">abodee.site</a>
-              <a href="/submit/"><span class="ctm-en">Submit your skill</span><span class="ctm-ar">ارفع السكل حقك</span></a>
-            </p>
-          </div>
+      <section class="px-4 sm:px-6 pt-8 home-want" aria-labelledby="home-goals">
+        <div class="flex items-baseline justify-between gap-3 mb-3">
+          <h2 id="home-goals" class="text-[18px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">What do you want to do?</span><span class="ctm-ar">وش تبغى تسوي؟</span></h2>
+          <a href="/goals/" class="shrink-0 text-[12.5px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]"><span class="ctm-en">All goals</span><span class="ctm-ar">كل الأهداف</span></a>
+        </div>
+        <div class="hub-chips">
+          {hubGoals.slice(0, 8).map((g) => <a href={`/goals/${g.id}/`}><span class="ctm-en">{g.en}</span><span class="ctm-ar">{g.ar}</span></a>)}
+          <a href="/arabic/"><span class="ctm-en">Arabic skills</span><span class="ctm-ar">مهارات عربية</span></a>
+          <a href="/for/"><span class="ctm-en">By AI tool</span><span class="ctm-ar">حسب أداتك</span></a>
         </div>
       </section>
 
-      <!-- Plain-HTML summary: readable without JavaScript (agents, crawlers, no-JS browsers) -->
-      <section class="px-6 pt-10 pb-2 max-w-3xl text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
-        <h2 class="text-[14px] font-semibold text-[var(--color-text-primary)] mb-2">What is Skilo?</h2>
-        <p class="mb-2">
-          Skilo is a free index of {hub.total.toLocaleString('en-US')} skills, prompts, agents, MCP servers and workflows for AI tools such as Claude Code, Codex, Gemini CLI, Cursor and GitHub Copilot, synced daily from {hub.sources} open sources. It also includes {total.toLocaleString('en-US')}+ Claude Code components:
-          subagents, slash commands, skills, hooks, MCP server configurations, settings, loops and mods.
-          Every component is a plain file you can read before installing, with its source and license. Skilo is made by Abdulrahman Mostafa
-          (CODE TO MOTION); see <a href="/sources/" class="underline hover:text-[var(--color-text-primary)]">all sources</a> and <a href="/licenses/" class="underline hover:text-[var(--color-text-primary)]">licenses</a>.
-        </p>
-        <p>
-          Each item page gives the install steps for the tool you pick, for example
-          <code class="font-ui-mono text-[12px]">npx skills add anthropics/skills --skill pdf -a cursor</code>. AI agents can start from <a href="/llms.txt" class="underline hover:text-[var(--color-text-primary)]">/llms.txt</a>
-          and the catalog data API described in <a href="/openapi.json" class="underline hover:text-[var(--color-text-primary)]">/openapi.json</a>.
-        </p>
-      </section>
+      <footer class="px-4 sm:px-6 pt-8 pb-4 home-who-line">
+        <p class="home-seo"><span class="ctm-en">Skilo is a free index of {hub.total.toLocaleString('en-US')} skills, prompts, agents and MCP servers for AI tools such as Claude Code, Codex, Gemini CLI, Cursor and GitHub Copilot, synced daily from {hub.sources} open sources, each with its source, license and a security scan. AI agents can start from <a href="/llms.txt">/llms.txt</a> or <a href="/connect/">connect over MCP</a>.</span><span class="ctm-ar">Skilo فهرس مجاني فيه {hub.total.toLocaleString('en-US')} سكل وبرومبت وإيجنت وخادم MCP لأدوات مثل Claude Code وCodex وGemini CLI وCursor وGitHub Copilot، يتحدث كل يوم من {hub.sources} مصدر مفتوح، ولكل عنصر مصدره وترخيصه وفحص أمان. ووكلاء الذكاء الاصطناعي يبدؤون من <a href="/llms.txt" dir="ltr">/llms.txt</a> أو <a href="/connect/">الربط عبر MCP</a>.</span></p>
+      </footer>
     </div>
   </div>
   <SearchModal client:idle />

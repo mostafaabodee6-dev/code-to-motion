@@ -42,7 +42,6 @@ export const MORE_NAV: Array<[string, NavLink[]]> = [
     { href: '/docs/', en: 'Documentation', ar: 'التوثيق' },
     { href: '/faq/', en: 'FAQ', ar: 'الأسئلة الشائعة' },
     { href: '/changelog/', en: 'Changelog', ar: 'سجل التغييرات' },
-    { href: '/library.html', en: 'CODE TO MOTION workshop', ar: 'ورشة CODE TO MOTION' },
   ]],
   ['Skilo|Skilo', [
     { href: '/sources/', en: 'Sources', ar: 'المصادر' },

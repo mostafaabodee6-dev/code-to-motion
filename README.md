@@ -1,43 +1,25 @@
-# CODE TO MOTION · مكتبة الأدوات
+# Skilo · skilo.site
 
-موقع ورشة **CODE TO MOTION**، إعداد عبدالرحمن مصطفى ([@mostafaabodee8](https://x.com/mostafaabodee8)).
-فيه مكتبة Skills ووكلاء وأوامر وبرومبتات، وأدوات تجربة لايف لـ Remotion، ودروس الورشة، ومشروع جاهز للتحميل.
+فهرس مجاني بالعربي والإنجليزي للسكلز والبرومبتات والإيجنتس وخوادم MCP لأدوات الذكاء الاصطناعي، إعداد عبدالرحمن مصطفى ([@mostafaabodee8](https://x.com/mostafaabodee8)).
+كل عنصر معه مصدره وترخيصه والأدوات اللي يشتغل معها وفحص أمان.
+
+- الموقع مبني على [claude-code-templates](https://github.com/davila7/claude-code-templates) لـ Daniel (San) Ávila (رخصة MIT، نصها في `LICENSE` ولازم يبقى).
+- المصدر في `site-src/`، وطريقة البناء مكتوبة هناك.
+- المزامنة اليومية في `sync/skilo_sync.py` والبيانات الناتجة في `hub/`.
 
 ## لوحة الإدارة
 
-افتح `admin.html` (مثلًا `https://mostafaabodee6-dev.github.io/code-to-motion/admin.html`)، واكتب إيميل المشرف، ويوصلك رابط دخول.
-- **الأعمال:** اللي يرفعه الحضور ينحفظ مخفي. تقدر تعتمده أو ترفضه أو تحذفه، وما يظهر في المعرض إلا المعتمد.
-- **المشتركين:** إيميلات النشرة تشوفها أنت بس، وتنسخها أو تصدّرها CSV.
-- **الورشة الجاية:** العنوان والموعد والرابط، وتظهر في الصفحة الرئيسية مع العد التنازلي.
+افتح `https://skilo.site/admin.html` واكتب إيميل المشرف، ويوصلك رابط دخول. فيها الإحصائيات، والاقتراحات، والسكلز المرفوعة، وعمليات البحث اللي ما لقت نتيجة.
+البيانات في Supabase، والحماية مفعّلة في قاعدة البيانات نفسها (Row Level Security). لإضافة مشرف ثاني، أضف إيميله لجدول `admins` من لوحة Supabase.
 
-البيانات محفوظة في Supabase (مشروع «Code to motion»)، والحماية مفعّلة في قاعدة البيانات نفسها (Row Level Security).
-لإضافة مشرف ثاني، أضف إيميله لجدول `admins` من لوحة Supabase.
-
-### المصطلحات وأدواتي و«جرّب تطلب» — `extras.js`
-- **مصطلح جديد:** أضف سطر في `glossary`.
-- **رأيك في أداة:** اكتبه في `opinion` (عربي) و `opinionEn` (إنجليزي) تحت الأداة، ويظهر في صفحة «أدواتي».
-- **فكرة جديدة لـ«جرّب تطلب»:** أضف عنصر في `tryAsk`.
-
-### المكتبة — `catalog.js`
-كل Skill ووكيل وأمر وبرومبت مكتوب هنا. انسخ أي عنصر وعدّله. والنص الإنجليزي في `catalog_en.js`.
-
-## ملفات
-- `code-to-motion.zip`: مشروع الورشة (Remotion).
-- `final.mp4`: فيديو المشروع النهائي.
-
-## الصفحة الرئيسية — Skilo (skilo.site)
-- الرئيسية وكل صفحات `skills/` و`agents/` و`component/`… هي موقع **Skilo**، مبني على [claude-code-templates](https://github.com/davila7/claude-code-templates) لـ Daniel (San) Ávila (رخصة MIT، نصها في `LICENSE` ولازم يبقى).
-- المصدر في `site-src/`، وطريقة البناء مكتوبة هناك.
-- **اختيارات عبدالرحمن:** عدّل `site-src/src/data/picks.json` (اكتب رأيك في `note` و`noteEn`).
-- **ابدأ من هنا:** `site-src/src/data/start-here.json`.
-- **إحصائيات الزيارات والتحميلات:** تبويب «إحصائيات Skilo» في `admin.html`.
-- **الاقتراحات:** تبويب «اقتراحات Skilo» في `admin.html` (من صفحة `/suggest/`).
+## تعديلات سريعة
+- **اختيارات عبدالرحمن:** `site-src/src/data/picks.json` (اكتب رأيك في `note` و`noteEn`).
 - **من صنعي:** صفحات `/mine/` تنبني من `kit/06-AI-Skills.zip` و`kit/07-AI-Agents.zip` عن طريق `site-src/scripts/gen-mine.py`.
 - **صور المشاركة:** `site-src/scripts/gen-og.py` يرسم صور `/og/`.
-- مكتبة الورشة القديمة صارت `library.html`.
+- **الترجمات العربية الكاملة:** `sync/translations/` مع `index.json`.
 
 ## النشر
-- **Cloudflare Workers (skilo.site):** `wrangler.jsonc` + `cloudflare/worker.js`. نفس ملفات الريبو تنخدم من جذر الدومين، والـ Worker يشيل `/code-to-motion` من الروابط، ويحول الروابط القديمة `/code-to-motion/...` للجديدة.
+- **Cloudflare Workers (skilo.site):** `wrangler.jsonc` + `cloudflare/worker.js`. ملفات الريبو تنخدم من جذر الدومين، والروابط القديمة اللي تبدأ باسم الريبو تتحول للجديدة.
 - **`.assetsignore`:** ملفات ما تنرفع لـ Cloudflare (المصدر والإعدادات والاختبارات)، وما تنحذف من الريبو.
-- **الملفات فوق 25 ميجا** (حد Cloudflare): `kit/CODE-TO-MOTION-KIT.zip` ينزل من [GitHub Releases](https://github.com/mostafaabodee6-dev/code-to-motion/releases/tag/kit-v1)، والـ workflow `kit-release.yml` يرفعه تلقائيًا كل ما تغير الملف.
-- **GitHub Pages** شغال زي ما هو على `mostafaabodee6-dev.github.io/code-to-motion/`.
+- **الملفات فوق 25 ميجا** (حد Cloudflare) تنزل من GitHub Releases، والـ workflow `kit-release.yml` يرفعها تلقائيًا.
+- **GitHub Pages** يحوّل الزوار تلقائيًا لـ skilo.site.

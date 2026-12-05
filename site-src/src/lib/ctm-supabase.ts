@@ -1,4 +1,4 @@
-// CODE TO MOTION — Supabase backend for the static site (GitHub Pages).
+// Supabase backend for the static site.
 // Replaces the original site's Clerk sign-in and server API:
 //  - window.Clerk is a small shim backed by Supabase Auth (email magic link),
 //    so the existing Save / My Components / Stack components keep working.

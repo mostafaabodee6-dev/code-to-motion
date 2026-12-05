@@ -5,7 +5,7 @@
 <script>if(/\.github\.io$/.test(location.hostname)){location.replace('https://skilo.site'+(location.pathname.replace(/^\/code-to-motion(?=\/|$)/,'')||'/')+location.search+location.hash)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>لوحة الإدارة · CODE TO MOTION</title>
+<title>لوحة الإدارة · Skilo</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f3ff,#10052f);--bg2:light-dark(#fff,#1a0b47);--ink:light-dark(#170a3a,#f4f0ff);--mute:light-dark(#5b5280,#c9bff0);--line:light-dark(#e2dbfb,#33236e);--pink:#ff2e9a;--vio:#7b2cff;--ok:#00a37a;--bad:#e5484d}
@@ -90,10 +90,9 @@ a{color:var(--pink)}
     <p class="mute">كل اللي هنا تشوفه أنت بس.</p>
     <p class="mute">طلبات توثيق الناشرين: <a href="https://github.com/mostafaabodee6-dev/code-to-motion/issues?q=is%3Aissue+is%3Aopen+label%3Apublisher-claim" target="_blank" rel="noopener noreferrer">افتحها في GitHub</a> — وافق بس إذا الإثبات رابط عام من المستودع أو الموقع الرسمي.</p>
     <div class="tabs" id="tabs">
-      <button type="button" data-tab="works" aria-pressed="true">الأعمال<small id="cPending"></small></button>
+      <button type="button" data-tab="works" aria-pressed="false" hidden>الأعمال<small id="cPending"></small></button>
       <button type="button" data-tab="subs" aria-pressed="false">المشتركين<small id="cSubs"></small></button>
-      <button type="button" data-tab="next" aria-pressed="false">الورشة الجاية</button>
-      <button type="button" data-tab="stats" aria-pressed="false">إحصائيات Skilo</button>
+      <button type="button" data-tab="stats" aria-pressed="true">إحصائيات Skilo</button>
       <button type="button" data-tab="sugg" aria-pressed="false">اقتراحات Skilo<small id="cSugg"></small></button>
       <button type="button" data-tab="subm" aria-pressed="false">سكلات مرفوعة<small id="cSubm"></small></button>
       <button type="button" data-tab="post" aria-pressed="false">منشور الأسبوع</button>
@@ -101,7 +100,7 @@ a{color:var(--pink)}
       <button type="button" data-tab="account" aria-pressed="false">الحساب</button>
     </div>
 
-    <div data-panel="works">
+    <div data-panel="works" hidden>
       <div class="seg" id="seg">
         <button type="button" data-status="pending" aria-pressed="true">تنتظر المراجعة</button>
         <button type="button" data-status="approved" aria-pressed="false">معتمدة</button>
@@ -115,16 +114,7 @@ a{color:var(--pink)}
       <div id="subs"></div>
     </div>
 
-    <div data-panel="next" hidden>
-      <form class="form card" id="nextForm">
-        <label>عنوان الورشة<input class="f" id="nTitle" maxlength="80"></label>
-        <label>الموعد (بتوقيت جهازك)<input class="f" id="nDate" type="datetime-local"></label>
-        <label>رابط التسجيل<input class="f" id="nLink" type="url" dir="ltr" placeholder="https://lu.ma/..."></label>
-        <div class="bar"><button class="btn p" type="submit">احفظ</button><button class="btn" type="button" id="nClear">امسح الموعد (يطلع «قريبًا»)</button></div>
-        <p class="msg" id="nMsg" role="status"></p>
-      </form>
-    </div>
-    <div data-panel="stats" hidden>
+    <div data-panel="stats">
       <div class="bar"><b>زيارات وتحميلات موقع Skilo</b><button class="btn sm" id="statsReload" type="button">تحديث</button></div>
       <div id="stats"><div class="empty">جاري التحميل…</div></div>
     </div>

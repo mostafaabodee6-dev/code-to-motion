@@ -29,7 +29,7 @@ SYNC = ROOT / "sync"
 HUB = ROOT / "hub"
 CACHE = Path(os.environ.get("SKILO_CACHE", SYNC / ".cache"))
 STATE = CACHE / "state"
-ADAPTER_VERSION = "8"
+ADAPTER_VERSION = "9"
 MAX_CONTENT = 60_000          # characters kept per item
 SHARDS = 1024                  # item shards (FNV-1a of the id; the Worker computes the same)
 csv.field_size_limit(10**9)
@@ -645,19 +645,22 @@ def a_aitmpl_catalog(src, base):
     return items
 
 def a_originals(src, base):
-    """Skilo Originals: Abdulrahman's skills, agents and prompts from the CODE TO MOTION kit."""
+    """Skilo Originals: Abdulrahman's skills, agents and prompts (from the kit/ archives)."""
     items = []; kit = ROOT / "kit"
     lic = {"spdx": "Skilo Original", "redistributable": True, "file": None}
     for zname, pat, kind in [("06-AI-Skills.zip", r"claude-code/\.claude/skills/([^/]+)/SKILL\.md$", "skill"),
                              ("07-AI-Agents.zip", r"claude-code/\.claude/agents/([^/]+)\.md$", "agent"),
-                             ("08-Prompt-Library.zip", r"(pro-prompts|workshop-stages)/([^/]+)\.md$", "prompt")]:
+                             ("08-Prompt-Library.zip", r"(pro-prompts)/([^/]+)\.md$", "prompt")]:
         z = kit / zname
         if not z.exists(): continue
         zf = zipfile.ZipFile(z)
         for n in sorted(zf.namelist()):
             m = re.search(pat, n)
             if not m or n.endswith("README.md") or "CHECKPOINTS" in n or "MASTER-PROMPTS" in n: continue
-            md = zf.read(n).decode("utf-8", "ignore"); meta, body = frontmatter(md)
+            md = zf.read(n).decode("utf-8", "ignore")
+            # neutral wording in his own files
+            md = md.replace("CODE TO MOTION", "SKILO").replace("إعلان ورشة موشن بالكود", "إعلان منتج تقني")
+            meta, body = frontmatter(md)
             slug = m.group(m.lastindex)
             name = meta.get("name") or slug
             it = make_item(src, kind, name, f"kit/{zname}#{slug}", md, meta.get("description") or first_paragraph(body),

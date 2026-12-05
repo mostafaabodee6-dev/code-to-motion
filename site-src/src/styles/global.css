@@ -2122,3 +2122,7 @@ html[dir="rtl"] .skilo-live-track ul { animation-name: skilo-marquee-rtl; }
 .skilo-who img { flex: none; border-radius: 14px; }
 .skilo-who-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 13px; }
 @media (max-width: 640px) { .cmp-table { font-size: 12.5px; min-width: 0; width: max-content; } .cmp-table tbody th { width: 84px; } .cmp-table td, .cmp-table thead th:not(:first-child) { width: 38vw; min-width: 38vw; max-width: 38vw; overflow-wrap: anywhere; } .cmp-table tbody th { width: 72px; min-width: 72px; } }
+.home-who-line { font-size: 13px; color: var(--color-text-secondary); border-top: 1px solid var(--color-border); margin-top: 28px; }
+.home-who-line p { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: 0; }
+.home-who-line .home-seo { display: block; margin-top: 8px; font-size: 12px; color: var(--color-text-tertiary); max-width: 80ch; line-height: 1.6; }
+.home-who-line a { color: var(--color-text-primary); }
