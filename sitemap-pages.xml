@@ -466,6 +466,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://skilo.site/for/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/compare/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/packs/designer/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -546,9 +556,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://skilo.site/for/claude-code/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/best/tool/claude-code/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/for/claude/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skilo.site/best/tool/claude/</loc>
@@ -556,14 +576,29 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://skilo.site/for/codex/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/best/tool/codex/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://skilo.site/for/chatgpt/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/best/tool/chatgpt/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/for/gemini-cli/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skilo.site/best/tool/gemini-cli/</loc>
@@ -576,9 +611,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://skilo.site/for/cursor/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/best/tool/cursor/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/for/copilot/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skilo.site/best/tool/copilot/</loc>
@@ -586,9 +631,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://skilo.site/for/opencode/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/best/tool/opencode/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/for/amp/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skilo.site/best/tool/amp/</loc>
@@ -596,9 +651,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://skilo.site/for/roo/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/best/tool/roo/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/for/kiro/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skilo.site/best/tool/kiro/</loc>
@@ -606,9 +671,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://skilo.site/for/goose/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/best/tool/goose/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/for/junie/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skilo.site/best/tool/junie/</loc>
@@ -616,9 +691,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://skilo.site/for/trae/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/best/tool/trae/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/for/cline/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skilo.site/best/tool/cline/</loc>
@@ -626,9 +711,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://skilo.site/for/continue/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/best/tool/continue/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/for/antigravity/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skilo.site/best/tool/antigravity/</loc>
@@ -636,9 +731,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://skilo.site/for/windsurf/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/best/tool/windsurf/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/for/augment/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skilo.site/best/tool/augment/</loc>
@@ -646,9 +751,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://skilo.site/for/qwen-code/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/best/tool/qwen-code/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/for/aider/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://skilo.site/best/tool/aider/</loc>

@@ -29,7 +29,7 @@ SYNC = ROOT / "sync"
 HUB = ROOT / "hub"
 CACHE = Path(os.environ.get("SKILO_CACHE", SYNC / ".cache"))
 STATE = CACHE / "state"
-ADAPTER_VERSION = "7"
+ADAPTER_VERSION = "8"
 MAX_CONTENT = 60_000          # characters kept per item
 SHARDS = 1024                  # item shards (FNV-1a of the id; the Worker computes the same)
 csv.field_size_limit(10**9)
@@ -1176,6 +1176,36 @@ def write(report, items, only_partial=False):
             it["review"] = "requires-caution"
     for it in primary:
         it["q"] = quality_score(it, desc_count.get((it.get("description") or "").strip().lower(), 0) > 1)
+    # "Similar items" on each page: same type and category, sharing tags or title words, best quality first, at most
+    # 2 from the same source. Only listed (not blocked, not weak) items are suggested.
+    STOPW = {"the", "and", "for", "with", "skill", "agent", "mcp", "server", "tool", "a", "an", "of", "to", "in", "md"}
+    def keys(i):
+        ws = {w for w in re.findall(r"[a-z0-9]{3,}", ((i["title"] or i["name"]) + " " + i["name"]).lower()) if w not in STOPW}
+        return ws | {"#" + t.lower() for t in (i.get("tags") or [])[:12]}
+    pool = [i for i in primary if not i.get("blocked") and i.get("q", 0) >= 40]
+    by_key = {}
+    for i in pool:
+        for k in keys(i): by_key.setdefault((i["type"], i.get("category"), k), []).append(i)
+    byid = {o["id"]: o for o in pool}
+    for it in primary:
+        score = {}
+        for k in keys(it):
+            lst = by_key.get((it["type"], it.get("category"), k), [])
+            if len(lst) > 150: continue          # too common to mean anything
+            for o in lst:
+                if o["id"] != it["id"]: score[o["id"]] = score.get(o["id"], 0) + (2 if k.startswith("#") else 3)
+        ranked = sorted(score, key=lambda x: (-score[x], -byid[x].get("q", 0), x))
+        rel, per, seen = [], {}, set()
+        for oid in ranked:
+            o = byid[oid]
+            if score[oid] < 3 or per.get(o["source"]["id"], 0) >= 2: continue
+            on = (o["title"] or o["name"]).lower()
+            if on == (it["title"] or it["name"]).lower() or "deprecated" in on or on in seen: continue
+            seen.add(on)
+            per[o["source"]["id"]] = per.get(o["source"]["id"], 0) + 1
+            rel.append({"id": o["id"], "n": o["title"] or o["name"], "y": o["type"], "d": re.sub(r"\s+", " ", o.get("description") or "")[:120]})
+            if len(rel) == 6: break
+        it["related"] = rel
     for it in primary:
         it.pop("_src_order", None); it.pop("norm", None)
         # every item has a page at /i/<id>/ (rendered by the Worker from its shard); `static` now means

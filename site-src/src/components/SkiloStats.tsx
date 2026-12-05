@@ -14,11 +14,11 @@ function CountUp({ value }: { value: number | null }) {
     if (value == null || done.current) { setShown(value); return; }
     done.current = true;
     if (typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setShown(value); return; }
-    const t0 = performance.now(); const dur = 1200;
+    const t0 = performance.now(); const dur = 900;
     let raf = 0;
     const step = (t: number) => {
       const p = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - p, 3);
-      setShown(Math.round(value * e));
+      setShown(Math.round(value * (0.85 + 0.15 * e)));   // count the last 15% only: never shows a misleading low number
       if (p < 1) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);

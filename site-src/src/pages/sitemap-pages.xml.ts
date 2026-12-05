@@ -105,11 +105,11 @@ export const GET: APIRoute = () => {
   }
   for (const g of hubGoalIds()) urls.push(buildUrl(`/goals/${g}/`, { priority: '0.8', changefreq: 'weekly' }));
   urls.push(buildUrl('/goals/', { priority: '0.8', changefreq: 'weekly' }));
-  for (const u of ['/best/', '/new/', '/publishers/', '/connect/', '/docs/autoskills/', '/docs/mcp/', '/docs/cli/', '/docs/security-scan/', '/packs/', '/submit/']) urls.push(buildUrl(u, { priority: '0.7', changefreq: 'weekly' }));
+  for (const u of ['/best/', '/new/', '/publishers/', '/connect/', '/docs/autoskills/', '/docs/mcp/', '/docs/cli/', '/docs/security-scan/', '/packs/', '/submit/', '/for/', '/compare/']) urls.push(buildUrl(u, { priority: '0.7', changefreq: 'weekly' }));
   for (const pk of hubJSON<any[]>('packs.json', [])) urls.push(buildUrl(`/packs/${pk.id}/`, { priority: '0.7', changefreq: 'weekly' }));
   const best = hubJSON<any>('best.json', { cats: {}, tools: {} });
   for (const c of Object.keys(best.cats)) urls.push(buildUrl(`/best/${c}/`, { priority: '0.7', changefreq: 'weekly' }));
-  for (const [t, v] of Object.entries<any>(best.tools)) { urls.push(buildUrl(`/best/tool/${t}/`, { priority: '0.7', changefreq: 'weekly' })); for (const c of Object.keys(v.cats)) urls.push(buildUrl(`/best/tool/${t}/${c}/`, { priority: '0.6', changefreq: 'weekly' })); }
+  for (const [t, v] of Object.entries<any>(best.tools)) { urls.push(buildUrl(`/for/${t}/`, { priority: '0.8', changefreq: 'weekly' })); urls.push(buildUrl(`/best/tool/${t}/`, { priority: '0.7', changefreq: 'weekly' })); for (const c of Object.keys(v.cats)) urls.push(buildUrl(`/best/tool/${t}/${c}/`, { priority: '0.6', changefreq: 'weekly' })); }
   for (const p of hubJSON<any[]>('publishers.json', []).filter((p) => p.items > 0)) urls.push(buildUrl(`/publishers/${p.slug}/`, { priority: '0.5', changefreq: 'weekly' }));
   for (const c of ['video-motion', 'design', 'ai', 'data', 'security', 'automation', 'business', 'productivity', 'education', 'development']) {
     urls.push(buildUrl(`/categories/${c}/`, { priority: '0.8', changefreq: 'daily' }));

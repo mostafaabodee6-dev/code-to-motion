@@ -25,7 +25,7 @@ export function initConnect() {
       const response = await fetch('/mcp/health', { cache: 'no-store', signal: AbortSignal.timeout(12000) });
       if (!response.ok) throw new Error('unavailable');
       const data = await response.json();
-      if (data.status !== 'ok' || data.version !== '2.0.0') throw new Error('unavailable');
+      if (data.status !== 'ok' || data.version !== '2.1.0') throw new Error('unavailable');
       const response2 = await fetch('/mcp', { method: 'POST', signal: AbortSignal.timeout(12000), headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }) });
       if (!response2.ok) throw new Error('unavailable');
       const tools = (await response2.json()).result?.tools?.map((t: { name: string }) => t.name) || [];

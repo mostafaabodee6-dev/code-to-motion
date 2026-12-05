@@ -11,9 +11,10 @@ export function initLocalConnect() {
  const health=document.querySelector<HTMLElement>('#local-package-health')!;
  const digest=document.querySelector<HTMLElement>('#local-package-hash')!;
  let verified=false;
- const packageUrl='https://skilo.site/cli/skilo-2.0.0.tgz';
+ const packageUrl='https://skilo.site/cli/skilo-2.1.0.tgz';
+ const emptyHint=output.textContent||'';
  function generate() {
-  copy.disabled=true;output.textContent='';
+  copy.disabled=true;output.textContent=emptyHint;
   const value=project.value.trim();
   const valid=os.value==='windows'?/^[a-zA-Z]:[\\/].+/.test(value):/^\/.+/.test(value);
   if(!valid||value.length>500||/[\u0000-\u001f\u007f]/.test(value)) {status.textContent=tr('Enter your actual absolute project directory to generate configuration.','اكتب المسار الكامل الفعلي لمجلد مشروعك لتوليد الإعداد.');return;}
@@ -32,8 +33,8 @@ export function initLocalConnect() {
  copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.textContent||'');status.textContent=tr('Configuration copied. Your project path was not uploaded.','تم نسخ الإعداد. لم يُرفع مسار مشروعك.');}catch{status.textContent=tr('Select and copy the configuration manually.','حدد الإعداد وانسخه يدويًا.');}});
  (async()=>{try {
   const r=await fetch('/mcp/health',{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error();const data=await r.json();const local=data.cli?.local_mcp;
-  if(!local?.available||local.version!=='2.0.0'||local.url!==packageUrl||! /^[a-f0-9]{64}$/.test(local.sha256))throw Error();
-  verified=true;health.textContent=tr('Official 2.0.0 package is available and its SHA-256 matches the release manifest.','الحزمة الرسمية 2.0.0 متاحة وSHA-256 مطابق لبيانات الإصدار.');digest.textContent=local.sha256;generate();
+  if(!local?.available||local.version!=='2.1.0'||local.url!==packageUrl||! /^[a-f0-9]{64}$/.test(local.sha256))throw Error();
+  verified=true;health.textContent=tr('Official 2.1.0 package is available and its SHA-256 matches the release manifest.','الحزمة الرسمية 2.1.0 متاحة وSHA-256 مطابق لبيانات الإصدار.');digest.textContent=local.sha256;generate();
  }catch{health.textContent=tr('Could not verify the local MCP package. Configuration copying is disabled. Retry by reloading this page.','تعذر التحقق من حزمة MCP المحلية. نسخ الإعداد معطّل؛ جرّب إعادة تحميل الصفحة.');}})();
  generate();
 }

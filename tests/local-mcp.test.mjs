@@ -9,7 +9,7 @@ async function session({approve,dir=fs.mkdtempSync(path.join(os.tmpdir(),'skilo-
  const client=new Client({name:'skilo-test',version:'1.0.0'},{capabilities:capable?{elicitation:{form:{}}}:{}});
  let prompts=[];
  if(capable)client.setRequestHandler(ElicitRequestSchema,async request=>{prompts.push(request.params);return approve?await approve(request,dir):{action:'decline'};});
- const transport=new StdioClientTransport({command:packed?'npx':process.execPath,args:packed?['--yes','--ignore-scripts','--package='+path.resolve('cli/skilo-2.0.0.tgz'),'skilo','mcp','--project',dir]:[CLI,'mcp','--project',dir],env:{...process.env,SKILO_URL:process.env.SKILO_URL||'http://localhost:8799'},stderr:'pipe'});
+ const transport=new StdioClientTransport({command:packed?'npx':process.execPath,args:packed?['--yes','--ignore-scripts','--package='+path.resolve('cli/skilo-2.1.0.tgz'),'skilo','mcp','--project',dir]:[CLI,'mcp','--project',dir],env:{...process.env,SKILO_URL:process.env.SKILO_URL||'http://localhost:8799'},stderr:'pipe'});
  let errors='';transport.stderr?.on('data',chunk=>{errors=(errors+chunk.toString()).slice(-4000);});
  try{await client.connect(transport);}catch(error){throw Error(error.message+' '+errors);}
  return {client,dir,prompts,call:(name,args={})=>client.callTool({name,arguments:args}),close:()=>client.close()};

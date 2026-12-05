@@ -14,6 +14,8 @@ import CartSidebar from '../components/CartSidebar.tsx';
 import HomeCard from '../components/HomeCard.astro';
 import SkiloStats from '../components/SkiloStats.tsx';
 import HomeTerminal from '../components/HomeTerminal.astro';
+import TermLine from '../components/TermLine.astro';
+import StartWizard from '../components/StartWizard.tsx';
 import CompanyMark from '../components/CompanyMark.astro';
 import { parseCompanies, companyPath, compactNumber } from '../lib/companies';
 
@@ -45,7 +47,20 @@ const arabicCount = hubFiles(/^search-.*\.json$/).reduce((n, f) => {
 }, 0);
 const scan = hubMeta.scan || {};
 const statsFixed = { items: hub.total, sources: hub.sources, scanned: (scan.clean || 0) + (scan.warn || 0) + (scan.blocked || 0), arabic: arabicCount, tools: hub.tools.length };
+const HERO_TOOLS = ['claude-code', 'chatgpt', 'cursor', 'gemini-cli', 'codex', 'copilot'];
+const heroTools = HERO_TOOLS.map((id) => hub.tools.find((t: any) => t.id === id)).filter(Boolean) as { id: string; name: string }[];
+const wizardTools = hub.tools.slice(0, 12).map((t: any) => ({ id: t.id, name: t.name }));
+const ROLE_ORDER = ['designer', 'video-motion', 'arabic-content', 'developer'];
+const ROLE_ICON: Record<string, string> = {
+  designer: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3a9 9 0 0 0 0 18c1 0 1.6-.8 1.3-1.7-.3-.9.3-1.8 1.3-1.8H17a4 4 0 0 0 4-4c0-5-4-10.5-9-10.5Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.5" r="1.3" fill="currentColor"/></svg>',
+  'video-motion': '<svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="5" width="13" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 10 5-3v10l-5-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  'arabic-content': '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m13 7 4 4" stroke="currentColor" stroke-width="1.8"/></svg>',
+  developer: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const TYPE_TXT: Record<string, [string, string]> = { skill: ['Skill', 'سكل'], mcp: ['MCP', 'MCP'], agent: ['Agent', 'إيجنت'], prompt: ['Prompt', 'برومبت'], command: ['Command', 'أمر'], plugin: ['Plugin', 'إضافة'] };
+const liveItems = (hubJSON<any>('best.json', { all: [] }).all || []).slice(0, 14);
 const homePacks = hubJSON<{ id: string; en: string; ar: string; den: string; dar: string; items: unknown[] }[]>('packs.json', []);
+const rolePacks = ROLE_ORDER.map((id) => homePacks.find((p) => p.id === id)).filter(Boolean) as typeof homePacks;
 const hubGoals = hubJSON<{ id: string; en: string; ar: string }[]>('goals.json', []);
 const hubCols = hubJSON<{ id: string; en: string; ar: string; den: string; dar: string; items: unknown[] }[]>('collections.json', []);
 const meta = homePageMeta(counted);
@@ -175,22 +190,42 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
       <section class="skilo-hero px-4 sm:px-6 pt-5 sm:pt-7">
         <div class="skilo-hero-card">
           <div class="skilo-hero-text">
-            <span class="skilo-kicker font-ui-mono"><span class="ctm-en">Skills · Prompts · Agents · MCP</span><span class="ctm-ar">سكلز · برومبتات · إيجنتس · MCP</span></span>
+            <div class="skilo-hero-top">
+              <img src="/agentry-mascot.svg" alt="" width="44" height="35" class="skilo-hero-mini" aria-hidden="true" />
+              <TermLine cmd="skilo find --for you" />
+            </div>
             <h1 class="skilo-hero-title">
-              <span class="sr-only">Skilo: </span><span class="ctm-en">Find the right skill for your AI tool</span><span class="ctm-ar">دوّر على السكل المناسب لأداة الذكاء الاصطناعي حقتك</span>
+              <span class="sr-only">Skilo: </span><span class="ctm-en">Ready-made skills for your AI tool, installed with one command</span><span class="ctm-ar">مهارات جاهزة لأداة الذكاء الاصطناعي حقتك، تثبّتها بأمر واحد</span>
             </h1>
-            <p class="skilo-hero-sub"><span class="ctm-en"><span data-hub="total">{hub.total.toLocaleString('en-US')}</span> skills, prompts, agents and MCP servers from <span data-hub="sources">{hub.sources}</span> open sources, in ten clear categories. Each one shows its license and which tools it works with.</span><span class="ctm-ar"><span data-hub="total">{hub.total.toLocaleString('en-US')}</span> سكل وبرومبت وإيجنت وخادم MCP من <span data-hub="sources">{hub.sources}</span> مصدر مفتوح، في عشرة تصنيفات واضحة. كل واحد يوضح ترخيصه والأدوات اللي يشتغل معها.</span></p>
+            <p class="skilo-hero-sub"><span class="ctm-en"><span data-hub="total">{hub.total.toLocaleString('en-US')}</span> skills, prompts, agents and MCP servers from <span data-hub="sources">{hub.sources}</span> open sources, each with its license, the tools it works with and a security scan.</span><span class="ctm-ar"><span data-hub="total">{hub.total.toLocaleString('en-US')}</span> سكل وبرومبت وإيجنت وخادم MCP من <span data-hub="sources">{hub.sources}</span> مصدر مفتوح، لكل واحد ترخيصه والأدوات اللي يشتغل معها وفحص أمان.</span></p>
+            <div class="skilo-works" aria-label="Works with / يشتغل مع">
+              <span class="skilo-works-label"><span class="ctm-en">Works with</span><span class="ctm-ar">يشتغل مع</span></span>
+              {heroTools.map((t) => <a href={`/for/${t.id}/`} class="skilo-works-chip">{t.name}</a>)}
+              <a href="/best/" class="skilo-works-chip is-more" dir="ltr">+{hub.tools.length - heroTools.length}</a>
+            </div>
             <button type="button" class="home-calm-search" data-hub-search>
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-              <span class="ctm-en">Search: video, design, PDF, react…</span><span class="ctm-ar">ابحث: فيديو، تصميم، PDF، react…</span><kbd>Ctrl K</kbd>
+              <span class="ctm-en" data-rotate="I want to make a motion video with code|I want to turn a Figma design into code|I want to make PDFs, Word files and slides|I want to write Arabic marketing content">I want to make a motion video with code</span><span class="ctm-ar" data-rotate="أبغى أسوي فيديو موشن بالكود|أبغى أحوّل تصميم Figma لكود|أبغى أسوي ملفات PDF ووورد وعروض|أبغى أكتب محتوى عربي وتسويقي">أبغى أسوي فيديو موشن بالكود</span><kbd>Ctrl K</kbd>
             </button>
             <div class="skilo-cta">
-              <a href="/connect/" class="skilo-btn skilo-btn-main"><span class="ctm-en">Connect MCP · AutoSkills</span><span class="ctm-ar">اربط أداتك · AutoSkills</span></a>
               <a href="/explore/" class="skilo-btn skilo-btn-main"><span class="ctm-en">Explore</span><span class="ctm-ar">استكشف</span></a>
+              <a href="/connect/" class="skilo-btn"><span class="ctm-en">Connect MCP</span><span class="ctm-ar">اربط أداتك</span></a>
               <a href="/start/" class="skilo-btn"><span class="ctm-en">New here? Start</span><span class="ctm-ar">جديد؟ ابدأ هنا</span></a>
-              <a href="/originals/" class="skilo-btn"><span class="ctm-en">Skilo Originals</span><span class="ctm-ar">من صنع Skilo</span></a>
             </div>
-            <SkiloStats client:load fixed={statsFixed} />
+            {rolePacks.length > 0 && (
+              <div class="skilo-roles">
+                <p class="skilo-roles-title"><span class="ctm-en">What's your role?</span><span class="ctm-ar">وش دورك؟</span></p>
+                <ul>
+                  {rolePacks.map((p) => (
+                    <li><a href={`/packs/${p.id}/`}>
+                      <span class="skilo-role-ico" set:html={ROLE_ICON[p.id] || ROLE_ICON.developer} aria-hidden="true" />
+                      <b><span class="ctm-en">{p.en}</span><span class="ctm-ar">{p.ar}</span></b>
+                      <small><span class="ctm-en">{p.items.length} skills · one command</span><span class="ctm-ar">{p.items.length} سكلات · بأمر واحد</span></small>
+                    </a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           <div class="skilo-hero-art" aria-hidden="true">
             <div class="skilo-orbit"><img src="/agentry-mascot.svg" alt="" width="132" height="104" class="agentry-mascot" fetchpriority="high" /></div>
@@ -198,6 +233,26 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
             <HomeTerminal />
           </div>
         </div>
+      </section>
+
+      {liveItems.length > 0 && (
+        <section class="skilo-live" aria-labelledby="home-live">
+          <h2 id="home-live" class="skilo-live-title"><span class="ctm-en">Picked by Skilo right now</span><span class="ctm-ar">مختارات Skilo الحين</span></h2>
+          <div class="skilo-live-track"><ul>
+            {[...liveItems, ...liveItems].map((i, n) => (
+              <li aria-hidden={n >= liveItems.length ? 'true' : undefined}><a href={`/i/${i.id}/`} tabindex={n >= liveItems.length ? -1 : undefined}>
+                <small>{TYPE_TXT[i.y]?.[1] || i.y} · {i.l}</small><b dir="auto">{i.n}</b>
+              </a></li>
+            ))}
+          </ul></div>
+        </section>
+      )}
+
+      <section class="px-4 sm:px-6 pt-6"><SkiloStats client:visible fixed={statsFixed} /></section>
+
+      <section class="px-4 sm:px-6 pt-8" aria-labelledby="home-start">
+        <h2 id="home-start" class="text-[18px] font-semibold mb-3"><span class="ctm-en">Start in two steps</span><span class="ctm-ar">ابدأ بخطوتين</span></h2>
+        <StartWizard client:visible tools={wizardTools} goals={hubGoals as any} />
       </section>
 
       <div class="home-shelves px-4 sm:px-6 pt-8 pb-4 flex flex-col gap-10">
@@ -324,6 +379,26 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
 
       </div>
 
+      <section class="px-4 sm:px-6 pt-10" aria-labelledby="home-who">
+        <div class="skilo-who">
+          <img src="/agentry-mascot.svg" alt="" width="56" height="56" loading="lazy" />
+          <div>
+            <h2 id="home-who" class="text-[17px] font-semibold"><span class="ctm-en">Who is behind Skilo</span><span class="ctm-ar">من وراء Skilo</span></h2>
+            <p class="mt-1 text-[14px] leading-relaxed text-[var(--color-text-secondary)]">
+              <span class="ctm-en">Abdulrahman Mostafa: graphic designer, video editor and builder of digital projects with AI, member of the Madinah AI Alliance (MAIA). Skilo grew out of his CODE TO MOTION workshop. The site and its code are open on GitHub.</span>
+              <span class="ctm-ar">عبدالرحمن مصطفى: مصمم جرافيك ومونتير ومطور مشاريع رقمية بالذكاء الاصطناعي، وعضو في تحالف المدينة المنورة للذكاء الاصطناعي (MAIA). Skilo طلع من ورشته CODE TO MOTION، والموقع وكوده مفتوحين على GitHub.</span>
+            </p>
+            <p class="skilo-who-links">
+              <a href="/about"><span class="ctm-en">About Skilo</span><span class="ctm-ar">عن Skilo</span></a>
+              <a href="https://github.com/mostafaabodee6-dev/code-to-motion" target="_blank" rel="noopener" dir="ltr">GitHub</a>
+              <a href="https://x.com/mostafaabodee8" target="_blank" rel="noopener" dir="ltr">X @mostafaabodee8</a>
+              <a href="https://abodee.site" target="_blank" rel="noopener" dir="ltr">abodee.site</a>
+              <a href="/submit/"><span class="ctm-en">Submit your skill</span><span class="ctm-ar">ارفع السكل حقك</span></a>
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- Plain-HTML summary: readable without JavaScript (agents, crawlers, no-JS browsers) -->
       <section class="px-6 pt-10 pb-2 max-w-3xl text-[13px] leading-relaxed text-[var(--color-text-secondary)]">
         <h2 class="text-[14px] font-semibold text-[var(--color-text-primary)] mb-2">What is Skilo?</h2>
@@ -435,4 +510,14 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
       setTimeout(() => { if (label) label.textContent = 'Copy'; }, 1600);
     });
   });
+</script>
+
+<script>
+  // hero search: rotate real example requests (static text with reduced motion)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-rotate]').forEach((el) => {
+      const list = (el.dataset.rotate || '').split('|'); let i = 0;
+      setInterval(() => { i = (i + 1) % list.length; el.classList.add('is-swap'); setTimeout(() => { el.textContent = list[i]; el.classList.remove('is-swap'); }, 180); }, 2600);
+    });
+  }
 </script>

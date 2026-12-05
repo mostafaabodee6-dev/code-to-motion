@@ -1,0 +1,1 @@
+var e=`skilo-compare`;function t(){try{return JSON.parse(localStorage.getItem(e)||`[]`).slice(0,3)}catch{return[]}}function n(t){try{localStorage.setItem(e,JSON.stringify(t.slice(0,3)))}catch{}}export{n,t};

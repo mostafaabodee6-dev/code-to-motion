@@ -1,50 +1,182 @@
 {
- "00-skill-kit-06-ai-skills-zip-render-optimizer": {
-  "source_sha12": "9cdf2ab7f803",
-  "translated": "2026-12-02",
-  "by": "Skilo (AI-assisted)",
-  "reviewed": false
- },
- "00-skill-kit-06-ai-skills-zip-storyboard-artist": {
-  "source_sha12": "80754dde8f7d",
-  "translated": "2026-12-02",
-  "by": "Skilo (AI-assisted)",
-  "reviewed": false
- },
- "00-skill-kit-06-ai-skills-zip-remotion-expert": {
-  "source_sha12": "ff4cf723971f",
-  "translated": "2026-12-02",
-  "by": "Skilo (AI-assisted)",
-  "reviewed": false
- },
- "00-skill-kit-06-ai-skills-zip-motion-director": {
-  "source_sha12": "d94366c1167c",
-  "translated": "2026-12-02",
-  "by": "Skilo (AI-assisted)",
-  "reviewed": false
- },
- "00-skill-kit-06-ai-skills-zip-audio-sync": {
-  "source_sha12": "828fc79f9133",
-  "translated": "2026-12-02",
-  "by": "Skilo (AI-assisted)",
-  "reviewed": false
- },
- "00-skill-kit-06-ai-skills-zip-cinematic-transitions": {
-  "source_sha12": "957d8ee7fdca",
-  "translated": "2026-12-02",
-  "by": "Skilo (AI-assisted)",
-  "reviewed": false
- },
- "00-skill-kit-06-ai-skills-zip-arabic-typography": {
-  "source_sha12": "5c818eeb4ebe",
-  "translated": "2026-12-02",
-  "by": "Skilo (AI-assisted)",
-  "reviewed": false
- },
- "00-skill-kit-06-ai-skills-zip-kinetic-typography": {
-  "source_sha12": "92a3409a81ee",
-  "translated": "2026-12-02",
-  "by": "Skilo (AI-assisted)",
-  "reviewed": false
- }
+  "00-skill-kit-06-ai-skills-zip-render-optimizer": {
+    "source_sha12": "9cdf2ab7f803",
+    "translated": "2026-12-02",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "00-skill-kit-06-ai-skills-zip-storyboard-artist": {
+    "source_sha12": "80754dde8f7d",
+    "translated": "2026-12-02",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "00-skill-kit-06-ai-skills-zip-remotion-expert": {
+    "source_sha12": "ff4cf723971f",
+    "translated": "2026-12-02",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "00-skill-kit-06-ai-skills-zip-motion-director": {
+    "source_sha12": "d94366c1167c",
+    "translated": "2026-12-02",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "00-skill-kit-06-ai-skills-zip-audio-sync": {
+    "source_sha12": "828fc79f9133",
+    "translated": "2026-12-02",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "00-skill-kit-06-ai-skills-zip-cinematic-transitions": {
+    "source_sha12": "957d8ee7fdca",
+    "translated": "2026-12-02",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "00-skill-kit-06-ai-skills-zip-arabic-typography": {
+    "source_sha12": "5c818eeb4ebe",
+    "translated": "2026-12-02",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "00-skill-kit-06-ai-skills-zip-kinetic-typography": {
+    "source_sha12": "92a3409a81ee",
+    "translated": "2026-12-02",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "05-skill-skills-md-to-docx-skill-md": {
+    "source_sha12": "2f47a261fac8",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "05-skill-skills-playwright-generate-test-skill-md": {
+    "source_sha12": "79dbb1a49fc5",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "35-skill-skills-supabase-postgres-best-practices-skill-md": {
+    "source_sha12": "ad65e776f45e",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "99-skill-skills-general-sound-effects-skill-md": {
+    "source_sha12": "c26a5828ad21",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "96-skill-plugins-canva-inactive-skills-design-translation-skill-md": {
+    "source_sha12": "1bc3a3196ac0",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "21-skill-skills-custom-skills-applying-brand-guidelines-skill-md": {
+    "source_sha12": "6db648c228ee",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "87-skill-engineering-skills-system-design-skill-md": {
+    "source_sha12": "8f28eca99f22",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "95-skill-plugins-creative-cloud-adobe-for-creativity-skills-adobe-brand-kit-skill-md": {
+    "source_sha12": "d59efd70b0f1",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "96-skill-plugins-canva-skills-canva-brand-check-skill-md": {
+    "source_sha12": "0c90be629e9b",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "96-skill-plugins-canva-inactive-skills-branded-presentation-skill-md": {
+    "source_sha12": "7e2b4b7e0d0b",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "87-skill-data-skills-create-viz-skill-md": {
+    "source_sha12": "3b13a9c2c9d2",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "05-skill-skills-playwright-automation-fill-in-form-skill-md": {
+    "source_sha12": "ed10ea649ed9",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "87-skill-engineering-skills-code-review-skill-md": {
+    "source_sha12": "6303932f1b30",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "87-skill-design-skills-user-research-skill-md": {
+    "source_sha12": "fa18fc13d0f4",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "05-skill-skills-generate-image-skill-md": {
+    "source_sha12": "95e604ccc07f",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "05-skill-skills-nano-banana-pro-openrouter-skill-md": {
+    "source_sha12": "3e0ce50fe4b7",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "88-skill-plugins-agent-plugins-market-researcher-skills-pptx-author-skill-md": {
+    "source_sha12": "db3f0f249787",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "87-skill-partner-built-slack-skills-slack-messaging-skill-md": {
+    "source_sha12": "118ede41cbc4",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "113-skill-webapp-testing-skill-md": {
+    "source_sha12": "5e5d01dd187e",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "96-skill-plugins-canva-skills-canva-cli-skill-md": {
+    "source_sha12": "5d6ad867acb5",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "87-skill-operations-skills-compliance-tracking-skill-md": {
+    "source_sha12": "644d393abdfd",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  },
+  "87-skill-partner-built-zoom-plugin-skills-design-mcp-workflow-skill-md": {
+    "source_sha12": "74674428bc0b",
+    "translated": "2026-12-05",
+    "by": "Skilo (AI-assisted)",
+    "reviewed": false
+  }
 }

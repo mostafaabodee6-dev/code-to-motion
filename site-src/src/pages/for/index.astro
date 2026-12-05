@@ -1,0 +1,16 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { hubJSON, buildMeta } from '../../lib/hub-build';
+import type { Best } from '../../lib/best';
+export const prerender = true;
+const b = hubJSON<Best>('best.json', { criteria_v: 1, date: '', all: [], cats: {}, tools: {} });
+const tools = buildMeta().tools.filter((t: any) => b.tools[t.id]);
+---
+<HubPage wide title="Skilo by AI tool — Claude Code, Codex, Cursor, Gemini CLI and more" description="Pick your AI tool to see the skills, agents and MCP servers that work with it, and where to install them."
+  en="Pick your AI tool" ar="اختر أداة الذكاء الاصطناعي حقتك"
+  introEn="Each page lists the checked items that work with that tool and where its files go."
+  introAr="كل صفحة فيها العناصر المفحوصة اللي تشتغل مع الأداة، ووين تنحط ملفاتها.">
+  <ul class="hub-related" style="margin-top:14px">
+    {tools.map((t: any) => <li><a href={`/for/${t.id}/`}><b>{t.name}</b><span class="hub-small"><span class="ctm-en">{b.tools[t.id].eligible} items</span><span class="ctm-ar">{b.tools[t.id].eligible} عنصر</span></span>{t.skills_dir && <span class="hub-related-d" dir="ltr">{t.skills_dir}/</span>}</a></li>)}
+  </ul>
+</HubPage>

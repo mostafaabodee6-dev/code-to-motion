@@ -2,6 +2,11 @@
 import HubPage from '../../../components/HubPage.astro';
 export const prerender = true;
 const get = `curl -fsSLO https://skilo.site/cli/skilo.mjs`;
+const team = `{
+  "$schema": "https://skilo.site/schema/skills.json",
+  "tool": "claude-code",
+  "skills": ["01-skill-skills-pdf-skill-md"]
+}`;
 const ex = `node skilo.mjs search pdf --tool cursor\nnode skilo.mjs info 01-skill-skills-pdf-skill-md\nnode skilo.mjs add 01-skill-skills-pdf-skill-md --tool cursor\nnode skilo.mjs list\nnode skilo.mjs update\nnode skilo.mjs remove 01-skill-skills-pdf-skill-md\nnode skilo.mjs doctor`;
 ---
 <HubPage title="Skilo CLI — install skills into any AI tool" description="One file, no dependencies: search Skilo and install a skill into the right folder for Claude Code, Cursor, Codex, Copilot and 15 more tools, after you confirm."
@@ -13,6 +18,10 @@ const ex = `node skilo.mjs search pdf --tool cursor\nnode skilo.mjs info 01-skil
     <p><span class="ctm-en">Or open <a href="/cli/skilo.mjs">skilo.mjs</a> and save it. Read it first: it is one short file.</span><span class="ctm-ar">أو افتح <a href="/cli/skilo.mjs">skilo.mjs</a> واحفظه. اقرأه أول، هو ملف واحد قصير.</span></p></section>
   <section class="hub-col"><header><h2><span class="ctm-en">Commands</span><span class="ctm-ar">الأوامر</span></h2></header><pre dir="ltr" class="hub-code"><code>{ex}</code></pre>
     <p><span class="ctm-en">Options: --tool, --user (home folder instead of the project), --dry-run, --yes, --force, --json.</span><span class="ctm-ar">الخيارات: ‎--tool و‎--user (مجلد المستخدم بدل المشروع) و‎--dry-run و‎--yes و‎--force و‎--json.</span></p></section>
+  <section class="hub-col"><header><h2><span class="ctm-en">Share a project's skills (skills.json)</span><span class="ctm-ar">شارك سكلز مشروعك مع فريقك (skills.json)</span></h2></header>
+    <p><span class="ctm-en">After adding skills, <code dir="ltr">node skilo.mjs init</code> writes <code>skills.json</code> with their ids. Commit it; a teammate runs <code dir="ltr">node skilo.mjs install</code> and approves each plan. <code dir="ltr">add &lt;id&gt; --save</code> also adds the id to the file.</span><span class="ctm-ar">بعد ما تضيف السكلز، الأمر <code dir="ltr">node skilo.mjs init</code> يكتب ملف <code>skills.json</code> فيه أرقامها. ارفعه مع مشروعك، وزميلك يشغّل <code dir="ltr">node skilo.mjs install</code> ويوافق على كل خطة. وأمر <code dir="ltr">add &lt;id&gt; --save</code> يضيف الرقم للملف بعد.</span></p>
+    <pre dir="ltr" class="hub-code"><code>{team}</code></pre>
+    <p><span class="ctm-en">The file holds ids only. Every file is still downloaded from Skilo and checked for license, hash and scan before it is written.</span><span class="ctm-ar">الملف فيه الأرقام بس. كل ملف ينزل من Skilo وينفحص ترخيصه والـhash والفحص الأمني قبل ما ينكتب.</span></p></section>
   <section class="hub-col"><header><h2><span class="ctm-en">What it will and will not do</span><span class="ctm-ar">وش يسوي ووش ما يسوي</span></h2></header>
     <ul class="hub-list">
       <li><span class="ctm-en">Writes one SKILL.md per skill into the tool's documented skills folder, and records it in skilo-lock.json with its hash.</span><span class="ctm-ar">يكتب ملف SKILL.md واحد لكل سكل في مجلد السكلز الموثق للأداة، ويسجله في skilo-lock.json مع الـhash.</span></li>

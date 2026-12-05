@@ -8,6 +8,8 @@
 //   node skilo.mjs packs                       (role packs: designer, marketer, arabic-content…)
 //   node skilo.mjs add-pack designer --tool claude-code   (one plan for the whole pack, one confirmation)
 //   node skilo.mjs list | update [id] | remove <id> | doctor
+//   node skilo.mjs init                        (write skills.json from what is installed, to share with your team)
+//   node skilo.mjs install                     (install everything listed in ./skills.json, each plan approved)
 //
 // Safety: the CLI only writes one SKILL.md per skill, inside the tool's documented skills folder, after you
 // confirm. It never runs scripts or commands from the skill, never writes through symlinks or outside that
@@ -21,7 +23,7 @@ import crypto from 'node:crypto';
 import readline from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 
-export const VERSION = '2.0.0';
+export const VERSION = '2.1.0';
 const BASE = (process.env.SKILO_URL || 'https://skilo.site').replace(/\/$/, '');
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
 const TOOL_DIRS = { 'claude-code': '.claude/skills', codex: '.agents/skills', cursor: '.agents/skills', copilot: '.agents/skills', 'gemini-cli': '.agents/skills', opencode: '.agents/skills', amp: '.agents/skills', roo: '.roo/skills', kiro: '.kiro/skills', goose: '.goose/skills', junie: '.junie/skills', trae: '.trae/skills', cline: '.agents/skills', continue: '.continue/skills', antigravity: '.agents/skills', windsurf: '.windsurf/skills', augment: '.augment/skills', 'qwen-code': '.qwen/skills' };
@@ -172,6 +174,26 @@ async function install(id, { update = false } = {}) {
   out(`installed → ${target}`);
 }
 
+// skills.json: a small, shareable list of the skills a project uses. Only ids and a tool; the files themselves still
+// come from Skilo with every check in plan(). {"tool": "claude-code", "skills": ["<id>", ...]}
+const MANIFEST = 'skills.json';
+function readManifest() {
+  const f = path.join(process.cwd(), MANIFEST);
+  if (!fs.existsSync(f)) return null;
+  if (fs.lstatSync(f).isSymbolicLink()) die(`${MANIFEST} is a symlink; refusing to read it`);
+  let m; try { m = JSON.parse(fs.readFileSync(f, 'utf8')); } catch { die(`${MANIFEST} is not valid JSON`); }
+  if (!m || typeof m !== 'object' || !Array.isArray(m.skills)) die(`${MANIFEST} needs a "skills" list`);
+  if (m.tool !== undefined && !TOOL_DIRS[m.tool]) die(`${MANIFEST}: unknown tool ${m.tool}`);
+  if (m.skills.length > 200) die(`${MANIFEST}: at most 200 skills`);
+  for (const id of m.skills) if (typeof id !== 'string' || !ID_RE.test(id)) die(`${MANIFEST}: invalid skill id ${JSON.stringify(id).slice(0, 80)}`);
+  return { tool: m.tool, skills: [...new Set(m.skills)] };
+}
+function writeManifest(m) {
+  const f = path.join(process.cwd(), MANIFEST);
+  if (fs.existsSync(f) && fs.lstatSync(f).isSymbolicLink()) die(`${MANIFEST} is a symlink; refusing to write it`);
+  fs.writeFileSync(f, JSON.stringify({ $schema: `${BASE}/schema/skills.json`, tool: m.tool, skills: m.skills }, null, 2) + '\n');
+}
+
 async function getPacks() {
   const r = await fetch(`${BASE}/hub/packs.json`, { signal: AbortSignal.timeout(20000) });
   if (!r.ok) die(`could not read packs (${r.status})`);
@@ -237,7 +259,38 @@ async function main() {
       out(`works with: ${Object.entries(r.compat || {}).filter(([, v]) => v === 'native' || v === 'compatible').map(([k]) => k).join(', ') || 'see the page'}\npage: ${BASE}/i/${id}/`);
       return;
     }
-    case 'add': return install(args[0] || die('usage: add <id> --tool <tool>'));
+    case 'add': {
+      const id = args[0] || die('usage: add <id> --tool <tool> [--save]');
+      if (!ID_RE.test(id)) die('invalid id');
+      await install(id);
+      if (flags.save && !flags['dry-run'] && readLock(!!flags.user).items[id]) {
+        const m = readManifest() || { tool: flags.tool, skills: [] };
+        if (!m.skills.includes(id)) { m.skills.push(id); writeManifest({ tool: m.tool || flags.tool, skills: m.skills }); out(`added to ${MANIFEST}`); }
+      }
+      return;
+    }
+    case 'init': {
+      const lock = readLock(false);
+      const ids = Object.keys(lock.items);
+      if (!ids.length) die('nothing installed in this project yet; add skills first, or write skills.json by hand');
+      if (readManifest() && !flags.force) die(`${MANIFEST} already exists; pass --force to replace it`);
+      const tools = [...new Set(ids.map((id) => lock.items[id].tool))];
+      const m = { tool: flags.tool || tools[0], skills: ids };
+      out(`will write ${path.join(process.cwd(), MANIFEST)}: tool ${m.tool}, ${ids.length} skills${tools.length > 1 ? ` (installed for ${tools.join(', ')}; the file holds one tool)` : ''}`);
+      if (flags['dry-run']) return;
+      if (!(await confirm('Write it?'))) return out('cancelled');
+      writeManifest(m); return out(`written. Commit ${MANIFEST}; teammates run: node skilo.mjs install`);
+    }
+    case 'install': {
+      if (args.length) die('`install` reads skills.json; to add one skill use: add <id> --tool <tool>');
+      const m = readManifest() || die(`no ${MANIFEST} here. Create one with \`init\` after adding skills`);
+      flags.tool = flags.tool || m.tool || die(`${MANIFEST} has no "tool"; pass --tool <id>`);
+      out(`${MANIFEST}: ${m.skills.length} skills for ${flags.tool}. Each plan is shown and approved on its own.`);
+      let failed = 0;
+      for (const id of m.skills) { try { await install(id); } catch (e) { failed++; out(`  ! ${id}: ${e.message}`); } }
+      if (failed) { process.exitCode = 1; out(`\n${failed} of ${m.skills.length} not installed`); }
+      return;
+    }
     case 'list': {
       const lock = readLock(!!flags.user);
       const ids = Object.keys(lock.items);
@@ -288,7 +341,7 @@ async function main() {
     }
     case '--version': case 'version': return out(VERSION);
     default:
-      out(`skilo ${VERSION} — find and install AI skills from skilo.site\n\nUsage:\n  node skilo.mjs search <words> [--tool id] [--type skill]\n  node skilo.mjs info <id>\n  node skilo.mjs add <id> --tool <id> [--user] [--dry-run] [--yes] [--force]\n  node skilo.mjs packs | add-pack <pack> --tool <id>\n  node skilo.mjs list | check-updates | update [id] | remove <id> | doctor\n  node skilo.mjs recommend <requirements> --tool <id>\n  node skilo.mjs check <id> --tool <id>\n\nNothing is written without your confirmation, and nothing from a skill is ever run.`);
+      out(`skilo ${VERSION} — find and install AI skills from skilo.site\n\nUsage:\n  node skilo.mjs search <words> [--tool id] [--type skill]\n  node skilo.mjs info <id>\n  node skilo.mjs add <id> --tool <id> [--save] [--user] [--dry-run] [--yes] [--force]\n  node skilo.mjs init | install        (skills.json: share a project's skills)\n  node skilo.mjs packs | add-pack <pack> --tool <id>\n  node skilo.mjs list | check-updates | update [id] | remove <id> | doctor\n  node skilo.mjs recommend <requirements> --tool <id>\n  node skilo.mjs check <id> --tool <id>\n\nNothing is written without your confirmation, and nothing from a skill is ever run.`);
   }
 }
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) main().catch(e => { console.error(`skilo: ${e.message}`); process.exitCode = 1; });

@@ -2251,3 +2251,5 @@ static/img/logo.png
 static/img/logo.svg
 static/img/logo.webp
 trending-data.json
+badge.svg
+schema/skills.json

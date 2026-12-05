@@ -106,6 +106,7 @@ export function renderItem(it) {
   parts.push(`<section class="hub-panel hub-facts"><h2>Source and license</h2><dl><dt>Source</dt><dd><a href="/sources/${esc(it.source.id)}/">${esc(it.source.name)}</a></dd>` +
     `<dt>Original</dt><dd><a href="${esc(it.source.url)}" rel="noopener nofollow" dir="ltr">${esc(it.source.repo ? `${it.source.repo}/${it.source.path || ''}` : it.source.url)}</a></dd>` +
     `<dt>License</dt><dd>${esc(it.license?.spdx || 'Unknown')}</dd></dl></section>`);
+  if (Array.isArray(it.related) && it.related.length) parts.push(`<section class="hub-panel"><h2>Similar items</h2><ul class="hub-related">${it.related.slice(0, 6).map((r) => `<li><a href="/i/${encodeURIComponent(r.id)}/"><b dir="auto">${esc(r.n)}</b>${r.d ? `<span class="hub-related-d" dir="auto">${esc(r.d)}</span>` : ''}</a></li>`).join('')}</ul></section>`);
   return parts.join('\n');
 }
 

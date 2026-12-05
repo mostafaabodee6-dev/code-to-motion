@@ -1,0 +1,1 @@
+matchMedia(`(prefers-reduced-motion: reduce)`).matches||document.querySelectorAll(`[data-rotate]`).forEach(e=>{let t=(e.dataset.rotate||``).split(`|`),n=0;setInterval(()=>{n=(n+1)%t.length,e.classList.add(`is-swap`),setTimeout(()=>{e.textContent=t[n],e.classList.remove(`is-swap`)},180)},2600)});

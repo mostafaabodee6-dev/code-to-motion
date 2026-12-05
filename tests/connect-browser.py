@@ -12,17 +12,17 @@ with sync_playwright() as p:
  page.goto(BASE+'/connect/',wait_until='networkidle')
  page.locator('#connect-health').filter(has_text='الخادم والكتالوج استجابوا').wait_for()
  assert page.locator('#connect-cli').get_attribute('aria-disabled')=='false'
- page.locator('#local-package-health').filter(has_text='الحزمة الرسمية 2.0.0 متاحة').wait_for()
+ page.locator('#local-package-health').filter(has_text='الحزمة الرسمية 2.1.0 متاحة').wait_for()
  assert page.locator('#local-copy').is_disabled()
  posted=[]
  page.on('request',lambda request: posted.append(request.post_data or '') if request.method=='POST' else None)
  page.locator('#local-project').fill('/private/project with spaces')
  assert page.locator('#local-copy').is_enabled()
  generated=page.locator('#local-config').inner_text()
- assert 'skilo-2.0.0.tgz' in generated and '--ignore-scripts' in generated and '/private/project with spaces' in generated
+ assert 'skilo-2.1.0.tgz' in generated and '--ignore-scripts' in generated and '/private/project with spaces' in generated
  assert all('/private/project with spaces' not in body for body in posted)
  page.locator('#local-copy').click()
- assert 'skilo-2.0.0.tgz' in page.evaluate('navigator.clipboard.readText()')
+ assert 'skilo-2.1.0.tgz' in page.evaluate('navigator.clipboard.readText()')
  page.locator('#local-project').fill('relative/path')
  assert page.locator('#local-copy').is_disabled()
  page.locator('#local-project').fill('/private/project with spaces')

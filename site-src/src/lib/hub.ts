@@ -233,7 +233,7 @@ const filter = new FilterXSS({
   whiteList: {
     h1: [], h2: [], h3: [], h4: [], h5: [], h6: [], p: [], br: [], hr: [], strong: [], em: [], del: [], code: ['class'], pre: [],
     blockquote: [], ul: [], ol: ['start'], li: [], table: [], thead: [], tbody: [], tr: [], th: ['align'], td: ['align'],
-    a: ['href', 'title'], img: ['alt', 'title'], details: [], summary: [], kbd: [], sup: [], sub: [], input: ['type', 'checked', 'disabled'],
+    a: ['href', 'title'], img: ['alt', 'title', 'src', 'width', 'height'], details: [], summary: [], kbd: [], sup: [], sub: [], input: ['type', 'checked', 'disabled'],
   },
   stripIgnoreTag: true,
   stripIgnoreTagBody: ['script', 'style', 'iframe', 'object', 'embed', 'form'],
@@ -244,14 +244,45 @@ const filter = new FilterXSS({
       return ''; // drops javascript:, data:, relative links into someone else's repo
     }
     if (tag === 'input' && name === 'type') return value === 'checkbox' ? 'type="checkbox"' : '';
+    if (tag === 'img' && name === 'src') {   // images: https only (relative paths were made absolute before this)
+      const v = value.trim();
+      return /^https:\/\//i.test(v) ? `src="${v.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" referrerpolicy="no-referrer"` : '';
+    }
+    if (tag === 'img' && (name === 'width' || name === 'height')) return /^\d{1,4}$/.test(value) ? `${name}="${value}"` : '';
+    if ((tag === 'blockquote' || tag === 'p' || tag === 'li') && name === 'class' && /^md-alert[a-z -]*$/.test(value)) return `class="${value}"`;
+    if ((tag === 'p' || tag === 'li') && name === 'dir' && value === 'auto') return 'dir="auto"';
     return undefined;
   },
 });
-export function renderMarkdown(md: string): string {
-  const body = md.replace(/^﻿?---\s*\n[\s\S]*?\n---\s*\n?/, '');
+const ALERT: Record<string, [string, string]> = { note: ['Note', 'ملاحظة'], tip: ['Tip', 'نصيحة'], important: ['Important', 'مهم'], warning: ['Warning', 'تحذير'], caution: ['Caution', 'انتبه'] };
+/** Markdown → safe HTML. `fileUrl` (the file's GitHub page) turns relative images and links into full GitHub links. */
+export function renderMarkdown(md: string, fileUrl?: string | null): string {
+  const body = md.replace(/^\uFEFF?---\s*\n[\s\S]*?\n---\s*\n?/, '');
   // the page already has its h1: shift the content's headings down one level
-  const html = (marked.parse(body, { async: false, gfm: true }) as string).replace(/<(\/?)h([1-5])(?=[\s>])/g, (_m, c, n) => `<${c}h${Number(n) + 1}`);
-  return filter.process(html);
+  let html = (marked.parse(body, { async: false, gfm: true }) as string).replace(/<(\/?)h([1-5])(?=[\s>])/g, (_m, c, n) => `<${c}h${Number(n) + 1}`);
+  // the file's page (…/blob/<branch>/<path>), a folder (…/tree/<branch>/<path>) or the repository itself (README → HEAD)
+  const gh = fileUrl?.match(/^https:\/\/github\.com\/([^/]+\/[^/#?]+)\/blob\/([^/]+)\/(.*\/)?[^/]*$/)
+    || fileUrl?.match(/^https:\/\/github\.com\/([^/]+\/[^/#?]+)\/tree\/([^/]+)\/?(.*?\/?)$/)?.map((x, i) => (i === 3 && x && !x.endsWith('/') ? x + '/' : x)) as RegExpMatchArray | undefined
+    || (fileUrl?.match(/^https:\/\/github\.com\/([^/]+\/[^/#?]+)\/?$/) ? ([fileUrl, fileUrl!.replace(/^https:\/\/github\.com\/|\/$/g, ''), 'HEAD', ''] as unknown as RegExpMatchArray) : undefined);
+  if (gh) {
+    const raw = `https://raw.githubusercontent.com/${gh[1]}/${gh[2]}/`, page = `https://github.com/${gh[1]}/blob/${gh[2]}/`, dir = gh[3] || '';
+    const resolve = (rel: string) => {
+      const parts = (rel.startsWith('/') ? rel.slice(1) : dir + rel).split('/'); const out: string[] = [];
+      for (const x of parts) { if (x === '..') out.pop(); else if (x !== '.' && x !== '') out.push(x); }
+      return out.join('/');
+    };
+    html = html.replace(/(<img\b[^>]*\ssrc=")(?!https?:|data:|\/\/)([^"#?]+)/gi, (_m, a, rel) => a + raw + resolve(rel))
+      .replace(/(<a\b[^>]*\shref=")(?!https?:|mailto:|#|\/\/)([^"]+)/gi, (_m, a, rel) => a + page + resolve(rel));
+  }
+  // GitHub alerts: > [!NOTE] … become labelled boxes
+  html = html.replace(/<blockquote>\s*<p>\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(?:<br\s*\/?>)?\s*/gi, (_m, k) => {
+    const t = ALERT[k.toLowerCase()];
+    return `<blockquote class="md-alert md-alert-${k.toLowerCase()}"><p class="md-alert-title">${t[0]} · ${t[1]}</p><p>`;
+  });
+  // mixed Arabic/English lines: each paragraph and list item finds its own direction
+  html = html.replace(/<(p|li)>/g, '<$1 dir="auto">');
+  // an image left without a safe address is dropped instead of showing a broken picture
+  return filter.process(html).replace(/<img(?![^>]*\ssrc=)[^>]*>/gi, '');
 }
 export function frontmatter(md: string): Record<string, string> {
   const m = md.match(/^﻿?---\s*\n([\s\S]*?)\n---/);
@@ -319,18 +350,21 @@ export function installFor(item: Item, tool: Tool): Install[] {
 }
 
 // ---------- My Library (this browser only) ----------
-export type Lib = { fav: Record<string, { n: string; t: string; h: number; at: number }>; hist: { id: string; n: string; t: string; h: number; at: number }[]; prompts: { id: string; title: string; text: string; at: number }[]; tool?: string };
+export type Lib = { fav: Record<string, { n: string; t: string; h: number; at: number; v?: string }>; del?: Record<string, number>; hist: { id: string; n: string; t: string; h: number; at: number }[]; prompts: { id: string; title: string; text: string; at: number }[]; tool?: string };
 const KEY = 'skilo-library-v1';
 export function lib(): Lib {
   try { const v = JSON.parse(localStorage.getItem(KEY) || ''); if (v && v.fav) return v; } catch {}
   return { fav: {}, hist: [], prompts: [] };
 }
 export function saveLib(l: Lib) { try { localStorage.setItem(KEY, JSON.stringify(l)); window.dispatchEvent(new Event('skilo-lib')); } catch {} }
-export function toggleFav(e: { id: string; n: string; t: string; h: number }): boolean {
+export function toggleFav(e: { id: string; n: string; t: string; h: number; v?: string }): boolean {
   const l = lib();
-  if (l.fav[e.id]) delete l.fav[e.id]; else l.fav[e.id] = { n: e.n, t: e.t, h: e.h, at: Date.now() };
+  if (l.fav[e.id]) removeFav(l, e.id);
+  else { l.fav[e.id] = { n: e.n, t: e.t, h: e.h, at: Date.now(), ...(e.v ? { v: e.v } : {}) }; if (l.del) delete l.del[e.id]; }
   saveLib(l); return !!l.fav[e.id];
 }
+// A removal leaves a dated marker so syncing with the account does not bring the item back.
+export function removeFav(l: Lib, id: string) { delete l.fav[id]; l.del = { ...(l.del || {}), [id]: Date.now() }; }
 export function pushHistory(e: { id: string; n: string; t: string; h: number }) {
   const l = lib();
   l.hist = [{ ...e, at: Date.now() }, ...l.hist.filter((x) => x.id !== e.id)].slice(0, 60);

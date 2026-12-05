@@ -90,3 +90,22 @@ test('cli: hard-linked targets cannot overwrite files outside the approved skill
   assert.equal(result.ok,false);assert.match(result.out,/hard-linked/);
   assert.equal(fs.readFileSync(victim,'utf8'),'untouched');
 });
+
+test('cli: skills.json — add --save, init, install on a fresh project, bad manifests refused', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'skilo-'));
+  assert.ok(run(['add', ID, '--tool', 'claude-code', '--yes', '--save'], dir).ok);
+  const m = JSON.parse(fs.readFileSync(path.join(dir, 'skills.json'), 'utf8'));
+  assert.deepEqual(m.skills, [ID]); assert.equal(m.tool, 'claude-code');
+  assert.equal(run(['init', '--yes'], dir).ok, false, 'init must not replace an existing file without --force');
+  const fresh = fs.mkdtempSync(path.join(os.tmpdir(), 'skilo-'));
+  fs.copyFileSync(path.join(dir, 'skills.json'), path.join(fresh, 'skills.json'));
+  assert.equal(run(['install'], fresh).ok, false, 'no terminal and no --yes must not write');
+  assert.ok(!fs.existsSync(path.join(fresh, '.claude')));
+  assert.ok(run(['install', '--yes'], fresh).ok);
+  assert.ok(fs.existsSync(path.join(fresh, '.claude/skills/pdf/SKILL.md')));
+  const bad = fs.mkdtempSync(path.join(os.tmpdir(), 'skilo-'));
+  fs.writeFileSync(path.join(bad, 'skills.json'), JSON.stringify({ tool: 'claude-code', skills: ['../../etc'] }));
+  assert.match(run(['install', '--yes'], bad).out, /invalid skill id/);
+  fs.writeFileSync(path.join(bad, 'skills.json'), JSON.stringify({ tool: 'nope', skills: [ID] }));
+  assert.match(run(['install', '--yes'], bad).out, /unknown tool/);
+});

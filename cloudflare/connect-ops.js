@@ -36,12 +36,12 @@ export async function health(request, env) {
     if (!index.types?.skill || !Array.isArray(index.tools)) throw new Error('Invalid catalog');
     const sample = await env.ASSETS.fetch(new Request(new URL('/hub/items/0026.json', base)));
     if (!sample.ok || !(await sample.json())['01-skill-skills-pdf-skill-md']) throw new Error('Catalog shard unavailable');
-    const cli = c.ok && (await c.text()).includes("const VERSION = '2.0.0'");
+    const cli = c.ok && (await c.text()).includes("const VERSION = '2.1.0'");
     let localMcp = { available: false };
     try {
       const manifestResponse=await env.ASSETS.fetch(new Request(new URL('/cli/release.json',base)));
       const release=await manifestResponse.json();
-      if(release.version!=='2.0.0'||release.tarball!=='/cli/skilo-2.0.0.tgz'||! /^[a-f0-9]{64}$/.test(release.sha256))throw Error('Invalid CLI release');
+      if(release.version!=='2.1.0'||release.tarball!=='/cli/skilo-2.1.0.tgz'||! /^[a-f0-9]{64}$/.test(release.sha256))throw Error('Invalid CLI release');
       const packageResponse=await env.ASSETS.fetch(new Request(new URL(release.tarball,base)));
       if(!packageResponse.ok||release.size>262144)throw Error('Package unavailable');
       const bytes=await packageResponse.arrayBuffer();
@@ -49,9 +49,9 @@ export async function health(request, env) {
       if(bytes.byteLength!==release.size||hash!==release.sha256)throw Error('Package integrity mismatch');
       localMcp={available:true,version:release.version,url:'https://skilo.site'+release.tarball,sha256:hash,integrity:release.integrity,approval:'client-form-elicitation',scope:'explicit-project-only'};
     }catch{ /* Standalone CLI and catalog health remain independent from the local bridge package. */ }
-    return new Response(JSON.stringify({ status: 'ok', server: 'skilo', version: '2.0.0', transport: 'streamable-http', authentication: 'none', tools: 15,
+    return new Response(JSON.stringify({ status: 'ok', server: 'skilo', version: '2.1.0', transport: 'streamable-http', authentication: 'none', tools: 15,
       catalog: { skills: index.types.skill, scan_version: index.scan_version }, checked_at: new Date().toISOString(), latency_ms: Date.now() - started,
-      cli: { download_available: cli, version: cli ? '2.0.0' : null, url: cli ? 'https://skilo.site/cli/skilo.mjs' : null, local_mcp: localMcp, npm: { available: false, checked_at: '2026-12-03', reason: 'Registry returned 404; no npx skilo command is advertised. Reverify package ownership before enabling npm.' } },
+      cli: { download_available: cli, version: cli ? '2.1.0' : null, url: cli ? 'https://skilo.site/cli/skilo.mjs' : null, local_mcp: localMcp, npm: { available: false, checked_at: '2026-12-03', reason: 'Registry returned 404; no npx skilo command is advertised. Reverify package ownership before enabling npm.' } },
       rate_limit: env.MCP_RATE_LIMITER ? 'cloudflare-per-location' : 'isolate-fallback', analytics: env.MCP_ANALYTICS ? 'aggregate-tool-metrics' : 'disabled' }), { headers: cors });
   } catch {
     return new Response(JSON.stringify({ status: 'unavailable', checked_at: new Date().toISOString() }), { status: 503, headers: cors });

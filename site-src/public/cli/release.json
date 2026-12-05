@@ -1,9 +1,9 @@
 {
-  "version": "2.0.0",
-  "tarball": "/cli/skilo-2.0.0.tgz",
-  "sha256": "f085fb7a61d8f43053888b736966acce94c41001d960977f205512e35f348af7",
-  "integrity": "sha512-vMjkRhMjn2BmDc3qX0qfMDMQ1dyzXewh4HXxoczYlDdl6Ex4GjEvF8vMg9V5RCVLSf/dJPGy/Id3LJDPA/hUIA==",
-  "size": 13665,
+  "version": "2.1.0",
+  "tarball": "/cli/skilo-2.1.0.tgz",
+  "sha256": "dc2c96e2e46dadd9df46b8c56ecdd24dd704c28e70f481ab05ee7e61ee84f85d",
+  "integrity": "sha512-yxWnH2/2UFw1xRvn+guqh9Yo3LezTFyZi4FDpZbx90uIbWmhUY9GX/fasVEsnHfNsOiAIDjjsbu1G4lskjDMEA==",
+  "size": 14639,
   "npm": {
     "available": false,
     "reason": "Publication and registry ownership verification are pending. Do not use npx skilo."

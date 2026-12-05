@@ -2,6 +2,11 @@
 import DashboardLayout from '../../layouts/DashboardLayout.astro';
 import TopBar from '../../components/TopBar.astro';
 import AsciiTitle from '../../components/AsciiTitle.astro';
+import StartWizard from '../../components/StartWizard.tsx';
+import { buildMeta, hubJSON } from '../../lib/hub-build';
+const m = buildMeta();
+const wizardTools = m.tools.slice(0, 12).map((t: any) => ({ id: t.id, name: t.name }));
+const wizardGoals = hubJSON<any[]>('goals.json', []);
 export const prerender = true;
 
 const types = [
@@ -29,6 +34,7 @@ const steps = [
       <span class="ctm-en">Claude Code is an AI assistant that works inside your project. Skilo collects ready parts that make it better at specific jobs. Five minutes is enough to install your first one.</span>
       <span class="ctm-ar">Claude Code مساعد ذكاء اصطناعي يشتغل داخل مشروعك. وSkilo يجمع لك قطع جاهزة تخليه أشطر في شغلات معينة. خمس دقايق تكفيك عشان تثبت أول وحدة.</span>
     </p>
+    <section class="mt-5" aria-label="Start in two steps / ابدأ بخطوتين"><StartWizard client:load tools={wizardTools} goals={wizardGoals} /></section>
 
     <h2 class="mt-9 text-[18px] font-semibold"><span class="ctm-en">What is in Skilo</span><span class="ctm-ar">وش فيه Skilo</span></h2>
     <div class="home-grid mt-3">

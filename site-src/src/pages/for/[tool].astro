@@ -1,0 +1,36 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import ItemCards from '../../components/ItemCards.astro';
+import { hubJSON, buildMeta } from '../../lib/hub-build';
+import { CAT, type Best } from '../../lib/best';
+export const prerender = true;
+export function getStaticPaths() {
+  const b = hubJSON<Best>('best.json', { criteria_v: 1, date: '', all: [], cats: {}, tools: {} });
+  const m = buildMeta();
+  return m.tools.filter((t: any) => b.tools[t.id]).map((t: any) => ({ params: { tool: t.id }, props: { t, b: b.tools[t.id] } }));
+}
+const { t, b } = Astro.props as any;
+const top = (b.top || []).slice(0, 12);
+const cats = Object.keys(b.cats || {});
+---
+<HubPage wide title={`Skilo for ${t.name}: skills, agents and MCP servers that work with it`}
+  description={`${b.eligible} checked items that work with ${t.name}, where its skills folder is, and how to connect the Skilo MCP server.`}
+  en={`Skilo for ${t.name}`} ar={`Skilo لمستخدمي ${t.name}`}
+  introEn={`${b.eligible} items in Skilo pass every check and work with ${t.name}. Here is how to add them.`}
+  introAr={`${b.eligible} عنصر في Skilo عدّت كل الفحوص وتشتغل مع ${t.name}. هنا طريقة إضافتها.`}>
+  <ol class="hub-steps" style="margin-top:14px">
+    {t.skills_dir ? (
+      <li><p><span class="ctm-en">{t.name} reads skills from </span><span class="ctm-ar">{t.name} يقرأ السكلز من المجلد </span><code dir="ltr" data-no-i18n>{t.skills_dir}/&lt;name&gt;/SKILL.md</code>.
+        <span class="ctm-en"> Open any item below; its page shows the exact command for {t.name}.</span><span class="ctm-ar"> افتح أي عنصر تحت، وصفحته تعطيك الأمر المناسب لـ {t.name}.</span></p></li>
+    ) : t.manual ? (
+      <li><p><span class="ctm-en">{t.name} adds skills from its app: </span><span class="ctm-ar">{t.name} يضيف السكلز من داخل التطبيق: </span><span dir="auto">{t.manual}</span></p></li>
+    ) : (
+      <li><p><span class="ctm-en">Open any item below; its page shows how to use it with {t.name}.</span><span class="ctm-ar">افتح أي عنصر تحت، وصفحته تشرح طريقة استخدامه مع {t.name}.</span></p></li>
+    )}
+    <li><p><span class="ctm-en">Want {t.name} to search Skilo by itself? </span><span class="ctm-ar">تبغى {t.name} يدوّر في Skilo بنفسه؟ </span><a href="/connect/"><span class="ctm-en">Connect the Skilo MCP server</span><span class="ctm-ar">اربط خادم Skilo MCP</span></a>.</p></li>
+    {t.docs && <li><p><a href={t.docs} target="_blank" rel="noopener noreferrer"><span class="ctm-en">{t.name} official docs</span><span class="ctm-ar">التوثيق الرسمي لـ {t.name}</span></a></p></li>}
+  </ol>
+  <section class="hub-col"><header><h2><span class="ctm-en">Best for {t.name}</span><span class="ctm-ar">الأفضل لـ {t.name}</span></h2></header><ItemCards items={top} /></section>
+  {cats.length > 0 && <nav class="hub-chips" aria-label="Categories">{cats.map((c) => <a href={`/best/tool/${t.id}/${c}/`}><span class="ctm-en">{CAT[c]?.[0] || c}</span><span class="ctm-ar">{CAT[c]?.[1] || c}</span></a>)}</nav>}
+  <p class="hub-note"><a href={`/best/tool/${t.id}/`}><span class="ctm-en">Full best-of list</span><span class="ctm-ar">قائمة الأفضل كاملة</span></a> · <a href={`/skills/?tool=${t.id}`}><span class="ctm-en">All skills for {t.name}</span><span class="ctm-ar">كل السكلز لـ {t.name}</span></a> · <a href="/for/"><span class="ctm-en">Other tools</span><span class="ctm-ar">أدوات ثانية</span></a></p>
+</HubPage>

@@ -49,7 +49,8 @@ export function TypeMark({ t }: { t: string }) {
 
 export function Card({ e, meta, ar }: { e: Entry; meta: Meta | null; ar: boolean }) {
   const [fav, setFav] = useState(false);
-  useEffect(() => { setFav(!!lib().fav[e.id]); }, [e.id]);
+  const [fb, setFb] = useState<[number, number] | null>(null);
+  useEffect(() => { setFav(!!lib().fav[e.id]); import('../lib/feedback-counts').then((m) => m.feedbackCounts()).then((c) => setFb(c[e.id] || null)).catch(() => {}); }, [e.id]);
   const cat = meta?.categories.find((c) => c.id === e.c);
   const href = entryUrl(e);
   return (
@@ -75,6 +76,7 @@ export function Card({ e, meta, ar }: { e: Entry; meta: Meta | null; ar: boolean
         <span className="hub-muted">{e.l}</span>
         {!e.f && !e.u ? <><span className="hub-dot" aria-hidden="true" /><span className="hub-muted">{ar ? 'رابط للمصدر' : 'Link to source'}</span></> : null}
         {e.f && e.t === 'skill' ? <span className="hub-file font-ui-mono" dir="ltr">SKILL.md</span> : null}
+        {fb && fb[0] + fb[1] > 0 ? <span className="hub-works" title={ar ? 'تقييمات المستخدمين المسجلين' : 'Ratings from signed-in users'}>✓ {fb[0]}{fb[1] ? ` · ✗ ${fb[1]}` : ''}<span className="sr-only">{ar ? ' اشتغل معهم / ما اشتغل' : ' worked / did not work'}</span></span> : null}
       </div>
     </article>
   );

@@ -4,6 +4,7 @@ import { getItem, getMeta, isAr, L, TYPE_LABEL, REVIEW_LABEL, STATUS_LABEL, rend
 import { TypeMark } from './HubExplorer';
 import ToolLogo from './ToolLogo';
 import ItemFeedback from './ItemFeedback';
+import { compareList, setCompareList } from '../lib/compare';
 
 function CopyBtn({ text, ar, label }: { text: string; ar: boolean; label?: string }) {
   const [ok, setOk] = useState(false);
@@ -66,8 +67,8 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
     }).catch(() => setItem(null));
   }, []);
 
-  const html = useMemo(() => (item?.content && item.type !== 'workflow' && !(item.type === 'tool' && item.platform === 'Flowise') ? renderMarkdown(item.content) : ''), [item]);
-  const htmlAr = useMemo(() => ((item as any)?.content_ar ? renderMarkdown((item as any).content_ar) : ''), [item]);
+  const html = useMemo(() => (item?.content && item.type !== 'workflow' && !(item.type === 'tool' && item.platform === 'Flowise') ? renderMarkdown(item.content, item.source?.url) : ''), [item]);
+  const htmlAr = useMemo(() => ((item as any)?.content_ar ? renderMarkdown((item as any).content_ar, item.source?.url) : ''), [item]);
   if (item === undefined) return <div className="hub-item hub-skel" style={{ minHeight: 320 }} aria-busy="true" />;
   if (item === null) return (
     <div className="hub-empty" data-no-i18n>
@@ -104,11 +105,27 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
             {item.tags.slice(0, 8).map((t) => <a key={t} className="hub-tag" href={`/explore/?q=${encodeURIComponent(t)}`}>{t}</a>)}
           </div>
         </div>
-        <button type="button" className={`hub-btn${fav ? '' : ' hub-btn-soft'}`} aria-pressed={fav}
-          onClick={() => setFav(toggleFav({ id: item.id, n: item.title || item.name, t: item.type, h: -1 }))}>
-          {fav ? (ar ? 'محفوظ في مكتبتي' : 'Saved') : (ar ? 'احفظ في مكتبتي' : 'Save to My Library')}
-        </button>
+        <div className="hub-head-actions">
+          <button type="button" className={`hub-btn${fav ? '' : ' hub-btn-soft'}`} aria-pressed={fav}
+            onClick={() => { setFav(toggleFav({ id: item.id, n: item.title || item.name, t: item.type, h: -1, v: (item as any).hash })); import('../lib/library-sync').then((m) => m.syncLibrary()).catch(() => {}); }}>
+            {fav ? (ar ? 'محفوظ في مكتبتي' : 'Saved') : (ar ? 'احفظ في مكتبتي' : 'Save to My Library')}
+          </button>
+          <button type="button" className="hub-btn hub-btn-soft" onClick={() => {
+            const l = compareList().filter((x) => x !== item.id); const next = [...l.slice(-2), item.id]; setCompareList(next);
+            location.href = `/compare/?ids=${encodeURIComponent(next.join(','))}`; }}>{ar ? 'أضف للمقارنة' : 'Add to compare'}</button>
+        </div>
       </header>
+
+      {INSTALLABLE.includes(item.type) && steps.find((x) => x.code) && (
+        <div className="hub-qinstall" role="region" aria-label={ar ? 'تثبيت سريع' : 'Quick install'}>
+          <div className="hub-qinstall-head">
+            <b>{ar ? `ثبّته في ${toolObj?.name}` : `Install in ${toolObj?.name}`}</b>
+            <a href="#use-h">{ar ? 'أداة ثانية أو طريقة ثانية' : 'Other tool or method'}</a>
+          </div>
+          <div className="hub-code"><pre dir="ltr"><code>{steps.find((x) => x.code)!.code}</code></pre>
+            <CopyBtn text={steps.find((x) => x.code)!.code!} ar={ar} label={ar ? 'انسخ أمر التثبيت' : 'Copy install command'} /></div>
+        </div>
+      )}
 
       {item.caution.length > 0 && (
         <div className="hub-warn" role="note">
@@ -280,6 +297,25 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
           <p className="hub-small">{(item as any).translations.map((x: any, n: number) => <span key={n}>{n ? ' · ' : ''}<a href={x.url} target="_blank" rel="noopener noreferrer" dir="ltr">{x.lang}</a></span>)}</p>
         </section>
       )}
+      {(item as any).related && (item as any).related.length > 0 && (
+        <section className="hub-panel" aria-labelledby="rel-h">
+          <h2 id="rel-h">{ar ? 'عناصر مشابهة' : 'Similar items'}</h2>
+          <ul className="hub-related">
+            {(item as any).related.map((r: any) => (
+              <li key={r.id}><a href={itemUrl(r.id)}><b dir="auto">{r.n}</b><span className="hub-small">{L(TYPE_LABEL[r.y], ar)}</span>
+                {r.d && <span className="hub-related-d" dir="auto">{r.d}</span>}</a></li>))}
+          </ul>
+          <p className="hub-small">{ar ? 'اخترناها آليًا: نفس النوع والتصنيف وكلمات مشتركة في الاسم أو الوسوم.' : 'Picked automatically: same type and category, shared name words or tags.'}{' '}
+            <a href={`/compare/?ids=${encodeURIComponent([item.id, ...(item as any).related.slice(0, 2).map((r: any) => r.id)].join(','))}`}>{ar ? 'قارنه مع أول اثنين' : 'Compare with the first two'}</a></p>
+        </section>
+      )}
+      <section className="hub-panel" aria-labelledby="badge-h">
+        <h2 id="badge-h">{ar ? 'شارة لملف README' : 'README badge'}</h2>
+        <p className="hub-small">{ar ? 'إذا أنت صاحب هذا العنصر، حط الشارة في README عشان الناس يلقون صفحته وأوامر التثبيت.' : 'If you publish this item, add the badge to your README so people find its page and install commands.'}</p>
+        <p><img src="/badge.svg" alt="On Skilo" width="104" height="20" loading="lazy" /></p>
+        <div className="hub-code"><pre dir="ltr"><code>{`[![On Skilo](https://skilo.site/badge.svg)](https://skilo.site${itemUrl(item.id)})`}</code></pre>
+          <CopyBtn text={`[![On Skilo](https://skilo.site/badge.svg)](https://skilo.site${itemUrl(item.id)})`} ar={ar} label={ar ? 'انسخ كود الشارة' : 'Copy badge code'} /></div>
+      </section>
       <ItemFeedback id={item.id} ar={ar} tools={(meta?.tools || []).map((t: any) => ({ id: t.id, name: t.name }))} />
       <p className="hub-small"><a href={itemUrl(item.id)} dir="ltr">{ar ? 'رابط دائم' : 'Permalink'}</a></p>
     </div>

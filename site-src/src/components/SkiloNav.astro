@@ -34,7 +34,6 @@ const on = (h: string) => path.replace(/\/$/, '').startsWith(h.replace(/\/$/, ''
     </div>
   </details>
   <div class="skilo-nav-actions">
-    <a href="/connect/" class="skilo-btn connect-mobile-nav"><span class="ctm-en">Connect MCP</span><span class="ctm-ar">اربط MCP</span></a>
     {path !== '/' && <button type="button" class="skilo-nav-search" data-hub-search aria-label="Search / بحث">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
       <span class="ctm-en">Search</span><span class="ctm-ar">ابحث</span><kbd>Ctrl K</kbd>

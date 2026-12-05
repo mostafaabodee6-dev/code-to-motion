@@ -95,6 +95,8 @@ const schemaData = JSON.stringify({
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Old GitHub Pages address (…github.io/code-to-motion/…): send visitors to the same page on skilo.site -->
+    <script is:inline>if(/\.github\.io$/.test(location.hostname)){location.replace('https://skilo.site'+(location.pathname.replace(/^\/code-to-motion(?=\/|$)/,'')||'/')+location.search+location.hash)}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preload" href={fontLatin400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontLatin700} as="font" type="font/woff2" crossorigin />

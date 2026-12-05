@@ -1,0 +1,11 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import Compare from '../../components/Compare.tsx';
+export const prerender = true;
+---
+<HubPage wide title="Compare skills, agents and MCP servers — Skilo" description="Put up to three Skilo items side by side: license, security scan, tools they work with, repository activity and install command."
+  en="Compare" ar="قارن بين العناصر"
+  introEn="Up to three items side by side. The link keeps the comparison, so you can share it."
+  introAr="حط حتى ثلاث عناصر جنب بعض. الرابط يحفظ المقارنة، فتقدر ترسله لأحد.">
+  <section class="hub-col" style="margin-top:14px"><Compare client:load /></section>
+</HubPage>

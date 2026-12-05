@@ -60,7 +60,7 @@ test('transport rejects cross origins, oversized UTF-8 payloads, unsupported ver
 
 test('health probes actual assets and reports failures without fake success',async()=>{
   let r=await worker.fetch(new Request(base+'/mcp/health'),env,{}); assert.equal(r.status,200);
-  let h=await r.json();assert.equal(h.status,'ok');assert.equal(h.authentication,'none');assert.equal(h.cli.npm.available,false);assert.equal(h.cli.local_mcp.available,true);assert.equal(h.cli.local_mcp.version,'2.0.0');assert.match(h.cli.local_mcp.sha256,/^[a-f0-9]{64}$/);
+  let h=await r.json();assert.equal(h.status,'ok');assert.equal(h.authentication,'none');assert.equal(h.cli.npm.available,false);assert.equal(h.cli.local_mcp.available,true);assert.equal(h.cli.local_mcp.version,'2.1.0');assert.match(h.cli.local_mcp.sha256,/^[a-f0-9]{64}$/);
   r=await worker.fetch(new Request(base+'/mcp/health'),{...env,ASSETS:{async fetch(){return new Response('no',{status:503})}}},{});
   assert.equal(r.status,503); assert.equal((await r.json()).status,'unavailable');
 });
