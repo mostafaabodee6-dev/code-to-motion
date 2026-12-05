@@ -2121,3 +2121,4 @@ html[dir="rtl"] .skilo-live-track ul { animation-name: skilo-marquee-rtl; }
 .skilo-who { display: flex; gap: 16px; align-items: flex-start; padding: 18px; border: 1px solid var(--color-border); border-radius: 18px; background: linear-gradient(135deg, #7b2cff0d, transparent 60%); max-width: 880px; }
 .skilo-who img { flex: none; border-radius: 14px; }
 .skilo-who-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 13px; }
+@media (max-width: 640px) { .cmp-table { font-size: 12.5px; min-width: 0; width: max-content; } .cmp-table tbody th { width: 84px; } .cmp-table td, .cmp-table thead th:not(:first-child) { width: 38vw; min-width: 38vw; max-width: 38vw; overflow-wrap: anywhere; } .cmp-table tbody th { width: 72px; min-width: 72px; } }
