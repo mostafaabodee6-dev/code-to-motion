@@ -260,11 +260,15 @@ export function initViews() {
   if (!w || w.__ctmViews) return;
   w.__ctmViews = true;
   try {
+    // Count people, not automated browsers: skip webdriver/headless/crawler user agents and pages opened in the background.
+    const ua = navigator.userAgent || '';
+    if ((navigator as any).webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|prerender|python|curl|wget|playwright|puppeteer|phantom/i.test(ua)) return;
+    if (document.visibilityState === 'hidden') return;
     let v = localStorage.getItem('ctm-visitor');
     if (!v) { v = crypto.randomUUID().replace(/-/g, ''); localStorage.setItem('ctm-visitor', v); }
     const path = location.pathname;
     const seen = JSON.parse(sessionStorage.getItem('ctm-viewed') || '{}');
-    if (seen[path] && Date.now() - seen[path] < 30 * 60 * 1000) return;
+    if (seen[path] && Date.now() - seen[path] < 24 * 60 * 60 * 1000) return;
     seen[path] = Date.now();
     sessionStorage.setItem('ctm-viewed', JSON.stringify(seen));
     sb().rpc('ctm_track_view', { p_path: path, p_visitor: v }).then(() => {}, () => {});

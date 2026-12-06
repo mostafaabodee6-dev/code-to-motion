@@ -1,0 +1,5 @@
+-- Applied 2026-12-06 (migrations track_view_daily_dedupe, quick_item_votes).
+-- ctm_track_view: one view per address and page per day, at most 150 per address per day.
+-- ctm_quick_votes + ctm_quick_vote(p_item, p_works, p_tool): "did it work?" without an account; one vote per
+--   hashed address per item (a later vote replaces it), 30 votes per address per hour; table has no grants.
+-- ctm_feedback_counts(): signed-in ratings plus quick votes, counts only.

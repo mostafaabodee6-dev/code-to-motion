@@ -4,14 +4,29 @@ import { getItem, getMeta, isAr, L, TYPE_LABEL, REVIEW_LABEL, STATUS_LABEL, rend
 import { TypeMark } from './HubExplorer';
 import ToolLogo from './ToolLogo';
 import ItemFeedback from './ItemFeedback';
+import QuickVote from './QuickVote';
 import { compareList, setCompareList } from '../lib/compare';
 
-function CopyBtn({ text, ar, label }: { text: string; ar: boolean; label?: string }) {
+function CopyBtn({ text, ar, label, onCopied }: { text: string; ar: boolean; label?: string; onCopied?: () => void }) {
   const [ok, setOk] = useState(false);
   return (
-    <button type="button" className="hub-btn hub-btn-soft" onClick={async () => { if (await copy(text)) { setOk(true); setTimeout(() => setOk(false), 1500); } }}>
+    <button type="button" className="hub-btn hub-btn-soft" onClick={async () => { if (await copy(text)) { setOk(true); onCopied?.(); setTimeout(() => setOk(false), 1500); } }}>
       {ok ? (ar ? 'تم النسخ' : 'Copied') : label || (ar ? 'نسخ' : 'Copy')}
     </button>
+  );
+}
+
+// On phones the secondary panels start folded so the install command and content come first.
+function useNarrow() {
+  const [n, setN] = useState(false);
+  useEffect(() => { const m = matchMedia('(max-width: 640px)'); const f = () => setN(m.matches); f(); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
+  return n;
+}
+function Fold({ id, title, open, className = '', children }: { id: string; title: string; open: boolean; className?: string; children: any }) {
+  return (
+    <section className={`hub-panel hub-fold ${className}`} aria-labelledby={id}>
+      <details open={open} key={String(open)}><summary><h2 id={id}>{title}</h2></summary>{children}</details>
+    </section>
   );
 }
 
@@ -36,6 +51,9 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
   const [meta, setMeta] = useState<Meta | null>(initialMeta || null);
   const [tool, setTool] = useState('claude-code');
   const [fav, setFav] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [more, setMore] = useState(false);
+  const narrow = useNarrow();
   const [raw, setRaw] = useState(false);
   const [showAr, setShowAr] = useState(false);
 
@@ -119,11 +137,12 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
       {INSTALLABLE.includes(item.type) && steps.find((x) => x.code) && (
         <div className="hub-qinstall" role="region" aria-label={ar ? 'تثبيت سريع' : 'Quick install'}>
           <div className="hub-qinstall-head">
-            <b>{ar ? `ثبّته في ${toolObj?.name}` : `Install in ${toolObj?.name}`}</b>
+            <b>{ar ? 'ثبّته في ' : 'Install in '}<bdi>{toolObj?.name}</bdi></b>
             <a href="#use-h">{ar ? 'أداة ثانية أو طريقة ثانية' : 'Other tool or method'}</a>
           </div>
           <div className="hub-code"><pre dir="ltr"><code>{steps.find((x) => x.code)!.code}</code></pre>
-            <CopyBtn text={steps.find((x) => x.code)!.code!} ar={ar} label={ar ? 'انسخ أمر التثبيت' : 'Copy install command'} /></div>
+            <CopyBtn text={steps.find((x) => x.code)!.code!} ar={ar} label={ar ? 'انسخ أمر التثبيت' : 'Copy install command'} onCopied={() => setCopied(true)} /></div>
+          <QuickVote id={item.id} tool={toolObj?.id} ar={ar} show={copied} />
         </div>
       )}
 
@@ -199,7 +218,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
               <li key={i}>
                 <p>{L(s.title, ar)}</p>
                 {s.steps && <ul>{s.steps.map((x, j) => <li key={j}>{L(x, ar)}</li>)}</ul>}
-                {s.code && <div className="hub-code"><pre dir="ltr"><code>{s.code}</code></pre><CopyBtn text={s.code} ar={ar} /></div>}
+                {s.code && <div className="hub-code"><pre dir="ltr"><code>{s.code}</code></pre><CopyBtn text={s.code} ar={ar} onCopied={() => setCopied(true)} /></div>}
                 {s.link && <a className="hub-btn hub-btn-soft" href={s.link} target="_blank" rel="noopener noreferrer">{ar ? 'افتح في المصدر' : 'Open at source'}</a>}
               </li>
             ))}
@@ -241,13 +260,15 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
         ) : raw || !html ? (
           <pre className="hub-raw" dir="ltr" tabIndex={0}><code>{item.content}</code></pre>
         ) : (
-          <div className="markdown-body hub-md" dir="auto" tabIndex={0} aria-label={ar ? 'المحتوى' : 'Content'} dangerouslySetInnerHTML={{ __html: html }} />
+          <div className={`markdown-body hub-md${narrow && !more && (item.content?.length || 0) > 1500 ? ' hub-clip' : ''}`} dir="auto" tabIndex={0} aria-label={ar ? 'المحتوى' : 'Content'} dangerouslySetInnerHTML={{ __html: html }} />
+        )}
+        {narrow && !more && item.content && !raw && !(showAr && htmlAr) && item.content.length > 1500 && (
+          <button type="button" className="hub-btn hub-btn-soft hub-more" onClick={() => setMore(true)}>{ar ? 'اعرض المحتوى كامل' : 'Show the full content'}</button>
         )}
         {item.truncated && <p className="hub-small">{ar ? 'المحتوى طويل وتم اختصاره هنا. النسخة الكاملة في المصدر.' : 'Long content was cut here. The full version is at the source.'}</p>}
       </section>
 
-      <section className="hub-panel hub-facts" aria-labelledby="src-h">
-        <h2 id="src-h">{ar ? 'المصدر والترخيص' : 'Source and license'}</h2>
+      <Fold id="src-h" className="hub-facts" open={!narrow} title={ar ? 'المصدر والترخيص' : 'Source and license'}>
         <dl>
           <dt>{ar ? 'المصدر' : 'Source'}</dt><dd><a href={`/sources/${item.source.id}/`}>{item.source.name}</a></dd>
           {typeof (item.source as any).stars === 'number' && <><dt>{ar ? 'نجوم المستودع على GitHub' : 'Repository stars on GitHub'}</dt><dd className="font-ui-mono">★ {(item.source as any).stars.toLocaleString('en-US')}</dd></>}
@@ -265,7 +286,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
             : (ar ? 'لم يراجع Skilo هذا العنصر يدويًا. «مصدر رسمي» يعني أن الناشر هو صاحب الأداة، وليس ضمانًا للأمان.' : 'Skilo has not hand-reviewed this item. "Official source" means the publisher owns the tool; it is not a safety guarantee.')}
           {' '}<a href={`/report/?item=${encodeURIComponent(item.id)}`}>{ar ? 'بلّغ عن مشكلة' : 'Report a problem'}</a>
         </p>
-      </section>
+      </Fold>
       {(() => {
         const sc = (item as any).scan || { s: 'unscanned', f: [] };
         const T: Record<string, [string, string]> = {
@@ -277,8 +298,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
           unscanned: ['ما ننسخ نص هذا العنصر (ترخيص أو سياسة المصدر)، فافحصه من مصدره.', 'Skilo does not copy this text (license or source policy), so check it at the source.'],
           blocked: ['انطبقت قاعدة عالية الخطورة: أخفينا النص وما فيه أمر تثبيت.', 'A high-risk rule matched: the text is hidden and there is no install command.'] };
         return (
-          <section className="hub-panel hub-facts" aria-labelledby="scan-h">
-            <h2 id="scan-h">{ar ? 'فحص الأمان' : 'Security scan'}</h2>
+          <Fold id="scan-h" className="hub-facts" open={!narrow || sc.s === 'warn' || sc.s === 'blocked'} title={ar ? 'فحص الأمان' : 'Security scan'}>
             <p><span className={`hub-scan hub-scan-${sc.s}`}>{(T[sc.s] || T.unscanned)[ar ? 0 : 1]}</span></p>
             <p className="hub-small">{(D[sc.s] || D.unscanned)[ar ? 0 : 1]}</p>
             <dl>
@@ -288,7 +308,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
               {sc.h && <><dt>{ar ? 'بصمة الملف' : 'File hash'}</dt><dd className="font-ui-mono" dir="ltr">sha256 {sc.h}…</dd></>}
             </dl>
             <p className="hub-small"><a href="/docs/security-scan/">{ar ? 'وش نفحص ووش ما نفحص' : 'What is and is not checked'}</a></p>
-          </section>
+          </Fold>
         );
       })()}
       {(item as any).translations && (item as any).translations.length > 0 && (
@@ -309,13 +329,12 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
             <a href={`/compare/?ids=${encodeURIComponent([item.id, ...(item as any).related.slice(0, 2).map((r: any) => r.id)].join(','))}`}>{ar ? 'قارنه مع أول اثنين' : 'Compare with the first two'}</a></p>
         </section>
       )}
-      <section className="hub-panel" aria-labelledby="badge-h">
-        <h2 id="badge-h">{ar ? 'شارة لملف README' : 'README badge'}</h2>
+      <Fold id="badge-h" open={false} title={ar ? 'شارة لملف README' : 'README badge'}>
         <p className="hub-small">{ar ? 'إذا أنت صاحب هذا العنصر، حط الشارة في README عشان الناس يلقون صفحته وأوامر التثبيت.' : 'If you publish this item, add the badge to your README so people find its page and install commands.'}</p>
         <p><img src="/badge.svg" alt="On Skilo" width="104" height="20" loading="lazy" /></p>
         <div className="hub-code"><pre dir="ltr"><code>{`[![On Skilo](https://skilo.site/badge.svg)](https://skilo.site${itemUrl(item.id)})`}</code></pre>
           <CopyBtn text={`[![On Skilo](https://skilo.site/badge.svg)](https://skilo.site${itemUrl(item.id)})`} ar={ar} label={ar ? 'انسخ كود الشارة' : 'Copy badge code'} /></div>
-      </section>
+      </Fold>
       <ItemFeedback id={item.id} ar={ar} tools={(meta?.tools || []).map((t: any) => ({ id: t.id, name: t.name }))} />
       <p className="hub-small"><a href={itemUrl(item.id)} dir="ltr">{ar ? 'رابط دائم' : 'Permalink'}</a></p>
     </div>
