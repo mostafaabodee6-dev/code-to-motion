@@ -1069,7 +1069,7 @@
 <url><loc>https://skilo.site/i/08-plugin-plugins-agent-sdk-dev/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/08-plugin-plugins-champion-kit/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/08-plugin-plugins-clangd-lsp/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/08-plugin-plugins-claude-code-setup/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/08-plugin-plugins-claude-code-setup/</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://skilo.site/i/08-plugin-plugins-claude-for-manufacturing/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/08-plugin-plugins-claude-md-management/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/08-plugin-plugins-claude-security/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1121,7 +1121,7 @@
 <url><loc>https://skilo.site/i/08-skill-plugins-champion-kit-skills-office-hours-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/08-skill-plugins-champion-kit-skills-patterns-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/08-skill-plugins-champion-kit-skills-routines-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/08-skill-plugins-claude-code-setup-skills-claude-automation-recommender-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/08-skill-plugins-claude-code-setup-skills-claude-automation-recommender-skill-md/</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://skilo.site/i/08-skill-plugins-claude-for-manufacturing-skills-breakdown-diagnosis-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/08-skill-plugins-claude-for-manufacturing-skills-breakdown-to-next-report-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/08-skill-plugins-claude-for-manufacturing-skills-custom-connector-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -1165,7 +1165,7 @@
 <url><loc>https://skilo.site/i/08-skill-plugins-plugin-dev-skills-plugin-settings-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/08-skill-plugins-plugin-dev-skills-plugin-structure-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/08-skill-plugins-plugin-dev-skills-skill-development-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/08-skill-plugins-project-artifact-skills-project-artifact-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/08-skill-plugins-project-artifact-skills-project-artifact-skill-md/</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://skilo.site/i/08-skill-plugins-session-report-skills-session-report-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/10-skill-skills-composition-patterns-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/10-skill-skills-react-best-practices-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1780,13 +1780,13 @@
 <url><loc>https://skilo.site/i/123-prompt-prompts-n8n-workflows-lead-generation-pipeline-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/124-plugin-item/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/124-skill-skills-arabic-writing-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://skilo.site/i/125-plugin-item/</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://skilo.site/i/125-plugin-item/</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://skilo.site/i/125-skill-skills-arabic-ai-advisor-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/125-skill-skills-arabic-dialect-prompts-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/125-skill-skills-arabic-token-cost-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/125-skill-skills-rtl-bidi-lint-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/125-skill-skills-tashkeel-check-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://skilo.site/i/125-tool-arabic-ai-atlas/</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://skilo.site/i/125-tool-arabic-ai-atlas/</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://skilo.site/i/126-plugin-item/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://skilo.site/i/126-skill-skills-docker-agent-config-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/126-skill-skills-docker-agent-deploy-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
@@ -3932,7 +3932,7 @@
 <url><loc>https://skilo.site/i/159-agent-plugins-pptx-plugin-agents-section-divider-generator-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/159-agent-plugins-pptx-plugin-agents-summary-page-generator-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/159-agent-plugins-pptx-plugin-agents-table-of-contents-generator-md/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://skilo.site/i/159-plugin-item/</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://skilo.site/i/159-plugin-item/</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://skilo.site/i/159-plugin-plugins-pptx-plugin/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/159-skill-plugins-pptx-plugin-skills-color-font-skill-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/159-skill-plugins-pptx-plugin-skills-design-style-skill-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
@@ -4223,12 +4223,12 @@
 <url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-agent-advisor-skill-md/</loc><lastmod>2026-12-05</lastmod></url>
 <url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-architect-for-startups-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-azure-to-aws-skill-md/</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-bedrock-migration-assessment-skill-md/</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-bedrock-migration-assessment-skill-md/</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-bedrock-model-access-for-startups-skill-md/</loc><lastmod>2026-12-05</lastmod></url>
 <url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-claude-apps-to-bedrock-skill-md/</loc><lastmod>2026-12-05</lastmod></url>
 <url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-contextual-offers-for-startups-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-cost-regression-check-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-gcp-to-aws-skill-md/</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-gcp-to-aws-skill-md/</loc><lastmod>2026-12-06</lastmod></url>
 <url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-heroku-to-aws-skill-md/</loc><lastmod>2026-12-05</lastmod></url>
 <url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-knowledge-base-for-startups-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/167-skill-plugins-aws-startup-advisor-skills-llm-to-bedrock-skill-md/</loc><lastmod>2026-12-05</lastmod></url>

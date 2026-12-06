@@ -1,15 +1,15 @@
 {
- "generated": 1796472237,
- "total": 27411,
+ "generated": 1796558474,
+ "total": 27419,
  "blocked": 0,
  "scan": {
   "clean": 12552,
-  "unscanned": 14615,
+  "unscanned": 14623,
   "warn": 244
  },
  "translations_folded": 965,
  "low_quality": 1148,
- "raw": 33539,
+ "raw": 33547,
  "by_type": {
   "agent": 894,
   "command": 534,
@@ -17,13 +17,13 @@
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7116,
+  "mcp": 7121,
   "mod": 51,
   "plugin": 304,
   "power": 29,
   "prompt": 3589,
   "setting": 88,
-  "skill": 12897,
+  "skill": 12900,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
@@ -32,14 +32,14 @@
  "by_category": {
   "video-motion": 876,
   "design": 1299,
-  "ai": 9600,
-  "data": 1589,
+  "ai": 9606,
+  "data": 1587,
   "security": 2482,
-  "automation": 2908,
-  "business": 1713,
-  "productivity": 2112,
+  "automation": 2906,
+  "business": 1716,
+  "productivity": 2113,
   "education": 725,
-  "development": 4063
+  "development": 4065
  },
  "categories": [
   {
@@ -58,13 +58,13 @@
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9600
+   "count": 9606
   },
   {
    "id": "data",
    "en": "Data & Analytics",
    "ar": "البيانات والتحليل",
-   "count": 1589
+   "count": 1587
   },
   {
    "id": "security",
@@ -76,19 +76,19 @@
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2908
+   "count": 2906
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1713
+   "count": 1716
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2112
+   "count": 2113
   },
   {
    "id": "education",
@@ -100,7 +100,7 @@
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 4063
+   "count": 4065
   }
  ],
  "tools": [
