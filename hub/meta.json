@@ -1,44 +1,44 @@
 {
- "generated": 1796558474,
- "total": 27419,
+ "generated": 1796650345,
+ "total": 27438,
  "blocked": 0,
  "scan": {
-  "clean": 12552,
-  "unscanned": 14623,
+  "clean": 12556,
+  "unscanned": 14638,
   "warn": 244
  },
  "translations_folded": 965,
  "low_quality": 1148,
- "raw": 33547,
+ "raw": 33567,
  "by_type": {
   "agent": 894,
   "command": 534,
-  "example": 1224,
+  "example": 1225,
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7121,
+  "mcp": 7132,
   "mod": 51,
   "plugin": 304,
   "power": 29,
   "prompt": 3589,
   "setting": 88,
-  "skill": 12900,
+  "skill": 12907,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
   "workflow": 76
  },
  "by_category": {
-  "video-motion": 876,
+  "video-motion": 879,
   "design": 1299,
-  "ai": 9606,
+  "ai": 9611,
   "data": 1587,
-  "security": 2482,
-  "automation": 2906,
-  "business": 1716,
+  "security": 2483,
+  "automation": 2909,
+  "business": 1721,
   "productivity": 2113,
-  "education": 725,
+  "education": 726,
   "development": 4065
  },
  "categories": [
@@ -46,7 +46,7 @@
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 876
+   "count": 879
   },
   {
    "id": "design",
@@ -58,7 +58,7 @@
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9606
+   "count": 9611
   },
   {
    "id": "data",
@@ -70,19 +70,19 @@
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 2482
+   "count": 2483
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2906
+   "count": 2909
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1716
+   "count": 1721
   },
   {
    "id": "productivity",
@@ -94,7 +94,7 @@
    "id": "education",
    "en": "Education & Research",
    "ar": "التعليم والأبحاث",
-   "count": 725
+   "count": 726
   },
   {
    "id": "development",
@@ -358,13 +358,13 @@
    "checked": "2026-12-02"
   }
  ],
- "review_queue": 1445,
+ "review_queue": 1446,
  "sources": 184,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 12653,
+ "indexable": 12657,
  "shards": 1024,
- "arabic": 3547,
+ "arabic": 3546,
  "reviewed": 0,
  "sources_ok": 180,
  "sources_error": 0

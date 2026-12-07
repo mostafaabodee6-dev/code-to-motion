@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cicd-deploy-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cicd-pipeline-design-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cicd-release-orchestration-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cicd-terraform-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-filestore-auditing-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-filestore-autoscale-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-filestore-log-troubleshooting-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-filestore-nfs-browser-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-global-frontend-configuration-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
-<url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-networking-observability-skill-md/</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-networking-observability-skill-md/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-recipe-foundation-builder-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-release-radar-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-scc-query-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
@@ -803,9 +806,9 @@
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-09-serving-workflows/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-10-knowledge/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-11-learnings/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-12-scheduler/</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-12-scheduler/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-13-observability/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-14-mcp/</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-14-mcp/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-15-a2a/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-16-agui/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-17-slack/</loc><lastmod>2026-12-02</lastmod></url>
@@ -822,7 +825,7 @@
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-27-public-pages/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-28-compaction/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-29-manager/</loc><lastmod>2026-12-06</lastmod></url>
-<url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-30-company/</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-30-company/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-31-session-filters/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-32-github/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/51-example-cookbook-05-agent-os-background-tasks/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1075,7 +1078,7 @@
 <url><loc>https://skilo.site/i/55-agent-plugin-agents-impeccable-motion-reviewer-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/55-plugin-plugin/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://skilo.site/i/55-skill-plugin-skills-impeccable-skill-md/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://skilo.site/i/56-skill-packages-skills-skills-remotion-license-skill-md/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://skilo.site/i/56-skill-packages-skills-skills-remotion-license-skill-md/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://skilo.site/i/57-tool-motion-canvas/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/58-tool-manim/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/59-template-generator-app-remote-mcp-server-generic/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1134,7 +1137,7 @@
 <url><loc>https://skilo.site/i/63-example-examples-textual-inversion/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/63-example-examples-unconditional-image-generation/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/63-example-examples-vqgan/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://skilo.site/i/63-tool-diffusers/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/63-tool-diffusers/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://skilo.site/i/64-mcp-servers-azure-mcp-server/</loc><lastmod>2026-12-05</lastmod></url>
 <url><loc>https://skilo.site/i/64-mcp-servers-fabric-mcp-server/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/64-mcp-servers-template-mcp-server/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1252,7 +1255,7 @@
 <url><loc>https://skilo.site/i/72-mcp-mcp-gateway/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/73-mcp-notion-mcp-server/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/74-mcp-agent-toolkit/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://skilo.site/i/75-mcp-firecrawl-mcp-server/</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://skilo.site/i/75-mcp-firecrawl-mcp-server/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://skilo.site/i/76-tutorial-00-course-setup/</loc><lastmod>2026-12-05</lastmod></url>
 <url><loc>https://skilo.site/i/76-tutorial-01-introduction-to-genai/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/76-tutorial-02-exploring-and-comparing-different-llms/</loc><lastmod>2026-12-02</lastmod></url>
@@ -1347,6 +1350,7 @@
 <url><loc>https://skilo.site/i/80-example-examples-azure/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/80-example-examples-azure-mai/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/80-example-examples-claude-agent-sdk/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://skilo.site/i/80-example-examples-claude-managed-agents/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://skilo.site/i/80-example-examples-claude-thinking/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/80-example-examples-claude-vision/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/80-example-examples-compare-agentic-sdks/</loc><lastmod>2026-12-02</lastmod></url>
@@ -2419,7 +2423,7 @@
 <url><loc>https://skilo.site/i/95-plugin-plugins-adobe-for-developers/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/95-plugin-plugins-aem-6-5-lts/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/95-plugin-plugins-aem-cloud-service/</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://skilo.site/i/95-plugin-plugins-aem-edge-delivery-services/</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://skilo.site/i/95-plugin-plugins-aem-edge-delivery-services/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://skilo.site/i/95-plugin-plugins-aem-edge-delivery-services-content-ops/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/95-plugin-plugins-aem-edge-delivery-services-personalization/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/95-plugin-plugins-aem-forms-edge-delivery-services/</loc><lastmod>2026-12-05</lastmod></url>
@@ -2527,7 +2531,7 @@
 <url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-find-test-content-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-generate-import-html-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-identify-page-structure-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-migrate-header-skill-md/</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-migrate-header-skill-md/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-page-decomposition-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-page-import-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/95-skill-plugins-aem-edge-delivery-services-skills-preview-import-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
@@ -2635,10 +2639,10 @@
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-design-feedback-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-edit-design-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-implement-feedback-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-instagram-post-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-instagram-post-skill-md/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-product-ad-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-resize-for-social-media-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
-<url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-social-media-campaign-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-social-media-campaign-skill-md/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-template-autofill-setup-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/96-skill-plugins-canva-skills-canva-thumbnail-maker-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/99-skill-skills-general-agents-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
