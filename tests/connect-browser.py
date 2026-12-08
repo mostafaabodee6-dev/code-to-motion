@@ -19,10 +19,10 @@ with sync_playwright() as p:
  page.locator('#local-project').fill('/private/project with spaces')
  assert page.locator('#local-copy').is_enabled()
  generated=page.locator('#local-config').inner_text()
- assert 'skilo-2.1.0.tgz' in generated and '--ignore-scripts' in generated and '/private/project with spaces' in generated
+ assert 'getskilo-2.1.0.tgz' in generated and '--ignore-scripts' in generated and '/private/project with spaces' in generated
  assert all('/private/project with spaces' not in body for body in posted)
  page.locator('#local-copy').click()
- assert 'skilo-2.1.0.tgz' in page.evaluate('navigator.clipboard.readText()')
+ assert 'getskilo-2.1.0.tgz' in page.evaluate('navigator.clipboard.readText()')
  page.locator('#local-project').fill('relative/path')
  assert page.locator('#local-copy').is_disabled()
  page.locator('#local-project').fill('/private/project with spaces')

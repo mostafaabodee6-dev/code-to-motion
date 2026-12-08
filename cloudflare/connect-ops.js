@@ -41,7 +41,7 @@ export async function health(request, env) {
     try {
       const manifestResponse=await env.ASSETS.fetch(new Request(new URL('/cli/release.json',base)));
       const release=await manifestResponse.json();
-      if(release.version!=='2.1.0'||release.tarball!=='/cli/skilo-2.1.0.tgz'||! /^[a-f0-9]{64}$/.test(release.sha256))throw Error('Invalid CLI release');
+      if(release.version!=='2.1.0'||release.tarball!=='/cli/getskilo-2.1.0.tgz'||! /^[a-f0-9]{64}$/.test(release.sha256))throw Error('Invalid CLI release');
       const packageResponse=await env.ASSETS.fetch(new Request(new URL(release.tarball,base)));
       if(!packageResponse.ok||release.size>262144)throw Error('Package unavailable');
       const bytes=await packageResponse.arrayBuffer();

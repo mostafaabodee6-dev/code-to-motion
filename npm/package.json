@@ -1,5 +1,5 @@
 {
-  "name": "skilo",
+  "name": "getskilo",
   "version": "2.1.0",
   "description": "Skilo CLI and local MCP: discover, verify, install, update and remove AI skills with exact-plan human approval.",
   "type": "module",

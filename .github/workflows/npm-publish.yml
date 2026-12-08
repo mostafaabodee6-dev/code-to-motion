@@ -1,8 +1,8 @@
 name: Publish CLI to npm
 
-# Manual only. Publishes site-src/public/cli/skilo.mjs as the npm package "skilo" (npm/package.json),
+# Manual only. Publishes site-src/public/cli/skilo.mjs as the npm package "getskilo" (npm/package.json; the command it installs is still `skilo`),
 # after the CLI tests pass, with npm provenance. Needs the repository secret NPM_TOKEN
-# (an npm "Automation" or granular token that can publish the package "skilo").
+# (an npm "Automation" or granular token that can publish the package "getskilo").
 on:
   push:
     branches: [release/skilo-cli]
@@ -30,7 +30,7 @@ jobs:
           cli=$(grep -oP "const VERSION = '\K[^']+" npm/skilo.mjs)
           pkg=$(node -p "require('./npm/package.json').version")
           echo "cli $cli, package $pkg"; test "$cli" = "$pkg"
-          if npm view "skilo@$pkg" version >/dev/null 2>&1; then echo "skilo@$pkg is already published: bump both versions"; exit 1; fi
+          if npm view "getskilo@$pkg" version >/dev/null 2>&1; then echo "getskilo@$pkg is already published: bump both versions"; exit 1; fi
       - name: CLI tests against a local copy of the site
         run: |
           node tests/serve.mjs 8799 & sleep 2
@@ -43,6 +43,6 @@ jobs:
           npm whoami
           npm publish --provenance --access public --ignore-scripts
           expected=$(node -p "require('./package.json').version")
-          actual=$(npm view "skilo@$expected" version)
+          actual=$(npm view "getskilo@$expected" version)
           test "$actual" = "$expected"
-          npm view "skilo@$expected" version repository dist.integrity --json
+          npm view "getskilo@$expected" version repository dist.integrity --json

@@ -11,7 +11,7 @@ export function initLocalConnect() {
  const health=document.querySelector<HTMLElement>('#local-package-health')!;
  const digest=document.querySelector<HTMLElement>('#local-package-hash')!;
  let verified=false;
- const packageUrl='https://skilo.site/cli/skilo-2.1.0.tgz';
+ const packageUrl='https://skilo.site/cli/getskilo-2.1.0.tgz';
  const emptyHint=output.textContent||'';
  function generate() {
   copy.disabled=true;output.textContent=emptyHint;
