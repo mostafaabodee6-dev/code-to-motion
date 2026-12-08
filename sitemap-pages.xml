@@ -846,17 +846,17 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://skilo.site/publishers/google/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/publishers/abdalkaderdev/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://skilo.site/publishers/daniel-miessler/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/publishers/google/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -906,12 +906,12 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/lambdatest-testmu-ai/</loc>
+    <loc>https://skilo.site/publishers/datadog/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/datadog/</loc>
+    <loc>https://skilo.site/publishers/lambdatest-testmu-ai/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -971,12 +971,12 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/stanford-nlp/</loc>
+    <loc>https://skilo.site/publishers/google-android/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/google-android/</loc>
+    <loc>https://skilo.site/publishers/stanford-nlp/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1081,12 +1081,12 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/pulumi/</loc>
+    <loc>https://skilo.site/publishers/remotion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/remotion/</loc>
+    <loc>https://skilo.site/publishers/pulumi/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
