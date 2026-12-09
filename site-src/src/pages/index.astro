@@ -62,6 +62,8 @@ const liveItems = (hubJSON<any>('best.json', { all: [] }).all || []).slice(0, 14
 const homePacks = hubJSON<{ id: string; en: string; ar: string; den: string; dar: string; items: unknown[] }[]>('packs.json', []);
 const rolePacks = ROLE_ORDER.map((id) => homePacks.find((p) => p.id === id)).filter(Boolean) as typeof homePacks;
 const hubGoals = hubJSON<{ id: string; en: string; ar: string }[]>('goals.json', []);
+const HOME_TOPICS = ['canva', 'excel', 'powerpoint', 'pdf', 'seo', 'figma', 'notion', 'python', 'arabic', 'n8n'];
+const hubTopics = (() => { const all = hubJSON<{ topics: { id: string; en: string; ar: string }[] }>('topics.json', { topics: [] }).topics; return HOME_TOPICS.map((id) => all.find((t) => t.id === id)).filter(Boolean) as { id: string; en: string; ar: string }[]; })();
 const hubCols = hubJSON<{ id: string; en: string; ar: string; den: string; dar: string; items: unknown[] }[]>('collections.json', []);
 const meta = homePageMeta(counted);
 
@@ -260,6 +262,10 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
           <a href="/arabic/"><span class="ctm-en">Arabic skills</span><span class="ctm-ar">مهارات عربية</span></a>
           <a href="/for/"><span class="ctm-en">By AI tool</span><span class="ctm-ar">حسب أداتك</span></a>
         </div>
+        {hubTopics.length > 0 && <div class="hub-chips home-topics" style="margin-top:8px" aria-label="Topics">
+          {hubTopics.map((t) => <a href={`/topics/${t.id}/`}><span class="ctm-en">{t.en}</span><span class="ctm-ar">{t.ar}</span></a>)}
+          <a href="/topics/"><span class="ctm-en">All topics</span><span class="ctm-ar">كل المواضيع</span></a>
+        </div>}
       </section>
 
       <footer class="px-4 sm:px-6 pt-8 pb-4 home-who-line">

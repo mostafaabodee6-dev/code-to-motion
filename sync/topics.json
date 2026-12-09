@@ -1,0 +1,488 @@
+[
+ {
+  "id": "canva",
+  "rx": "\\bcanva\\b",
+  "en": "Canva",
+  "ar": "كانفا",
+  "kw_ar": "مهارات كانفا للذكاء الاصطناعي",
+  "den": "Skills, agents and MCP servers that let Claude, Cursor and other AI tools create and edit Canva designs.",
+  "dar": "سكلز ووكلاء وسيرفرات MCP تخلي Claude و Cursor وأدوات الذكاء الاصطناعي تصمم وتعدّل تصاميم كانفا."
+ },
+ {
+  "id": "figma",
+  "rx": "\\bfigma\\b",
+  "en": "Figma",
+  "ar": "فيجما",
+  "kw_ar": "ربط فيجما بالذكاء الاصطناعي",
+  "den": "Turn Figma designs into code, read design tokens and inspect frames from your AI coding tool.",
+  "dar": "حوّل تصاميم فيجما لكود، واقرأ ألوان وخطوط التصميم، وافحص الإطارات من داخل أداة البرمجة بالذكاء الاصطناعي."
+ },
+ {
+  "id": "notion",
+  "rx": "\\bnotion\\b",
+  "en": "Notion",
+  "ar": "نوشن",
+  "kw_ar": "ربط نوشن مع Claude",
+  "den": "Read, search and write Notion pages and databases from Claude and other AI assistants.",
+  "dar": "اقرأ وابحث واكتب في صفحات وقواعد بيانات نوشن من Claude وغيره من مساعدات الذكاء الاصطناعي."
+ },
+ {
+  "id": "github",
+  "rx": "\\bgithub\\b|\\bgit\\b|pull request",
+  "en": "GitHub & Git",
+  "ar": "GitHub و Git",
+  "kw_ar": "أدوات GitHub للذكاء الاصطناعي",
+  "den": "Pull requests, issues, commits, code review and GitHub Actions from your AI assistant.",
+  "dar": "طلبات الدمج والمشاكل والـ commits ومراجعة الكود و GitHub Actions من مساعد الذكاء الاصطناعي."
+ },
+ {
+  "id": "supabase",
+  "rx": "\\bsupabase\\b",
+  "en": "Supabase",
+  "ar": "سوبابيس",
+  "kw_ar": "Supabase مع Claude",
+  "den": "Manage Supabase databases, auth, storage and row-level security with AI tools.",
+  "dar": "أدر قواعد بيانات Supabase والدخول والتخزين وصلاحيات الصفوف بأدوات الذكاء الاصطناعي."
+ },
+ {
+  "id": "stripe",
+  "rx": "\\bstripe\\b",
+  "en": "Stripe",
+  "ar": "Stripe",
+  "kw_ar": "ربط الدفع Stripe بالذكاء الاصطناعي",
+  "den": "Build and debug Stripe payments, subscriptions and webhooks with AI help.",
+  "dar": "ابنِ وصلّح مدفوعات Stripe والاشتراكات والـ webhooks بمساعدة الذكاء الاصطناعي."
+ },
+ {
+  "id": "shopify",
+  "rx": "\\bshopify\\b",
+  "en": "Shopify",
+  "ar": "شوبيفاي",
+  "kw_ar": "ذكاء اصطناعي لمتاجر شوبيفاي",
+  "den": "Shopify themes, apps, products and store data through AI agents and MCP servers.",
+  "dar": "ثيمات وتطبيقات ومنتجات وبيانات متاجر شوبيفاي عن طريق وكلاء وسيرفرات MCP."
+ },
+ {
+  "id": "wordpress",
+  "rx": "\\bwordpress\\b|\\bwp\\b|woocommerce",
+  "en": "WordPress",
+  "ar": "ووردبريس",
+  "kw_ar": "ذكاء اصطناعي لمواقع ووردبريس",
+  "den": "Write posts, build themes and plugins, and manage WordPress and WooCommerce sites with AI.",
+  "dar": "اكتب مقالات، وابنِ قوالب وإضافات، وأدر مواقع ووردبريس و WooCommerce بالذكاء الاصطناعي."
+ },
+ {
+  "id": "telegram",
+  "rx": "\\btelegram\\b",
+  "en": "Telegram bots",
+  "ar": "بوتات تيليجرام",
+  "kw_ar": "بوت تيليجرام بالذكاء الاصطناعي",
+  "den": "Build Telegram bots and connect AI agents to Telegram chats.",
+  "dar": "ابنِ بوتات تيليجرام واربط وكلاء الذكاء الاصطناعي بمحادثات تيليجرام."
+ },
+ {
+  "id": "whatsapp",
+  "rx": "\\bwhatsapp\\b",
+  "en": "WhatsApp",
+  "ar": "واتساب",
+  "kw_ar": "ربط واتساب بالذكاء الاصطناعي",
+  "den": "Send and read WhatsApp messages and build WhatsApp bots with AI agents.",
+  "dar": "أرسل واقرأ رسائل واتساب وابنِ بوتات واتساب بوكلاء الذكاء الاصطناعي."
+ },
+ {
+  "id": "slack",
+  "rx": "\\bslack\\b",
+  "en": "Slack",
+  "ar": "Slack",
+  "kw_ar": "Slack مع الذكاء الاصطناعي",
+  "den": "Post, search and summarize Slack messages and build Slack bots from your AI tool.",
+  "dar": "انشر وابحث ولخّص رسائل Slack وابنِ بوتات Slack من أداة الذكاء الاصطناعي."
+ },
+ {
+  "id": "discord",
+  "rx": "\\bdiscord\\b",
+  "en": "Discord",
+  "ar": "ديسكورد",
+  "kw_ar": "بوت ديسكورد بالذكاء الاصطناعي",
+  "den": "Discord bots and MCP servers that read and send Discord messages.",
+  "dar": "بوتات ديسكورد وسيرفرات MCP تقرأ وترسل رسائل ديسكورد."
+ },
+ {
+  "id": "excel",
+  "rx": "\\bexcel\\b|\\bxlsx\\b|spreadsheet|google sheets",
+  "en": "Excel & spreadsheets",
+  "ar": "إكسل والجداول",
+  "kw_ar": "الذكاء الاصطناعي في إكسل",
+  "den": "Create, read and analyze Excel files and Google Sheets with formulas and charts.",
+  "dar": "أنشئ واقرأ وحلّل ملفات إكسل و Google Sheets بالمعادلات والرسوم البيانية."
+ },
+ {
+  "id": "powerpoint",
+  "rx": "powerpoint|\\bpptx\\b|\\bslides?\\b|presentation",
+  "en": "PowerPoint & slides",
+  "ar": "باوربوينت والعروض",
+  "kw_ar": "عمل عرض باوربوينت بالذكاء الاصطناعي",
+  "den": "Make PowerPoint decks and slide presentations from text, data or an outline.",
+  "dar": "سوّ عروض باوربوينت وشرائح من نص أو بيانات أو مخطط."
+ },
+ {
+  "id": "word-docx",
+  "rx": "\\bdocx\\b|microsoft word|word document",
+  "en": "Word documents",
+  "ar": "مستندات وورد",
+  "kw_ar": "كتابة مستند وورد بالذكاء الاصطناعي",
+  "den": "Create and edit Word (.docx) documents, reports and templates with AI.",
+  "dar": "أنشئ وعدّل مستندات وورد (.docx) والتقارير والقوالب بالذكاء الاصطناعي."
+ },
+ {
+  "id": "pdf",
+  "rx": "\\bpdfs?\\b",
+  "en": "PDF",
+  "ar": "ملفات PDF",
+  "kw_ar": "قراءة وتلخيص PDF بالذكاء الاصطناعي",
+  "den": "Read, summarize, fill, merge and create PDF files with AI tools.",
+  "dar": "اقرأ ولخّص واملأ وادمج وأنشئ ملفات PDF بأدوات الذكاء الاصطناعي."
+ },
+ {
+  "id": "ocr",
+  "rx": "\\bocr\\b|text recognition|extract text",
+  "en": "OCR & text extraction",
+  "ar": "استخراج النص من الصور (OCR)",
+  "kw_ar": "استخراج النص العربي من الصور",
+  "den": "Pull text out of images and scanned documents, including Arabic OCR.",
+  "dar": "استخرج النص من الصور والمستندات الممسوحة، ومنها التعرف على النص العربي."
+ },
+ {
+  "id": "seo",
+  "rx": "\\bseo\\b|search engine|keyword research|schema markup",
+  "en": "SEO",
+  "ar": "تحسين محركات البحث SEO",
+  "kw_ar": "أدوات SEO بالذكاء الاصطناعي",
+  "den": "Keyword research, on-page SEO audits, schema markup and content briefs with AI.",
+  "dar": "بحث الكلمات المفتاحية، وفحص SEO للصفحات، وبيانات schema، وخطط المحتوى بالذكاء الاصطناعي."
+ },
+ {
+  "id": "marketing",
+  "rx": "marketing|copywrit|ad copy|campaign",
+  "en": "Marketing & copywriting",
+  "ar": "التسويق وكتابة الإعلانات",
+  "kw_ar": "التسويق بالذكاء الاصطناعي",
+  "den": "Campaign plans, ad copy, landing page text and marketing analysis.",
+  "dar": "خطط الحملات، ونصوص الإعلانات وصفحات الهبوط، وتحليل التسويق."
+ },
+ {
+  "id": "social-media",
+  "rx": "social media|instagram|tiktok|linkedin|twitter|\\bx\\.com\\b|youtube",
+  "en": "Social media",
+  "ar": "السوشال ميديا",
+  "kw_ar": "محتوى السوشال ميديا بالذكاء الاصطناعي",
+  "den": "Posts, captions, scripts and scheduling for Instagram, TikTok, LinkedIn, X and YouTube.",
+  "dar": "منشورات وتعليقات ونصوص وجدولة لإنستقرام وتيك توك ولينكدإن و X ويوتيوب."
+ },
+ {
+  "id": "email",
+  "rx": "\\bemail\\b|\\bgmail\\b|outlook|newsletter",
+  "en": "Email & Gmail",
+  "ar": "البريد و Gmail",
+  "kw_ar": "كتابة الإيميلات بالذكاء الاصطناعي",
+  "den": "Read, sort, draft and send email from Gmail and Outlook with AI help.",
+  "dar": "اقرأ ورتّب واكتب وأرسل الإيميلات من Gmail و Outlook بمساعدة الذكاء الاصطناعي."
+ },
+ {
+  "id": "n8n",
+  "rx": "\\bn8n\\b|zapier|make\\.com",
+  "en": "n8n & Zapier automation",
+  "ar": "أتمتة n8n و Zapier",
+  "kw_ar": "أتمتة n8n بالذكاء الاصطناعي",
+  "den": "Build n8n and Zapier workflows and connect them to AI agents.",
+  "dar": "ابنِ سير عمل n8n و Zapier واربطه بوكلاء الذكاء الاصطناعي."
+ },
+ {
+  "id": "obsidian",
+  "rx": "\\bobsidian\\b",
+  "en": "Obsidian",
+  "ar": "Obsidian",
+  "kw_ar": "Obsidian مع الذكاء الاصطناعي",
+  "den": "Search, link and write notes in an Obsidian vault from your AI tool.",
+  "dar": "ابحث واربط واكتب ملاحظات في Obsidian من أداة الذكاء الاصطناعي."
+ },
+ {
+  "id": "jira",
+  "rx": "\\bjira\\b|confluence|atlassian|linear\\b",
+  "en": "Jira, Confluence & Linear",
+  "ar": "Jira و Confluence و Linear",
+  "kw_ar": "إدارة المهام بالذكاء الاصطناعي",
+  "den": "Create and update tickets and project docs in Jira, Confluence and Linear.",
+  "dar": "أنشئ وحدّث التذاكر ووثائق المشاريع في Jira و Confluence و Linear."
+ },
+ {
+  "id": "react",
+  "rx": "\\breact\\b(?! native)",
+  "en": "React",
+  "ar": "React",
+  "kw_ar": "برمجة React بالذكاء الاصطناعي",
+  "den": "React components, hooks, performance and testing with AI coding tools.",
+  "dar": "مكونات React والـ hooks والأداء والاختبار بأدوات البرمجة بالذكاء الاصطناعي."
+ },
+ {
+  "id": "nextjs",
+  "rx": "next\\.?js|\\bvercel\\b",
+  "en": "Next.js & Vercel",
+  "ar": "Next.js و Vercel",
+  "kw_ar": "Next.js بالذكاء الاصطناعي",
+  "den": "Build and deploy Next.js apps on Vercel with AI help: App Router, server actions, caching.",
+  "dar": "ابنِ وانشر تطبيقات Next.js على Vercel بمساعدة الذكاء الاصطناعي: App Router والـ server actions والكاش."
+ },
+ {
+  "id": "python",
+  "rx": "\\bpython\\b|\\bdjango\\b|fastapi|\\bflask\\b",
+  "en": "Python",
+  "ar": "بايثون",
+  "kw_ar": "برمجة بايثون بالذكاء الاصطناعي",
+  "den": "Python, Django, FastAPI and Flask: write, test and review Python code with AI.",
+  "dar": "بايثون و Django و FastAPI و Flask: اكتب واختبر وراجع كود بايثون بالذكاء الاصطناعي."
+ },
+ {
+  "id": "flutter",
+  "rx": "\\bflutter\\b|\\bdart\\b",
+  "en": "Flutter",
+  "ar": "فلاتر",
+  "kw_ar": "تطبيقات فلاتر بالذكاء الاصطناعي",
+  "den": "Build Flutter and Dart mobile apps with AI coding agents.",
+  "dar": "ابنِ تطبيقات جوال بفلاتر و Dart بوكلاء البرمجة بالذكاء الاصطناعي."
+ },
+ {
+  "id": "mobile",
+  "rx": "\\bios\\b|android|swiftui|kotlin|react native|\\bexpo\\b",
+  "en": "iOS & Android apps",
+  "ar": "تطبيقات iOS و Android",
+  "kw_ar": "برمجة تطبيقات الجوال بالذكاء الاصطناعي",
+  "den": "Native and cross-platform mobile apps: SwiftUI, Kotlin, React Native and Expo.",
+  "dar": "تطبيقات الجوال الأصلية ومتعددة المنصات: SwiftUI و Kotlin و React Native و Expo."
+ },
+ {
+  "id": "laravel",
+  "rx": "\\blaravel\\b|\\bphp\\b",
+  "en": "Laravel & PHP",
+  "ar": "Laravel و PHP",
+  "kw_ar": "Laravel بالذكاء الاصطناعي",
+  "den": "Laravel and PHP development, testing and review with AI agents.",
+  "dar": "تطوير واختبار ومراجعة Laravel و PHP بوكلاء الذكاء الاصطناعي."
+ },
+ {
+  "id": "docker",
+  "rx": "\\bdocker\\b|kubernetes|\\bk8s\\b|container",
+  "en": "Docker & Kubernetes",
+  "ar": "Docker و Kubernetes",
+  "kw_ar": "Docker بالذكاء الاصطناعي",
+  "den": "Write Dockerfiles, compose files and Kubernetes manifests, and debug containers.",
+  "dar": "اكتب Dockerfile وملفات compose و Kubernetes، وصلّح مشاكل الحاويات."
+ },
+ {
+  "id": "postgres",
+  "rx": "postgres|\\bsql\\b|mysql|sqlite|database",
+  "en": "SQL & databases",
+  "ar": "قواعد البيانات و SQL",
+  "kw_ar": "كتابة SQL بالذكاء الاصطناعي",
+  "den": "Write and optimize SQL, design schemas and query Postgres, MySQL and SQLite.",
+  "dar": "اكتب وحسّن SQL، وصمم الجداول، واستعلم من Postgres و MySQL و SQLite."
+ },
+ {
+  "id": "security",
+  "rx": "security|vulnerab|owasp|pentest|secret scan",
+  "en": "Security review",
+  "ar": "فحص الأمان",
+  "kw_ar": "فحص أمان الكود بالذكاء الاصطناعي",
+  "den": "Find vulnerabilities, review code for OWASP issues and scan for leaked secrets.",
+  "dar": "اكتشف الثغرات، وراجع الكود من مشاكل OWASP، وافحص الأسرار المسرّبة."
+ },
+ {
+  "id": "code-review",
+  "rx": "code review|reviewer|pull request review|\\blint",
+  "en": "Code review",
+  "ar": "مراجعة الكود",
+  "kw_ar": "مراجعة الكود بالذكاء الاصطناعي",
+  "den": "Review pull requests, catch bugs and enforce style with AI reviewers.",
+  "dar": "راجع طلبات الدمج، واكتشف الأخطاء، والتزم بأسلوب الكود بمراجعين آليين."
+ },
+ {
+  "id": "testing",
+  "rx": "\\btests?\\b|testing|playwright|cypress|jest|pytest|\\btdd\\b",
+  "en": "Testing",
+  "ar": "الاختبارات",
+  "kw_ar": "كتابة الاختبارات بالذكاء الاصطناعي",
+  "den": "Write unit, integration and end-to-end tests with Playwright, Cypress, Jest and pytest.",
+  "dar": "اكتب اختبارات الوحدات والتكامل والاختبار الشامل بـ Playwright و Cypress و Jest و pytest."
+ },
+ {
+  "id": "browser-automation",
+  "rx": "playwright|puppeteer|selenium|browser automation|headless",
+  "en": "Browser automation",
+  "ar": "أتمتة المتصفح",
+  "kw_ar": "أتمتة المتصفح بالذكاء الاصطناعي",
+  "den": "Let AI agents open pages, click, fill forms and take screenshots in a real browser.",
+  "dar": "خلّ وكلاء الذكاء الاصطناعي يفتحون الصفحات ويضغطون ويعبّون النماذج ويصورون الشاشة في متصفح حقيقي."
+ },
+ {
+  "id": "web-scraping",
+  "rx": "scrap|crawl|firecrawl|apify",
+  "en": "Web scraping",
+  "ar": "جمع البيانات من المواقع",
+  "kw_ar": "سحب البيانات من المواقع بالذكاء الاصطناعي",
+  "den": "Crawl sites and extract structured data from web pages.",
+  "dar": "تصفّح المواقع واستخرج بيانات مرتبة من صفحات الويب."
+ },
+ {
+  "id": "data-analysis",
+  "rx": "data analy|analytics|pandas|dashboard|visuali[sz]",
+  "en": "Data analysis",
+  "ar": "تحليل البيانات",
+  "kw_ar": "تحليل البيانات بالذكاء الاصطناعي",
+  "den": "Clean data, run analysis with pandas or SQL and build charts and dashboards.",
+  "dar": "نظّف البيانات، وحلّلها بـ pandas أو SQL، وسوّ رسوم ولوحات معلومات."
+ },
+ {
+  "id": "video",
+  "rx": "\\bvideo\\b|remotion|ffmpeg|motion graphic|animation",
+  "en": "Video & animation",
+  "ar": "الفيديو والأنيميشن",
+  "kw_ar": "صناعة الفيديو بالذكاء الاصطناعي",
+  "den": "Make and edit video and motion graphics with code: Remotion, FFmpeg and animation tools.",
+  "dar": "اصنع وعدّل الفيديو والموشن جرافيك بالكود: Remotion و FFmpeg وأدوات الأنيميشن."
+ },
+ {
+  "id": "image-generation",
+  "rx": "image gen|text-to-image|midjourney|dall-?e|stable diffusion|flux\\b|imagen",
+  "en": "Image generation",
+  "ar": "توليد الصور",
+  "kw_ar": "توليد الصور بالذكاء الاصطناعي",
+  "den": "Generate and edit images from text with Midjourney, DALL-E, Stable Diffusion and Flux.",
+  "dar": "ولّد وعدّل الصور من نص بـ Midjourney و DALL-E و Stable Diffusion و Flux."
+ },
+ {
+  "id": "audio-voice",
+  "rx": "\\baudio\\b|text-to-speech|\\btts\\b|speech|voice|transcri|whisper|elevenlabs",
+  "en": "Audio, voice & transcription",
+  "ar": "الصوت والتفريغ النصي",
+  "kw_ar": "تحويل الصوت لنص بالذكاء الاصطناعي",
+  "den": "Text-to-speech, voice-over and speech-to-text transcription tools.",
+  "dar": "تحويل النص لصوت، والتعليق الصوتي، وتفريغ الكلام لنص."
+ },
+ {
+  "id": "translation",
+  "rx": "translat|\\bi18n\\b|locali[sz]",
+  "en": "Translation & localization",
+  "ar": "الترجمة والتعريب",
+  "kw_ar": "الترجمة بالذكاء الاصطناعي",
+  "den": "Translate text and app strings and localize products into other languages.",
+  "dar": "ترجم النصوص ونصوص التطبيقات، وعرّب المنتجات للغات ثانية."
+ },
+ {
+  "id": "arabic",
+  "rx": "arabic|عربي|العربية",
+  "en": "Arabic",
+  "ar": "بالعربي",
+  "kw_ar": "مهارات Claude بالعربي",
+  "den": "Items written in Arabic or built for Arabic text: writing, OCR, translation and right-to-left interfaces.",
+  "dar": "عناصر مكتوبة بالعربي أو مصممة للنص العربي: الكتابة، والتعرف على النص، والترجمة، والواجهات من اليمين لليسار."
+ },
+ {
+  "id": "writing",
+  "rx": "\\bwriting\\b|\\bwriter\\b|\\bblog|\\barticle|copyedit|proofread|\\bnovel|fiction|storytell",
+  "en": "Writing",
+  "ar": "الكتابة",
+  "kw_ar": "الكتابة بالذكاء الاصطناعي",
+  "den": "Articles, blog posts, editing, proofreading and fiction writing with AI.",
+  "dar": "مقالات وتدوينات وتحرير وتدقيق وكتابة قصص وروايات بالذكاء الاصطناعي."
+ },
+ {
+  "id": "resume",
+  "rx": "resume|\\bcv\\b|cover letter|job search|interview",
+  "en": "Resume & job search",
+  "ar": "السيرة الذاتية والوظائف",
+  "kw_ar": "كتابة سيرة ذاتية بالذكاء الاصطناعي",
+  "den": "Write resumes and cover letters, tailor them to a job and prepare for interviews.",
+  "dar": "اكتب سيرتك الذاتية وخطاب التقديم، وفصّلها على الوظيفة، واستعد للمقابلات."
+ },
+ {
+  "id": "research",
+  "rx": "research|paper|arxiv|literature|citation|perplexity",
+  "en": "Research",
+  "ar": "البحث العلمي",
+  "kw_ar": "البحث العلمي بالذكاء الاصطناعي",
+  "den": "Search papers, summarize literature, manage citations and run deep research.",
+  "dar": "ابحث في الأوراق العلمية، ولخّص الدراسات، ورتّب المراجع، وسوّ بحث معمّق."
+ },
+ {
+  "id": "education",
+  "rx": "\\bteach|tutor|student|lesson|\\bquiz|\\bcourse\\b|\\bstudy\\b|classroom|flashcard",
+  "en": "Teaching & learning",
+  "ar": "التعليم والتعلم",
+  "kw_ar": "الذكاء الاصطناعي في التعليم",
+  "den": "Lesson plans, quizzes, tutoring and study help for teachers and students.",
+  "dar": "تحضير الدروس، والاختبارات، والشرح، ومساعدة المذاكرة للمعلمين والطلاب."
+ },
+ {
+  "id": "finance",
+  "rx": "financ|accounting|invoice|budget|stock|trading|crypto",
+  "en": "Finance & accounting",
+  "ar": "المالية والمحاسبة",
+  "kw_ar": "المحاسبة بالذكاء الاصطناعي",
+  "den": "Financial analysis, accounting, invoices, budgets and market data tools.",
+  "dar": "التحليل المالي، والمحاسبة، والفواتير، والميزانيات، وأدوات بيانات السوق."
+ },
+ {
+  "id": "legal",
+  "rx": "legal|contract|compliance|gdpr|privacy policy",
+  "en": "Legal & contracts",
+  "ar": "القانون والعقود",
+  "kw_ar": "مراجعة العقود بالذكاء الاصطناعي",
+  "den": "Review contracts, draft legal documents and check compliance with AI help. Not legal advice.",
+  "dar": "راجع العقود، واكتب المستندات القانونية، وتأكد من الامتثال بمساعدة الذكاء الاصطناعي. مو استشارة قانونية."
+ },
+ {
+  "id": "ui-design",
+  "rx": "\\bui\\b|\\bux\\b|design system|tailwind|shadcn|frontend design",
+  "en": "UI design",
+  "ar": "تصميم الواجهات",
+  "kw_ar": "تصميم واجهات بالذكاء الاصطناعي",
+  "den": "Design interfaces, design systems and Tailwind or shadcn components with AI.",
+  "dar": "صمم الواجهات وأنظمة التصميم ومكونات Tailwind و shadcn بالذكاء الاصطناعي."
+ },
+ {
+  "id": "rag",
+  "rx": "\\brag\\b|retrieval|embedding|vector|pinecone|chroma|qdrant",
+  "en": "RAG & vector search",
+  "ar": "RAG والبحث بالمعنى",
+  "kw_ar": "البحث بالمعنى RAG",
+  "den": "Retrieval-augmented generation, embeddings and vector databases for AI apps.",
+  "dar": "التوليد المعزز بالاسترجاع، والـ embeddings، وقواعد البيانات الشعاعية لتطبيقات الذكاء الاصطناعي."
+ },
+ {
+  "id": "gemini",
+  "rx": "\\bgemini\\b",
+  "en": "Gemini",
+  "ar": "Gemini",
+  "kw_ar": "إضافات Gemini",
+  "den": "Skills, extensions and MCP servers made for Google Gemini and Gemini CLI.",
+  "dar": "سكلز وإضافات وسيرفرات MCP مصممة لـ Google Gemini و Gemini CLI."
+ },
+ {
+  "id": "chatgpt",
+  "rx": "chatgpt|\\bopenai\\b|\\bcodex\\b|\\bgpt-?\\d",
+  "en": "ChatGPT & OpenAI",
+  "ar": "ChatGPT و OpenAI",
+  "kw_ar": "برومبتات ChatGPT",
+  "den": "Prompts, agents and tools for ChatGPT, the OpenAI API and Codex.",
+  "dar": "برومبتات ووكلاء وأدوات لـ ChatGPT وواجهة OpenAI و Codex."
+ },
+ {
+  "id": "google-workspace",
+  "rx": "google (drive|docs|calendar|workspace)|gdrive|google sheets",
+  "en": "Google Workspace",
+  "ar": "Google Workspace",
+  "kw_ar": "ربط Google Drive بالذكاء الاصطناعي",
+  "den": "Google Drive, Docs, Sheets and Calendar from your AI assistant.",
+  "dar": "Google Drive و Docs و Sheets و Calendar من مساعد الذكاء الاصطناعي."
+ }
+]

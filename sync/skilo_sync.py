@@ -1181,6 +1181,14 @@ def write(report, items, only_partial=False):
             it["review"] = "requires-caution"
     for it in primary:
         it["q"] = quality_score(it, desc_count.get((it.get("description") or "").strip().lower(), 0) > 1)
+    # topic pages (sync/topics.json → hub/topics.json, see sync/topics_build.py); each item page links the topics it is in
+    from topics_build import build_topics, assign_topics
+    def tcard(i): return {"id": i["id"], "n": i["title"] or i["name"], "y": i["type"], "d": i["description"][:180], "a": i.get("ar") or 0,
+                          "s": i["source"]["name"], "l": i["license"]["spdx"], "c": i.get("category"), "o": 1 if i.get("original") else 0}
+    topic_defs = json.loads((SYNC / "topics.json").read_text())
+    tp = build_topics(primary, tcard, topic_defs, COMPAT["tools"])
+    (HUB / "topics.json").write_text(json.dumps({"date": today, "topics": tp}, ensure_ascii=False, separators=(",", ":")))
+    assign_topics(primary, topic_defs, tp)
     # "Similar items" on each page: same type and category, sharing tags or title words, best quality first, at most
     # 2 from the same source. Only listed (not blocked, not weak) items are suggested.
     STOPW = {"the", "and", "for", "with", "skill", "agent", "mcp", "server", "tool", "a", "an", "of", "to", "in", "md"}

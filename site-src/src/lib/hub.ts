@@ -138,6 +138,17 @@ const AR_SYN: Record<string, string> = {
   'سحابه': 'cloud', 'حاويه': 'docker', 'خوادم': 'server', 'شبكه': 'network', 'لعبه': 'game', 'العاب': 'game', 'ويب': 'web',
   'واجهه خلفيه': 'backend', 'واجهه اماميه': 'frontend', 'جافاسكربت': 'javascript', 'بايثون': 'python', 'رياضيات': 'math',
   'طب': 'medical', 'صحه': 'health', 'علوم': 'science', 'ورقه بحثيه': 'paper', 'طلاب': 'student', 'معلم': 'teacher', 'عربي': 'arabic',
+  'روايه': 'novel fiction', 'روايات': 'novel fiction', 'قصه': 'story', 'قصص': 'story', 'شعر': 'poetry poem',
+  'استخراج نص': 'ocr', 'قراءه الصور': 'ocr', 'بي دي اف': 'pdf', 'وورد': 'word docx', 'باوربوينت': 'powerpoint pptx', 'بوربوينت': 'powerpoint pptx',
+  // brand and tool names typed in Arabic letters
+  'كانفا': 'canva', 'كانفى': 'canva', 'فيجما': 'figma', 'فيغما': 'figma', 'نوشن': 'notion', 'نوشين': 'notion', 'جيت هب': 'github', 'قيت هب': 'github',
+  'جيتهب': 'github', 'سوبابيس': 'supabase', 'سوبا بيس': 'supabase', 'فايربيس': 'firebase', 'فيرسل': 'vercel', 'ستريب': 'stripe', 'شوبيفاي': 'shopify',
+  'ووردبريس': 'wordpress', 'ورد بريس': 'wordpress', 'تيليجرام': 'telegram', 'تلجرام': 'telegram', 'تليجرام': 'telegram', 'واتساب': 'whatsapp', 'واتس اب': 'whatsapp',
+  'ديسكورد': 'discord', 'سلاك': 'slack', 'جيميناي': 'gemini', 'جيمناي': 'gemini', 'جمناي': 'gemini', 'شات جي بي تي': 'chatgpt', 'شات جبت': 'chatgpt',
+  'كلود': 'claude', 'كيرسر': 'cursor', 'كورسر': 'cursor', 'تيك توك': 'tiktok', 'تيكتوك': 'tiktok', 'لينكدان': 'linkedin', 'لينكد ان': 'linkedin',
+  'جيرا': 'jira', 'اوبسيديان': 'obsidian', 'زابير': 'zapier', 'ميدجورني': 'midjourney', 'بيربليكستي': 'perplexity', 'بربلكستي': 'perplexity',
+  'رياكت': 'react', 'ريأكت': 'react', 'نكست': 'next', 'فلاتر': 'flutter', 'لارافيل': 'laravel', 'جانغو': 'django', 'دوكر': 'docker', 'جوجل': 'google',
+  'قوقل': 'google', 'درايف': 'drive', 'شيتس': 'sheets', 'ان ايت ان': 'n8n', 'سيلزفورس': 'salesforce', 'هب سبوت': 'hubspot',
 };
 // English words people type → other words the catalog uses for the same thing (each typed word may match any of them)
 const EN_SYN: Record<string, string[]> = {
@@ -162,16 +173,25 @@ export function expandQuery(q: string): string[] {
   for (const [ar, en] of Object.entries(AR_SYN)) if (n.includes(norm(ar))) en.split(' ').forEach((w) => out.add(w));
   return [...out].filter((w) => w.length > 1 || /[؀-ۿ]/.test(w));
 }
-// Small edit-distance check for typos on words of 4+ letters.
-function near(a: string, b: string): boolean {
-  if (Math.abs(a.length - b.length) > 1) return false;
-  let i = 0, j = 0, e = 0;
-  while (i < a.length && j < b.length) {
-    if (a[i] === b[j]) { i++; j++; continue; }
-    if (++e > 1) return false;
-    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+// Typo check for words of 4+ letters: 1 edit (2 for words of 8+ letters); swapping two neighbouring letters counts as 1.
+export function near(a: string, b: string): boolean {
+  const max = Math.min(a.length, b.length) >= 8 ? 2 : 1;
+  if (Math.abs(a.length - b.length) > max || a === b) return a === b;
+  if (a[0] !== b[0] && a[1] !== b[1]) return false;   // cheap filter: typos rarely touch both first letters
+  let prev2: number[] = [], prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let low = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+      cur.push(v); if (v < low) low = v;
+    }
+    if (low > max) return false;
+    prev2 = prev; prev = cur;
   }
-  return e + (a.length - i) + (b.length - j) <= 1;
+  return prev[b.length] <= max;
 }
 const hayCache = new WeakMap<Entry, { name: string; all: string; words: string[] }>();
 function hay(e: Entry) {
@@ -197,7 +217,22 @@ export function score(e: Entry, terms: string[]): number {
   if (e.r === 'official') s += 2;
   return s;
 }
+/** Search with fallbacks: exact words first; then "power pount" → "powerpount"; then any-word matches ranked by how many words hit. */
 export function search(all: Entry[], q: string, limit = 60): Entry[] {
+  const first = searchStrict(all, q, limit);
+  if (first.length) return first;
+  const words = norm(q).trim().split(/\s+/).filter(Boolean);
+  if (words.length < 2) return first;
+  for (let i = 0; i < words.length - 1; i++) {   // two typed words that are really one (power point, java script)
+    const joined = [...words.slice(0, i), words[i] + words[i + 1], ...words.slice(i + 2)].join(' ');
+    const r = searchStrict(all, joined, limit);
+    if (r.length) return r;
+  }
+  const tally = new Map<Entry, number>();
+  for (const w of words) for (const e of searchStrict(all, w, 400)) tally.set(e, (tally.get(e) || 0) + 1);
+  return [...tally.entries()].sort((a, b) => b[1] - a[1]).slice(0, limit).map((x) => x[0]);
+}
+function searchStrict(all: Entry[], q: string, limit = 60): Entry[] {
   const terms = expandQuery(q);
   if (!terms.length) return all.slice(0, limit);
   // every typed word must match; Arabic synonyms are optional extras

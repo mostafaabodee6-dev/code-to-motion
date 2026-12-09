@@ -1,0 +1,25 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import { hubJSON } from '../../lib/hub-build';
+import type { Topic } from '../../lib/topics';
+export const prerender = true;
+const { topics } = hubJSON<{ date: string; topics: Topic[] }>('topics.json', { date: '', topics: [] });
+const sorted = [...topics].sort((a, b) => b.total - a.total);
+---
+<HubPage wide title="AI skills and MCP servers by topic — Canva, Excel, SEO, PDF, Python… | Skilo"
+  description={`${topics.length} topics with real AI skills, agents, MCP servers and prompts for Claude, Cursor, Codex and Gemini: Canva, Figma, Notion, Excel, PowerPoint, PDF, SEO, Python, React and more. مهارات وأدوات الذكاء الاصطناعي حسب الموضوع.`}
+  en="Browse by topic" ar="تصفح حسب الموضوع"
+  introEn="Pick the tool or task you work with. Each page lists real items from the catalog that name it in their title, checked on every daily sync."
+  introAr="اختر الأداة أو المهمة اللي تشتغل عليها. كل صفحة فيها عناصر حقيقية من الكتالوج مذكور الموضوع في عنوانها، وتنفحص مع كل مزامنة يومية.">
+  <ul class="hub-topic-grid">
+    {sorted.map((t) => (
+      <li><a href={`/topics/${t.id}/`}><b><span class="ctm-en">{t.en}</span><span class="ctm-ar">{t.ar}</span></b>
+        <small class="hub-muted"><span class="ctm-en">{t.total.toLocaleString('en')} items</span><span class="ctm-ar">{t.total.toLocaleString('en')} عنصر</span></small></a></li>
+    ))}
+  </ul>
+</HubPage>
+<style>
+  .hub-topic-grid { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+  .hub-topic-grid a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--color-border, #2a2a2a); border-radius: 8px; text-decoration: none; }
+  .hub-topic-grid a:hover { border-color: currentColor; }
+</style>

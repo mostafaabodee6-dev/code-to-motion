@@ -115,6 +115,7 @@ export function renderItem(it) {
   if (typeof it.source?.stars === 'number') facts.push(`<dt>Repository stars</dt><dd>${it.source.stars.toLocaleString('en-US')}</dd>`);
   if (it.updated) facts.push(`<dt>Last change seen</dt><dd>${esc(String(it.updated).slice(0, 10))}</dd>`);
   parts.push(`<section class="hub-panel hub-facts"><h2>What Skilo checked</h2><dl>${facts.join('')}</dl><p class="hub-small"><a href="/docs/security-scan/">How the scan works</a></p></section>`);
+  if (Array.isArray(it.topics) && it.topics.length) parts.push(`<section class="hub-panel"><h2>Topics</h2><p class="hub-tags">${it.topics.map((x) => `<a class="hub-tag" href="/topics/${encodeURIComponent(x[0])}/">${esc(x[1])} · <span lang="ar" dir="rtl">${esc(x[2])}</span></a>`).join('')}</p></section>`);
   if (Array.isArray(it.related) && it.related.length) parts.push(`<section class="hub-panel"><h2>Similar items</h2><ul class="hub-related">${it.related.slice(0, 6).map((r) => `<li><a href="/i/${encodeURIComponent(r.id)}/"><b dir="auto">${esc(r.n)}</b>${r.d ? `<span class="hub-related-d" dir="auto">${esc(r.d)}</span>` : ''}</a></li>`).join('')}</ul></section>`);
   return parts.join('\n');
 }

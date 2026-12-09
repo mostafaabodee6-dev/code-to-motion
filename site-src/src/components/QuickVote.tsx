@@ -6,10 +6,21 @@ const RPC = 'https://jymqwpfiecacwzpkjmjc.supabase.co/rest/v1/rpc/ctm_quick_vote
 const KEY = 'sb_publishable_O88OJ8myJEClZWvWmV_R2Q_XrDRrn-S';
 const STORE = 'skilo-votes';
 const read = (): Record<string, 1 | 0> => { try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch { return {}; } };
+// items whose install command was copied in this browser (id → time), so a later visit can ask how it went
+const COPIED = 'skilo-copied';
+const readCopied = (): Record<string, number> => { try { return JSON.parse(localStorage.getItem(COPIED) || '{}'); } catch { return {}; } };
+const markCopied = (id: string) => {
+  try { const c = readCopied(); if (!c[id]) { c[id] = Date.now(); const keep = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 200); localStorage.setItem(COPIED, JSON.stringify(Object.fromEntries(keep))); } } catch {}
+};
 
 export default function QuickVote({ id, tool, ar, show }: { id: string; tool?: string; ar: boolean; show: boolean }) {
   const [state, setState] = useState<'ask' | 'sending' | 'done' | 'error' | 'hidden'>('hidden');
-  useEffect(() => { if (show) setState(id in read() ? 'hidden' : 'ask'); }, [show, id]);
+  const [back, setBack] = useState(false);   // copied on an earlier visit
+  useEffect(() => {
+    if (show) { markCopied(id); setState(id in read() ? 'hidden' : 'ask'); return; }
+    const t = readCopied()[id];
+    if (t && Date.now() - t > 10 * 60 * 1000 && !(id in read())) { setBack(true); setState('ask'); }
+  }, [show, id]);
   if (state === 'hidden') return null;
   const send = async (works: boolean) => {
     setState('sending');
@@ -26,10 +37,10 @@ export default function QuickVote({ id, tool, ar, show }: { id: string; tool?: s
       {state === 'done' ? <span>{ar ? 'شكرًا! تقييمك يساعد غيرك يختار.' : 'Thanks! Your answer helps others choose.'}</span>
         : state === 'error' ? <span>{ar ? 'ما قدرنا نحفظ تقييمك الحين. جرّب بعدين.' : 'Could not save your answer right now. Try later.'}</span>
         : <>
-          <span>{ar ? 'بعد ما تجربه: اشتغل معك؟' : 'Once you try it: did it work?'}</span>
+          <span>{back ? (ar ? 'نسخت أمر تثبيته من قبل. اشتغل معك؟' : 'You copied this one earlier. Did it work?') : (ar ? 'بعد ما تجربه: اشتغل معك؟' : 'Once you try it: did it work?')}</span>
           <button type="button" className="hub-btn hub-btn-soft" disabled={state === 'sending'} onClick={() => send(true)} aria-label={ar ? 'اشتغل' : 'It worked'}>👍 {ar ? 'اشتغل' : 'Worked'}</button>
           <button type="button" className="hub-btn hub-btn-soft" disabled={state === 'sending'} onClick={() => send(false)} aria-label={ar ? 'ما اشتغل' : 'It did not work'}>👎 {ar ? 'ما اشتغل' : "Didn't"}</button>
-          <button type="button" className="hub-qvote-x" onClick={() => setState('hidden')} aria-label={ar ? 'إخفاء' : 'Hide'}>×</button>
+          <button type="button" className="hub-qvote-x" onClick={() => { if (back) { try { const c = readCopied(); delete c[id]; localStorage.setItem(COPIED, JSON.stringify(c)); } catch {} } setState('hidden'); }} aria-label={ar ? 'إخفاء' : 'Hide'}>×</button>
         </>}
     </div>
   );

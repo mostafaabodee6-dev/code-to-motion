@@ -25,6 +25,7 @@ export const MORE_NAV: Array<[string, NavLink[]]> = [
   ]],
   ['Browse|تصفح', [
     { href: '/for/', en: 'By AI tool', ar: 'حسب أداتك' },
+    { href: '/topics/', en: 'By topic', ar: 'حسب الموضوع' },
     { href: '/compare/', en: 'Compare', ar: 'قارن' },
     { href: '/originals/', en: 'Skilo Originals', ar: 'من Skilo' },
     { href: '/collections/', en: 'Collections', ar: 'المجموعات' },

@@ -234,6 +234,14 @@ const SYN = {
   slides: ['presentation', 'pptx'], presentation: ['slides', 'pptx'], powerpoint: ['pptx'], word: ['docx'], excel: ['xlsx', 'spreadsheet'],
   spreadsheet: ['xlsx', 'excel'], video: ['remotion', 'ffmpeg'], animation: ['motion'], database: ['sql', 'postgres'], db: ['database'],
   k8s: ['kubernetes'], kubernetes: ['k8s'], test: ['testing', 'e2e'], email: ['gmail'], chart: ['visualization'], scrape: ['scraping', 'crawl'],
+  // tool names typed in Arabic letters
+  'كانفا': ['canva'], 'فيجما': ['figma'], 'فيغما': ['figma'], 'نوشن': ['notion'], 'جيتهب': ['github'], 'سوبابيس': ['supabase'], 'فايربيس': ['firebase'],
+  'فيرسل': ['vercel'], 'ستريب': ['stripe'], 'شوبيفاي': ['shopify'], 'ووردبريس': ['wordpress'], 'تليجرام': ['telegram'], 'تيليجرام': ['telegram'],
+  'واتساب': ['whatsapp'], 'ديسكورد': ['discord'], 'سلاك': ['slack'], 'جيميناي': ['gemini'], 'كلود': ['claude'], 'كيرسر': ['cursor'],
+  'تيكتوك': ['tiktok'], 'جيرا': ['jira'], 'اوبسيديان': ['obsidian'], 'رياكت': ['react'], 'فلاتر': ['flutter'], 'لارافيل': ['laravel'],
+  'دوكر': ['docker'], 'جوجل': ['google'], 'قوقل': ['google'], 'بايثون': ['python'], 'باوربوينت': ['powerpoint', 'pptx'], 'وورد': ['docx'],
+  'روايات': ['novel', 'fiction'], 'رواية': ['novel', 'fiction'], 'الروايات': ['novel', 'fiction'],
+  preplexity: ['perplexity'], perplexcity: ['perplexity'], powerpont: ['powerpoint'], nextjs: ['next.js'], 'next.js': ['nextjs'],
 };
 async function search(env, url, a) {
   const ws = words(a.query || '');

@@ -1,0 +1,76 @@
+---
+import HubPage from '../../components/HubPage.astro';
+import ItemCards from '../../components/ItemCards.astro';
+import { hubJSON } from '../../lib/hub-build';
+import { GROUP_LABEL, GROUP_TYPE, type Topic } from '../../lib/topics';
+export const prerender = true;
+export function getStaticPaths() {
+  const d = hubJSON<{ date: string; topics: Topic[] }>('topics.json', { date: '', topics: [] });
+  const byId = Object.fromEntries(d.topics.map((t) => [t.id, t]));
+  return d.topics.map((t) => ({ params: { id: t.id }, props: { t, date: d.date, related: t.related.map((r) => byId[r]).filter(Boolean) } }));
+}
+const { t, date, related } = Astro.props as { t: Topic; date: string; related: Topic[] };
+const n = (x: number) => x.toLocaleString('en');
+const skills = t.by_type.skill || 0, mcps = t.by_type.mcp || 0;
+const works = Object.entries(t.works).sort((a, b) => b[1].n - a[1].n).slice(0, 6);
+const url = `https://skilo.site/topics/${t.id}/`;
+const listed = t.groups.flatMap((g) => g.items);
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'CollectionPage', name: `${t.en} AI skills, agents and MCP servers`, alternateName: t.kw_ar, url, inLanguage: ['en', 'ar'], description: t.den,
+      dateModified: date || undefined, isPartOf: { '@type': 'WebSite', name: 'Skilo', url: 'https://skilo.site/' } },
+    { '@type': 'ItemList', name: `${t.en} — Skilo`, numberOfItems: listed.length,
+      itemListElement: listed.map((i, k) => ({ '@type': 'ListItem', position: k + 1, url: `https://skilo.site/i/${i.id}/`, name: i.n })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Skilo', item: 'https://skilo.site/' },
+      { '@type': 'ListItem', position: 2, name: 'Topics', item: 'https://skilo.site/topics/' },
+      { '@type': 'ListItem', position: 3, name: t.en, item: url }] },
+  ],
+};
+---
+<HubPage wide title={`${t.en} AI skills, MCP servers and prompts for Claude & Cursor — ${t.kw_ar} | Skilo`}
+  description={`${n(t.total)} ${t.en} items: ${t.den} ${t.dar}`}
+  en={`${t.en}: AI skills, agents and MCP servers`} ar={`${t.ar}: سكلز ووكلاء وسيرفرات MCP`}
+  introEn={t.den} introAr={t.dar}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <p class="hub-note" style="margin-top:12px">
+    <span class="ctm-en">Skilo has <b>{n(t.total)}</b> items with “{t.en}” in their title: {n(skills)} skills, {n(mcps)} MCP servers and {n(t.total - skills - mcps)} others.
+      {t.official ? <> {n(t.official)} come from official publishers.</> : null} {n(t.clean)} passed the security scan with no findings. Read every file before you install it.</span>
+    <span class="ctm-ar">في Skilo <b>{n(t.total)}</b> عنصر عنوانه فيه «{t.ar}»: {n(skills)} سكل، و{n(mcps)} سيرفر MCP، و{n(t.total - skills - mcps)} غيرها.
+      {t.official ? <> منها {n(t.official)} من ناشرين رسميين.</> : null} و{n(t.clean)} عدّت فحص الأمان بدون ملاحظات. اقرأ أي ملف قبل ما تثبته.</span>
+  </p>
+  <nav class="hub-chips" aria-label="Sections">
+    {t.groups.map((g) => <a href={`#${g.type}`}><span class="ctm-en">{GROUP_LABEL[g.type][0]}</span><span class="ctm-ar">{GROUP_LABEL[g.type][1]}</span></a>)}
+    <a href="#how"><span class="ctm-en">How to use</span><span class="ctm-ar">طريقة الاستخدام</span></a>
+  </nav>
+  {t.groups.map((g) => (
+    <section class="hub-col" id={g.type}>
+      <header><h2><span class="ctm-en">{t.en} {GROUP_LABEL[g.type][0].toLowerCase()}</span><span class="ctm-ar">{GROUP_LABEL[g.type][1]} لـ {t.ar}</span></h2></header>
+      <ItemCards items={g.items} />
+      {GROUP_TYPE[g.type] && g.total > g.items.length && (
+        <a class="hub-more" href={`/explore/?type=${GROUP_TYPE[g.type]}&q=${encodeURIComponent(t.id.replace(/-/g, ' '))}`} rel="nofollow">
+          <span class="ctm-en">All {n(g.total)} {GROUP_LABEL[g.type][0].toLowerCase()}</span><span class="ctm-ar">كل الـ {n(g.total)}</span></a>
+      )}
+    </section>
+  ))}
+  <section class="hub-col" id="how">
+    <header><h2><span class="ctm-en">How to use these with your AI tool</span><span class="ctm-ar">كيف تستخدمها مع أداة الذكاء الاصطناعي</span></h2></header>
+    <ol class="hub-steps">
+      <li><p><span class="ctm-en">Open an item. Its page shows the source, license, security scan result and the install command for your tool.</span><span class="ctm-ar">افتح أي عنصر. صفحته فيها المصدر والترخيص ونتيجة فحص الأمان وأمر التثبيت لأداتك.</span></p></li>
+      <li><p><span class="ctm-en">Skills are folders with a SKILL.md file; MCP servers connect a live service (like {t.en}) to the assistant.</span><span class="ctm-ar">السكل مجلد فيه ملف SKILL.md، وسيرفر MCP يربط خدمة حية (مثل {t.ar}) بالمساعد.</span></p></li>
+      <li><p><span class="ctm-en">Or let your assistant search Skilo itself: </span><span class="ctm-ar">أو خلّ المساعد يدوّر في Skilo بنفسه: </span><a href="/connect/"><span class="ctm-en">connect the Skilo MCP server</span><span class="ctm-ar">اربط خادم Skilo MCP</span></a>.</p></li>
+    </ol>
+    {works.length > 0 && <p class="hub-muted"><span class="ctm-en">Works with: </span><span class="ctm-ar">يشتغل مع: </span>
+      {works.map(([id, w], k) => <>{k ? ' · ' : ''}<a href={`/for/${id}/`} data-no-i18n>{w.name}</a> <span data-no-i18n>({n(w.n)})</span></>)}</p>}
+    {t.sources.length > 0 && <p class="hub-muted"><span class="ctm-en">Main sources: </span><span class="ctm-ar">أهم المصادر: </span><span data-no-i18n>{t.sources.map(([s, c]) => `${s} (${c})`).join(' · ')}</span></p>}
+  </section>
+  {related.length > 0 && (
+    <section class="hub-col">
+      <header><h2><span class="ctm-en">Related topics</span><span class="ctm-ar">مواضيع قريبة</span></h2></header>
+      <nav class="hub-chips">{related.map((r) => <a href={`/topics/${r.id}/`}><span class="ctm-en">{r.en}</span><span class="ctm-ar">{r.ar}</span></a>)}
+        <a href="/topics/"><span class="ctm-en">All topics</span><span class="ctm-ar">كل المواضيع</span></a></nav>
+    </section>
+  )}
+  <p class="hub-note"><span class="ctm-en">Updated {date}. Items are matched by title and refreshed on every daily sync; ones removed at their source disappear here too.</span><span class="ctm-ar">آخر تحديث {date}. العناصر تنختار حسب العنوان وتتحدث مع كل مزامنة يومية، واللي ينحذف من مصدره ينحذف من هنا.</span></p>
+</HubPage>

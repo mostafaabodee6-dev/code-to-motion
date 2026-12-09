@@ -317,6 +317,13 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
           <p className="hub-small">{(item as any).translations.map((x: any, n: number) => <span key={n}>{n ? ' · ' : ''}<a href={x.url} target="_blank" rel="noopener noreferrer" dir="ltr">{x.lang}</a></span>)}</p>
         </section>
       )}
+      {Array.isArray((item as any).topics) && (item as any).topics.length > 0 && (
+        <section className="hub-panel" aria-labelledby="top-h">
+          <h2 id="top-h">{ar ? 'المواضيع' : 'Topics'}</h2>
+          <p className="hub-tags">{(item as any).topics.map((x: [string, string, string]) => (
+            <a key={x[0]} className="hub-tag" href={`/topics/${encodeURIComponent(x[0])}/`}>{ar ? x[2] : x[1]}</a>))}</p>
+        </section>
+      )}
       {(item as any).related && (item as any).related.length > 0 && (
         <section className="hub-panel" aria-labelledby="rel-h">
           <h2 id="rel-h">{ar ? 'عناصر مشابهة' : 'Similar items'}</h2>

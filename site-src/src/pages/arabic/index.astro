@@ -19,7 +19,7 @@ const total = Object.values(groups).reduce((n, g) => n + g.length, 0);
 const order = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
 const TYPE_AR: Record<string, string> = { skill: 'سكلز', prompt: 'برومبتات', agent: 'وكلاء', command: 'أوامر', example: 'أمثلة', tool: 'أدوات', mcp: 'سيرفرات MCP', tutorial: 'شروحات' };
 ---
-<HubPage wide title="Arabic AI skills and prompts — Skilo" description={`${total} Arabic-original skills, prompts and agents, plus ${translated} items with an Arabic description.`}
+<HubPage wide title="مهارات وبرومبتات الذكاء الاصطناعي بالعربي — سكلز Claude عربية | Arabic AI skills — Skilo" description={`${total} سكل وبرومبت ووكيل مكتوبة بالعربي، و${translated} عنصر لها وصف عربي، لـ Claude و ChatGPT و Gemini. ${total} Arabic-original skills, prompts and agents, plus ${translated} items with an Arabic description.`}
   en="Arabic skills" ar="مهارات عربية"
   introEn={`${total} items written in Arabic from the start, and ${translated.toLocaleString('en')} more with an Arabic description (machine-assisted, marked on each page).`}
   introAr={`${total} عنصر مكتوب بالعربي من الأساس، و${translated.toLocaleString('en')} عنصر ثاني له وصف عربي (بمساعدة الذكاء الاصطناعي، ومكتوب هذا على صفحته).`}>

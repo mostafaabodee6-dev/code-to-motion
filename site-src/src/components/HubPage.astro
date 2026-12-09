@@ -10,6 +10,7 @@ const segs = Astro.url.pathname.split('/').filter((x) => x && /^[a-z0-9-]+$/i.te
 const word = (ascii || segs[0] || 'skilo').replace(/[^a-z]/gi, '').slice(0, 10) || 'skilo';
 ---
 <DashboardLayout title={title} description={description} ogImage={og || '/og/site.png'} canonical={canonical} noindex={noindex}>
+  <slot name="head" slot="head" />
   <TopBar />
   <div class:list={['hub-page px-4 sm:px-6 pt-6 pb-16 mx-auto', wide ? 'max-w-7xl' : 'max-w-5xl']}>
     {en && <AsciiTitle text={word} />}
