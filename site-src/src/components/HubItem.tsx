@@ -120,7 +120,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
             <span className={`hub-badge ${item.review === 'official' ? 'hub-badge-off' : item.review === 'skilo-original' ? 'hub-badge-orig' : item.review === 'requires-caution' ? 'hub-badge-warn' : ''}`}>{L(REVIEW_LABEL[item.review], ar)}</span>
             {item.reviewed && <span className="hub-badge hub-badge-rev" title={item.review_note || ''}>{ar ? 'راجعه Skilo' : 'Reviewed by Skilo'}</span>}
             {item.deprecated && <span className="hub-badge hub-badge-warn">{ar ? 'متوقف (Deprecated)' : 'Deprecated'}</span>}
-            {item.tags.slice(0, 8).map((t) => <a key={t} className="hub-tag" href={`/explore/?q=${encodeURIComponent(t)}`}>{t}</a>)}
+            {item.tags.slice(0, 8).map((t) => <a key={t} className="hub-tag" rel="nofollow" href={`/explore/?q=${encodeURIComponent(t)}`}>{t}</a>)}
           </div>
         </div>
         <div className="hub-head-actions">
@@ -242,7 +242,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
               <button type="button" className="hub-btn hub-btn-soft" onClick={() => setRaw(!raw)}>{raw ? (ar ? 'عرض منسق' : 'Formatted') : (ar ? 'النص الخام' : 'Raw text')}</button>
               <CopyBtn text={item.content} ar={ar} label={ar ? 'نسخ المحتوى' : 'Copy content'} />
               <button type="button" className="hub-btn hub-btn-soft" onClick={() => download(fileName, item.content!)}>{ar ? `تنزيل ${fileName}` : `Download ${fileName}`}</button>
-              {item.type === 'prompt' && <a className="hub-btn hub-btn-soft" href={`/prompt-builder/?id=${encodeURIComponent(item.id)}`}>{ar ? 'افتح في منشئ البرومبت' : 'Open in Prompt Builder'}</a>}
+              {item.type === 'prompt' && <a className="hub-btn hub-btn-soft" rel="nofollow" href={`/prompt-builder/?id=${encodeURIComponent(item.id)}`}>{ar ? 'افتح في منشئ البرومبت' : 'Open in Prompt Builder'}</a>}
             </div>
           )}
         </div>
@@ -284,7 +284,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
         <p className="hub-small">
           {item.reviewed ? (ar ? 'راجع Skilo تصنيف هذا العنصر. المراجعة ليست ضمانًا للأمان.' : 'Skilo reviewed how this item is listed. A review is not a safety guarantee.')
             : (ar ? 'لم يراجع Skilo هذا العنصر يدويًا. «مصدر رسمي» يعني أن الناشر هو صاحب الأداة، وليس ضمانًا للأمان.' : 'Skilo has not hand-reviewed this item. "Official source" means the publisher owns the tool; it is not a safety guarantee.')}
-          {' '}<a href={`/report/?item=${encodeURIComponent(item.id)}`}>{ar ? 'بلّغ عن مشكلة' : 'Report a problem'}</a>
+          {' '}<a rel="nofollow" href={`/report/?item=${encodeURIComponent(item.id)}`}>{ar ? 'بلّغ عن مشكلة' : 'Report a problem'}</a>
         </p>
       </Fold>
       {(() => {
@@ -326,7 +326,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
                 {r.d && <span className="hub-related-d" dir="auto">{r.d}</span>}</a></li>))}
           </ul>
           <p className="hub-small">{ar ? 'اخترناها آليًا: نفس النوع والتصنيف وكلمات مشتركة في الاسم أو الوسوم.' : 'Picked automatically: same type and category, shared name words or tags.'}{' '}
-            <a href={`/compare/?ids=${encodeURIComponent([item.id, ...(item as any).related.slice(0, 2).map((r: any) => r.id)].join(','))}`}>{ar ? 'قارنه مع أول اثنين' : 'Compare with the first two'}</a></p>
+            <a rel="nofollow" href={`/compare/?ids=${encodeURIComponent([item.id, ...(item as any).related.slice(0, 2).map((r: any) => r.id)].join(','))}`}>{ar ? 'قارنه مع أول اثنين' : 'Compare with the first two'}</a></p>
         </section>
       )}
       <Fold id="badge-h" open={false} title={ar ? 'شارة لملف README' : 'README badge'}>

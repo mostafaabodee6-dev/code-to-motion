@@ -29,7 +29,7 @@ SYNC = ROOT / "sync"
 HUB = ROOT / "hub"
 CACHE = Path(os.environ.get("SKILO_CACHE", SYNC / ".cache"))
 STATE = CACHE / "state"
-ADAPTER_VERSION = "9"
+ADAPTER_VERSION = "10"
 MAX_CONTENT = 60_000          # characters kept per item
 SHARDS = 1024                  # item shards (FNV-1a of the id; the Worker computes the same)
 csv.field_size_limit(10**9)
@@ -1011,8 +1011,10 @@ def indexable(i):
     and enough text of its own (the copied content, or a real description)."""
     if i.get("caution") or i.get("blocked") or i.get("local_page") or i.get("original") or i.get("deprecated"): return False
     if i.get("policy") in ("METADATA_ONLY", "LINK_ONLY") and not i.get("content"): return False   # discovery entries stay out of the index
-    if i.get("content"): return True
-    # no copied text: only a strong, well-described entry gets an indexable page; the rest stay reachable
+    c = (i.get("content") or "").strip()
+    # real text of its own: at least 400 characters and not a bare JSON manifest (plugin.json and the like)
+    if c and len(c) >= 400 and not c.startswith(("{", "[")): return True
+    # no (or too little) copied text: only a strong, well-described entry gets an indexable page; the rest stay reachable
     # (links, search, sitemap-free) with noindex, so thin description-only pages do not dilute the site in search
     return i.get("q", 0) >= 60 and len(i.get("description") or "") >= 120
 

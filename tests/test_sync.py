@@ -150,8 +150,12 @@ class Items(unittest.TestCase):
         self.assertTrue(S.compat_for("skill"))
 
     def test_indexable(self):
-        base = {"content": "x", "description": "", "caution": []}
+        base = {"content": "# Title\n\n" + "Real instructions. " * 30, "description": "", "caution": []}
         self.assertTrue(S.indexable(base))
+        # thin pages: a few words or a bare JSON manifest only count with a strong description
+        self.assertFalse(S.indexable(dict(base, content="x")))
+        self.assertFalse(S.indexable(dict(base, content='{"name": "p", "version": "1.0.0"}' + " " * 500)))
+        self.assertTrue(S.indexable(dict(base, content="x", q=70, description="d" * 130)))
         self.assertFalse(S.indexable(dict(base, caution=["x"])))
         self.assertFalse(S.indexable(dict(base, deprecated=True)))
         self.assertFalse(S.indexable({"content": None, "description": "short", "caution": []}))

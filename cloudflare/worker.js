@@ -94,7 +94,7 @@ export function renderItem(it) {
   parts.push(`<header class="hub-item-head"><div><h1 dir="auto">${esc(name)}</h1>`);
   if (it.ar) parts.push(`<p class="hub-item-desc" dir="rtl" lang="ar">${esc(it.ar)}</p>`);
   parts.push(`<p class="hub-item-desc" dir="auto" lang="en">${esc(it.description || '')}</p>`);
-  const tags = (it.tags || []).slice(0, 8).map((x) => `<a class="hub-tag" href="/explore/?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join('');
+  const tags = (it.tags || []).slice(0, 8).map((x) => `<a class="hub-tag" rel="nofollow" href="/explore/?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join('');
   parts.push(`<p class="hub-tags"><span class="hub-badge">${esc(t[0])} · ${esc(t[1])}</span>${it.deprecated ? '<span class="hub-badge hub-badge-warn">Deprecated</span>' : ''}${tags}</p></div></header>`);
   if (it.caution && it.caution.length) parts.push(`<div class="hub-warn" role="note"><strong>Check before using:</strong> ${esc(it.caution.join(' · '))}.</div>`);
   const inst = installText(it);
@@ -106,6 +106,15 @@ export function renderItem(it) {
   parts.push(`<section class="hub-panel hub-facts"><h2>Source and license</h2><dl><dt>Source</dt><dd><a href="/sources/${esc(it.source.id)}/">${esc(it.source.name)}</a></dd>` +
     `<dt>Original</dt><dd><a href="${esc(it.source.url)}" rel="noopener nofollow" dir="ltr">${esc(it.source.repo ? `${it.source.repo}/${it.source.path || ''}` : it.source.url)}</a></dd>` +
     `<dt>License</dt><dd>${esc(it.license?.spdx || 'Unknown')}</dd></dl></section>`);
+  // What Skilo itself adds on top of the source: the checks it ran, in words (unique to this page)
+  const SCAN = { clean: 'No risky patterns found by the static scan', warn: 'The static scan found something to read before use', blocked: 'Blocked by the static scan', unscanned: 'Not scanned' };
+  const sc = (it.scan && it.scan.s) || 'unscanned';
+  const facts = [`<dt>Security scan</dt><dd>${esc(SCAN[sc] || SCAN.unscanned)}</dd>`,
+    `<dt>Can be installed</dt><dd>${compat.length ? `Yes, in ${compat.length} AI tool${compat.length > 1 ? 's' : ''}` : 'Use it from its source'}</dd>`,
+    `<dt>Full text on Skilo</dt><dd>${it.content ? 'Yes, under its license' : 'No, description and source link only'}</dd>`];
+  if (typeof it.source?.stars === 'number') facts.push(`<dt>Repository stars</dt><dd>${it.source.stars.toLocaleString('en-US')}</dd>`);
+  if (it.updated) facts.push(`<dt>Last change seen</dt><dd>${esc(String(it.updated).slice(0, 10))}</dd>`);
+  parts.push(`<section class="hub-panel hub-facts"><h2>What Skilo checked</h2><dl>${facts.join('')}</dl><p class="hub-small"><a href="/docs/security-scan/">How the scan works</a></p></section>`);
   if (Array.isArray(it.related) && it.related.length) parts.push(`<section class="hub-panel"><h2>Similar items</h2><ul class="hub-related">${it.related.slice(0, 6).map((r) => `<li><a href="/i/${encodeURIComponent(r.id)}/"><b dir="auto">${esc(r.n)}</b>${r.d ? `<span class="hub-related-d" dir="auto">${esc(r.d)}</span>` : ''}</a></li>`).join('')}</ul></section>`);
   return parts.join('\n');
 }
@@ -202,6 +211,8 @@ async function itemPage(request, env, ctx, url, id) {
 
 export default {
   async fetch(request, env, ctx) {
+    // Plain-http requests that reach the Worker go to https (one canonical address per page for search engines).
+    { const u = new URL(request.url); if (u.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(u.hostname)) { u.protocol = 'https:'; return Response.redirect(u.toString(), 301); } }
     const url = new URL(request.url);
     const p = url.pathname;
     if (p === PREFIX || p.startsWith(PREFIX + '/')) {
