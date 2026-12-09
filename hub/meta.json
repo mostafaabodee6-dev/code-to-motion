@@ -1,15 +1,15 @@
 {
- "generated": 1796740438,
- "total": 27465,
+ "generated": 1796792920,
+ "total": 27504,
  "blocked": 0,
  "scan": {
-  "clean": 12578,
-  "unscanned": 14643,
-  "warn": 244
+  "clean": 12598,
+  "unscanned": 14663,
+  "warn": 243
  },
  "translations_folded": 965,
  "low_quality": 1149,
- "raw": 33595,
+ "raw": 33633,
  "by_type": {
   "agent": 894,
   "command": 534,
@@ -17,13 +17,13 @@
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7125,
+  "mcp": 7136,
   "mod": 51,
-  "plugin": 304,
+  "plugin": 305,
   "power": 29,
   "prompt": 3589,
   "setting": 88,
-  "skill": 12941,
+  "skill": 12968,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
@@ -32,14 +32,14 @@
  "by_category": {
   "video-motion": 882,
   "design": 1301,
-  "ai": 9613,
-  "data": 1590,
-  "security": 2487,
-  "automation": 2916,
-  "business": 1720,
-  "productivity": 2115,
-  "education": 728,
-  "development": 4068
+  "ai": 9627,
+  "data": 1592,
+  "security": 2486,
+  "automation": 2924,
+  "business": 1725,
+  "productivity": 2122,
+  "education": 729,
+  "development": 4071
  },
  "categories": [
   {
@@ -58,49 +58,49 @@
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9613
+   "count": 9627
   },
   {
    "id": "data",
    "en": "Data & Analytics",
    "ar": "البيانات والتحليل",
-   "count": 1590
+   "count": 1592
   },
   {
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 2487
+   "count": 2486
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2916
+   "count": 2924
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1720
+   "count": 1725
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2115
+   "count": 2122
   },
   {
    "id": "education",
    "en": "Education & Research",
    "ar": "التعليم والأبحاث",
-   "count": 728
+   "count": 729
   },
   {
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 4068
+   "count": 4071
   }
  ],
  "tools": [
@@ -362,9 +362,9 @@
  "sources": 184,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 12679,
+ "indexable": 12350,
  "shards": 1024,
- "arabic": 3544,
+ "arabic": 3543,
  "reviewed": 0,
  "sources_ok": 180,
  "sources_error": 0
