@@ -1,15 +1,15 @@
 {
- "generated": 1796792920,
- "total": 27504,
+ "generated": 1796835140,
+ "total": 27507,
  "blocked": 0,
  "scan": {
   "clean": 12598,
-  "unscanned": 14663,
+  "unscanned": 14666,
   "warn": 243
  },
  "translations_folded": 965,
  "low_quality": 1149,
- "raw": 33633,
+ "raw": 33634,
  "by_type": {
   "agent": 894,
   "command": 534,
@@ -17,13 +17,13 @@
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7136,
+  "mcp": 7135,
   "mod": 51,
   "plugin": 305,
   "power": 29,
   "prompt": 3589,
   "setting": 88,
-  "skill": 12968,
+  "skill": 12972,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
@@ -32,12 +32,12 @@
  "by_category": {
   "video-motion": 882,
   "design": 1301,
-  "ai": 9627,
+  "ai": 9626,
   "data": 1592,
-  "security": 2486,
-  "automation": 2924,
-  "business": 1725,
-  "productivity": 2122,
+  "security": 2489,
+  "automation": 2923,
+  "business": 1726,
+  "productivity": 2123,
   "education": 729,
   "development": 4071
  },
@@ -58,7 +58,7 @@
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9627
+   "count": 9626
   },
   {
    "id": "data",
@@ -70,25 +70,25 @@
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 2486
+   "count": 2489
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2924
+   "count": 2923
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1725
+   "count": 1726
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2122
+   "count": 2123
   },
   {
    "id": "education",
@@ -358,7 +358,7 @@
    "checked": "2026-12-02"
   }
  ],
- "review_queue": 1446,
+ "review_queue": 1447,
  "sources": 184,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
