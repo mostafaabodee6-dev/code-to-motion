@@ -1,15 +1,15 @@
 {
- "generated": 1796835140,
- "total": 27507,
+ "generated": 1796842633,
+ "total": 27514,
  "blocked": 0,
  "scan": {
   "clean": 12598,
-  "unscanned": 14666,
+  "unscanned": 14673,
   "warn": 243
  },
  "translations_folded": 965,
  "low_quality": 1149,
- "raw": 33634,
+ "raw": 33641,
  "by_type": {
   "agent": 894,
   "command": 534,
@@ -17,25 +17,25 @@
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7135,
+  "mcp": 7136,
   "mod": 51,
   "plugin": 305,
   "power": 29,
   "prompt": 3589,
   "setting": 88,
-  "skill": 12972,
+  "skill": 12978,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
   "workflow": 76
  },
  "by_category": {
-  "video-motion": 882,
-  "design": 1301,
-  "ai": 9626,
-  "data": 1592,
+  "video-motion": 883,
+  "design": 1302,
+  "ai": 9627,
+  "data": 1591,
   "security": 2489,
-  "automation": 2923,
+  "automation": 2928,
   "business": 1726,
   "productivity": 2123,
   "education": 729,
@@ -46,25 +46,25 @@
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 882
+   "count": 883
   },
   {
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1301
+   "count": 1302
   },
   {
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9626
+   "count": 9627
   },
   {
    "id": "data",
    "en": "Data & Analytics",
    "ar": "البيانات والتحليل",
-   "count": 1592
+   "count": 1591
   },
   {
    "id": "security",
@@ -76,7 +76,7 @@
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2923
+   "count": 2928
   },
   {
    "id": "business",
@@ -358,13 +358,13 @@
    "checked": "2026-12-02"
   }
  ],
- "review_queue": 1447,
+ "review_queue": 1448,
  "sources": 184,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
  "indexable": 12350,
  "shards": 1024,
- "arabic": 3543,
+ "arabic": 3687,
  "reviewed": 0,
  "sources_ok": 180,
  "sources_error": 0

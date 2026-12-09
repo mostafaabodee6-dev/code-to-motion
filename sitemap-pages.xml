@@ -1366,17 +1366,17 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://skilo.site/publishers/figma/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/publishers/atlassian/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://skilo.site/publishers/crewai/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/publishers/figma/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

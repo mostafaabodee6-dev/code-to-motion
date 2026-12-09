@@ -2,8 +2,8 @@
 
 Generated from the sync of 2026-12-09 (UTC). Machine-readable: `reports/sources-audit.json`, `reports/sources-audit.csv`. Live: https://skilo.site/sources/
 
-- Published items: **27,507** (after removing duplicates and folding translations; 0 more hidden by the security scan)
-- Discovered candidate files: 34,920 · eligible: 32,669 · with copied text: 12,841 · link/metadata only: 14,666 · duplicates merged: 5,162 · excluded: 1,722 · translations folded: 965 · waiting for review: 1,447
+- Published items: **27,514** (after removing duplicates and folding translations; 0 more hidden by the security scan)
+- Discovered candidate files: 34,927 · eligible: 32,676 · with copied text: 12,841 · link/metadata only: 14,673 · duplicates merged: 5,162 · excluded: 1,722 · translations folded: 965 · waiting for review: 1,448
 - Source states: DISABLED 2, LINK_ONLY 22, NOTHING_ELIGIBLE 6, OK 155
 
 States: OK = items published · LINK_ONLY = listed with description and link only (license or source policy) · NOTHING_ELIGIBLE = checked, nothing passed the rules · ONLY_DUPLICATES = everything already listed from another source · DISABLED = not synced (reason in notes) · FAILED_KEEPING_LAST_GOOD = last sync failed, previous data kept.
@@ -33,7 +33,7 @@ States: OK = items published · LINK_ONLY = listed with description and link onl
 | 20 | Fabric | Daniel Miessler | COMMUNITY_CURATED | FULL_IMPORT | danielmiessler/fabric | MIT | OK | 267 | 267 | 265 | 265 | 0 | 2 | 0 | 0 | 0 | prompt 265 | 2026-12-09 |  |
 | 21 | Anthropic Cookbook | Anthropic | OFFICIAL_VENDOR | FULL_IMPORT | anthropics/anthropic-cookbook | MIT | OK | 3 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 0 | skill 3 | 2026-12-09 |  |
 | 22 | OpenAI Cookbook | OpenAI | OFFICIAL_VENDOR | FULL_IMPORT | openai/openai-cookbook | MIT | OK | 2 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | skill 2 | 2026-12-09 |  |
-| 23 | MCP Registry | Model Context Protocol | OFFICIAL_COMMUNITY_INDEX | FULL_IMPORT | modelcontextprotocol/registry | MIT | OK | 1935 | 1935 | 1854 | 0 | 1854 | 81 | 0 | 0 | 4 | mcp 1854 | 2026-12-09 |  |
+| 23 | MCP Registry | Model Context Protocol | OFFICIAL_COMMUNITY_INDEX | FULL_IMPORT | modelcontextprotocol/registry | MIT | OK | 1936 | 1936 | 1855 | 0 | 1855 | 81 | 0 | 0 | 4 | mcp 1855 | 2026-12-09 |  |
 | 24 | Glama / Awesome MCP Servers | punkpeye / Glama | DISCOVERY_INDEX | FULL_IMPORT | punkpeye/awesome-mcp-servers | MIT | OK | 5053 | 5053 | 5002 | 0 | 5002 | 51 | 0 | 0 | 3 | mcp 5002 | 2026-12-09 |  |
 | 25 | n8n | n8n | OFFICIAL_VENDOR | LINK_ONLY | n8n-io/n8n | Sustainable-Use | NOTHING_ELIGIBLE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  | 2026-12-09 | Sustainable Use License: no workflows are copied. Its .agents/skills are internal to the n8n repo. Linked to n8n.io/workflows. |
 | 26 | CrewAI examples | CrewAI | OFFICIAL_VENDOR | FULL_IMPORT | crewAIInc/crewAI-examples | No root license | OK | 22 | 22 | 22 | 0 | 22 | 0 | 0 | 0 | 0 | workflow 22 | 2026-12-09 | No license file in the repo: indexed with links only, nothing copied. |
@@ -107,7 +107,7 @@ States: OK = items published · LINK_ONLY = listed with description and link onl
 | 94 | Android Skills | Google (Android) | OFFICIAL_VENDOR | FULL_IMPORT | android/skills | Apache-2.0 | OK | 45 | 45 | 45 | 45 | 0 | 0 | 0 | 0 | 1 | skill 44, plugin 1 | 2026-12-09 |  |
 | 95 | Adobe Skills | Adobe | OFFICIAL_VENDOR | FULL_IMPORT | adobe/skills | Apache-2.0 | OK | 214 | 214 | 214 | 214 | 0 | 0 | 0 | 0 | 1 | skill 188, plugin 20, agent 6 | 2026-12-09 | Some skills need Creative Cloud, Adobe services, OAuth or an MCP connection; check each skill's requirements. |
 | 96 | Canva Agent Skills | Canva | OFFICIAL_VENDOR | FULL_IMPORT | canva-sdks/canva-skills | Apache-2.0 | OK | 21 | 21 | 21 | 21 | 0 | 0 | 0 | 0 | 0 | skill 20, plugin 1 | 2026-12-09 |  |
-| 97 | Figma MCP Server Guide | Figma | OFFICIAL_VENDOR | FULL_IMPORT | figma/mcp-server-guide | No root license | LINK_ONLY | 23 | 23 | 22 | 0 | 22 | 1 | 0 | 0 | 22 | skill 20, power 1, plugin 1 | 2026-12-09 | No license file: skills are listed with a link, not copied. Scope excludes: ^skills-figquery/ |
+| 97 | Figma MCP Server Guide | Figma | OFFICIAL_VENDOR | FULL_IMPORT | figma/mcp-server-guide | No root license | LINK_ONLY | 24 | 24 | 23 | 0 | 23 | 1 | 0 | 0 | 23 | skill 21, power 1, plugin 1 | 2026-12-09 | No license file: skills are listed with a link, not copied. Scope excludes: ^skills-figquery/ |
 | 98 | Figma Community Resources | Figma | DISCOVERY_INDEX | LINK_ONLY | figma/community-resources | MIT | NOTHING_ELIGIBLE | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |  | 2026-12-09 | A link list of Figma community plugins and widgets (not AI components). Used for discovery only; nothing imported. |
 | 99 | ElevenLabs Plugin | ElevenLabs | OFFICIAL_VENDOR | FULL_IMPORT | elevenlabs/plugin | No root license | OK | 48 | 48 | 47 | 14 | 33 | 1 | 0 | 0 | 35 | skill 44, mcp 1, plugin 1, command 1 | 2026-12-09 | Replaces the older elevenlabs/elevenlabs-mcp (kept as history, not a separate source). No license file: skills are link-only. |
 | 100 | Zapier MCP | Zapier | OFFICIAL_VENDOR | FULL_IMPORT | zapier/mcp | MIT | OK | 22 | 21 | 21 | 21 | 0 | 0 | 1 | 0 | 0 | skill 16, plugin 3, mcp 1, power 1 | 2026-12-09 | Excluded — contributor-only (hidden folder): 1 |
@@ -157,7 +157,7 @@ States: OK = items published · LINK_ONLY = listed with description and link onl
 | 144 | Pulumi Agent Skills | Pulumi | OFFICIAL_VENDOR | FULL_IMPORT | pulumi/agent-skills | Apache-2.0 | OK | 26 | 25 | 25 | 25 | 0 | 0 | 1 | 0 | 0 | skill 20, plugin 5 | 2026-12-09 | Excluded — contributor-only (hidden folder): 1 |
 | 145 | Grafana Skills | Grafana Labs | OFFICIAL_VENDOR | FULL_IMPORT | grafana/skills | Apache-2.0 | OK | 54 | 54 | 54 | 54 | 0 | 0 | 0 | 0 | 1 | skill 54 | 2026-12-09 |  |
 | 146 | Sentry Skills | Sentry | OFFICIAL_VENDOR | FULL_IMPORT | getsentry/skills | Apache-2.0 | OK | 34 | 34 | 34 | 33 | 1 | 0 | 0 | 0 | 1 | skill 31, agent 2, plugin 1 | 2026-12-09 |  |
-| 147 | Datadog Agent Skills | Datadog | OFFICIAL_VENDOR | METADATA_ONLY | datadog-labs/agent-skills | MIT | LINK_ONLY | 99 | 99 | 99 | 0 | 99 | 0 | 0 | 0 | 11 | skill 98, plugin 1 | 2026-12-09 | MIT, but indexed only until each skill's license is checked. |
+| 147 | Datadog Agent Skills | Datadog | OFFICIAL_VENDOR | METADATA_ONLY | datadog-labs/agent-skills | MIT | LINK_ONLY | 104 | 104 | 104 | 0 | 104 | 0 | 0 | 0 | 11 | skill 103, plugin 1 | 2026-12-09 | MIT, but indexed only until each skill's license is checked. |
 | 148 | fal.ai Community Skills | fal.ai community | COMMUNITY_CURATED | FULL_IMPORT | fal-ai-community/skills | MIT | OK | 38 | 38 | 38 | 38 | 0 | 0 | 0 | 0 | 1 | skill 36, plugin 2 | 2026-12-09 | Community organisation, not marked official. |
 | 149 | Mux Skills | Mux | OFFICIAL_VENDOR | METADATA_ONLY | muxinc/skills | No root license | LINK_ONLY | 2 | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 2 | skill 1, plugin 1 | 2026-12-09 | No license file in this repository: skills are indexed and linked, not copied. Early release. |
 | 150 | LiveKit Agent Skills | LiveKit | OFFICIAL_VENDOR | FULL_IMPORT | livekit/agent-skills | MIT | OK | 11 | 11 | 11 | 11 | 0 | 0 | 0 | 0 | 0 | skill 10, plugin 1 | 2026-12-09 |  |
