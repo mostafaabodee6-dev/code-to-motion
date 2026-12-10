@@ -648,9 +648,10 @@ def a_originals(src, base):
     """Skilo Originals: Abdulrahman's skills, agents and prompts (from the kit/ archives)."""
     items = []; kit = ROOT / "kit"
     lic = {"spdx": "Skilo Original", "redistributable": True, "file": None}
-    for zname, pat, kind in [("06-AI-Skills.zip", r"claude-code/\.claude/skills/([^/]+)/SKILL\.md$", "skill"),
-                             ("07-AI-Agents.zip", r"claude-code/\.claude/agents/([^/]+)\.md$", "agent"),
-                             ("08-Prompt-Library.zip", r"(pro-prompts)/([^/]+)\.md$", "prompt")]:
+    for zname, pat, kind, hint in [("06-AI-Skills.zip", r"claude-code/\.claude/skills/([^/]+)/SKILL\.md$", "skill", "remotion motion video"),
+                                   ("07-AI-Agents.zip", r"claude-code/\.claude/agents/([^/]+)\.md$", "agent", "remotion motion video"),
+                                   ("08-Prompt-Library.zip", r"(pro-prompts)/([^/]+)\.md$", "prompt", "remotion motion video"),
+                                   ("09-Arabic-Skills.zip", r"claude-code/\.claude/skills/([^/]+)/SKILL\.md$", "skill", "arabic")]:
         z = kit / zname
         if not z.exists(): continue
         zf = zipfile.ZipFile(z)
@@ -665,7 +666,7 @@ def a_originals(src, base):
             name = meta.get("name") or slug
             it = make_item(src, kind, name, f"kit/{zname}#{slug}", md, meta.get("description") or first_paragraph(body),
                            first_heading(body), lic, url=(f"/mine/{kind}/{slug}/" if kind != "prompt" else f"/kit/{zname}"),
-                           hint="remotion motion video")
+                           hint=hint)
             it["original"] = True; it["review"] = "skilo-original"
             if kind == "skill": it["install"] = {"file_path": f".claude/skills/{slug}/SKILL.md", "page": f"/mine/skill/{slug}/"}
             if kind == "agent": it["install"] = {"file_path": f".claude/agents/{slug}.md", "page": f"/mine/agent/{slug}/"}

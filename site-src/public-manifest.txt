@@ -2253,3 +2253,13 @@ static/img/logo.webp
 trending-data.json
 badge.svg
 schema/skills.json
+mine-files/skills/arabic-contract-summary.md
+mine-files/skills/arabic-customer-reply.md
+mine-files/skills/arabic-job-ad.md
+mine-files/skills/arabic-proofreading.md
+mine-files/skills/arabic-rtl-ui.md
+mine-files/skills/arabic-seo.md
+mine-files/skills/arabic-social-posts.md
+mine-files/skills/gulf-to-fusha.md
+mine-files/skills/hijri-dates.md
+mine-files/skills/saudi-cv.md

@@ -1,41 +1,41 @@
 [
  {
   "page": "/",
-  "performance": 96,
+  "performance": 95,
   "accessibility": 100,
   "seo": 100,
-  "best_practices": 100,
-  "lcp_s": 1.31,
-  "cls": 0.01,
-  "tbt_ms": 14
- },
- {
-  "page": "/explore/",
-  "performance": 94,
-  "accessibility": 100,
-  "seo": 100,
-  "best_practices": 100,
-  "lcp_s": 1.39,
-  "cls": 0.002,
-  "tbt_ms": 43
- },
- {
-  "page": "/skills/",
-  "performance": 94,
-  "accessibility": 100,
-  "seo": 100,
-  "best_practices": 100,
-  "lcp_s": 1.41,
-  "cls": 0.006,
+  "best_practices": 96,
+  "lcp_s": 1.33,
+  "cls": 0.003,
   "tbt_ms": 0
  },
  {
-  "page": "/i/01-skill-skills-pdf-skill-md/",
-  "performance": 94,
+  "page": "/explore/",
+  "performance": 87,
   "accessibility": 100,
   "seo": 100,
-  "best_practices": 100,
-  "lcp_s": 1.41,
+  "best_practices": 96,
+  "lcp_s": 1.38,
+  "cls": 0.002,
+  "tbt_ms": 208
+ },
+ {
+  "page": "/skills/",
+  "performance": 98,
+  "accessibility": 100,
+  "seo": 100,
+  "best_practices": 96,
+  "lcp_s": 1.04,
+  "cls": 0.002,
+  "tbt_ms": 41
+ },
+ {
+  "page": "/i/01-skill-skills-pdf-skill-md/",
+  "performance": 95,
+  "accessibility": 100,
+  "seo": 100,
+  "best_practices": 96,
+  "lcp_s": 1.35,
   "cls": 0.001,
   "tbt_ms": 0
  }

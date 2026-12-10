@@ -176,6 +176,56 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://skilo.site/mine/skill/arabic-contract-summary/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/mine/skill/arabic-customer-reply/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/mine/skill/arabic-job-ad/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/mine/skill/arabic-proofreading/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/mine/skill/arabic-rtl-ui/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/mine/skill/arabic-seo/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/mine/skill/arabic-social-posts/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/mine/skill/gulf-to-fusha/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/mine/skill/hijri-dates/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/mine/skill/saudi-cv/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/security/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>

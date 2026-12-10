@@ -5,21 +5,23 @@ import AsciiTitle from '../../components/AsciiTitle.astro';
 import SearchModal from '../../components/SearchModal.tsx';
 import mine from '../../data/mine.json';
 export const prerender = true;
-const skills = mine.filter((i) => i.kind === 'skill');
+const skills = mine.filter((i) => i.kind === 'skill' && i.bundle !== 'kit/09-Arabic-Skills.zip');
+const arabic = mine.filter((i) => i.bundle === 'kit/09-Arabic-Skills.zip');
 const agents = mine.filter((i) => i.kind === 'agent');
 const groups = [
+  { id: 'arabic', en: 'Arabic skills', ar: 'سكلز عربية', list: arabic, zip: '/kit/09-Arabic-Skills.zip' },
   { id: 'skills', en: 'Skills', ar: 'السكلز', list: skills, zip: '/kit/06-AI-Skills.zip' },
   { id: 'agents', en: 'Agents', ar: 'الإيجنتس', list: agents, zip: '/kit/07-AI-Agents.zip' },
 ];
 ---
-<DashboardLayout ogImage="/og/mine.png" title="Made by Abdulrahman — Skilo" description="20 skills and 8 agents for motion graphics with Remotion and Claude Code, made by Abdulrahman Mostafa.">
+<DashboardLayout ogImage="/og/mine.png" title="Made by Abdulrahman — Arabic skills and motion skills | سكلز عربية — Skilo" description={`${arabic.length} Arabic skills (CV, Gulf dialect to MSA, Hijri dates, RTL, Arabic SEO...) plus ${skills.length} skills and ${agents.length} agents for motion graphics, made by Abdulrahman Mostafa. ${arabic.length} سكلز عربية مجانية لـ Claude.`}>
   <TopBar />
   <div class="px-4 sm:px-6 pt-5 max-w-7xl mx-auto"><AsciiTitle text="made by me" /></div>
   <div class="px-4 sm:px-6 pb-10 max-w-7xl mx-auto">
     <h1 class="text-2xl sm:text-3xl font-bold"><span class="ctm-en">Made by Abdulrahman</span><span class="ctm-ar">من صنع عبدالرحمن</span></h1>
     <p class="mt-2 max-w-[70ch] text-[14px] leading-relaxed text-[var(--color-text-secondary)]">
-      <span class="ctm-en">{skills.length} skills and {agents.length} agents for motion graphics with Remotion and AI agents. Read each file, copy it, or download the whole set.</span>
-      <span class="ctm-ar">{skills.length} سكل و{agents.length} إيجنت للموشن جرافيك بـ Remotion والإيجنتس. اقرأ كل ملف، أو انسخه، أو حمّل المجموعة كاملة.</span>
+      <span class="ctm-en">{arabic.length} Arabic skills for everyday work, plus {skills.length} skills and {agents.length} agents for motion graphics with Remotion. Read each file, copy it, or download the whole set.</span>
+      <span class="ctm-ar">{arabic.length} سكلز عربية للشغل اليومي، و{skills.length} سكل و{agents.length} إيجنت للموشن جرافيك بـ Remotion. اقرأ كل ملف، أو انسخه، أو حمّل المجموعة كاملة.</span>
     </p>
     {groups.map((g) => (
       <section class="mt-8">
@@ -32,7 +34,7 @@ const groups = [
             <a href={`/mine/${i.kind}/${i.slug}/`} class="agentry-card flex flex-col gap-1.5 min-w-0 p-3.5">
               <span class="font-ui-mono text-[10.5px] uppercase text-[var(--color-text-tertiary)]">{i.kind} · Skilo</span>
               <span class="text-[14px] font-semibold text-[var(--color-text-primary)]">{i.title}</span>
-              <span class="text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)] line-clamp-3" dir="ltr">{i.description}</span>
+              <span class="text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)] line-clamp-3" dir="auto">{i.description}</span>
             </a>
           ))}
         </div>
