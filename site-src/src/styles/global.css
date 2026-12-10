@@ -2381,3 +2381,118 @@ html[dir="rtl"] .ios-chev { transform: scaleX(-1); }
 .ios-info b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 14px; line-height: 1.25; }
 /* In the Arabic interface, English titles and descriptions line up on the right like the rest of the row */
 html[dir="rtl"] :is(.ios-row-title, .ios-row-sub, .hub-grid .hub-card-title, .hub-grid .hub-card-desc, .ios-shelf b) { text-align: right; }
+
+/* ═══════════════ Liquid Glass (iOS 26 look) ═══════════════
+   Soft colour wallpaper behind everything; lists, panels, fields, buttons and bars are translucent glass
+   (blur + saturation + a bright top edge); bigger concentric corners; a floating capsule tab bar —
+   at the bottom on phones, at the top centre on tablets and computers (like iPadOS). */
+:root, html.dark {
+  --glass-bg: rgba(40, 40, 44, .52); --glass-bg-strong: rgba(30, 30, 34, .72);
+  --glass-edge: rgba(255, 255, 255, .16); --glass-hi: rgba(255, 255, 255, .22);
+  --glass-shadow: 0 10px 34px rgba(0, 0, 0, .45);
+  --glass-press: rgba(255, 255, 255, .12);
+  --wallpaper: radial-gradient(45% 38% at 88% 4%, rgba(10, 132, 255, .30), transparent 70%),
+               radial-gradient(40% 34% at 8% 26%, rgba(191, 90, 242, .24), transparent 72%),
+               radial-gradient(46% 40% at 76% 64%, rgba(100, 210, 255, .14), transparent 72%),
+               radial-gradient(42% 36% at 16% 92%, rgba(255, 55, 95, .16), transparent 72%), #000;
+}
+html.light {
+  --glass-bg: rgba(255, 255, 255, .58); --glass-bg-strong: rgba(255, 255, 255, .78);
+  --glass-edge: rgba(255, 255, 255, .85); --glass-hi: rgba(255, 255, 255, .95);
+  --glass-shadow: 0 10px 34px rgba(30, 40, 80, .10);
+  --glass-press: rgba(0, 0, 0, .06);
+  --wallpaper: radial-gradient(45% 38% at 88% 4%, rgba(0, 122, 255, .20), transparent 70%),
+               radial-gradient(40% 34% at 8% 26%, rgba(175, 82, 222, .16), transparent 72%),
+               radial-gradient(46% 40% at 76% 64%, rgba(48, 176, 199, .14), transparent 72%),
+               radial-gradient(42% 36% at 16% 92%, rgba(255, 45, 85, .12), transparent 72%), #eef0f6;
+}
+:root { --glass-blur: blur(22px) saturate(185%); --r-lg: 26px; --r-md: 18px; }
+
+body { background: var(--wallpaper) !important; background-attachment: fixed !important; }
+#main-content, #main-content > div, .ios-screen { background: transparent !important; }
+
+/* the glass material */
+.ios-list, .hub-grid, .hub-panel, .hub-qinstall, .hub-goal-list li, .hub-src, .skilo-stat, .hub-empty, .ios-pills a, .hub-chips > a, .hub-chips > button,
+.ios-search, .hub-searchbar, .skilo-btn:not(.skilo-btn-main), .hub-btn-soft, .ios-round, .hub-more, .skilo-nav-search, .skilo-nav-btn, #hubSearchTrigger,
+.skilo-topbar button, .agentry-card, .hub-topic-grid a, .hub-related a, .hub-tool, .hub-filters select, .hub-field input, .hub-field select, .hub-field textarea, .skilo-input {
+  background: var(--glass-bg) !important;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow) !important;
+}
+/* small controls: lighter shadow so rows of pills do not look heavy */
+.ios-pills a, .hub-chips > a, .hub-chips > button, .skilo-btn:not(.skilo-btn-main), .hub-btn-soft, .ios-round, .hub-more, .skilo-nav-search, .skilo-nav-btn,
+#hubSearchTrigger, .skilo-topbar button, .hub-tool, .hub-filters select, .skilo-input {
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 2px 10px rgba(0, 0, 0, .08) !important; }
+.hub-chips > .is-on, .hub-chips > [aria-selected="true"] { background: var(--color-accent-fill) !important; border-color: transparent !important; color: #fff !important; }
+.hub-tool.is-on { border-color: var(--color-accent-fill) !important; box-shadow: 0 0 0 1px var(--color-accent-fill), inset 0 1px 0 var(--glass-hi) !important; }
+
+/* bigger, concentric corners */
+.ios-list, .hub-grid, .hub-panel, .hub-qinstall, .agentry-card { border-radius: var(--r-lg) !important; }
+.hub-goal-list li, .hub-src, .skilo-stat, .hub-topic-grid a, .hub-related a { border-radius: var(--r-md) !important; }
+.ios-search, .hub-searchbar, .skilo-nav-search, #hubSearchTrigger { border-radius: 999px !important; }
+.ios-search { height: 46px; padding: 0 16px !important; }
+.hub-grid > .hub-card { box-shadow: inset 0 .5px 0 var(--glass-edge) !important; border: 0 !important; background: transparent !important; }
+.hub-grid > .hub-card:first-child { box-shadow: none !important; }
+.ios-row + .ios-row::before { background: var(--glass-edge); }
+html.light .ios-row + .ios-row::before { background: rgba(60, 60, 67, .14); }
+.ios-row:active, .hub-grid > .hub-card:active, .ios-pills a:active { background: var(--glass-press) !important; }
+
+/* icon tiles: glossy like app icons */
+.hub-mark, .ios-ico { background-image: linear-gradient(180deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, 0) 55%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 2px 8px rgba(0, 0, 0, .15); }
+.ios-ico { background-color: var(--ico, #8e8e93); }
+.hub-mark { background-color: var(--sk-t, #5b5675); }
+.ios-shelf .hub-mark { border-radius: 20px; }
+.ios-app-head .hub-mark { border-radius: 26px; }
+
+/* filled buttons: solid blue pill with a glass shine */
+.skilo-btn-main, .hub-btn:not(.hub-btn-soft), .ios-get {
+  background: var(--color-accent-fill) linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 60%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 6px 18px rgba(0, 113, 227, .35) !important; border-radius: 999px !important; }
+
+/* top bars: glass, edge to edge, content scrolls underneath */
+.skilo-nav, .skilo-topbar { background: var(--glass-bg) !important; border-bottom: 1px solid var(--glass-edge) !important;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+
+/* floating capsule tab bar */
+.ios-tabbar { display: flex !important; position: fixed; z-index: 45; gap: 2px; padding: 5px; border-radius: 999px;
+  background: var(--glass-bg-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-hi), 0 12px 40px rgba(0, 0, 0, .28); }
+.ios-tab { display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; padding: 6px 14px; min-height: 44px;
+  font: 600 13px/1.1 var(--font-sans); color: var(--color-text-secondary); text-decoration: none; background: none; border: 0; cursor: pointer;
+  transition: background-color .2s var(--ios-ease), color .2s var(--ios-ease); }
+.ios-tab svg { width: 22px; height: 22px; }
+.ios-tab.is-on { color: var(--color-accent); background: var(--glass-press); }
+html.dark .ios-tab.is-on { background: rgba(255, 255, 255, .14); }
+@media (max-width: 767px) {
+  .ios-tabbar { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); justify-content: space-between; border-top: 1px solid var(--glass-edge); }
+  .ios-tab { flex: 1; flex-direction: column; gap: 2px; padding: 5px 2px; min-height: 52px; font-size: 10.5px; font-weight: 600; }
+  .ios-tab svg { width: 24px; height: 24px; }
+  #main-content { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
+}
+@media (min-width: 768px) {
+  .ios-tabbar { top: 9px; left: 50%; transform: translateX(-50%); }
+  .skilo-nav-links, .skilo-more { display: none !important; }
+  .skilo-nav { min-height: 62px; }
+}
+@media (min-width: 768px) and (max-width: 1099px) {   /* tablets: icon-only tabs so the bar fits between the logo and the actions */
+  .ios-tab { padding: 6px 14px; }
+  .ios-tab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* tablet: comfortable column, two-column lists where there is room */
+@media (min-width: 768px) {
+  .ios-screen { max-width: 860px; padding: 18px 28px 40px; }
+  .ios-large-title { font-size: 40px; }
+}
+@media (min-width: 900px) {
+  .ios-screen > .ios-section:has(> .ios-list) { margin-top: 30px; }
+}
+
+/* when glass is not supported, use solid surfaces so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ios-list, .hub-grid, .hub-panel, .hub-qinstall, .ios-tabbar, .skilo-nav, .skilo-topbar { background: var(--color-surface-1) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .ios-list, .hub-grid, .hub-panel, .hub-qinstall, .ios-tabbar, .skilo-nav, .skilo-topbar, .ios-search, .hub-searchbar { background: var(--color-surface-1) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
