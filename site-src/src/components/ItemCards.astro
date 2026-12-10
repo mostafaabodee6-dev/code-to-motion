@@ -5,16 +5,18 @@ const { items } = Astro.props as { items: Card[] };
 const TYPE: Record<string, [string, string]> = { skill: ['Skill', 'سكل'], agent: ['Agent', 'وكيل'], command: ['Command', 'أمر'], mcp: ['MCP server', 'سيرفر MCP'],
   plugin: ['Plugin', 'إضافة'], prompt: ['Prompt', 'برومبت'], power: ['Power', 'Power'], hook: ['Hook', 'هوك'], workflow: ['Workflow', 'سير عمل'],
   example: ['Example', 'مثال'], tutorial: ['Tutorial', 'شرح'], tool: ['Tool', 'أداة'], instruction: ['Instructions', 'تعليمات'] };
+const CODE: Record<string, string> = { skill: 'SK', prompt: 'PR', agent: 'AG', mcp: 'MC', command: 'CM', plugin: 'PL', hook: 'HK', instruction: 'IN', workflow: 'WF', tool: 'TL', example: 'EX', tutorial: 'TU', power: 'PW' };
 ---
-<ul class="hub-goal-list">
+<ul class="ios-list">
   {items.map((i) => (
-    <li>
-      <div class="hub-goal-head">
-        <a href={`/i/${i.id}/`} dir="auto" data-no-i18n>{i.n}</a>
-        {i.o ? <span class="hub-badge hub-badge-orig">Skilo</span> : null}
-      </div>
-      {i.a ? <><p class="ctm-ar" dir="rtl">{i.a}</p><p class="ctm-en" dir="auto" data-no-i18n>{i.d}</p></> : <p dir="auto" data-no-i18n>{i.d}</p>}
-      <small class="hub-muted"><span class="ctm-en">{(TYPE[i.y] || [i.y])[0]}</span><span class="ctm-ar">{(TYPE[i.y] || [i.y, i.y])[1]}</span> · <span data-no-i18n>{i.s} · {i.l}{i.f ? ` · ${i.f}` : ''}</span></small>
+    <li class="ios-row">
+      <span class={`hub-mark hub-mark-${i.y}`} aria-hidden="true">{CODE[i.y] || '··'}</span>
+      <span class="ios-row-text">
+        <a href={`/i/${i.id}/`} class="ios-row-title" dir="auto" data-no-i18n>{i.n}</a>
+        {i.a ? <><span class="ios-row-sub ctm-ar" dir="rtl">{i.a}</span><span class="ios-row-sub ctm-en" dir="auto" data-no-i18n>{i.d}</span></> : <span class="ios-row-sub" dir="auto" data-no-i18n>{i.d}</span>}
+        <small class="ios-row-meta"><span class="ctm-en">{(TYPE[i.y] || [i.y])[0]}</span><span class="ctm-ar">{(TYPE[i.y] || [i.y, i.y])[1]}</span> · <span data-no-i18n>{i.s} · {i.l}{i.f ? ` · ${i.f}` : ''}</span>{i.o ? <> · <b class="ios-row-orig">Skilo</b></> : null}</small>
+      </span>
+      <svg class="ios-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
     </li>
   ))}
 </ul>

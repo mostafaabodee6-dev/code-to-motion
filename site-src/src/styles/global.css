@@ -2295,3 +2295,89 @@ html.light {
   .agentry-card, .hub-card, .skilo-btn, .ios-tab svg { transition: none !important; }
   .agentry-card:active, .hub-card:active, .skilo-btn:active, .hub-btn:active, .hub-chips > *:active, .hub-more:active { transform: none !important; }
 }
+
+/* ═══════════════ iOS components ═══════════════
+   Layout patterns from iOS: large title, search field, inset grouped lists with icon tiles and chevrons,
+   App Store shelves, and an App Store style item header. */
+.ios-screen { max-width: 760px; margin: 0 auto; padding: 6px 16px 28px; }
+.ios-large { padding: 10px 4px 4px; }
+.ios-large-title { margin: 0; font-size: 34px; font-weight: 700; line-height: 1.15; color: var(--color-text-primary); }
+.ios-large-sub { display: block; margin-top: 4px; font-size: 17px; font-weight: 400; line-height: 1.45; color: var(--color-text-secondary); }
+.ios-large-meta { margin: 6px 0 0; font-size: 13px; color: var(--color-text-tertiary); }
+.ios-search { display: flex !important; align-items: center; gap: 6px; width: 100% !important; max-width: none !important; height: 40px; margin: 12px 0 4px;
+  padding: 0 10px !important; border-radius: 10px !important; font-size: 17px !important; color: var(--color-text-tertiary) !important; }
+.ios-section { margin-top: 28px; }
+.ios-section-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 8px; padding: 0 4px; font-size: 22px; font-weight: 700; color: var(--color-text-primary); }
+.ios-section-more { font-size: 17px; font-weight: 400; color: var(--color-accent); text-decoration: none; }
+
+.ios-list { list-style: none; margin: 0; padding: 0; background: var(--color-surface-1); border-radius: 12px; overflow: hidden; }
+.ios-row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; transition: background-color .15s; }
+.ios-row + .ios-row::before { content: ''; position: absolute; top: 0; inset-inline-start: 58px; inset-inline-end: 0; height: .5px; background: var(--color-border-strong); }
+.ios-row:has(> .hub-mark) + .ios-row::before { inset-inline-start: 72px; }
+.ios-row-plain + .ios-row-plain::before { inset-inline-start: 16px; }
+.ios-row:active { background: var(--color-surface-3); }
+.ios-ico { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: var(--ico, #8e8e93); color: #fff; }
+.ios-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ios-row > .hub-mark { width: 44px; height: 44px; border-radius: 10px; font-size: 13px; flex: none; }
+.ios-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ios-row-title { font-size: 17px; line-height: 1.3; color: var(--color-text-primary); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ios-row-title::after { content: ''; position: absolute; inset: 0; }
+.ios-row-sub { font-size: 14px; line-height: 1.4; color: var(--color-text-tertiary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ios-row-meta { font-size: 12px; color: var(--color-text-tertiary); }
+.ios-row-orig { font-weight: 600; color: var(--color-accent); }
+.ios-chev { flex: none; width: 14px; height: 14px; fill: none; stroke: var(--color-text-tertiary); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+html[dir="rtl"] .ios-chev { transform: scaleX(-1); }
+.hub-col .ios-list, .hub-panel .ios-list { margin-top: 8px; }
+
+.ios-shelf { list-style: none; margin: 0; padding: 2px 0 6px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.ios-shelf::-webkit-scrollbar { display: none; }
+.ios-shelf li { flex: 0 0 124px; scroll-snap-align: start; }
+.ios-shelf a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--color-text-primary); }
+.ios-shelf .hub-mark { width: 72px; height: 72px; border-radius: 16px; font-size: 17px; }
+.ios-shelf b { font-size: 14px; font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ios-shelf small { font-size: 12px; color: var(--color-text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.ios-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.ios-pills a { padding: 8px 15px; border-radius: 999px; background: var(--color-surface-1); color: var(--color-text-primary); font-size: 15px; text-decoration: none; }
+.ios-pills a:active { background: var(--color-surface-3); }
+
+/* Explore results: rows like App Store search results instead of cards */
+.hub-grid { gap: 0 !important; grid-template-columns: minmax(0, 1fr) !important; background: var(--color-surface-1); border-radius: 12px; overflow: hidden; }
+@media (min-width: 1000px) { .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.hub-grid > .hub-card { display: grid !important; grid-template-columns: 52px minmax(0, 1fr) auto; grid-template-areas: "icon title fav" "icon desc fav" "icon foot foot";
+  column-gap: 12px; row-gap: 2px; align-items: start; min-height: 0 !important; padding: 12px 16px !important; border-radius: 0 !important;
+  background: transparent !important; box-shadow: inset 0 .5px 0 var(--color-border-strong) !important; }
+.hub-grid > .hub-card:active { background: var(--color-surface-3) !important; }
+.hub-grid .hub-card-top { display: contents; }
+.hub-grid .hub-card .hub-mark { grid-area: icon; width: 52px; height: 52px; border-radius: 12px; font-size: 14px; }
+.hub-grid .hub-card-type, .hub-grid .hub-card .hub-badge { display: none; }
+.hub-grid .hub-card-title { grid-area: title; font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hub-grid .hub-card-title::after { border-radius: 0 !important; }
+.hub-grid .hub-card-desc { grid-area: desc; font-size: 14px; line-height: 1.4; -webkit-line-clamp: 2 !important; }
+.hub-grid .hub-card-foot { grid-area: foot; margin-top: 2px; font-size: 12px; }
+.hub-grid .hub-fav { grid-area: fav; align-self: center; margin: 0 !important; }
+.hub-grid > .hub-skel { min-height: 80px !important; }
+
+/* Item page: App Store style header */
+.ios-app-head { display: grid !important; grid-template-columns: 96px minmax(0, 1fr) !important; gap: 16px !important; align-items: start; }
+.ios-app-head .hub-mark { display: grid !important; width: 96px !important; height: 96px !important; margin: 0 !important; border-radius: 22px; font-size: 26px !important; }
+.ios-app-head h1 { margin: 0; font-size: clamp(21px, 3vw, 28px) !important; font-weight: 700; line-height: 1.2; }
+.ios-app-sub { margin: 4px 0 0; font-size: 15px; color: var(--color-text-tertiary); }
+.ios-app-actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.ios-get { min-height: 30px; padding: 5px 22px !important; border-radius: 999px !important; font-size: 15px !important; font-weight: 700 !important; text-decoration: none; }
+.ios-round { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--ios-fill); color: var(--color-accent); cursor: pointer; }
+.ios-round.is-on { background: var(--color-accent-fill); color: #fff; }
+.ios-info { list-style: none; display: flex; margin: 20px 0 0; padding: 12px 0; border-top: .5px solid var(--color-border-strong); border-bottom: .5px solid var(--color-border-strong); overflow-x: auto; scrollbar-width: none; }
+.ios-info li { flex: 1 0 25%; min-width: 96px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 8px; text-align: center; }
+.ios-info li + li { border-inline-start: .5px solid var(--color-border-strong); }
+.ios-info small { font-size: 11px; color: var(--color-text-tertiary); }
+.ios-info b { max-width: 100%; font-size: 15px; font-weight: 700; color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ios-about { margin-top: 16px; }
+.ios-about .hub-item-desc { margin-top: 0; }
+
+/* Tab bar: filled symbol on the selected tab, like SF Symbols */
+.ios-tab.is-on:not(.ios-tab-line) svg path { fill: currentColor; }
+.ios-search { background: var(--ios-fill) !important; }
+.ios-info b { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 14px; line-height: 1.25; }
+/* In the Arabic interface, English titles and descriptions line up on the right like the rest of the row */
+html[dir="rtl"] :is(.ios-row-title, .ios-row-sub, .hub-grid .hub-card-title, .hub-grid .hub-card-desc, .ios-shelf b) { text-align: right; }

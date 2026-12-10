@@ -108,7 +108,7 @@ with sync_playwright() as p:
  page.evaluate("document.documentElement.lang='ar';document.documentElement.dir='rtl'")
  page.screenshot(path=str(Path(os.environ.get('SCREENSHOT_DIR','/tmp'))/'skilo-connect-mobile.png'),full_page=True)
  page.goto(BASE+'/',wait_until='domcontentloaded')
- assert page.locator('.skilo-hero a[href="/connect/"]').is_visible()
+ assert page.locator('.ios-screen a[href="/connect/"]').is_visible()
  page.goto(BASE+'/docs/autoskills/',wait_until='domcontentloaded')
  assert page.locator('h1').count()==1
  assert not errors,errors

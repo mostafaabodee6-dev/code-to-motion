@@ -29,17 +29,20 @@ const groups = [
           <h2 class="text-[17px] font-semibold"><span class="ctm-en">{g.en}</span><span class="ctm-ar">{g.ar}</span> <span class="font-ui-mono text-[12px] text-[var(--color-text-tertiary)]">{g.list.length}</span></h2>
           <a href={g.zip} class="skilo-btn skilo-btn-sm" data-ctm-track={`mine/${g.id}-bundle`} download><span class="ctm-en">Download all (ZIP)</span><span class="ctm-ar">حمّل الكل (ZIP)</span></a>
         </div>
-        <div class="home-grid">
+        <ul class="ios-list">
           {g.list.map((i) => (
-            <a href={`/mine/${i.kind}/${i.slug}/`} class="agentry-card flex flex-col gap-1.5 min-w-0 p-3.5">
-              <span class="font-ui-mono text-[10.5px] uppercase text-[var(--color-text-tertiary)]">{i.kind} · Skilo</span>
-              <span class="text-[14px] font-semibold text-[var(--color-text-primary)]">{i.title}</span>
-              {(() => { const m = i.description.match(/^(.*?)\s*([\u0600-\u06FF].*)$/s); return m && m[1]
-  ? <><span class="ctm-en text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)] line-clamp-3" dir="ltr">{m[1]}</span><span class="ctm-ar text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)] line-clamp-3" dir="rtl">{m[2]}</span></>
-  : <span class="text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)] line-clamp-3" dir="auto">{i.description}</span>; })()}
-            </a>
+            <li class="ios-row">
+              <span class={`hub-mark hub-mark-${i.kind}`} aria-hidden="true">{i.kind === 'agent' ? 'AG' : 'SK'}</span>
+              <span class="ios-row-text">
+                <a href={`/mine/${i.kind}/${i.slug}/`} class="ios-row-title" dir="auto">{i.title}</a>
+                {(() => { const m = i.description.match(/^(.*?)\s*([\u0600-\u06FF].*)$/s); return m && m[1]
+                  ? <><span class="ios-row-sub ctm-en" dir="ltr">{m[1]}</span><span class="ios-row-sub ctm-ar" dir="rtl">{m[2]}</span></>
+                  : <span class="ios-row-sub" dir="auto">{i.description}</span>; })()}
+              </span>
+              <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     ))}
   </div>

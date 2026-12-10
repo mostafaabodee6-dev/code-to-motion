@@ -109,33 +109,46 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
         {cat && <><span aria-hidden="true">/</span><a href={`/categories/${cat.id}/`}>{ar ? cat.ar : cat.en}</a></>}
       </nav>
 
-      <header className="hub-item-head">
-        <TypeMark t={item.type} />
-        <div>
+      <header className="hub-item-head ios-app-head">
+        <span className="ios-app-icon"><TypeMark t={item.type} /></span>
+        <div className="ios-app-id">
           <h1 dir="auto">{item.title || item.name}</h1>
-          <p className="hub-item-desc" dir="auto">{(ar && item.ar) || item.description || (ar ? 'بدون وصف من المصدر.' : 'No description from the source.')}</p>
-          {ar && item.ar && item.description && <p className="hub-small" dir="ltr">{item.description}</p>}
-          {ar && item.ar && <p className="hub-small">الوصف العربي مكتوب بمساعدة الذكاء الاصطناعي، والوصف الأصلي من المصدر بالإنجليزي فوقه.</p>}
-          <div className="hub-tags">
-            <span className={`hub-badge ${item.review === 'official' ? 'hub-badge-off' : item.review === 'skilo-original' ? 'hub-badge-orig' : item.review === 'requires-caution' ? 'hub-badge-warn' : ''}`}>{L(REVIEW_LABEL[item.review], ar)}</span>
-            {item.reviewed && <span className="hub-badge hub-badge-rev" title={item.review_note || ''}>{ar ? 'راجعه Skilo' : 'Reviewed by Skilo'}</span>}
-            {item.deprecated && <span className="hub-badge hub-badge-warn">{ar ? 'متوقف (Deprecated)' : 'Deprecated'}</span>}
-            {item.tags.slice(0, 8).map((t) => <a key={t} className="hub-tag" rel="nofollow" href={`/explore/?q=${encodeURIComponent(t)}`}>{t}</a>)}
+          <p className="ios-app-sub" dir="auto"><bdi>{item.source.name}</bdi></p>
+          <div className="ios-app-actions">
+            {INSTALLABLE.includes(item.type) && steps.find((x) => x.code)
+              ? <a className="hub-btn ios-get" href="#install">{ar ? 'تثبيت' : 'Install'}</a>
+              : <a className="hub-btn ios-get" href={item.source.url} rel="noopener nofollow">{ar ? 'افتح المصدر' : 'Open source'}</a>}
+            <button type="button" className={`ios-round${fav ? ' is-on' : ''}`} aria-pressed={fav} aria-label={fav ? (ar ? 'محفوظ في مكتبتي' : 'Saved') : (ar ? 'احفظ في مكتبتي' : 'Save to My Library')}
+              onClick={() => { setFav(toggleFav({ id: item.id, n: item.title || item.name, t: item.type, h: -1, v: (item as any).hash })); import('../lib/library-sync').then((m) => m.syncLibrary()).catch(() => {}); }}>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill={fav ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>
+            </button>
+            <button type="button" className="ios-round" aria-label={ar ? 'أضف للمقارنة' : 'Add to compare'} onClick={() => {
+              const l = compareList().filter((x) => x !== item.id); const next = [...l.slice(-2), item.id]; setCompareList(next);
+              location.href = `/compare/?ids=${encodeURIComponent(next.join(','))}`; }}>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 4v16M16 4v16M4 8h8M12 16h8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+            </button>
           </div>
         </div>
-        <div className="hub-head-actions">
-          <button type="button" className={`hub-btn${fav ? '' : ' hub-btn-soft'}`} aria-pressed={fav}
-            onClick={() => { setFav(toggleFav({ id: item.id, n: item.title || item.name, t: item.type, h: -1, v: (item as any).hash })); import('../lib/library-sync').then((m) => m.syncLibrary()).catch(() => {}); }}>
-            {fav ? (ar ? 'محفوظ في مكتبتي' : 'Saved') : (ar ? 'احفظ في مكتبتي' : 'Save to My Library')}
-          </button>
-          <button type="button" className="hub-btn hub-btn-soft" onClick={() => {
-            const l = compareList().filter((x) => x !== item.id); const next = [...l.slice(-2), item.id]; setCompareList(next);
-            location.href = `/compare/?ids=${encodeURIComponent(next.join(','))}`; }}>{ar ? 'أضف للمقارنة' : 'Add to compare'}</button>
-        </div>
       </header>
+      <ul className="ios-info" aria-label={ar ? 'معلومات' : 'Info'}>
+        <li><small>{ar ? 'النوع' : 'Type'}</small><b>{L(TYPE_LABEL[item.type], ar)}</b></li>
+        <li><small>{ar ? 'الترخيص' : 'License'}</small><b dir="ltr">{item.license.spdx}</b></li>
+        <li><small>{ar ? 'المراجعة' : 'Review'}</small><b>{L(REVIEW_LABEL[item.review], ar)}</b></li>
+        {cat && <li><small>{ar ? 'التصنيف' : 'Category'}</small><b>{ar ? cat.ar : cat.en}</b></li>}
+      </ul>
+      <div className="ios-about">
+        <p className="hub-item-desc" dir="auto">{(ar && item.ar) || item.description || (ar ? 'بدون وصف من المصدر.' : 'No description from the source.')}</p>
+        {ar && item.ar && item.description && <p className="hub-small" dir="ltr">{item.description}</p>}
+        {ar && item.ar && <p className="hub-small">الوصف العربي مكتوب بمساعدة الذكاء الاصطناعي، والوصف الأصلي من المصدر بالإنجليزي فوقه.</p>}
+        <div className="hub-tags">
+          {item.reviewed && <span className="hub-badge hub-badge-rev" title={item.review_note || ''}>{ar ? 'راجعه Skilo' : 'Reviewed by Skilo'}</span>}
+          {item.deprecated && <span className="hub-badge hub-badge-warn">{ar ? 'متوقف (Deprecated)' : 'Deprecated'}</span>}
+          {item.tags.slice(0, 8).map((t) => <a key={t} className="hub-tag" rel="nofollow" href={`/explore/?q=${encodeURIComponent(t)}`}>{t}</a>)}
+        </div>
+      </div>
 
       {INSTALLABLE.includes(item.type) && steps.find((x) => x.code) && (
-        <div className="hub-qinstall" role="region" aria-label={ar ? 'تثبيت سريع' : 'Quick install'}>
+        <div className="hub-qinstall" id="install" role="region" aria-label={ar ? 'تثبيت سريع' : 'Quick install'}>
           <div className="hub-qinstall-head">
             <b>{ar ? 'ثبّته في ' : 'Install in '}<bdi>{toolObj?.name}</bdi></b>
             <a href="#use-h">{ar ? 'أداة ثانية أو طريقة ثانية' : 'Other tool or method'}</a>

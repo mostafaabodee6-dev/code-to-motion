@@ -188,85 +188,83 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
   <div class="flex min-h-0">
     <!-- Left: main content -->
     <div class="flex-1 min-w-0">
-      <!-- Skilo hero -->
-      <section class="skilo-hero px-4 sm:px-6 pt-5 sm:pt-7">
-        <div class="skilo-hero-card">
-          <div class="skilo-hero-text">
-            <div class="skilo-hero-top">
-              <img src="/agentry-mascot.svg" alt="" width="44" height="35" class="skilo-hero-mini" aria-hidden="true" />
-              <TermLine cmd="skilo find --for you" />
-            </div>
-            <h1 class="skilo-hero-title">
-              <span class="sr-only">Skilo: </span><span class="ctm-en">Ready-made skills for your AI tool, installed with one command</span><span class="ctm-ar">مهارات جاهزة لأداة الذكاء الاصطناعي حقتك، تثبّتها بأمر واحد</span>
-            </h1>
-            <p class="skilo-hero-sub"><span class="ctm-en"><span data-hub="total">{hub.total.toLocaleString('en-US')}</span> skills, prompts, agents and MCP servers from <span data-hub="sources">{hub.sources}</span> open sources, each with its license, the tools it works with and a security scan.</span><span class="ctm-ar"><span data-hub="total">{hub.total.toLocaleString('en-US')}</span> سكل وبرومبت وإيجنت وخادم MCP من <span data-hub="sources">{hub.sources}</span> مصدر مفتوح، لكل واحد ترخيصه والأدوات اللي يشتغل معها وفحص أمان.</span></p>
-            <div class="skilo-works" aria-label="Works with / يشتغل مع">
-              <span class="skilo-works-label"><span class="ctm-en">Works with</span><span class="ctm-ar">يشتغل مع</span></span>
-              {heroTools.map((t) => <a href={`/for/${t.id}/`} class="skilo-works-chip">{t.name}</a>)}
-              <a href="/best/" class="skilo-works-chip is-more" dir="ltr">+{hub.tools.length - heroTools.length}</a>
-            </div>
-            <button type="button" class="home-calm-search" data-hub-search>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
-              <span class="ctm-en" data-rotate="I want to make a motion video with code|I want to turn a Figma design into code|I want to make PDFs, Word files and slides|I want to write Arabic marketing content">I want to make a motion video with code</span><span class="ctm-ar" data-rotate="أبغى أسوي فيديو موشن بالكود|أبغى أحوّل تصميم Figma لكود|أبغى أسوي ملفات PDF ووورد وعروض|أبغى أكتب محتوى عربي وتسويقي">أبغى أسوي فيديو موشن بالكود</span><kbd>Ctrl K</kbd>
-            </button>
-            <div class="skilo-cta">
-              <a href="/explore/" class="skilo-btn skilo-btn-main"><span class="ctm-en">Explore</span><span class="ctm-ar">استكشف</span></a>
-              <a href="/connect/" class="skilo-btn"><span class="ctm-en">Connect MCP</span><span class="ctm-ar">اربط أداتك</span></a>
-              <a href="/start/" class="skilo-btn"><span class="ctm-en">New here? Start</span><span class="ctm-ar">جديد؟ ابدأ هنا</span></a>
-            </div>
-            {rolePacks.length > 0 && (
-              <div class="skilo-roles">
-                <p class="skilo-roles-title"><span class="ctm-en">What's your role?</span><span class="ctm-ar">وش دورك؟</span></p>
-                <ul>
-                  {rolePacks.map((p) => (
-                    <li><a href={`/packs/${p.id}/`}>
-                      <span class="skilo-role-ico" set:html={ROLE_ICON[p.id] || ROLE_ICON.developer} aria-hidden="true" />
-                      <b><span class="ctm-en">{p.en}</span><span class="ctm-ar">{p.ar}</span></b>
-                      <small><span class="ctm-en">{p.items.length} skills · one command</span><span class="ctm-ar">{p.items.length} سكلات · بأمر واحد</span></small>
-                    </a></li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-          <div class="skilo-hero-art" aria-hidden="true">
-            <div class="skilo-orbit"><img src="/agentry-mascot.svg" alt="" width="132" height="104" class="agentry-mascot" fetchpriority="high" /></div>
-            <AsciiTitle text="skilo" />
-            <HomeTerminal />
-          </div>
-        </div>
-      </section>
+      <!-- iOS-style home screen: large title, search field, grouped lists -->
+      <div class="ios-screen">
+        <header class="ios-large">
+          <h1 class="ios-large-title">Skilo<span class="ios-large-sub"><span class="ctm-en">Ready-made skills for your AI tool, installed with one command</span><span class="ctm-ar">مهارات جاهزة لأداة الذكاء الاصطناعي حقتك، تثبّتها بأمر واحد</span></span></h1>
+          <p class="ios-large-meta"><span class="ctm-en"><span data-hub="total">{hub.total.toLocaleString('en-US')}</span> items from <span data-hub="sources">{hub.sources}</span> open sources · license and security scan on each</span><span class="ctm-ar"><span data-hub="total">{hub.total.toLocaleString('en-US')}</span> عنصر من <span data-hub="sources">{hub.sources}</span> مصدر مفتوح · لكل واحد ترخيصه وفحص أمان</span></p>
+        </header>
+        <button type="button" class="home-calm-search ios-search" data-hub-search>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          <span class="ctm-en">Search: Canva, Excel, PDF…</span><span class="ctm-ar">ابحث: كانفا، إكسل، PDF…</span>
+        </button>
 
-      {liveItems.length > 0 && (
-        <section class="skilo-live" aria-labelledby="home-live">
-          <h2 id="home-live" class="skilo-live-title"><span class="ctm-en">Picked by Skilo right now</span><span class="ctm-ar">مختارات Skilo الحين</span></h2>
-          <div class="skilo-live-track"><ul>
-            {[...liveItems, ...liveItems].map((i, n) => (
-              <li aria-hidden={n >= liveItems.length ? 'true' : undefined}><a href={`/i/${i.id}/`} tabindex={n >= liveItems.length ? -1 : undefined}>
-                <small>{TYPE_TXT[i.y]?.[1] || i.y} · {i.l}</small><b dir="auto">{i.n}</b>
-              </a></li>
-            ))}
-          </ul></div>
+        <section class="ios-section" aria-labelledby="home-start">
+          <h2 id="home-start" class="ios-section-h"><span class="ctm-en">Get started</span><span class="ctm-ar">ابدأ</span></h2>
+          <ul class="ios-list">
+            <li class="ios-row"><span class="ios-ico" style="--ico:#0a84ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.35-4.35" /></svg></span>
+              <span class="ios-row-text"><a class="ios-row-title" href="/explore/"><span class="ctm-en">Explore everything</span><span class="ctm-ar">استكشف كل شي</span></a><span class="ios-row-sub"><span class="ctm-en">Filter by type, tool and category</span><span class="ctm-ar">فلتر حسب النوع والأداة والتصنيف</span></span></span>
+              <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></li>
+            <li class="ios-row"><span class="ios-ico" style="--ico:#30b0c7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2m6-10h2a5 5 0 0 1 0 10h-2M8 12h8" /></svg></span>
+              <span class="ios-row-text"><a class="ios-row-title" href="/connect/"><span class="ctm-en">Connect your AI tool</span><span class="ctm-ar">اربط أداتك</span></a><span class="ios-row-sub"><span class="ctm-en">Claude, Cursor, VS Code over MCP</span><span class="ctm-ar">Claude و Cursor و VS Code عبر MCP</span></span></span>
+              <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></li>
+            <li class="ios-row"><span class="ios-ico" style="--ico:#34c759"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2M6 18l2-2m8-8 2-2" /></svg></span>
+              <span class="ios-row-text"><a class="ios-row-title" href="/start/"><span class="ctm-en">New here? Start</span><span class="ctm-ar">جديد؟ ابدأ هنا</span></a><span class="ios-row-sub"><span class="ctm-en">Three questions, then your list</span><span class="ctm-ar">ثلاث أسئلة وتطلع لك قائمتك</span></span></span>
+              <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></li>
+            <li class="ios-row"><span class="ios-ico" style="--ico:#ff9500"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" /></svg></span>
+              <span class="ios-row-text"><a class="ios-row-title" href="/for/"><span class="ctm-en">Works with</span><span class="ctm-ar">يشتغل مع</span></a><span class="ios-row-sub" data-no-i18n>{heroTools.slice(0, 4).map((t) => t.name).join(' · ')} +{hub.tools.length - 4}</span></span>
+              <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></li>
+          </ul>
         </section>
-      )}
 
-      <section class="px-4 sm:px-6 pt-6"><SkiloStats client:visible fixed={statsFixed} /></section>
+        {rolePacks.length > 0 && (
+          <section class="ios-section" aria-labelledby="home-roles">
+            <h2 id="home-roles" class="ios-section-h"><span class="ctm-en">What's your role?</span><span class="ctm-ar">وش دورك؟</span></h2>
+            <ul class="ios-list">
+              {rolePacks.map((p, k) => (
+                <li class="ios-row"><span class="ios-ico" style={`--ico:${['#af52de', '#ff2d55', '#5856d6', '#ff9500'][k % 4]}`} set:html={ROLE_ICON[p.id] || ROLE_ICON.developer} aria-hidden="true" />
+                  <span class="ios-row-text"><a class="ios-row-title" href={`/packs/${p.id}/`}><span class="ctm-en">{p.en}</span><span class="ctm-ar">{p.ar}</span></a>
+                    <span class="ios-row-sub"><span class="ctm-en">{p.items.length} skills · one command</span><span class="ctm-ar">{p.items.length} سكلات · بأمر واحد</span></span></span>
+                  <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></li>
+              ))}
+            </ul>
+          </section>
+        )}
 
-      <section class="px-4 sm:px-6 pt-8 home-want" aria-labelledby="home-goals">
-        <div class="flex items-baseline justify-between gap-3 mb-3">
-          <h2 id="home-goals" class="text-[18px] font-semibold text-[var(--color-text-primary)]"><span class="ctm-en">What do you want to do?</span><span class="ctm-ar">وش تبغى تسوي؟</span></h2>
-          <a href="/goals/" class="shrink-0 text-[12.5px] text-[var(--color-text-secondary)] hover:text-[var(--color-accent)]"><span class="ctm-en">All goals</span><span class="ctm-ar">كل الأهداف</span></a>
-        </div>
-        <div class="hub-chips">
-          {hubGoals.slice(0, 8).map((g) => <a href={`/goals/${g.id}/`}><span class="ctm-en">{g.en}</span><span class="ctm-ar">{g.ar}</span></a>)}
-          <a href="/arabic/"><span class="ctm-en">Arabic skills</span><span class="ctm-ar">مهارات عربية</span></a>
-          <a href="/for/"><span class="ctm-en">By AI tool</span><span class="ctm-ar">حسب أداتك</span></a>
-        </div>
-        {hubTopics.length > 0 && <div class="hub-chips home-topics" style="margin-top:8px" aria-label="Topics">
-          {hubTopics.map((t) => <a href={`/topics/${t.id}/`}><span class="ctm-en">{t.en}</span><span class="ctm-ar">{t.ar}</span></a>)}
-          <a href="/topics/"><span class="ctm-en">All topics</span><span class="ctm-ar">كل المواضيع</span></a>
-        </div>}
-      </section>
+        {liveItems.length > 0 && (
+          <section class="ios-section" aria-labelledby="home-live">
+            <h2 id="home-live" class="ios-section-h"><span class="ctm-en">Picked by Skilo</span><span class="ctm-ar">مختارات Skilo</span> <a href="/best/" class="ios-section-more"><span class="ctm-en">See all</span><span class="ctm-ar">عرض الكل</span></a></h2>
+            <ul class="ios-shelf">
+              {liveItems.slice(0, 10).map((i) => (
+                <li><a href={`/i/${i.id}/`}><span class={`hub-mark hub-mark-${i.y}`} aria-hidden="true">{({ skill: 'SK', prompt: 'PR', agent: 'AG', mcp: 'MC', command: 'CM', plugin: 'PL' } as Record<string, string>)[i.y] || '··'}</span>
+                  <b dir="auto">{i.n}</b><small>{TYPE_TXT[i.y]?.[1] || i.y} · {i.l}</small></a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section class="ios-section" aria-labelledby="home-goals">
+          <h2 id="home-goals" class="ios-section-h"><span class="ctm-en">What do you want to do?</span><span class="ctm-ar">وش تبغى تسوي؟</span> <a href="/goals/" class="ios-section-more"><span class="ctm-en">All</span><span class="ctm-ar">الكل</span></a></h2>
+          <ul class="ios-list">
+            {hubGoals.slice(0, 6).map((g) => (
+              <li class="ios-row ios-row-plain"><span class="ios-row-text"><a class="ios-row-title" href={`/goals/${g.id}/`}><span class="ctm-en">{g.en}</span><span class="ctm-ar">{g.ar}</span></a></span>
+                <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></li>
+            ))}
+          </ul>
+        </section>
+
+        {hubTopics.length > 0 && (
+          <section class="ios-section" aria-labelledby="home-topics">
+            <h2 id="home-topics" class="ios-section-h"><span class="ctm-en">Topics</span><span class="ctm-ar">المواضيع</span> <a href="/topics/" class="ios-section-more"><span class="ctm-en">All</span><span class="ctm-ar">الكل</span></a></h2>
+            <div class="ios-pills">
+              {hubTopics.map((t) => <a href={`/topics/${t.id}/`}><span class="ctm-en">{t.en}</span><span class="ctm-ar">{t.ar}</span></a>)}
+              <a href="/arabic/"><span class="ctm-en">Arabic skills</span><span class="ctm-ar">مهارات عربية</span></a>
+            </div>
+          </section>
+        )}
+
+        <section class="ios-section"><SkiloStats client:visible fixed={statsFixed} /></section>
+      </div>
 
       <footer class="px-4 sm:px-6 pt-8 pb-4 home-who-line">
         <p class="home-seo"><span class="ctm-en">Skilo is a free index of {hub.total.toLocaleString('en-US')} skills, prompts, agents and MCP servers for AI tools such as Claude Code, Codex, Gemini CLI, Cursor and GitHub Copilot, synced daily from {hub.sources} open sources, each with its source, license and a security scan. AI agents can start from <a href="/llms.txt">/llms.txt</a> or <a href="/connect/">connect over MCP</a>.</span><span class="ctm-ar">Skilo فهرس مجاني فيه {hub.total.toLocaleString('en-US')} سكل وبرومبت وإيجنت وخادم MCP لأدوات مثل Claude Code وCodex وGemini CLI وCursor وGitHub Copilot، يتحدث كل يوم من {hub.sources} مصدر مفتوح، ولكل عنصر مصدره وترخيصه وفحص أمان. ووكلاء الذكاء الاصطناعي يبدؤون من <a href="/llms.txt" dir="ltr">/llms.txt</a> أو <a href="/connect/">الربط عبر MCP</a>.</span></p>
