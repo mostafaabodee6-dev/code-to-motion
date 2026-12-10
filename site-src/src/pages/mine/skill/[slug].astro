@@ -21,7 +21,9 @@ const key = `mine/${item.kind}-${item.slug}`;
     <div class="flex flex-wrap items-start justify-between gap-4">
       <div class="min-w-0">
         <h1 class="text-2xl sm:text-3xl font-bold">{item.title}</h1>
-        <p class="mt-2 max-w-[75ch] text-[14px] leading-relaxed text-[var(--color-text-secondary)]" dir="auto">{item.description}</p>
+        {(() => { const m = item.description.match(/^(.*?)\s*([\u0600-\u06FF].*)$/s); return m && m[1]
+  ? <><p class={"ctm-en " + "mt-2 max-w-[75ch] text-[14px] leading-relaxed text-[var(--color-text-secondary)]"} dir="ltr">{m[1]}</p><p class={"ctm-ar " + "mt-2 max-w-[75ch] text-[14px] leading-relaxed text-[var(--color-text-secondary)]"} dir="rtl">{m[2]}</p></>
+  : <p class="mt-2 max-w-[75ch] text-[14px] leading-relaxed text-[var(--color-text-secondary)]" dir="auto">{item.description}</p>; })()}
       </div>
       <LikeButton client:idle itemKey={key} />
     </div>

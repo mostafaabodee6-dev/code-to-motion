@@ -1,23 +1,16 @@
 ---
+import TabBar from '../components/TabBar.astro';
 import Sidebar from '../components/Sidebar.astro';
 import SkiloNav from '../components/SkiloNav.astro';
 import HubSearch from '../components/HubSearch.tsx';
 import HubLive from '../components/HubLive.astro';
 import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
-import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
-import '@fontsource/space-grotesk/latin-400.css';
-import '@fontsource/space-grotesk/latin-500.css';
-import '@fontsource/space-grotesk/latin-600.css';
-import '@fontsource/space-grotesk/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
 // preload the two text faces used above the fold, so text does not jump when they arrive (CLS)
-import fontLatin400 from '@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2?url';
-import fontLatin700 from '@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2?url';
 import fontArabic400 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
-import '@fontsource/jetbrains-mono/latin-700.css';
 import '../styles/global.css';
 
 interface Props {
@@ -97,9 +90,9 @@ const schemaData = JSON.stringify({
     <meta charset="UTF-8" />
     <!-- Old GitHub Pages address (…github.io/code-to-motion/…): send visitors to the same page on skilo.site -->
     <script is:inline>if(/\.github\.io$/.test(location.hostname)){location.replace('https://skilo.site'+(location.pathname.replace(/^\/code-to-motion(?=\/|$)/,'')||'/')+location.search+location.hash)}</script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preload" href={fontLatin400} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={fontLatin700} as="font" type="font/woff2" crossorigin />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
     <link rel="preload" href={fontArabic400} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -214,6 +207,7 @@ const schemaData = JSON.stringify({
           <p class="text-[12px]"><span class="ctm-ar" dir="rtl">© 2026 عبدالرحمن مصطفى · المحتوى من <a href="/sources/" class="underline hover:text-[var(--color-text-primary)]">مصادر مفتوحة</a> لكل عنصر رابطه وترخيصه</span><span class="ctm-en">© 2026 Abdulrahman Mostafa · Content from <a href="/sources/" class="underline hover:text-[var(--color-text-primary)]">open sources</a>, each item with its link and license</span></p>
         </footer>
       </main>
+      <TabBar />
     </div>
 
     <script>

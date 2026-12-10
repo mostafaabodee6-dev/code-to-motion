@@ -34,7 +34,9 @@ const groups = [
             <a href={`/mine/${i.kind}/${i.slug}/`} class="agentry-card flex flex-col gap-1.5 min-w-0 p-3.5">
               <span class="font-ui-mono text-[10.5px] uppercase text-[var(--color-text-tertiary)]">{i.kind} · Skilo</span>
               <span class="text-[14px] font-semibold text-[var(--color-text-primary)]">{i.title}</span>
-              <span class="text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)] line-clamp-3" dir="auto">{i.description}</span>
+              {(() => { const m = i.description.match(/^(.*?)\s*([\u0600-\u06FF].*)$/s); return m && m[1]
+  ? <><span class="ctm-en text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)] line-clamp-3" dir="ltr">{m[1]}</span><span class="ctm-ar text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)] line-clamp-3" dir="rtl">{m[2]}</span></>
+  : <span class="text-[12.5px] leading-[1.5] text-[var(--color-text-secondary)] line-clamp-3" dir="auto">{i.description}</span>; })()}
             </a>
           ))}
         </div>
