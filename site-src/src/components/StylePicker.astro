@@ -1,0 +1,47 @@
+---
+// The style sheet (rendered once, in DashboardLayout). Buttons with data-style-open (in SkiloNav and TopBar) open it.
+// Lets each visitor pick the look of the whole site. The choice is kept in this browser (localStorage
+// 'skilo-style') and applied before the page paints by the inline script in DashboardLayout.
+// Each style is a block of CSS under html[data-style="..."] in styles/global.css.
+import { STYLES } from '../lib/styles';
+---
+<dialog class="style-sheet" data-style-sheet aria-labelledby="style-sheet-h">
+  <div class="style-sheet-head">
+    <h2 id="style-sheet-h"><span class="ctm-en">Choose a style</span><span class="ctm-ar">اختر الستايل</span></h2>
+    <button type="button" class="style-sheet-done" data-style-close><span class="ctm-en">Done</span><span class="ctm-ar">تم</span></button>
+  </div>
+  <p class="style-sheet-note"><span class="ctm-en">Changes the look of every page, only in this browser.</span><span class="ctm-ar">يغيّر شكل كل الصفحات، في هذا المتصفح بس.</span></p>
+  <ul class="style-grid">
+    {STYLES.map((s) => (
+      <li>
+        <button type="button" class="style-opt" data-style-set={s.id} aria-pressed="false">
+          <span class={`style-swatch sw-${s.id}`} aria-hidden="true"><i></i><i></i><i></i></span>
+          <b><span class="ctm-en">{s.en}</span><span class="ctm-ar">{s.ar}</span></b>
+          <small><span class="ctm-en">{s.den}</span><span class="ctm-ar">{s.dar}</span></small>
+        </button>
+      </li>
+    ))}
+  </ul>
+</dialog>
+<script>
+  import { STYLE_IDS } from '../lib/styles';
+  const html = document.documentElement;
+  const current = () => html.dataset.style || 'glass';
+  const mark = () => document.querySelectorAll<HTMLButtonElement>('[data-style-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.styleSet === current())));
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const open = t.closest('[data-style-open]');
+    if (open) { const d = document.querySelector<HTMLDialogElement>('[data-style-sheet]'); if (d) { mark(); d.showModal(); } return; }
+    if (t.closest('[data-style-close]')) { t.closest('dialog')?.close(); return; }
+    const set = t.closest<HTMLElement>('[data-style-set]');
+    if (set) {
+      const id = set.dataset.styleSet || 'glass';
+      if (!STYLE_IDS.includes(id)) return;
+      html.dataset.style = id;
+      try { localStorage.setItem('skilo-style', id); } catch {}
+      mark();
+      return;
+    }
+    if (t.matches('dialog.style-sheet')) (t as HTMLDialogElement).close();   // tap outside the sheet
+  });
+</script>

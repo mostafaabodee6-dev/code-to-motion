@@ -1,5 +1,6 @@
 ---
 import TabBar from '../components/TabBar.astro';
+import StylePicker from '../components/StylePicker.astro';
 import Sidebar from '../components/Sidebar.astro';
 import SkiloNav from '../components/SkiloNav.astro';
 import HubSearch from '../components/HubSearch.tsx';
@@ -158,6 +159,7 @@ const schemaData = JSON.stringify({
         var html = document.documentElement;
         var apply = function () { html.classList.remove('light', 'dark'); html.classList.add(pick()); html.dataset.themeMode = stored === 'light' || stored === 'dark' ? stored : 'system'; };
         apply();
+        try { var st = localStorage.getItem('skilo-style'); if (st && /^(glass|ios|material|minimal|neon|brutal|clay)$/.test(st)) html.dataset.style = st; } catch (e) {}
         if (mq && mq.addEventListener) mq.addEventListener('change', function () { try { stored = localStorage.getItem('agentry-theme'); } catch (e) {} if (stored !== 'light' && stored !== 'dark') apply(); });
       })();
     </script>
@@ -208,6 +210,7 @@ const schemaData = JSON.stringify({
         </footer>
       </main>
       <TabBar />
+      <StylePicker />
     </div>
 
     <script>
