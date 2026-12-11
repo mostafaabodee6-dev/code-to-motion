@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from './ThemeToggle.tsx';
+import StyleIcon from './StyleIcon.astro';
 import { MAIN_NAV, MORE_NAV } from '../lib/nav';
 // Desktop top navigation (from 1024px up). Smaller screens use the side drawer (Sidebar.astro).
 const path = Astro.url.pathname.replace(/^\/code-to-motion/, '') || '/';
@@ -8,7 +9,7 @@ const on = (h: string) => path.replace(/\/$/, '').startsWith(h.replace(/\/$/, ''
 ---
 <nav class="skilo-nav" aria-label="Skilo">
   <button type="button" class="skilo-nav-menu" onclick="toggleSidebar()" aria-label="Menu / القائمة" aria-controls="sidebar">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    <StyleIcon name="menu" size={18} />
   </button>
   <a href="/" class="skilo-nav-brand" aria-label="Skilo">
     <span class="agentry-logo-tile w-8 h-8 rounded-lg grid place-items-center"><img src="/agentry-mascot.svg" alt="" width="22" height="18" /></span>
@@ -35,12 +36,12 @@ const on = (h: string) => path.replace(/\/$/, '').startsWith(h.replace(/\/$/, ''
   </details>
   <div class="skilo-nav-actions">
     {path !== '/' && <button type="button" class="skilo-nav-search" data-hub-search aria-label="Search / بحث">
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" /><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+      <StyleIcon name="explore" size={16} />
       <span class="ctm-en">Search</span><span class="ctm-ar">ابحث</span><kbd>Ctrl K</kbd>
     </button>}
     <button type="button" class="skilo-nav-btn" data-lang-toggle data-no-i18n><span class="ctm-lang-en">English</span><span class="ctm-lang-ar">العربية</span></button>
     <button type="button" class="skilo-nav-btn style-pick-btn" data-style-open aria-haspopup="dialog" aria-label="Change style / غيّر الستايل">
-  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><circle cx="7.5" cy="11" r="1.3" fill="currentColor" /><circle cx="10.5" cy="7" r="1.3" fill="currentColor" /><circle cx="15" cy="7.5" r="1.3" fill="currentColor" /></svg>
+  <StyleIcon name="palette" size={18} />
 </button>
     <ThemeToggle client:idle />
   </div>

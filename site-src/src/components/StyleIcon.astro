@@ -1,0 +1,9 @@
+---
+// One icon that follows the style picker: it holds a <use> for each icon family and CSS shows only the
+// family of the current style (see lib/style-icons.ts and "Style icons" in styles/global.css).
+// The symbols live in StyleIconSprite.astro, rendered once in DashboardLayout.
+import { FAMILIES } from '../lib/style-icons';
+interface Props { name: string; size?: number; class?: string }
+const { name, size = 24, class: cls } = Astro.props;
+---
+<svg class:list={['si', `si-${name}`, cls]} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" focusable="false">{FAMILIES.map((f) => <use class={`f-${f}`} href={`#si-${f}-${name}`} />)}</svg>

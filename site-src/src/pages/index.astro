@@ -7,6 +7,7 @@ import { buildMeta, hubJSON, hubFiles, CATEGORY_TEXT } from '../lib/hub-build';
 import ToolLogo from '../components/ToolLogo.tsx';
 import DashboardLayout from '../layouts/DashboardLayout.astro';
 import TopBar from '../components/TopBar.astro';
+import StyleIcon from '../components/StyleIcon.astro';
 // Featured section hidden. To bring it back, import it and render <FeaturedSection /> above the shelves.
 // import FeaturedSection from '../components/FeaturedSection.astro';
 import SearchModal from '../components/SearchModal.tsx';
@@ -51,12 +52,7 @@ const HERO_TOOLS = ['claude-code', 'chatgpt', 'cursor', 'gemini-cli', 'codex', '
 const heroTools = HERO_TOOLS.map((id) => hub.tools.find((t: any) => t.id === id)).filter(Boolean) as { id: string; name: string }[];
 const wizardTools = hub.tools.slice(0, 12).map((t: any) => ({ id: t.id, name: t.name }));
 const ROLE_ORDER = ['designer', 'video-motion', 'arabic-content', 'developer'];
-const ROLE_ICON: Record<string, string> = {
-  designer: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3a9 9 0 0 0 0 18c1 0 1.6-.8 1.3-1.7-.3-.9.3-1.8 1.3-1.8H17a4 4 0 0 0 4-4c0-5-4-10.5-9-10.5Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10.5" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.5" r="1.3" fill="currentColor"/></svg>',
-  'video-motion': '<svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="5" width="13" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 10 5-3v10l-5-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
-  'arabic-content': '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m13 7 4 4" stroke="currentColor" stroke-width="1.8"/></svg>',
-  developer: '<svg viewBox="0 0 24 24" width="22" height="22"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-};
+const ROLE_ICON: Record<string, string> = { designer: 'designer', 'video-motion': 'video', 'arabic-content': 'pen', developer: 'code' };
 const TYPE_TXT: Record<string, [string, string]> = { skill: ['Skill', 'سكل'], mcp: ['MCP', 'MCP'], agent: ['Agent', 'إيجنت'], prompt: ['Prompt', 'برومبت'], command: ['Command', 'أمر'], plugin: ['Plugin', 'إضافة'] };
 const liveItems = (hubJSON<any>('best.json', { all: [] }).all || []).slice(0, 14);
 const homePacks = hubJSON<{ id: string; en: string; ar: string; den: string; dar: string; items: unknown[] }[]>('packs.json', []);
@@ -202,18 +198,18 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
         <section class="ios-section" aria-labelledby="home-start">
           <h2 id="home-start" class="ios-section-h"><span class="ctm-en">Get started</span><span class="ctm-ar">ابدأ</span></h2>
           <ul class="ios-list">
-            <li class="ios-row"><span class="ios-ico" style="--ico:#0a84ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.35-4.35" /></svg></span>
+            <li class="ios-row"><span class="ios-ico" style="--ico:#0a84ff"><StyleIcon name="explore" size={19} /></span>
               <span class="ios-row-text"><a class="ios-row-title" href="/explore/"><span class="ctm-en">Explore everything</span><span class="ctm-ar">استكشف كل شي</span></a><span class="ios-row-sub"><span class="ctm-en">Filter by type, tool and category</span><span class="ctm-ar">فلتر حسب النوع والأداة والتصنيف</span></span></span>
-              <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></li>
-            <li class="ios-row"><span class="ios-ico" style="--ico:#30b0c7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2m6-10h2a5 5 0 0 1 0 10h-2M8 12h8" /></svg></span>
+              <StyleIcon name="chevron" size={14} class="ios-chev" /></li>
+            <li class="ios-row"><span class="ios-ico" style="--ico:#30b0c7"><StyleIcon name="link" size={19} /></span>
               <span class="ios-row-text"><a class="ios-row-title" href="/connect/"><span class="ctm-en">Connect your AI tool</span><span class="ctm-ar">اربط أداتك</span></a><span class="ios-row-sub"><span class="ctm-en">Claude, Cursor, VS Code over MCP</span><span class="ctm-ar">Claude و Cursor و VS Code عبر MCP</span></span></span>
-              <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></li>
-            <li class="ios-row"><span class="ios-ico" style="--ico:#34c759"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M6 6l2 2m8 8 2 2M6 18l2-2m8-8 2-2" /></svg></span>
+              <StyleIcon name="chevron" size={14} class="ios-chev" /></li>
+            <li class="ios-row"><span class="ios-ico" style="--ico:#34c759"><StyleIcon name="spark" size={19} /></span>
               <span class="ios-row-text"><a class="ios-row-title" href="/start/"><span class="ctm-en">New here? Start</span><span class="ctm-ar">جديد؟ ابدأ هنا</span></a><span class="ios-row-sub"><span class="ctm-en">Three questions, then your list</span><span class="ctm-ar">ثلاث أسئلة وتطلع لك قائمتك</span></span></span>
-              <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></li>
-            <li class="ios-row"><span class="ios-ico" style="--ico:#ff9500"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" /></svg></span>
+              <StyleIcon name="chevron" size={14} class="ios-chev" /></li>
+            <li class="ios-row"><span class="ios-ico" style="--ico:#ff9500"><StyleIcon name="list" size={19} /></span>
               <span class="ios-row-text"><a class="ios-row-title" href="/for/"><span class="ctm-en">Works with</span><span class="ctm-ar">يشتغل مع</span></a><span class="ios-row-sub" data-no-i18n>{heroTools.slice(0, 4).map((t) => t.name).join(' · ')} +{hub.tools.length - 4}</span></span>
-              <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></li>
+              <StyleIcon name="chevron" size={14} class="ios-chev" /></li>
           </ul>
         </section>
 
@@ -222,10 +218,10 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
             <h2 id="home-roles" class="ios-section-h"><span class="ctm-en">What's your role?</span><span class="ctm-ar">وش دورك؟</span></h2>
             <ul class="ios-list">
               {rolePacks.map((p, k) => (
-                <li class="ios-row"><span class="ios-ico" style={`--ico:${['#af52de', '#ff2d55', '#5856d6', '#ff9500'][k % 4]}`} set:html={ROLE_ICON[p.id] || ROLE_ICON.developer} aria-hidden="true" />
+                <li class="ios-row"><span class="ios-ico" style={`--ico:${['#af52de', '#ff2d55', '#5856d6', '#ff9500'][k % 4]}`} aria-hidden="true"><StyleIcon name={ROLE_ICON[p.id] || 'code'} size={19} /></span>
                   <span class="ios-row-text"><a class="ios-row-title" href={`/packs/${p.id}/`}><span class="ctm-en">{p.en}</span><span class="ctm-ar">{p.ar}</span></a>
                     <span class="ios-row-sub"><span class="ctm-en">{p.items.length} skills · one command</span><span class="ctm-ar">{p.items.length} سكلات · بأمر واحد</span></span></span>
-                  <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></li>
+                  <StyleIcon name="chevron" size={14} class="ios-chev" /></li>
               ))}
             </ul>
           </section>
@@ -248,7 +244,7 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
           <ul class="ios-list">
             {hubGoals.slice(0, 6).map((g) => (
               <li class="ios-row ios-row-plain"><span class="ios-row-text"><a class="ios-row-title" href={`/goals/${g.id}/`}><span class="ctm-en">{g.en}</span><span class="ctm-ar">{g.ar}</span></a></span>
-                <svg class="ios-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></li>
+                <StyleIcon name="chevron" size={14} class="ios-chev" /></li>
             ))}
           </ul>
         </section>

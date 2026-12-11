@@ -2,8 +2,11 @@
 // The style sheet (rendered once, in DashboardLayout). Buttons with data-style-open (in SkiloNav and TopBar) open it.
 // Lets each visitor pick the look of the whole site. The choice is kept in this browser (localStorage
 // 'skilo-style') and applied before the page paints by the inline script in DashboardLayout.
-// Each style is a block of CSS under html[data-style="..."] in styles/global.css.
+// Each style is a block of CSS under html[data-style="..."] in styles/global.css, with its own icon set
+// (lib/style-icons.ts); every option previews its icons.
 import { STYLES } from '../lib/styles';
+import { STYLE_FAMILY } from '../lib/style-icons';
+const PREVIEW = ['home', 'explore', 'topics', 'library', 'spark'];
 ---
 <dialog class="style-sheet" data-style-sheet aria-labelledby="style-sheet-h">
   <div class="style-sheet-head">
@@ -16,6 +19,7 @@ import { STYLES } from '../lib/styles';
       <li>
         <button type="button" class="style-opt" data-style-set={s.id} aria-pressed="false">
           <span class={`style-swatch sw-${s.id}`} aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class={`style-icons sir-${s.id}`} aria-hidden="true">{PREVIEW.map((n) => <svg class={`si-static sir-${s.id}`} viewBox="0 0 24 24" width="20" height="20" focusable="false"><use href={`#si-${STYLE_FAMILY[s.id]}-${n}`} /></svg>)}</span>
           <b><span class="ctm-en">{s.en}</span><span class="ctm-ar">{s.ar}</span></b>
           <small><span class="ctm-en">{s.den}</span><span class="ctm-ar">{s.dar}</span></small>
         </button>

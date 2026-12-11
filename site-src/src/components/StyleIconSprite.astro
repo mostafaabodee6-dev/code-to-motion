@@ -1,0 +1,12 @@
+---
+// All style icons as <symbol>s, once per page (DashboardLayout). StyleIcon.astro points at them with <use>.
+import { FAMILIES, ICON_NAMES, iconMarkup } from '../lib/style-icons';
+---
+<svg class="si-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="si-neon-grad" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22">
+      <stop offset="0" stop-color="#ff6ec4" /><stop offset=".55" stop-color="#c77dff" /><stop offset="1" stop-color="#5ee7ff" />
+    </linearGradient>
+  </defs>
+  {FAMILIES.map((f) => ICON_NAMES.map((n) => <symbol id={`si-${f}-${n}`} viewBox="0 0 24 24" set:html={iconMarkup(n, f)} />))}
+</svg>

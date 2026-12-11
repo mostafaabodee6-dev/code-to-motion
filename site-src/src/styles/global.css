@@ -2654,3 +2654,121 @@ html[data-style]:not([data-style="glass"]) {
 }
 html[lang="ar"][data-style="neon"] :is(.ios-large-title, .hub-h1, .ios-section-h, main h1) { font-family: var(--font-sans); }
 html[data-style="brutal"] .style-opt[aria-pressed="true"], html[data-style="minimal"] .style-opt[aria-pressed="true"] { background: var(--color-surface-3) !important; outline: 3px solid var(--color-accent-fill); outline-offset: 2px; }
+
+/* ═══════════════ Style icons ═══════════════
+   Every <StyleIcon> holds one <use> per icon family (lib/style-icons.ts). Only the family of the current
+   style shows, and each style draws it its own way: Liquid Glass rounded outlines, Classic iOS filled glyphs,
+   Material shapes, Minimal hairlines, Neon glowing circuit lines, Neo-brutalism yellow with black outline and
+   hard shadow, Clay puffy two-tone. The style sheet previews each set with .si-static.sir-<style>. */
+.si-sprite { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.si, .si-static { flex: none; overflow: visible; }
+.si use { display: none; }
+html:not([data-style]) .si .f-line, html[data-style="glass"] .si .f-line,
+html[data-style="ios"] .si .f-solid, html[data-style="clay"] .si .f-solid, html[data-style="material"] .si .f-m3,
+html[data-style="minimal"] .si .f-geo, html[data-style="brutal"] .si .f-geo, html[data-style="neon"] .si .f-neon { display: inline; }
+
+.si, .si-static.sir-glass { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html[data-style="ios"] .si, .si-static.sir-ios { fill: currentColor; stroke: none; fill-rule: evenodd; }
+html[data-style="clay"] .si, .si-static.sir-clay { fill: color-mix(in srgb, currentColor 26%, #fff); stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill-rule: evenodd;
+  filter: drop-shadow(0 1.5px 1px rgba(60, 64, 170, .35)); }
+html[data-style="material"] .si, .si-static.sir-material { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html[data-style="minimal"] .si, .si-static.sir-minimal { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: square; stroke-linejoin: miter; }
+html[data-style="brutal"] .si, .si-static.sir-brutal { fill: #ffd23f; stroke: #000; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; filter: drop-shadow(1.5px 1.5px 0 #000); }
+html[data-style="neon"] .si, .si-static.sir-neon { fill: none; stroke: url(#si-neon-grad) #ff6ec4; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px rgba(255, 46, 154, .9)) drop-shadow(0 0 5px rgba(123, 44, 255, .55)); }
+
+/* active tab: Liquid Glass fills the glyph as before; Neo-brutalism turns it white on its yellow pill */
+html:not([data-style]) .ios-tab.is-on:not(.ios-tab-line) .si, html[data-style="glass"] .ios-tab.is-on:not(.ios-tab-line) .si { fill: currentColor; }
+html[data-style="brutal"] .ios-tab.is-on .si { fill: #fff; }
+html[data-style="neon"] .ios-tab:not(.is-on) .si { opacity: .72; }
+html[data-style="clay"] .ios-tab:not(.is-on) .si { color: #7b7fb0; }
+
+/* list chevrons keep their quiet colour in every style */
+.si.ios-chev { color: var(--color-text-tertiary); }
+html:not([data-style]) .si.ios-chev, html[data-style="glass"] .si.ios-chev { stroke-width: 2.6; }
+html[data-style="brutal"] .si.ios-chev { filter: none; fill: #000; }
+
+/* preview row in the style sheet: each row is drawn on its own style's colours, whatever style is on now */
+.style-icons { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 6px 8px; border-radius: 10px; }
+.style-icons.sir-glass { background: linear-gradient(135deg, #e4ecff, #f1e6ff); color: #0071e3; }
+.style-icons.sir-ios { background: #f2f2f7; color: #007aff; }
+.style-icons.sir-material { background: #f3edf7; color: #6750a4; border-radius: 16px; }
+.style-icons.sir-minimal { background: #fff; color: #111; border: 1px solid #e5e5e5; border-radius: 6px; }
+.style-icons.sir-neon { background: #0b0720; box-shadow: inset 0 0 0 1px rgba(255, 46, 154, .35); }
+.style-icons.sir-brutal { background: #fff4d6; border: 2px solid #000; border-radius: 6px; box-shadow: 2px 2px 0 #000; }
+.style-icons.sir-clay { background: #eef0fb; color: #4b4fd6; border-radius: 14px; box-shadow: inset 2px 2px 5px rgba(255, 255, 255, .9), inset -2px -2px 5px rgba(91, 95, 230, .12); }
+
+/* ═══════════════ Per-style design ═══════════════
+   Beyond colours: each style gets its own icon tiles, type badges, headings, chips and background. */
+
+/* Classic iOS: grouped-list section captions, squircle tiles */
+html[data-style="ios"] .ios-section-h { font-size: 13px; font-weight: 400; color: var(--color-text-tertiary); padding: 0 16px; margin-bottom: 6px; }
+html[lang="en"][data-style="ios"] .ios-section-h { text-transform: uppercase; letter-spacing: .02em; }
+html[data-style="ios"] .ios-section-more { font-size: 13px; text-transform: none; }
+html[data-style="ios"] .ios-ico { border-radius: 7px; }
+html[data-style="ios"] .ios-shelf .hub-mark { border-radius: 16px; }
+
+/* Material 3: tonal circles, display title, accent section labels, pill buttons */
+html[data-style="material"] .ios-large-title { font-weight: 400; letter-spacing: 0; }
+html[data-style="material"] .ios-section-h { font-size: 14px; font-weight: 500; color: var(--color-accent); padding: 0 16px; }
+html[data-style="material"] .ios-ico { width: 34px; height: 34px; border-radius: 50%; background-color: color-mix(in srgb, var(--ico) 18%, var(--color-surface-1)) !important; color: color-mix(in srgb, var(--ico) 72%, #000); }
+html.dark[data-style="material"] .ios-ico { background-color: color-mix(in srgb, var(--ico) 26%, var(--color-surface-1)) !important; color: color-mix(in srgb, var(--ico) 60%, #fff); }
+html[data-style="material"] .hub-mark { background-color: color-mix(in srgb, var(--sk-t, #5b5675) 18%, var(--color-surface-1)) !important; color: color-mix(in srgb, var(--sk-t, #5b5675) 75%, #000); border-radius: 999px; }
+html.dark[data-style="material"] .hub-mark { background-color: color-mix(in srgb, var(--sk-t, #5b5675) 30%, var(--color-surface-1)) !important; color: color-mix(in srgb, var(--sk-t, #5b5675) 55%, #fff); }
+html[data-style="material"] .ios-shelf .hub-mark { border-radius: 50%; }
+html[data-style="material"] :is(.skilo-btn, .hub-btn, .ios-get, .style-sheet-done) { border-radius: 999px !important; }
+html[data-style="material"] :is(.ios-pills a, .hub-chips > *) { border-radius: 8px !important; border: 1px solid var(--color-border) !important; background: transparent !important; box-shadow: none !important; }
+html[data-style="material"] .ios-list { border-radius: 16px; }
+
+/* Minimal: no tiles, small spaced captions, outlined badges */
+html[data-style="minimal"] .ios-large-title { font-weight: 600; letter-spacing: -0.03em; }
+html[data-style="minimal"] .ios-section-h { font-size: 12px; font-weight: 600; color: var(--color-text-tertiary); padding: 0 2px; }
+html[lang="en"][data-style="minimal"] .ios-section-h { text-transform: uppercase; letter-spacing: .12em; }
+html[data-style="minimal"] .ios-ico { background: transparent !important; border: 0; border-radius: 0; width: 24px; }
+html[data-style="minimal"] .hub-mark { background: transparent !important; color: var(--color-text-primary) !important; border: 1px solid var(--color-text-primary); border-radius: 3px; font-weight: 500; }
+html[data-style="minimal"] .ios-shelf .hub-mark { border-radius: 4px; }
+html[data-style="minimal"] :is(.ios-pills a, .hub-chips > *:not(.is-on)) { background: transparent !important; border: 1px solid var(--color-border-strong) !important; box-shadow: none !important; }
+
+/* Neon: grid wallpaper, outlined glowing tiles and badges, glowing captions */
+html[data-style="neon"] body {
+  background: linear-gradient(rgba(123, 44, 255, .12) 1px, transparent 1px) 0 0 / 36px 36px, linear-gradient(90deg, rgba(123, 44, 255, .12) 1px, transparent 1px) 0 0 / 36px 36px,
+    radial-gradient(50% 40% at 90% 0, rgba(123, 44, 255, .55), transparent 70%), radial-gradient(45% 40% at 0 40%, rgba(255, 46, 154, .35), transparent 70%),
+    radial-gradient(50% 40% at 80% 100%, rgba(47, 107, 255, .3), transparent 70%), #0b0720 !important;
+  background-attachment: fixed !important; }
+html[data-style="neon"] .ios-ico { background: rgba(255, 255, 255, .03) !important; border: 1px solid color-mix(in srgb, var(--ico) 75%, transparent); border-radius: 9px;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ico) 55%, transparent), inset 0 0 8px color-mix(in srgb, var(--ico) 35%, transparent); }
+html[data-style="neon"] .hub-mark { background: rgba(11, 7, 32, .6) !important; color: #fff; border: 1px solid var(--sk-t, #ff2e9a);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--sk-t, #ff2e9a) 70%, transparent), inset 0 0 10px color-mix(in srgb, var(--sk-t, #ff2e9a) 40%, transparent);
+  text-shadow: 0 0 8px var(--sk-t, #ff2e9a); font-family: var(--font-mono); }
+html[data-style="neon"] .ios-section-h { color: #ff9bd8; }
+html[data-style="neon"] :is(.ios-pills a, .hub-chips > *:not(.is-on)) { background: rgba(20, 12, 51, .6) !important; border: 1px solid rgba(255, 46, 154, .45) !important; box-shadow: 0 0 10px rgba(255, 46, 154, .25) !important; }
+
+/* Neo-brutalism: dotted paper, sticker titles, colour-blocked chips, tilted badges */
+html[data-style="brutal"] body { background: radial-gradient(rgba(0, 0, 0, .16) 1.2px, transparent 1.5px) 0 0 / 18px 18px, #fff4d6 !important; }
+html[data-style="brutal"] .ios-large-title { font-weight: 900; text-shadow: 3px 3px 0 #ffd23f; }
+html[lang="en"][data-style="brutal"] .ios-section-h { text-transform: uppercase; }
+html[data-style="brutal"] .ios-section-h { font-weight: 900; }
+html[data-style="brutal"] .ios-ico { border-radius: 6px; box-shadow: 2px 2px 0 #000; }
+html[data-style="brutal"] .hub-mark { color: #000; background-color: #fff !important; border: 2px solid #000; border-radius: 6px; box-shadow: 2px 2px 0 #000; font-weight: 800; }
+html[data-style="brutal"] .ios-shelf li:nth-child(4n+1) .hub-mark { background-color: #ffd23f !important; transform: rotate(-3deg); }
+html[data-style="brutal"] .ios-shelf li:nth-child(4n+2) .hub-mark { background-color: #a0e7ff !important; transform: rotate(2deg); }
+html[data-style="brutal"] .ios-shelf li:nth-child(4n+3) .hub-mark { background-color: #ffb3d9 !important; transform: rotate(-2deg); }
+html[data-style="brutal"] .ios-shelf li:nth-child(4n) .hub-mark { background-color: #b8f2b0 !important; transform: rotate(3deg); }
+html[data-style="brutal"] .ios-shelf .hub-mark { box-shadow: 4px 4px 0 #000; }
+html[data-style="brutal"] .ios-pills a:nth-child(4n+1) { background: #ffd23f !important; }
+html[data-style="brutal"] .ios-pills a:nth-child(4n+2) { background: #a0e7ff !important; }
+html[data-style="brutal"] .ios-pills a:nth-child(4n+3) { background: #ffb3d9 !important; }
+html[data-style="brutal"] .ios-pills a:nth-child(4n) { background: #b8f2b0 !important; }
+html[data-style="brutal"] .ios-pills a { color: #000 !important; font-weight: 700; }
+
+/* Clay: rounded type, round puffy tiles, pastel chips */
+html[data-style="clay"] { --font-sans: ui-rounded, 'SF Pro Rounded', 'Nunito', 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+html[data-style="clay"] .ios-large-title { color: #3c3fbf; text-shadow: 0 3px 8px rgba(91, 95, 230, .25); font-weight: 800; }
+html[data-style="clay"] .ios-section-h { color: #3c3fbf; font-weight: 800; }
+html[data-style="clay"] .ios-ico { width: 32px; height: 32px; border-radius: 50%; }
+html[data-style="clay"] .ios-shelf .hub-mark { border-radius: 26px; }
+html[data-style="clay"] .ios-pills a:nth-child(4n+1) { background: #ffd6e0 !important; }
+html[data-style="clay"] .ios-pills a:nth-child(4n+2) { background: #d6ecff !important; }
+html[data-style="clay"] .ios-pills a:nth-child(4n+3) { background: #d9f5e1 !important; }
+html[data-style="clay"] .ios-pills a:nth-child(4n) { background: #fff1c9 !important; }
+html[data-style="clay"] .ios-pills a { color: #1f2040 !important; border: 0 !important; }
