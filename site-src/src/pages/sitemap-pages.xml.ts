@@ -100,7 +100,7 @@ export const GET: APIRoute = () => {
   }
 
 
-  for (const p of ['/explore/', '/categories/', '/collections/', '/originals/', '/prompts/', '/workflows/', '/prompt-builder/', '/sources/', '/docs/', '/faq/', '/changelog/', '/licenses/', '/privacy/', '/terms/', '/report/']) {
+  for (const p of ['/explore/', '/categories/', '/collections/', '/originals/', '/prompts/', '/workflows/', '/prompt-builder/', '/sources/', '/docs/', '/faq/', '/changelog/', '/licenses/', '/privacy/', '/terms/']) {
     urls.push(buildUrl(p, { priority: p === '/explore/' ? '0.9' : '0.6', changefreq: ['/explore/', '/sources/', '/collections/'].includes(p) ? 'daily' : 'monthly' }));
   }
   for (const g of hubGoalIds()) urls.push(buildUrl(`/goals/${g}/`, { priority: '0.8', changefreq: 'weekly' }));

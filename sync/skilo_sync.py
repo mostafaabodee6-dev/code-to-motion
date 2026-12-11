@@ -1019,6 +1019,29 @@ def indexable(i):
     # (links, search, sitemap-free) with noindex, so thin description-only pages do not dilute the site in search
     return i.get("q", 0) >= 60 and len(i.get("description") or "") >= 120
 
+def mark_copies(primary):
+    """Near-copies among indexable items: the same skill mirrored in several folders or sources (same type, title and
+    description, 90%+ the same text). dedupe() only catches exact copies; these near-copies made Google pick its own
+    canonical ("Duplicate, Google chose different canonical than user"). One page is kept; the others get
+    canon=<kept id> (rel=canonical to it, out of the sitemap, no noindex). Returns the number of pages marked."""
+    import difflib
+    norm = lambda s: re.sub(r"\s+", " ", s or "").strip().lower()
+    body = lambda c: norm(re.sub(r"^---\n[\s\S]*?\n---\n", "", c or ""))[:6000]
+    groups = {}
+    for i in primary:
+        i.pop("canon", None)
+        if i.get("static"): groups.setdefault((i["type"], norm(i["title"] or i["name"]), norm(i.get("description"))), []).append(i)
+    marked = 0
+    for grp in groups.values():
+        if len(grp) < 2: continue
+        grp.sort(key=lambda i: (TRUST_ORDER.get(i["source"]["id"], 50), -i.get("q", 0), -len(i.get("content") or ""), i["id"]))
+        keep = grp[0]; kb = body(keep.get("content"))
+        for o in grp[1:]:
+            ob = body(o.get("content"))
+            if kb and ob and difflib.SequenceMatcher(None, kb, ob, autojunk=False).ratio() >= 0.9:
+                o["canon"] = keep["id"]; o["static"] = False; marked += 1
+    return marked
+
 SITE = "https://skilo.site"
 def write_sitemaps(primary, report):
     """sitemap.xml (index) → sitemap-pages.xml (built by Astro) + sitemaps/items-N.xml (≤ 10,000 URLs each)."""
@@ -1227,6 +1250,7 @@ def write(report, items, only_partial=False):
         it["static"] = indexable(it)
         it["shard"] = shard_of(it["id"])
         shards.setdefault(it["shard"], []).append(it)
+    log(f"near-copies pointed at their kept page: {mark_copies(primary)}")
     for old in items_dir.glob("*.json"):
         if not re.match(r"^\d{4}\.json$", old.name) or int(old.stem) >= SHARDS: old.unlink()
     for n in range(SHARDS):

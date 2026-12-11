@@ -163,7 +163,11 @@ export function fillTemplate(tpl, it) {
     .replace('SKILOSSRTOKEN', renderItem(it))
     .replace('SKILOJSONTOKEN', safeJSON(it))
     .replace('SKILOLDTOKEN', safeJSON(jsonLd(it, url)));
-  if (!it.static) html = html.replace('<head>', '<head><meta name="robots" content="noindex, follow">');
+  // A near-copy of another item (same skill mirrored in another folder or source) points search engines at the
+  // kept page with rel=canonical instead of noindex, so Google does not have to pick a canonical itself.
+  const canon = typeof it.canon === 'string' && ID_RE.test(it.canon) && it.canon !== it.id ? it.canon : '';
+  if (!it.static && !canon) html = html.replace('<head>', '<head><meta name="robots" content="noindex, follow">');
+  if (canon) html = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${SITE}/i/${canon}/"`);
   if (it.local_page && it.source.url?.startsWith('/')) html = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${SITE}${esc(it.source.url)}"`);
   return html;
 }

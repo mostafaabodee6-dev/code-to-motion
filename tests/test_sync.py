@@ -168,6 +168,17 @@ class Items(unittest.TestCase):
         self.assertEqual(out[0]["also_in"][0]["source"], "13")
 
 
+    def test_near_copies_point_at_one_page(self):
+        text = "# Market research\n\n" + "Steps to size a market and read competitors. " * 30
+        a = {"id": "17-skill-skills-x", "type": "skill", "title": "X", "name": "x", "description": "d", "content": text, "static": True, "q": 70, "source": {"id": "17"}}
+        b = dict(a, id="17-skill-cursor-skills-x", content=text + " Cursor note.", source={"id": "17"})
+        c = dict(a, id="17-skill-other", content="# Other\n\n" + "Completely different body text here. " * 30)
+        self.assertEqual(S.mark_copies([b, a, c]), 1)
+        kept, copy = (a, b) if a.get("canon") is None else (b, a)
+        self.assertEqual(copy["canon"], kept["id"]); self.assertFalse(copy["static"]); self.assertTrue(kept["static"])
+        self.assertTrue(c["static"]); self.assertNotIn("canon", c)
+
+
 class Registry(unittest.TestCase):
     def test_86_sources(self):
         reg = json.loads((ROOT / "sync" / "sources.json").read_text())["sources"]

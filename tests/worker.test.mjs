@@ -96,3 +96,15 @@ test('mcp: search, get, scan report and install plan', async () => {
   res = await call('search_resources', { query: 'x'.repeat(500) });
   assert.equal(res.isError, true);
 });
+
+test('a near-copy points its canonical at the kept item and is not noindex', () => {
+  const it = { id: 'a-b', canon: 'c-d', type: 'skill', name: 'n', title: 'T', description: 'd', tags: [], compat: {}, install: {}, content: null,
+    source: { id: '01', name: 'S', repo: 'o/r', path: 'p', url: 'https://github.com/o/r' }, license: { spdx: 'MIT' }, static: false };
+  const tpl = '<html><head><title>SKILOTITLETOKEN</title><link rel="canonical" href="https://skilo.site/i/SKILOIDTOKEN/"></head><body>SKILOSSRTOKEN<script type="application/json">SKILOJSONTOKEN</script><script type="application/ld+json">SKILOLDTOKEN</script></body></html>';
+  let html = fillTemplate(tpl, it);
+  assert.ok(html.includes('<link rel="canonical" href="https://skilo.site/i/c-d/"'));
+  assert.ok(!html.includes('noindex'));
+  html = fillTemplate(tpl, { ...it, canon: 'BAD ID"><x' });
+  assert.ok(html.includes('<link rel="canonical" href="https://skilo.site/i/a-b/"'));
+  assert.ok(html.includes('noindex'));
+});

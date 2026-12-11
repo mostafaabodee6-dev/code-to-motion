@@ -386,11 +386,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://skilo.site/report/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/goals/motion-video/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
