@@ -19,6 +19,7 @@ const PREFIX = '/code-to-motion';
 const SITE = 'https://skilo.site';
 import { shardOf, SHARDS } from './shard.js';
 import { handleMcp } from './mcp.js';
+import { handleCopilotRuntime } from './assistant.js';
 export { shardOf };
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
 
@@ -225,6 +226,7 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (p === '/mcp' || p === '/mcp/' || p === '/mcp/health') return handleMcp(request, env);
+    if (p === '/api/assistant' || p === '/api/copilotkit' || p.startsWith('/api/copilotkit/')) return handleCopilotRuntime(request, env, ctx);
     if ((p === '/item/' || p === '/item') && url.searchParams.get('id')) {
       const id = url.searchParams.get('id').toLowerCase();
       if (ID_RE.test(id)) return Response.redirect(`${url.origin}/i/${id}/`, 301);

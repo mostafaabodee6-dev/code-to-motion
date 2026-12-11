@@ -1,0 +1,25 @@
+---
+// Floating "Ask Skilo" button. The CopilotKit chat (lib/assistant-app.tsx) is downloaded only on the first tap.
+---
+<button type="button" class="assistant-fab" data-assistant-open aria-label="Skilo assistant / مساعد Skilo">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" fill="currentColor" /></svg>
+  <span class="ctm-en">Ask</span><span class="ctm-ar">اسأل</span>
+</button>
+<script>
+  // The chat is a separate bundle in /assistant/ (built by assistant-build/build.mjs), fetched on the first tap only.
+  let loading: Promise<any> | null = null;
+  const load = () => {
+    if (!document.querySelector('link[data-assistant-css]')) {
+      const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/assistant/app.css'; l.dataset.assistantCss = ''; document.head.appendChild(l);
+    }
+    return import(/* @vite-ignore */ '/assistant/app.js' as string);
+  };
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('[data-assistant-open]');
+    if (!b) return;
+    b.setAttribute('aria-busy', 'true');
+    loading = loading || load();
+    loading.then((m) => { m.openAssistant(); b.removeAttribute('aria-busy'); })
+      .catch(() => { b.removeAttribute('aria-busy'); loading = null; });
+  });
+</script>

@@ -40,13 +40,25 @@ export const ASSETS = {
   },
 };
 
+// SKILO_FAKE_AI=1: a stand-in for Workers AI that streams a canned answer (think block + first catalog link),
+// so the assistant can be tested without a Cloudflare account.
+export const FAKE_AI = {
+  async run(model, { messages }) {
+    const link = (messages[0].content.match(/https:\/\/skilo\.site\/i\/[^\s]+/) || ['https://skilo.site/explore/'])[0];
+    const parts = ['<thi', 'nk>planning</think>', 'تمام! ', 'جرّب هذا: ', link];
+    const enc = new TextEncoder();
+    return new ReadableStream({ start(c) { for (const t of parts) c.enqueue(enc.encode(`data: ${JSON.stringify({ response: t })}\n\n`)); c.enqueue(enc.encode('data: [DONE]\n\n')); c.close(); } });
+  },
+};
+const ENV = { ASSETS, ...(process.env.SKILO_FAKE_AI ? { AI: FAKE_AI } : {}) };
+
 export function start(port = PORT) {
   const server = http.createServer(async (req, res) => {
     try {
       const url = `http://localhost:${port}${req.url}`;
       let body;
       if (!['GET', 'HEAD'].includes(req.method)) { const chunks = []; for await (const c of req) chunks.push(c); body = Buffer.concat(chunks); }
-      const r = await worker.fetch(new Request(url, { method: req.method, headers: req.headers, body }), { ASSETS }, { waitUntil() {} });
+      const r = await worker.fetch(new Request(url, { method: req.method, headers: req.headers, body }), ENV, { waitUntil() {} });
       const headers = {}; r.headers.forEach((v, k) => { headers[k] = v; });
       res.writeHead(r.status, headers);
       res.end(req.method === 'HEAD' ? undefined : Buffer.from(await r.arrayBuffer()));

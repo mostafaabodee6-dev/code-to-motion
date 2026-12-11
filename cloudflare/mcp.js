@@ -243,6 +243,7 @@ const SYN = {
   'روايات': ['novel', 'fiction'], 'رواية': ['novel', 'fiction'], 'الروايات': ['novel', 'fiction'],
   preplexity: ['perplexity'], perplexcity: ['perplexity'], powerpont: ['powerpoint'], nextjs: ['next.js'], 'next.js': ['nextjs'],
 };
+export async function searchCatalog(env, url, a) { return search(env, url, a); }
 async function search(env, url, a) {
   const ws = words(a.query || '');
   if (!ws.length) throw new UserError('query needs at least one word of 2+ letters');

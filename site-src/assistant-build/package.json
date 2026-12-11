@@ -1,0 +1,16 @@
+{
+  "name": "skilo-assistant-build",
+  "private": true,
+  "type": "module",
+  "description": "Builds /assistant/ (CopilotKit chat UI) for skilo.site",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@copilotkit/react-core": "1.92.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zod": "4.6.7",
+    "esbuild": "0.25.12"
+  }
+}
