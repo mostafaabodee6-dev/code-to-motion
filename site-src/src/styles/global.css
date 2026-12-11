@@ -2856,3 +2856,5 @@ html:not(.assistant-open) .skilo-assistant :is(button[aria-label="افتح ال�
   .home-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; align-items: start; }
   .home-col > .ios-section:first-child { margin-top: 30px; }
 }
+/* page sections sit in their own layer (z-index 1); while the sheet is open, let it rise above the tab bar and top bar */
+html.hub-sheet-on .hub-page > :not(.ctm-ascii-wrap) { z-index: auto; }
