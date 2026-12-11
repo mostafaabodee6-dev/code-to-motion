@@ -41,7 +41,19 @@ export function md(src) {
     if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; }
     if (list) { out.push(`<${list.tag}>${list.items.map((i) => `<li>${inline(i)}</li>`).join('')}</${list.tag}>`); list = null; }
   };
-  for (const line of lines) {
+  const cells = (l) => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+  for (let k = 0; k < lines.length; k++) {
+    const line = lines[k];
+    // GitHub-style table: a | row followed by a |---|---| separator row
+    if (!inCode && /^\s*\|.*\|\s*$/.test(line) && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(lines[k + 1] || '')) {
+      flush();
+      const head = cells(line); const rows = [];
+      k += 2;
+      while (k < lines.length && /^\s*\|.*\|\s*$/.test(lines[k])) { rows.push(cells(lines[k])); k++; }
+      k--;
+      out.push(`<div class="hub-table"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      continue;
+    }
     if (/^\s*```/.test(line)) {
       if (inCode) { out.push(`<pre dir="ltr"><code>${esc(code.join('\n'))}</code></pre>`); code = []; inCode = false; }
       else { flush(); inCode = true; }
@@ -74,6 +86,11 @@ const TYPE = {
   tool: ['Tool / library', 'أداة / مكتبة'], mod: ['Mod', 'مود'], loop: ['Loop', 'لوب'], template: ['Template', 'قالب'],
   example: ['Example', 'مثال'], tutorial: ['Tutorial', 'درس'], power: ['Power (Kiro)', 'باور (Kiro)'],
 };
+// Display names of the AI tools in an item's compat list (ids as in hub/meta.json "tools").
+const TOOL_NAMES = { 'claude-code': 'Claude Code', claude: 'Claude (app)', codex: 'OpenAI Codex', chatgpt: 'ChatGPT', 'gemini-cli': 'Gemini CLI',
+  cursor: 'Cursor', copilot: 'GitHub Copilot / VS Code', opencode: 'OpenCode', amp: 'Amp', roo: 'Roo Code', kiro: 'Kiro', goose: 'Goose',
+  junie: 'Junie', trae: 'TRAE', cline: 'Cline', continue: 'Continue', antigravity: 'Antigravity', windsurf: 'Windsurf', augment: 'Augment Code',
+  'qwen-code': 'Qwen Code', aider: 'Aider', flowise: 'Flowise', crewai: 'CrewAI' };
 const TYPE_PATH = { skill: 'skills', agent: 'agents', command: 'commands', mcp: 'mcp-servers', plugin: 'plugins', hook: 'hooks', workflow: 'workflows',
   prompt: 'prompts', setting: 'settings', instruction: 'instructions', template: 'templates', tool: 'tools', example: 'examples', tutorial: 'tutorials', power: 'powers' };
 
@@ -91,33 +108,35 @@ export function renderItem(it) {
   const t = TYPE[it.type] || [it.type, it.type];
   const name = it.title || it.name;
   const parts = [];
-  parts.push(`<nav class="hub-crumbs" aria-label="Breadcrumb"><a href="/explore/">Explore</a><span aria-hidden="true">/</span><a href="/${TYPE_PATH[it.type] || 'explore'}/">${esc(t[0])}</a></nav>`);
+  parts.push(`<nav class="hub-crumbs" aria-label="Breadcrumb"><a href="/explore/">استكشف</a><span aria-hidden="true">/</span><a href="/${TYPE_PATH[it.type] || 'explore'}/">${esc(t[1])}</a></nav>`);
   parts.push(`<header class="hub-item-head"><div><h1 dir="auto">${esc(name)}</h1>`);
   if (it.ar) parts.push(`<p class="hub-item-desc" dir="rtl" lang="ar">${esc(it.ar)}</p>`);
-  parts.push(`<p class="hub-item-desc" dir="auto" lang="en">${esc(it.description || '')}</p>`);
+  // With an Arabic description the original English one is folded under «الوصف الأصلي»
+  if (it.ar && it.description) parts.push(`<details class="hub-orig"><summary>الوصف الأصلي</summary><p class="hub-item-desc" dir="ltr" lang="en">${esc(it.description)}</p></details>`);
+  else parts.push(`<p class="hub-item-desc" dir="auto" lang="en">${esc(it.description || '')}</p>`);
   const tags = (it.tags || []).slice(0, 8).map((x) => `<a class="hub-tag" rel="nofollow" href="/explore/?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join('');
-  parts.push(`<p class="hub-tags"><span class="hub-badge">${esc(t[0])} · ${esc(t[1])}</span>${it.deprecated ? '<span class="hub-badge hub-badge-warn">Deprecated</span>' : ''}${tags}</p></div></header>`);
-  if (it.caution && it.caution.length) parts.push(`<div class="hub-warn" role="note"><strong>Check before using:</strong> ${esc(it.caution.join(' · '))}.</div>`);
+  parts.push(`<p class="hub-tags"><span class="hub-badge">${esc(t[0])} · ${esc(t[1])}</span>${it.deprecated ? '<span class="hub-badge hub-badge-warn">متوقف في المصدر</span>' : ''}${tags}</p></div></header>`);
+  if (it.caution && it.caution.length) parts.push(`<div class="hub-warn" role="note"><strong>انتبه قبل الاستخدام:</strong> ${esc(it.caution.join(' · '))}.</div>`);
   const inst = installText(it);
-  if (inst) parts.push(`<section class="hub-panel"><h2>Install</h2><div class="hub-code"><pre dir="ltr"><code>${esc(inst)}</code></pre></div></section>`);
+  if (inst) parts.push(`<section class="hub-panel"><h2>التثبيت</h2><div class="hub-code"><pre dir="ltr"><code>${esc(inst)}</code></pre></div></section>`);
   const compat = Object.entries(it.compat || {}).filter(([, v]) => v === 'native' || v === 'compatible');
-  if (compat.length) parts.push(`<section class="hub-panel"><h2>Works with</h2><p>${compat.map(([k, v]) => `${esc(k)} (${esc(v)})`).join(', ')}</p></section>`);
-  if (it.content && it.type !== 'workflow') parts.push(`<section class="hub-panel"><h2>Content</h2><div class="markdown-body hub-md" dir="auto">${md(it.content.slice(0, 40000))}</div></section>`);
-  else parts.push(`<section class="hub-panel"><p class="hub-muted">This item's license does not let Skilo republish its content, so only its description and a link to the source are shown.</p></section>`);
-  parts.push(`<section class="hub-panel hub-facts"><h2>Source and license</h2><dl><dt>Source</dt><dd><a href="/sources/${esc(it.source.id)}/">${esc(it.source.name)}</a></dd>` +
-    `<dt>Original</dt><dd><a href="${esc(it.source.url)}" rel="noopener nofollow" dir="ltr">${esc(it.source.repo ? `${it.source.repo}/${it.source.path || ''}` : it.source.url)}</a></dd>` +
-    `<dt>License</dt><dd>${esc(it.license?.spdx || 'Unknown')}</dd></dl></section>`);
+  if (compat.length) parts.push(`<section class="hub-panel"><h2>يشتغل مع</h2><p dir="ltr">${compat.map(([k, v]) => `${esc(TOOL_NAMES[k] || k)}${v === 'compatible' ? ' (compatible)' : ''}`).join(' · ')}</p></section>`);
+  if (it.content && it.type !== 'workflow') parts.push(`<section class="hub-panel"><h2>المحتوى</h2><div class="markdown-body hub-md" dir="auto" lang="en">${md(it.content.slice(0, 40000))}</div></section>`);
+  else parts.push(`<section class="hub-panel"><p class="hub-muted">رخصة هذا العنصر ما تسمح لـ Skilo بإعادة نشر محتواه، فتلقى هنا وصفه ورابط مصدره بس.</p></section>`);
+  parts.push(`<section class="hub-panel hub-facts"><h2>المصدر والرخصة</h2><dl><dt>المصدر</dt><dd><a href="/sources/${esc(it.source.id)}/">${esc(it.source.name)}</a></dd>` +
+    `<dt>الأصل</dt><dd><a href="${esc(it.source.url)}" rel="noopener nofollow" dir="ltr">${esc(it.source.repo ? `${it.source.repo}/${it.source.path || ''}` : it.source.url)}</a></dd>` +
+    `<dt>الرخصة</dt><dd dir="ltr">${esc(it.license?.spdx || 'Unknown')}</dd></dl></section>`);
   // What Skilo itself adds on top of the source: the checks it ran, in words (unique to this page)
-  const SCAN = { clean: 'No risky patterns found by the static scan', warn: 'The static scan found something to read before use', blocked: 'Blocked by the static scan', unscanned: 'Not scanned' };
+  const SCAN = { clean: 'ما لقى الفحص أي نمط خطر', warn: 'الفحص لقى شي يستاهل تقراه قبل الاستخدام', blocked: 'محظور من الفحص', unscanned: 'ما انفحص' };
   const sc = (it.scan && it.scan.s) || 'unscanned';
-  const facts = [`<dt>Security scan</dt><dd>${esc(SCAN[sc] || SCAN.unscanned)}</dd>`,
-    `<dt>Can be installed</dt><dd>${compat.length ? `Yes, in ${compat.length} AI tool${compat.length > 1 ? 's' : ''}` : 'Use it from its source'}</dd>`,
-    `<dt>Full text on Skilo</dt><dd>${it.content ? 'Yes, under its license' : 'No, description and source link only'}</dd>`];
-  if (typeof it.source?.stars === 'number') facts.push(`<dt>Repository stars</dt><dd>${it.source.stars.toLocaleString('en-US')}</dd>`);
-  if (it.updated) facts.push(`<dt>Last change seen</dt><dd>${esc(String(it.updated).slice(0, 10))}</dd>`);
-  parts.push(`<section class="hub-panel hub-facts"><h2>What Skilo checked</h2><dl>${facts.join('')}</dl><p class="hub-small"><a href="/docs/security-scan/">How the scan works</a></p></section>`);
-  if (Array.isArray(it.topics) && it.topics.length) parts.push(`<section class="hub-panel"><h2>Topics</h2><p class="hub-tags">${it.topics.map((x) => `<a class="hub-tag" href="/topics/${encodeURIComponent(x[0])}/">${esc(x[1])} · <span lang="ar" dir="rtl">${esc(x[2])}</span></a>`).join('')}</p></section>`);
-  if (Array.isArray(it.related) && it.related.length) parts.push(`<section class="hub-panel"><h2>Similar items</h2><ul class="hub-related">${it.related.slice(0, 6).map((r) => `<li><a href="/i/${encodeURIComponent(r.id)}/"><b dir="auto">${esc(r.n)}</b>${r.d ? `<span class="hub-related-d" dir="auto">${esc(r.d)}</span>` : ''}</a></li>`).join('')}</ul></section>`);
+  const facts = [`<dt>الفحص الأمني</dt><dd>${esc(SCAN[sc] || SCAN.unscanned)}</dd>`,
+    `<dt>ينثبت في</dt><dd>${compat.length ? `${compat.length} أداة ذكاء اصطناعي` : 'استخدمه من مصدره'}</dd>`,
+    `<dt>النص كامل في Skilo</dt><dd>${it.content ? 'نعم، حسب رخصته' : 'لا، الوصف ورابط المصدر بس'}</dd>`];
+  if (typeof it.source?.stars === 'number') facts.push(`<dt>نجوم المستودع</dt><dd>${it.source.stars.toLocaleString('en-US')}</dd>`);
+  if (it.updated) facts.push(`<dt>آخر تحديث شفناه</dt><dd dir="ltr">${esc(String(it.updated).slice(0, 10))}</dd>`);
+  parts.push(`<section class="hub-panel hub-facts"><h2>وش فحص Skilo</h2><dl>${facts.join('')}</dl><p class="hub-small"><a href="/docs/security-scan/">كيف يشتغل الفحص</a></p></section>`);
+  if (Array.isArray(it.topics) && it.topics.length) parts.push(`<section class="hub-panel"><h2>المواضيع</h2><p class="hub-tags">${it.topics.map((x) => `<a class="hub-tag" href="/topics/${encodeURIComponent(x[0])}/">${esc(x[1])} · <span lang="ar" dir="rtl">${esc(x[2])}</span></a>`).join('')}</p></section>`);
+  if (Array.isArray(it.related) && it.related.length) parts.push(`<section class="hub-panel"><h2>عناصر مشابهة</h2><ul class="hub-related">${it.related.slice(0, 6).map((r) => `<li><a href="/i/${encodeURIComponent(r.id)}/"><b dir="auto">${esc(r.n)}</b>${r.d ? `<span class="hub-related-d" dir="auto">${esc(r.d)}</span>` : ''}</a></li>`).join('')}</ul></section>`);
   return parts.join('\n');
 }
 
@@ -129,7 +148,7 @@ function jsonLd(it, url) {
     '@graph': [
       {
         '@type': learning ? 'LearningResource' : 'SoftwareSourceCode',
-        name: it.title || it.name, description: it.description || undefined, url,
+        name: it.title || it.name, description: it.ar || it.description || undefined, url,
         ...(learning ? { learningResourceType: t[0] } : { codeRepository: it.source.url, programmingLanguage: undefined }),
         license: it.license?.spdx && !/Unknown|See /.test(it.license.spdx) ? it.license.spdx : undefined,
         isBasedOn: it.source.url, keywords: (it.tags || []).join(', ') || undefined,
@@ -141,8 +160,8 @@ function jsonLd(it, url) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Explore', item: `${SITE}/explore/` },
-          { '@type': 'ListItem', position: 2, name: t[0], item: `${SITE}/${TYPE_PATH[it.type] || 'explore'}/` },
+          { '@type': 'ListItem', position: 1, name: 'استكشف', item: `${SITE}/explore/` },
+          { '@type': 'ListItem', position: 2, name: t[1] || t[0], item: `${SITE}/${TYPE_PATH[it.type] || 'explore'}/` },
           { '@type': 'ListItem', position: 3, name: it.title || it.name, item: url },
         ],
       },
@@ -155,8 +174,8 @@ const safeJSON = (o) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u20
 export function fillTemplate(tpl, it) {
   const url = `${SITE}/i/${it.id}/`;
   const t = TYPE[it.type] || [it.type, it.type];
-  const title = `${it.title || it.name} — ${t[0]} · Skilo`;
-  const desc = (it.description || it.ar || `${it.title || it.name} from ${it.source.name}.`).replace(/\s+/g, ' ').slice(0, 158);
+  const title = `${it.title || it.name} — ${t[1]} · Skilo`;
+  const desc = ([it.ar, it.description].filter(Boolean).join(' ') || `${it.title || it.name} from ${it.source.name}.`).replace(/\s+/g, ' ').slice(0, 158);
   let html = tpl
     .replaceAll('SKILOTITLETOKEN', esc(title))
     .replaceAll('SKILODESCTOKEN', esc(desc))

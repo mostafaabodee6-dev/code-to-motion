@@ -42,9 +42,7 @@ export interface HomePageMeta {
 }
 
 /**
- * Home page title/description with the catalog total (sum of the component
- * types in counts.json, see totalComponents). Rounded down to the ten so the
- * title does not change on every added component.
+ * Home page title/description with the catalog total (all Skilo hub items, hub.total).
  */
 export function homePageMeta(total: number | undefined): HomePageMeta {
   if (!total || !Number.isFinite(total) || total < 10) {
@@ -56,10 +54,13 @@ export function homePageMeta(total: number | undefined): HomePageMeta {
         'CLI tool and catalog of Claude Code components: agents, commands, skills, settings, hooks, and MCP integrations.',
     };
   }
-  const n = `${formatCount(Math.floor(total / 10) * 10)}+`;
+  // Rounded down (to the thousand once the catalog is large) so the title does not change on every sync.
+  const step = total >= 10000 ? 1000 : 10;
+  const n = `${formatCount(Math.floor(total / step) * step)}+`;
+  // Kept short: Google shows about 60 characters of a title and about 160 of a description.
   return {
-    title: `Skilo — سكلز Claude وسيرفرات MCP وبرومبتات بالعربي | ${n} AI skills, MCP servers & agents`,
-    description: `مكتبة مجانية بالعربي والإنجليزي فيها ${n} سكل ووكيل وسيرفر MCP وبرومبت لـ Claude و Cursor و Codex و Gemini، لكل عنصر مصدره وترخيصه وفحص أمان. Free catalog of ${n} AI skills, agents, MCP servers and prompts for Claude Code, Cursor, Codex and Gemini.`,
-    schemaDescription: `CLI tool and catalog of Claude Code components. Over ${n.slice(0, -1)} agents, commands, skills, settings, hooks, and MCP integrations.`,
+    title: `Skilo | ${n} سكل وبرومبت وسيرفر MCP بالعربي`,
+    description: `فهرس مجاني فيه ${n} سكل وبرومبت وإيجنت وسيرفر MCP لـ Claude وCursor وCodex وGemini، لكل عنصر مصدره وترخيصه وفحص أمان. Free AI skills and MCP catalog.`,
+    schemaDescription: `Free catalog of ${n} AI skills, prompts, agents and MCP servers for Claude, Cursor, Codex and Gemini, each with its source, license and a security scan.`,
   };
 }

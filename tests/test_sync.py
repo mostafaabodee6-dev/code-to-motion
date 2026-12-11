@@ -150,8 +150,11 @@ class Items(unittest.TestCase):
         self.assertTrue(S.compat_for("skill"))
 
     def test_indexable(self):
-        base = {"content": "# Title\n\n" + "Real instructions. " * 30, "description": "", "caution": []}
+        base = {"content": "# Title\n\n" + "Real instructions. " * 30, "description": "", "caution": [], "ar": "وصف عربي"}
         self.assertTrue(S.indexable(base))
+        # copied text with no Arabic description adds nothing of Skilo's own: not indexed
+        self.assertFalse(S.indexable(dict(base, ar="")))
+        self.assertFalse(S.indexable({k: v for k, v in base.items() if k != "ar"}))
         # thin pages: a few words or a bare JSON manifest only count with a strong description
         self.assertFalse(S.indexable(dict(base, content="x")))
         self.assertFalse(S.indexable(dict(base, content='{"name": "p", "version": "1.0.0"}' + " " * 500)))

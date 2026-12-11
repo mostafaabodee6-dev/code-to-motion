@@ -48,13 +48,25 @@ test('item page has real HTML, canonical, Open Graph and JSON-LD', async () => {
   const r = await get('/i/01-skill-skills-pdf-skill-md/');
   assert.equal(r.status, 200);
   const html = await r.text();
-  assert.match(html, /<title>PDF Processing Guide — Skill · Skilo<\/title>/);
+  assert.match(html, /<title>PDF Processing Guide — سكل · Skilo<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/skilo\.site\/i\/01-skill-skills-pdf-skill-md\/"/);
   assert.match(html, /<meta property="og:title"/);
   assert.match(html, /"@type":"SoftwareSourceCode"/);
   assert.match(html, /<h1 dir="auto">PDF Processing Guide<\/h1>/);
   assert.ok(!/TOKEN/.test(html));
   assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+});
+
+test('item Markdown tables render as tables, and the English description folds under an Arabic one', async () => {
+  const { md, renderItem } = await import('../cloudflare/worker.js');
+  const t = md('| File | Purpose |\n|------|---------|\n| `SKILL.md` | This file |\n\nafter');
+  assert.match(t, /<table><thead><tr><th>File<\/th><th>Purpose<\/th><\/tr><\/thead><tbody><tr><td><code>SKILL.md<\/code><\/td><td>This file<\/td><\/tr><\/tbody><\/table>/);
+  assert.match(t, /<p>after<\/p>/);
+  const it = { id: 'a-b', type: 'skill', name: 'n', title: 'T', description: 'English text', ar: 'نص عربي', tags: [], compat: { 'claude-code': 'native' }, install: {}, content: null,
+    source: { id: '01', name: 'S', url: 'https://example.com' }, license: { spdx: 'MIT' } };
+  const h = renderItem(it);
+  assert.match(h, /<details class="hub-orig"><summary>الوصف الأصلي<\/summary>/);
+  assert.match(h, /Claude Code/);
 });
 
 // Skilo MCP server (/mcp): JSON-RPC over HTTP, read-only tools

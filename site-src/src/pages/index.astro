@@ -61,7 +61,7 @@ const hubGoals = hubJSON<{ id: string; en: string; ar: string }[]>('goals.json',
 const HOME_TOPICS = ['canva', 'excel', 'powerpoint', 'pdf', 'seo', 'figma', 'notion', 'python', 'arabic', 'n8n'];
 const hubTopics = (() => { const all = hubJSON<{ topics: { id: string; en: string; ar: string }[] }>('topics.json', { topics: [] }).topics; return HOME_TOPICS.map((id) => all.find((t) => t.id === id)).filter(Boolean) as { id: string; en: string; ar: string }[]; })();
 const hubCols = hubJSON<{ id: string; en: string; ar: string; den: string; dar: string; items: unknown[] }[]>('collections.json', []);
-const meta = homePageMeta(counted);
+const meta = homePageMeta(hub.total);
 
 // ---- Shelves, computed at build time (the catalog and trending workflows
 // dispatch a deploy after every regeneration). See lib/home-shelves.ts.

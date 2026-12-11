@@ -1011,6 +1011,10 @@ def indexable(i):
     """An item page Google may index: no caution flags, not a copy of a page that already exists on the site,
     and enough text of its own (the copied content, or a real description)."""
     if i.get("caution") or i.get("blocked") or i.get("local_page") or i.get("original") or i.get("deprecated"): return False
+    # Without an Arabic description the page is only a copy of text that already lives on GitHub (and on many other
+    # catalogs), which is what Search Console reported as "Crawled - currently not indexed". Those pages stay reachable
+    # with noindex, follow and out of the sitemap; each one joins the index once it gets an Arabic description.
+    if not (i.get("ar") or "").strip(): return False
     if i.get("policy") in ("METADATA_ONLY", "LINK_ONLY") and not i.get("content"): return False   # discovery entries stay out of the index
     c = (i.get("content") or "").strip()
     # real text of its own: at least 400 characters and not a bare JSON manifest (plugin.json and the like)
