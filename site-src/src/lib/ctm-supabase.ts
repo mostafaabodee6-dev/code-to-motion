@@ -262,16 +262,26 @@ export function initViews() {
   try {
     // Count people, not automated browsers: skip webdriver/headless/crawler user agents and pages opened in the background.
     const ua = navigator.userAgent || '';
-    if ((navigator as any).webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|prerender|python|curl|wget|playwright|puppeteer|phantom/i.test(ua)) return;
-    if (document.visibilityState === 'hidden') return;
+    if ((navigator as any).webdriver || /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|prerender|python|curl|wget|playwright|puppeteer|phantom|google-inspectiontool|gptbot|claude|perplexity|bytespider|facebookexternalhit|semrush|ahrefs/i.test(ua)) return;
+    if (document.visibilityState === 'hidden' || window.outerWidth === 0 || !(navigator.languages && navigator.languages.length)) return;
     let v = localStorage.getItem('ctm-visitor');
     if (!v) { v = crypto.randomUUID().replace(/-/g, ''); localStorage.setItem('ctm-visitor', v); }
     const path = location.pathname;
     const seen = JSON.parse(sessionStorage.getItem('ctm-viewed') || '{}');
     if (seen[path] && Date.now() - seen[path] < 24 * 60 * 60 * 1000) return;
-    seen[path] = Date.now();
-    sessionStorage.setItem('ctm-viewed', JSON.stringify(seen));
-    sb().rpc('ctm_track_view', { p_path: path, p_visitor: v }).then(() => {}, () => {});
+    // A person scrolls, taps or types, or at least stays a while; crawlers that run scripts load a page and leave.
+    // So the view is sent on the first real interaction, or after 12 seconds with the page in front.
+    const evs = ['pointerdown', 'keydown', 'scroll', 'touchstart', 'wheel'] as const;
+    let sent = false, timer: any = null;
+    const send = () => {
+      if (sent) return; sent = true; clearTimeout(timer);
+      evs.forEach((e) => removeEventListener(e, send));
+      seen[path] = Date.now();
+      try { sessionStorage.setItem('ctm-viewed', JSON.stringify(seen)); } catch {}
+      sb().rpc('ctm_track_view', { p_path: path, p_visitor: v }).then(() => {}, () => {});
+    };
+    evs.forEach((e) => addEventListener(e, send, { once: true, passive: true }));
+    timer = setTimeout(() => { if (document.visibilityState === 'visible') send(); }, 12000);
   } catch { /* ignore */ }
 }
 

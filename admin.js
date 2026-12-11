@@ -120,7 +120,7 @@ async function loadStats() {
   const max = Math.max(1, ...data.daily.map(d => d.views));
   box.innerHTML = `
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px">
-      ${card('كل الزيارات', data.total)}${card('اليوم', data.today)}${card('آخر 7 أيام', data.week)}
+      ${card('كل الزيارات', data.total)}${card('اليوم', data.today)}${card('آخر 7 أيام', data.week)}${data.week_clean != null ? card('آخر 7 أيام بدون الروبوتات', data.week_clean) : ''}
       ${card('زوار مختلفين (7 أيام)', data.week_visitors)}${card('زوار مختلفين (الكل)', data.visitors)}${card('نسخ أوامر التثبيت', data.downloads)}
     </div>
     <h4 style="margin:10px 0 6px">آخر 14 يوم</h4>
@@ -131,6 +131,8 @@ async function loadStats() {
     ${data.top_pages.length ? `<table><thead><tr><th>الصفحة</th><th>الزيارات</th></tr></thead><tbody>${data.top_pages.map(r => `<tr><td class="mono" dir="ltr">${esc(r.path.replace('/code-to-motion', '') || '/')}</td><td>${n(r.views)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه بيانات للحين</div>'}
     <h4 style="margin:16px 0 6px">أكثر المكونات تحميلًا</h4>
     ${data.top_downloads.length ? `<table><thead><tr><th>المكون</th><th>التحميلات</th></tr></thead><tbody>${data.top_downloads.map(r => `<tr><td class="mono" dir="ltr">${esc(r.key)}</td><td>${n(r.n)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه تحميلات للحين</div>'}
+    <h4 style="margin:16px 0 6px">المساعد «اسأل» (آخر 14 يوم)</h4>
+    ${Array.isArray(data.assistant) ? (data.assistant.length ? `<table><thead><tr><th>اليوم</th><th>أسئلة</th><th>جاوب</th><th>فشل</th><th>وصل الحد المجاني</th><th>رسائل كثيرة بسرعة</th></tr></thead><tbody>${data.assistant.map(r => `<tr><td class="mono">${esc(r.day)}</td><td>${n(r.questions)}</td><td>${n(r.answered)}</td><td>${n(r.failed)}</td><td>${n(r.limit_hits)}</td><td>${n(r.rate_hits)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">ما فيه أسئلة للحين</div>') : '<div class="empty">العداد يشتغل بعد تحديث قاعدة البيانات</div>'}
     <h4 style="margin:16px 0 6px">كلمات بحثوا عنها وما لقوا شي (30 يوم)</h4>
     <div id="misses"><div class="empty">جاري التحميل…</div></div>`;
   const m = await sb.rpc('ctm_search_misses_top', {p_days: 30});

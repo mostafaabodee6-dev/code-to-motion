@@ -22,4 +22,17 @@
     loading.then((m) => { m.openAssistant(); b.removeAttribute('aria-busy'); })
       .catch(() => { b.removeAttribute('aria-busy'); loading = null; });
   });
+  // On phones the button would sit over the content, so it slides away while reading down and comes back on scroll up.
+  const fab = document.querySelector<HTMLElement>('.assistant-fab');
+  if (fab) {
+    let lastY = window.scrollY, ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY, d = y - lastY;
+        if (Math.abs(d) > 8) { fab.classList.toggle('is-tucked', d > 0 && y > 120); lastY = y; }
+        ticking = false;
+      });
+    }, { passive: true });
+  }
 </script>

@@ -51,7 +51,7 @@ export function md(src) {
       k += 2;
       while (k < lines.length && /^\s*\|.*\|\s*$/.test(lines[k])) { rows.push(cells(lines[k])); k++; }
       k--;
-      out.push(`<div class="hub-table"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      out.push(`<div class="hub-table-wrap"><table class="hub-table"><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
       continue;
     }
     if (/^\s*```/.test(line)) {
@@ -118,7 +118,7 @@ export function renderItem(it) {
   parts.push(`<p class="hub-tags"><span class="hub-badge">${esc(t[0])} · ${esc(t[1])}</span>${it.deprecated ? '<span class="hub-badge hub-badge-warn">متوقف في المصدر</span>' : ''}${tags}</p></div></header>`);
   if (it.caution && it.caution.length) parts.push(`<div class="hub-warn" role="note"><strong>انتبه قبل الاستخدام:</strong> ${esc(it.caution.join(' · '))}.</div>`);
   const inst = installText(it);
-  if (inst) parts.push(`<section class="hub-panel"><h2>التثبيت</h2><div class="hub-code"><pre dir="ltr"><code>${esc(inst)}</code></pre></div></section>`);
+  if (inst) parts.push(`<section class="hub-panel"><h2>التثبيت</h2><div class="hub-code${inst.includes("\n") ? "" : " hub-code-line"}"><pre dir="ltr" tabindex="0"><code>${esc(inst)}</code></pre></div></section>`);
   const compat = Object.entries(it.compat || {}).filter(([, v]) => v === 'native' || v === 'compatible');
   if (compat.length) parts.push(`<section class="hub-panel"><h2>يشتغل مع</h2><p dir="ltr">${compat.map(([k, v]) => `${esc(TOOL_NAMES[k] || k)}${v === 'compatible' ? ' (compatible)' : ''}`).join(' · ')}</p></section>`);
   if (it.content && it.type !== 'workflow') parts.push(`<section class="hub-panel"><h2>المحتوى</h2><div class="markdown-body hub-md" dir="auto" lang="en">${md(it.content.slice(0, 40000))}</div></section>`);

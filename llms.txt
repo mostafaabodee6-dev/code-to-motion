@@ -13,31 +13,31 @@ Not a fit: general questions about Claude Code itself (use https://code.claude.c
 
 ## How an agent should use it
 
-1. Search the catalog: GET https://www.aitmpl.com/api/v1/catalog/{type}.json (one type, e.g. skills) or https://www.aitmpl.com/api/v1/catalog.json (everything). Each entry has id, name, category, description, downloads, install.command and urls.
-2. Read a component's full file before recommending it: GET https://www.aitmpl.com/component-content/{type}/{category}/{name}.json, where {category}/{name} is `path` without its extension and {type} is plural (agents, commands, skills, ...).
+1. Search the catalog: GET https://skilo.site/api/v1/catalog/{type}.json (one type, e.g. skills) or https://skilo.site/api/v1/catalog.json (everything). Each entry has id, name, category, description, downloads, install.command and urls.
+2. Read a component's full file before recommending it: GET https://skilo.site/component-content/{type}/{category}/{name}.json, where {category}/{name} is `path` without its extension and {type} is plural (agents, commands, skills, ...).
 3. Install it from the project root: `npx claude-code-templates@latest --agent {category}/{name}` (use the flag for its type, below). Several flags can be combined in one command.
 4. Hooks, MCP servers and mods run code with local permissions: show the user the component's content before installing them.
 
 ## Component types
 
-- [Skills](https://www.aitmpl.com/skills): 990 components, install with `--skill`
-- [Agents](https://www.aitmpl.com/agents): 424 components, install with `--agent`
-- [Slash commands](https://www.aitmpl.com/commands): 288 components, install with `--command`
-- [MCP server configurations](https://www.aitmpl.com/mcps): 173 components, install with `--mcp`
-- [Settings](https://www.aitmpl.com/settings): 88 components, install with `--setting`
-- [Hooks](https://www.aitmpl.com/hooks): 65 components, install with `--hook`
-- [Loops](https://www.aitmpl.com/loops): 18 components, install with `--loop`
-- [Mods (function-hooks plugins)](https://www.aitmpl.com/mods): 51 components, install with `--mod`
+- [Skills](https://skilo.site/skills): 990 components, install with `--skill`
+- [Agents](https://skilo.site/agents): 424 components, install with `--agent`
+- [Slash commands](https://skilo.site/commands): 288 components, install with `--command`
+- [MCP server configurations](https://skilo.site/mcps): 173 components, install with `--mcp`
+- [Settings](https://skilo.site/settings): 88 components, install with `--setting`
+- [Hooks](https://skilo.site/hooks): 65 components, install with `--hook`
+- [Loops](https://skilo.site/loops): 18 components, install with `--loop`
+- [Mods (function-hooks plugins)](https://skilo.site/mods): 51 components, install with `--mod`
 
 ## API and machine-readable data
 
-- [Catalog API v1](https://www.aitmpl.com/developers/catalog-api): versioned, documented catalog with a JSON Schema and a stability policy. Use this one in code.
-- [Catalog v1](https://www.aitmpl.com/api/v1/catalog.json): every component; [one type](https://www.aitmpl.com/api/v1/catalog/agents.json): replace `agents` with any plural type.
-- [Catalog version](https://www.aitmpl.com/api/v1/version.json): generatedAt, sha256 and counts per type; poll this before downloading the catalog.
-- [OpenAPI 3.1 spec](https://www.aitmpl.com/openapi.json): read-only GET endpoints for the catalog JSON files. No authentication, CORS enabled.
-- [Trending](https://www.aitmpl.com/trending-data.json): download statistics and trending components.
-- [Sitemap](https://www.aitmpl.com/sitemap.xml): every component page.
-- [llms-full.txt](https://www.aitmpl.com/llms-full.txt): this file plus every component in the catalog, one line each, with its install command.
+- [Catalog API v1](https://skilo.site/developers/catalog-api): versioned, documented catalog with a JSON Schema and a stability policy. Use this one in code.
+- [Catalog v1](https://skilo.site/api/v1/catalog.json): every component; [one type](https://skilo.site/api/v1/catalog/agents.json): replace `agents` with any plural type.
+- [Catalog version](https://skilo.site/api/v1/version.json): generatedAt, sha256 and counts per type; poll this before downloading the catalog.
+- [OpenAPI 3.1 spec](https://skilo.site/openapi.json): read-only GET endpoints for the catalog JSON files. No authentication, CORS enabled.
+- [Trending](https://skilo.site/trending-data.json): download statistics and trending components.
+- [Sitemap](https://skilo.site/sitemap.xml): every component page.
+- [llms-full.txt](https://skilo.site/llms-full.txt): this file plus every component in the catalog, one line each, with its install command.
 
 ## CLI
 
@@ -48,11 +48,11 @@ Not a fit: general questions about Claude Code itself (use https://code.claude.c
 
 - [Documentation](https://docs.aitmpl.com)
 - [GitHub repository](https://github.com/davila7/claude-code-templates): source of every component, issues and contributions.
-- [About](https://www.aitmpl.com/about)
-- [Privacy](https://www.aitmpl.com/privacy)
+- [About](https://skilo.site/about)
+- [Privacy](https://skilo.site/privacy)
 
 ## Optional
 
-- [Plugins and marketplaces](https://www.aitmpl.com/plugins): third-party Claude Code plugin marketplaces indexed by the site.
-- [Trending components](https://www.aitmpl.com/trending)
-- [Leaderboard](https://www.aitmpl.com/leaderboard): components ranked by all-time CLI installs, by type and category.
+- [Plugins and marketplaces](https://skilo.site/plugins): third-party Claude Code plugin marketplaces indexed by the site.
+- [Trending components](https://skilo.site/trending)
+- [Leaderboard](https://skilo.site/leaderboard): components ranked by all-time CLI installs, by type and category.

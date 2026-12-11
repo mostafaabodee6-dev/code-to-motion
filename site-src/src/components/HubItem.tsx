@@ -138,7 +138,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
       </ul>
       <div className="ios-about">
         <p className="hub-item-desc" dir="auto">{(ar && item.ar) || item.description || (ar ? 'بدون وصف من المصدر.' : 'No description from the source.')}</p>
-        {ar && item.ar && item.description && <p className="hub-small" dir="ltr">{item.description}</p>}
+        {ar && item.ar && item.description && <details className="hub-orig"><summary>الوصف الأصلي <span className="hub-muted">(English)</span></summary><p className="hub-small" dir="ltr" lang="en">{item.description}</p></details>}
         {ar && item.ar && <p className="hub-small">الوصف العربي مكتوب بمساعدة الذكاء الاصطناعي، والوصف الأصلي من المصدر بالإنجليزي فوقه.</p>}
         <div className="hub-tags">
           {item.reviewed && <span className="hub-badge hub-badge-rev" title={item.review_note || ''}>{ar ? 'راجعه Skilo' : 'Reviewed by Skilo'}</span>}
@@ -153,7 +153,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
             <b>{ar ? 'ثبّته في ' : 'Install in '}<bdi>{toolObj?.name}</bdi></b>
             <a href="#use-h">{ar ? 'أداة ثانية أو طريقة ثانية' : 'Other tool or method'}</a>
           </div>
-          <div className="hub-code"><pre dir="ltr"><code>{steps.find((x) => x.code)!.code}</code></pre>
+          <div className="hub-code hub-code-line"><pre dir="ltr" tabIndex={0}><code>{steps.find((x) => x.code)!.code}</code></pre>
             <CopyBtn text={steps.find((x) => x.code)!.code!} ar={ar} label={ar ? 'انسخ أمر التثبيت' : 'Copy install command'} onCopied={() => setCopied(true)} /></div>
           <QuickVote id={item.id} tool={toolObj?.id} ar={ar} show={copied} />
         </div>
@@ -231,7 +231,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
               <li key={i}>
                 <p>{L(s.title, ar)}</p>
                 {s.steps && <ul>{s.steps.map((x, j) => <li key={j}>{L(x, ar)}</li>)}</ul>}
-                {s.code && <div className="hub-code"><pre dir="ltr"><code>{s.code}</code></pre><CopyBtn text={s.code} ar={ar} onCopied={() => setCopied(true)} /></div>}
+                {s.code && <div className={`hub-code${s.code.includes('\n') ? '' : ' hub-code-line'}`}><pre dir="ltr" tabIndex={0}><code>{s.code}</code></pre><CopyBtn text={s.code} ar={ar} onCopied={() => setCopied(true)} /></div>}
                 {s.link && <a className="hub-btn hub-btn-soft" href={s.link} target="_blank" rel="noopener noreferrer">{ar ? 'افتح في المصدر' : 'Open at source'}</a>}
               </li>
             ))}

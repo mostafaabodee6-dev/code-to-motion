@@ -3,7 +3,7 @@
  * Pure functions (no Astro imports) so they can be unit-tested with node --test.
  */
 
-export const SITE = 'https://www.aitmpl.com';
+export const SITE = 'https://skilo.site';
 export const CLI_COMMAND = 'npx claude-code-templates@latest';
 
 export const MARKDOWN_CONTENT_TYPE = 'text/markdown; charset=utf-8';

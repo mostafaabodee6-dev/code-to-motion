@@ -195,6 +195,15 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
           <span class="ctm-en">Search: Canva, Excel, PDF…</span><span class="ctm-ar">ابحث: كانفا، إكسل، PDF…</span>
         </button>
 
+        <a class="home-pb" href="/prompt-builder/">
+          <span class="ios-ico" style="--ico:#af52de" aria-hidden="true"><StyleIcon name="pen" size={19} /></span>
+          <span class="home-pb-text"><b><span class="ctm-en">Prompt Builder</span><span class="ctm-ar">منشئ البرومبت</span></b>
+            <small><span class="ctm-en">Fill in a prompt's blanks, then copy, save or download it. Nothing is sent anywhere.</span><span class="ctm-ar">عبّ فراغات البرومبت وانسخه أو احفظه أو نزّله، وما ينرسل شي لأي مكان.</span></small></span>
+          <span class="home-pb-go"><span class="ctm-en">Open</span><span class="ctm-ar">افتح</span></span>
+        </a>
+
+        <div class="home-cols">
+        <div class="home-col">
         <section class="ios-section" aria-labelledby="home-start">
           <h2 id="home-start" class="ios-section-h"><span class="ctm-en">Get started</span><span class="ctm-ar">ابدأ</span></h2>
           <ul class="ios-list">
@@ -227,6 +236,8 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
           </section>
         )}
 
+        </div>
+        <div class="home-col">
         {liveItems.length > 0 && (
           <section class="ios-section" aria-labelledby="home-live">
             <h2 id="home-live" class="ios-section-h"><span class="ctm-en">Picked by Skilo</span><span class="ctm-ar">مختارات Skilo</span> <a href="/best/" class="ios-section-more"><span class="ctm-en">See all</span><span class="ctm-ar">عرض الكل</span></a></h2>
@@ -258,6 +269,9 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
             </div>
           </section>
         )}
+
+        </div>
+        </div>
 
         <section class="ios-section"><SkiloStats client:visible fixed={statsFixed} /></section>
       </div>

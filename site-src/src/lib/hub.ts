@@ -66,10 +66,10 @@ export async function getIndex(types: string[] = TYPES): Promise<Entry[]> {
  *  so one publisher does not fill the page. Used by Explore and by its build-time first page. */
 export function defaultOrder(hits: Entry[]): Entry[] {
   const seen: Record<string, number> = {};
-  // file-name or numbered titles (".editorconfig", "/cmd", "1. RULES") go lower; an Arabic description helps a little
+  // file-name or numbered titles (".editorconfig", "/cmd", "1. RULES") go lower; an Arabic description moves an item up, since most readers browse in Arabic
   const mix = (id: string) => { let h = 0x811c9dc5; for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h; };
   const odd = (n: string) => (/^[^A-Za-z\u0600-\u06FF]/.test(n || '') ? 15 : 0);
-  return hits.map((e, i) => { const k = (seen[e.s] = (seen[e.s] ?? -1) + 1); return { e, sc: (e.q || 0) - 6 * Math.min(k, 6) - odd(e.n) + (e.a ? 3 : 0), i }; })
+  return hits.map((e, i) => { const k = (seen[e.s] = (seen[e.s] ?? -1) + 1); return { e, sc: (e.q || 0) - 6 * Math.min(k, 6) - odd(e.n) + (e.a ? 12 : 0), i }; })
     .sort((a, b) => b.sc - a.sc || mix(a.e.id) - mix(b.e.id) || a.i - b.i).map((x) => x.e);   // ties: a stable shuffle, not A→Z
 }
 export const rankKey = (e: Entry) => `${e.o ? 0 : 1}${e.r === 'official' ? 0 : 1}${e.f ? 0 : 1}${(e.n || '').toLowerCase()}`;

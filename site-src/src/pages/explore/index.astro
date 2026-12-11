@@ -8,7 +8,7 @@ const m = buildMeta();
 // First page of results built here with the same order the browser uses, so cards show before the index loads
 const all: Entry[] = hubFiles(/^search-.+\.json$/).flatMap((f) => decode(hubJSON<SearchFile>(f, { t: [], c: [], s: [], l: [], r: [], x: [], rows: [] })));
 const ranked = all.map((e) => [rankKey(e), e] as const).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map((x) => x[1]);
-const first = defaultOrder(ranked.filter((e) => !e.w)).slice(0, 48);
+const first = defaultOrder(ranked.filter((e) => !e.w && !e.z)).slice(0, 48);
 ---
 <HubPage wide title="Explore — Skilo" description={`Search ${m.total} skills, prompts, agents, MCP servers and workflows from ${m.sources} sources, in Arabic and English.`}
   en="Explore everything" ar="استكشف كل شي"

@@ -31,17 +31,42 @@ import StyleIcon from './StyleIcon.astro';
       </kbd>
     </button>
 
-    <!-- Right actions -->
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 sm:ml-4">
-      <button id="ctm-lang-toggle" type="button" data-lang-toggle data-no-i18n
-        class="px-2.5 sm:px-3 py-2 rounded border border-[var(--color-border)] text-[13px] font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150">
-        <span class="ctm-lang-en">English</span><span class="ctm-lang-ar">العربية</span>
+    <!-- Right actions. On phones the language, style and theme switches fold into one settings button. -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 sm:ml-4 topbar-actions">
+      <button type="button" class="topbar-prefs-btn" aria-expanded="false" aria-controls="topbarPrefs" aria-label="Settings / الإعدادات" data-prefs-toggle>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
       </button>
-      <button type="button" class="skilo-nav-btn style-pick-btn" data-style-open aria-haspopup="dialog" aria-label="Change style / غيّر الستايل">
-  <StyleIcon name="palette" size={18} />
-</button>
-      <ThemeToggle client:load />
+      <div class="topbar-prefs" id="topbarPrefs">
+        <div class="topbar-pref">
+          <span class="topbar-pref-label"><span class="ctm-en">Language</span><span class="ctm-ar">اللغة</span></span>
+          <button id="ctm-lang-toggle" type="button" data-lang-toggle data-no-i18n
+            class="px-2.5 sm:px-3 py-2 rounded border border-[var(--color-border)] text-[13px] font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-1)] transition-all duration-150">
+            <span class="ctm-lang-en">English</span><span class="ctm-lang-ar">العربية</span>
+          </button>
+        </div>
+        <div class="topbar-pref">
+          <span class="topbar-pref-label"><span class="ctm-en">Style</span><span class="ctm-ar">الستايل</span></span>
+          <button type="button" class="skilo-nav-btn style-pick-btn" data-style-open aria-haspopup="dialog" aria-label="Change style / غيّر الستايل">
+            <StyleIcon name="palette" size={18} />
+          </button>
+        </div>
+        <div class="topbar-pref">
+          <span class="topbar-pref-label"><span class="ctm-en">Theme</span><span class="ctm-ar">المظهر</span></span>
+          <ThemeToggle client:load />
+        </div>
+      </div>
       <div id="cart-button-mount"></div>
     </div>
   </div>
 </header>
+<script>
+  // Phone settings panel: open/close, and close on outside tap, Escape or after picking a style.
+  document.querySelectorAll<HTMLButtonElement>('[data-prefs-toggle]').forEach((btn) => {
+    const panel = document.getElementById(btn.getAttribute('aria-controls') || '');
+    if (!panel) return;
+    const set = (open: boolean) => { panel.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); set(!panel.classList.contains('is-open')); });
+    document.addEventListener('click', (e) => { const t = e.target as HTMLElement; if (!panel.contains(t) || t.closest('[data-style-open]')) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  });
+</script>

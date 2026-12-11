@@ -105,6 +105,7 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
   const [lang, setLang] = useState('');
   const [sort, setSort] = useState('');
   const [moreTypes, setMoreTypes] = useState(false);
+  const [sheet, setSheet] = useState(false);
   const missTimer = useRef<any>(null);
   const [n, setN] = useState(PAGE);
   const [sources, setSources] = useState<{ id: string; name: string }[]>([]);
@@ -128,6 +129,14 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
     fetch('/hub/sources.json').then((r) => r.json()).then((s) => setSources(s.filter((x: any) => x.indexed).map((x: any) => ({ id: x.id, name: `${x.id} · ${x.name}` })))).catch(() => {});
   }, []);
 
+  // the phone filter sheet: Escape closes it, and the page behind it does not scroll
+  useEffect(() => {
+    if (!sheet) return;
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setSheet(false); };
+    document.addEventListener('keydown', k); document.documentElement.classList.add('hub-sheet-on');
+    return () => { document.removeEventListener('keydown', k); document.documentElement.classList.remove('hub-sheet-on'); };
+  }, [sheet]);
+
   // keep the URL shareable
   useEffect(() => {
     if (!all) return;
@@ -145,7 +154,7 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
     if (!base) return [];
     const pool = base.filter((e) => (!type || e.t === type) && (!cat || e.c === cat || (cat === 'none' && !e.c)) && (!tool || e.x.includes(tool))
       && (!src || e.s === src) && statusOk(e, rev) && (!full || e.f) && (!lic || e.l === lic) && (!preset.arabic || e.g)
-      && (weak || !e.w) && (!lang || (lang === 'ar' ? e.g : !e.g)));
+      && (weak || !e.w) && (!e.z || !!rev || weak || !!q.trim()) && (!lang || (lang === 'ar' ? e.g : !e.g)));
     const hits = q.trim() ? search(pool, q, 100000) : pool;
     // newest first: stable sort keeps the relevance/rank order inside the same day
     if (sort === 'new') return [...hits].sort((a, b) => (b.fs || 0) - (a.fs || 0));
@@ -224,7 +233,22 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
         </div>
       )}
 
-      <div className="hub-filters">
+      {(() => {
+        const on = [cat && !preset.category, tool, sort, src && !preset.src, rev && !preset.original, lic, lang, weak, full].filter(Boolean).length;
+        return (
+          <button type="button" className="hub-filter-open" aria-expanded={sheet} aria-controls="hubFilterSheet" onClick={() => setSheet(true)}>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+            {ar ? 'فلترة' : 'Filter'}{on ? <span className="hub-filter-badge">{on}</span> : null}
+          </button>
+        );
+      })()}
+      {sheet && <div className="hub-sheet-backdrop" onClick={() => setSheet(false)} aria-hidden="true" />}
+      <div className={`hub-filters${sheet ? ' is-open' : ''}`} id="hubFilterSheet" role={sheet ? 'dialog' : undefined} aria-modal={sheet || undefined} aria-label={ar ? 'الفلاتر' : 'Filters'}>
+        <div className="hub-sheet-head">
+          <span className="hub-sheet-grip" aria-hidden="true" />
+          <strong>{ar ? 'فلترة' : 'Filter'}</strong>
+          <button type="button" className="hub-sheet-done" onClick={() => setSheet(false)}>{ar ? `اعرض ${results.length.toLocaleString('en')} نتيجة` : `Show ${results.length.toLocaleString('en')} results`}</button>
+        </div>
         {!preset.category && (
           <label><span>{ar ? 'التصنيف' : 'Category'}</span>
             <select value={cat} onChange={(e) => setCat(e.target.value)}>

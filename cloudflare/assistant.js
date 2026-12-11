@@ -96,6 +96,16 @@ export const RUNTIME_INFO = {
 const emptySse = () => new Response('', { headers: { 'content-type': 'text/event-stream; charset=utf-8', 'cache-control': 'no-store' } });
 
 /** Routes /api/copilotkit/* (and the older /api/assistant) to the right CopilotKit runtime endpoint. */
+// Daily counts for the admin page: questions, answers, failures and free-limit hits. Only the kind goes out
+// (no text, no address). The key is Skilo's public (publishable) Supabase key, the same one the site uses.
+const STATS_RPC = 'https://jymqwpfiecacwzpkjmjc.supabase.co/rest/v1/rpc/ctm_log_assistant';
+const STATS_KEY = 'sb_publishable_O88OJ8myJEClZWvWmV_R2Q_XrDRrn-S';
+export function logAssistant(env, ctx, kind) {
+  if (env?.ASSISTANT_STATS === 'off' || typeof fetch !== 'function') return;
+  const p = fetch(STATS_RPC, { method: 'POST', headers: { apikey: STATS_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ p_kind: kind }) }).catch(() => {});
+  if (ctx?.waitUntil) ctx.waitUntil(p);
+}
+
 export async function handleCopilotRuntime(request, env, ctx) {
   const p = new URL(request.url).pathname.replace(/\/+$/, '');
   if (request.method === 'OPTIONS') return new Response(null, { status: 204 });
@@ -134,6 +144,9 @@ export async function handleAssistant(request, env, ctx) {
   const say = async (text) => { const id = uid(); await send({ type: 'TEXT_MESSAGE_START', messageId: id, role: 'assistant' }); await send({ type: 'TEXT_MESSAGE_CONTENT', messageId: id, delta: text }); await send({ type: 'TEXT_MESSAGE_END', messageId: id }); };
   const ar = /[؀-ۿ]/.test(lastUser);
 
+  // only the live site counts (tests and local runs do not)
+  const live = /(^|\.)skilo\.site$/.test(new URL(request.url).hostname);
+  const count = (kind) => { if (live) logAssistant(env, ctx, kind); };
   let failed = false;
   const work = (async () => {
     try {
@@ -141,10 +154,11 @@ export async function handleAssistant(request, env, ctx) {
       const ip = request.headers.get('cf-connecting-ip') || 'anon';
       if (env.ASSISTANT_RATE_LIMITER) {
         const { success } = await env.ASSISTANT_RATE_LIMITER.limit({ key: ip });
-        if (!success) { await say(ar ? 'أرسلت رسائل كثيرة بسرعة. انتظر دقيقة وجرّب مرة ثانية.' : 'Too many messages in a short time. Wait a minute and try again.'); return; }
+        if (!success) { count('rate'); await say(ar ? 'أرسلت رسائل كثيرة بسرعة. انتظر دقيقة وجرّب مرة ثانية.' : 'Too many messages in a short time. Wait a minute and try again.'); return; }
       }
       if (!lastUser.trim()) { await say(ar ? 'اكتب سؤالك عن السكلز أو أدوات الذكاء الاصطناعي.' : 'Ask me about skills, agents, MCP servers or prompts.'); return; }
-      if (!env.AI) { await say(ar ? 'المساعد غير مفعّل حالياً. تقدر تبحث من هنا: https://skilo.site/explore/' : 'The assistant is not enabled yet. You can search here: https://skilo.site/explore/'); return; }
+      count('question');
+      if (!env.AI) { count('limit'); await say(ar ? 'المساعد غير مفعّل حالياً. تقدر تبحث من هنا: https://skilo.site/explore/' : 'The assistant is not enabled yet. You can search here: https://skilo.site/explore/'); return; }
 
       const url = new URL(request.url);
       let found = [];
@@ -162,7 +176,7 @@ export async function handleAssistant(request, env, ctx) {
         try { stream = await env.AI.run(model, { messages, stream: true, max_tokens: 700, temperature: 0.4 }); break; }
         catch (e) { console.log(JSON.stringify({ assistant: 'model_failed', model, error: String(e?.message || e).slice(0, 200) })); }
       }
-      if (!stream) { await say(ar ? 'المساعد وصل حدّه المجاني لليوم، أو فيه ضغط. جرّب بعد شوي، أو ابحث مباشرة: https://skilo.site/explore/' : 'The assistant has reached its free limit for today or is busy. Try later, or search directly: https://skilo.site/explore/'); return; }
+      if (!stream) { count('limit'); await say(ar ? 'المساعد وصل حدّه المجاني لليوم، أو فيه ضغط. جرّب بعد شوي، أو ابحث مباشرة: https://skilo.site/explore/' : 'The assistant has reached its free limit for today or is busy. Try later, or search directly: https://skilo.site/explore/'); return; }
 
       const id = uid(), f = thinkFilter(); let started = false, total = 0;
       const emit = async (t) => {
@@ -172,11 +186,11 @@ export async function handleAssistant(request, env, ctx) {
       };
       for await (const piece of aiText(stream)) { await emit(f.push(piece)); if (total > 6000) break; }
       await emit(f.flush());
-      if (started) await send({ type: 'TEXT_MESSAGE_END', messageId: id });
-      else await say(ar ? 'ما قدرت أكوّن رد. جرّب تكتب سؤالك بطريقة ثانية.' : "I couldn't form an answer. Try asking another way.");
+      if (started) { await send({ type: 'TEXT_MESSAGE_END', messageId: id }); count('answered'); }
+      else { count('no_answer'); await say(ar ? 'ما قدرت أكوّن رد. جرّب تكتب سؤالك بطريقة ثانية.' : "I couldn't form an answer. Try asking another way."); }
     } catch (e) {
       console.log(JSON.stringify({ assistant: 'error', error: String(e?.message || e).slice(0, 300) }));
-      failed = true;
+      failed = true; count('error');
       try { await send({ type: 'RUN_ERROR', message: 'Assistant error' }); } catch {}
     } finally {
       if (!failed) { try { await send({ type: 'RUN_FINISHED', threadId, runId }); } catch {} }

@@ -60,7 +60,7 @@ test('item page has real HTML, canonical, Open Graph and JSON-LD', async () => {
 test('item Markdown tables render as tables, and the English description folds under an Arabic one', async () => {
   const { md, renderItem } = await import('../cloudflare/worker.js');
   const t = md('| File | Purpose |\n|------|---------|\n| `SKILL.md` | This file |\n\nafter');
-  assert.match(t, /<table><thead><tr><th>File<\/th><th>Purpose<\/th><\/tr><\/thead><tbody><tr><td><code>SKILL.md<\/code><\/td><td>This file<\/td><\/tr><\/tbody><\/table>/);
+  assert.match(t, /<table class="hub-table"><thead><tr><th>File<\/th><th>Purpose<\/th><\/tr><\/thead><tbody><tr><td><code>SKILL.md<\/code><\/td><td>This file<\/td><\/tr><\/tbody><\/table>/);
   assert.match(t, /<p>after<\/p>/);
   const it = { id: 'a-b', type: 'skill', name: 'n', title: 'T', description: 'English text', ar: 'نص عربي', tags: [], compat: { 'claude-code': 'native' }, install: {}, content: null,
     source: { id: '01', name: 'S', url: 'https://example.com' }, license: { spdx: 'MIT' } };
