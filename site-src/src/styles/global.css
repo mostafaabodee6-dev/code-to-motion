@@ -2861,3 +2861,11 @@ html.hub-sheet-on .hub-page > :not(.ctm-ascii-wrap) { z-index: auto; }
 
 /* Connect tab: only from 768px, so phones keep five tabs */
 @media (max-width: 767px) { .ios-tab.ios-tab-wide { display: none !important; } }
+
+/* Dark theme: native scrollbars and form controls follow it (the tool chips' scrollbar was bright white) */
+html.dark { color-scheme: dark; }
+html.dark * { scrollbar-color: rgba(255, 255, 255, .22) transparent; }
+
+/* Mixed Arabic and English text: each paragraph takes its direction from its own first strong letter, so
+   brackets and Latin names at the edges stay where they belong */
+.hub-item-desc, .hub-card-desc, .ios-row-sub, .skilo-footer p, footer p { unicode-bidi: plaintext; }

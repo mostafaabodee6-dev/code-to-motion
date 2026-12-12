@@ -13,7 +13,8 @@ function CountUp({ value }: { value: number | null }) {
   useEffect(() => {
     if (value == null || done.current) { setShown(value); return; }
     done.current = true;
-    if (typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setShown(value); return; }
+    // small numbers (tools, sources) show as they are: counting 8 → 9 only looks like a glitch
+    if (value < 1000 || typeof window === 'undefined' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setShown(value); return; }
     const t0 = performance.now(); const dur = 900;
     let raf = 0;
     const step = (t: number) => {

@@ -11,7 +11,7 @@ const m = buildMeta();
 const others = hubJSON<Goal[]>('goals.json', []).filter((x) => x.id !== g.id);
 const count = g.slots.reduce((n, s) => n + s.items.length, 0);
 ---
-<HubPage wide title={`${g.ar.replace(/^أبغى /, '')}: سكلز وأدوات جاهزة | ${g.en} · Skilo`} description={`${g.dar} ${g.den} ${count} picks from real sources.`}
+<HubPage wide title={`${g.ar.replace(/^أبغى /, '')}: سكلز وأدوات جاهزة · Skilo`} description={`${g.dar} ${g.den} ${count} picks from real sources.`}
   en={g.en} ar={g.ar} introEn={g.den} introAr={g.dar}>
   <div class="hub-goal-bar">
     <label><span class="ctm-en">I use</span><span class="ctm-ar">أستخدم</span>

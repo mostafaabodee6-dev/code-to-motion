@@ -10,7 +10,8 @@ export function getStaticPaths() {
 }
 const { item } = Astro.props;
 const body = item.content.replace(/^---\n[\s\S]*?\n---\n?/, '');
-const html = marked.parse(body, { async: false }) as string;
+// The page already has its H1 (the title), so headings in the agent's own text start at H2.
+const html = (marked.parse(body, { async: false }) as string).replace(/<(\/?)h1(\b)/g, '<$1h2$2');
 const fileUrl = `/mine-files/${item.kind}s/${item.slug}.md`;
 const key = `mine/${item.kind}-${item.slug}`;
 ---

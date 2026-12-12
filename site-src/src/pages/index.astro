@@ -159,6 +159,8 @@ const startCmd = (() => {
 })();
 const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: string }>).map((p) => ({ ...p, c: lookup(p.key) })).filter((p) => p.c);
 
+// Shelf tiles show the item's own initials (colour still says its type), so ten cards do not all read "SK".
+const initials = (name: string) => (String(name || '').match(/[\p{L}\p{N}]+/gu) || ['·']).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 ---
 
 <DashboardLayout
@@ -243,7 +245,7 @@ const picks = (picksData.items as Array<{ key: string; note?: string; noteEn?: s
             <h2 id="home-live" class="ios-section-h"><span class="ctm-en">Picked by Skilo</span><span class="ctm-ar">مختارات Skilo</span> <a href="/best/" class="ios-section-more"><span class="ctm-en">See all</span><span class="ctm-ar">عرض الكل</span></a></h2>
             <ul class="ios-shelf">
               {liveItems.slice(0, 10).map((i) => (
-                <li><a href={`/i/${i.id}/`}><span class={`hub-mark hub-mark-${i.y}`} aria-hidden="true">{({ skill: 'SK', prompt: 'PR', agent: 'AG', mcp: 'MC', command: 'CM', plugin: 'PL' } as Record<string, string>)[i.y] || '··'}</span>
+                <li><a href={`/i/${i.id}/`}><span class={`hub-mark hub-mark-${i.y}`} aria-hidden="true">{initials(i.n)}</span>
                   <b dir="auto">{i.n}</b><small>{TYPE_TXT[i.y]?.[1] || i.y} · {i.l}</small></a></li>
               ))}
             </ul>

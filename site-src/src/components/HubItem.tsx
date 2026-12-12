@@ -8,6 +8,10 @@ import QuickVote from './QuickVote';
 import { compareList, setCompareList } from '../lib/compare';
 import { getCounts, trackDownloads } from '../lib/ctm-supabase';
 
+// Same list pages as the server-rendered breadcrumb in cloudflare/worker.js, so the link does not change after hydration.
+const TYPE_PATH: Record<string, string> = { skill: 'skills', agent: 'agents', command: 'commands', mcp: 'mcp-servers', plugin: 'plugins', hook: 'hooks', workflow: 'workflows',
+  prompt: 'prompts', setting: 'settings', instruction: 'instructions', template: 'templates', tool: 'tools', example: 'examples', tutorial: 'tutorials', power: 'powers' };
+
 function CopyBtn({ text, ar, label, onCopied }: { text: string; ar: boolean; label?: string; onCopied?: () => void }) {
   const [ok, setOk] = useState(false);
   return (
@@ -111,7 +115,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
     <div className="hub-item" data-no-i18n style={embedded?.h ? { minHeight: embedded.h } : undefined}>
       <nav className="hub-crumbs" aria-label={ar ? 'المسار' : 'Breadcrumb'}>
         <a href="/explore/">{ar ? 'استكشف' : 'Explore'}</a><span aria-hidden="true">/</span>
-        <a href={`/explore/?type=${item.type}`}>{L(TYPE_LABEL[item.type], ar)}</a>
+        <a href={TYPE_PATH[item.type] ? `/${TYPE_PATH[item.type]}/` : `/explore/?type=${item.type}`}>{L(TYPE_LABEL[item.type], ar)}</a>
         {cat && <><span aria-hidden="true">/</span><a href={`/categories/${cat.id}/`}>{ar ? cat.ar : cat.en}</a></>}
       </nav>
 

@@ -112,7 +112,7 @@ export function typeList(counts: Record<string, number>, max = 3): string {
 
 export function companyMeta(c: CompanySummary): { title: string; description: string } {
   return {
-    title: `${c.name} components for Claude Code: ${typeList(c.counts)} | Skilo`,
+    title: `أدوات ${c.name} لـ Claude Code | ${c.name} components · Skilo`,
     description: `${fmt(c.components)} Claude Code components for ${c.name}, ${fmt(c.official)} published by ${c.name}, with ${fmt(c.installs)} installs. ${c.description}`.slice(0, 300),
   };
 }

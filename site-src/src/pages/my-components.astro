@@ -8,7 +8,8 @@ import CartSidebar from '../components/CartSidebar.tsx';
 export const prerender = true;
 ---
 
-<DashboardLayout title="My Components - Skilo">
+<DashboardLayout title="مكوّناتي المحفوظة | My components · Skilo" description="المكوّنات اللي حفظتها في هذا المتصفح. Components you saved in this browser." noindex>
+  <h1 class="sr-only">مكوّناتي المحفوظة</h1>
   <div class="px-4 sm:px-6 pt-5 max-w-7xl mx-auto"><AsciiTitle text="saved" /></div>
   <div class="h-full">
     <MyComponentsView client:load />

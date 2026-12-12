@@ -204,6 +204,7 @@ function withHeaders(res, extra = {}) {
   r.headers.set('X-Content-Type-Options', 'nosniff');
   r.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   r.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  r.headers.set('Strict-Transport-Security', 'max-age=31536000');
   for (const [k, v] of Object.entries(extra)) r.headers.set(k, v);
   return r;
 }
