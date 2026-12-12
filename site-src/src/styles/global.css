@@ -2858,3 +2858,6 @@ html:not(.assistant-open) .skilo-assistant :is(button[aria-label="افتح ال�
 }
 /* page sections sit in their own layer (z-index 1); while the sheet is open, let it rise above the tab bar and top bar */
 html.hub-sheet-on .hub-page > :not(.ctm-ascii-wrap) { z-index: auto; }
+
+/* Connect tab: only from 768px, so phones keep five tabs */
+@media (max-width: 767px) { .ios-tab.ios-tab-wide { display: none !important; } }

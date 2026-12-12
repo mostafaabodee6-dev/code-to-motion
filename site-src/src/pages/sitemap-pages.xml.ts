@@ -1,4 +1,5 @@
 import mineItems from '../data/mine.json';
+import { canonicalTwin } from '../lib/component-seo';
 import type { APIRoute } from 'astro';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -75,7 +76,7 @@ function safeReadJson<T>(relPath: string, fallback: T): T {
 }
 
 export const GET: APIRoute = () => {
-  const components = safeReadJson<Record<string, Array<{ path: string }>>>(
+  const components = safeReadJson<Record<string, Array<{ path: string; name?: string; description?: string | null }>>>(
     'components.json',
     {}
   );
@@ -138,6 +139,7 @@ export const GET: APIRoute = () => {
     for (const c of items) {
       if (!c.path) continue;
       const slug = c.path.replace(/\.(md|json)$/, '');
+      if (canonicalTwin(items, c)) continue; // a second copy of the same component, canonical to the first
       urls.push(buildUrl(`/component/${type}/${slug}/`, { priority: '0.6', changefreq: 'monthly', lastmod: lastCommitDate(type, slug) }));
     }
   }

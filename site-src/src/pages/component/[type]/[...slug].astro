@@ -25,6 +25,7 @@ import type { Component, PluginContents } from '../../../lib/types';
 import { AITMPL_MARKETPLACE } from '../../../lib/constants';
 import { jsonForScript } from '../../../lib/sanitize-html';
 import { componentPath, pluralType } from '../../../lib/component-url';
+import { canonicalTwin, componentDescription, componentTitle } from '../../../lib/component-seo';
 
 export const prerender = true;
 
@@ -363,11 +364,12 @@ const aboutDescription = (frontmatter.description ?? '').replace(/\\n/g, ' ').re
 const fileOpen = (file: string) => (hasExplorer ? file : '');
 const typeLabel = typePlural === 'mcps' ? 'MCP' : (config?.singular ?? typePlural ?? '').replace(/^./, (c) => c.toUpperCase());
 
-const seoDescription = frontmatter.description
-  ? frontmatter.description.slice(0, 155)
-  : `${title} is a ${config?.label?.toLowerCase() ?? 'component'} for Claude Code. Install with a single npx command.`;
+const seoDescription = componentDescription(title, typePlural ?? '', frontmatter.description);
+const seoTitle = component ? componentTitle(title, typePlural ?? '', siblings, component) : `${title} | Skilo`;
+// Same component in two category folders: the second copy points search engines at the first.
+const twinOf = component ? canonicalTwin(siblings, component) : '';
 
-const canonicalPath = `/component/${typePlural}/${component?.path?.replace(/\.(md|json)$/, '') ?? ''}`;
+const canonicalPath = `/component/${typePlural}/${twinOf || (component?.path?.replace(/\.(md|json)$/, '') ?? '')}`;
 
 const componentSchema = component
   ? {
@@ -410,8 +412,9 @@ const liveKey = component ? `${pluralType(component.type ?? type ?? '')}/${Strin
 ---
 
 <DashboardLayout
-  title={`${title} — ${config?.label ?? 'Component'} for Claude Code | Skilo`}
+  title={seoTitle}
   description={seoDescription}
+  canonical={`${canonicalPath}/`}
   ogImage={ogImage}
   ogImageAlt={component && config ? `${title}, a Claude Code ${config.singular}` : undefined}
 >

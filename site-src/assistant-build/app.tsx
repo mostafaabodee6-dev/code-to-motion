@@ -18,6 +18,12 @@ const LABELS_AR = {
   assistantMessageToolbarCopyCodeCopiedLabel: 'انتسخ', userMessageToolbarCopyMessageLabel: 'نسخ', userMessageToolbarEditMessageLabel: 'تعديل',
   assistantMessageToolbarRegenerateLabel: 'أعد الرد', chatScrollToBottomLabel: 'انزل لآخر الرسائل', chatConnectingLabel: 'جاري التحميل',
   reasoningMessageThinkingLabel: 'يفكّر…', assistantMessageToolbarThumbsUpLabel: 'رد مفيد', assistantMessageToolbarThumbsDownLabel: 'رد غير مفيد',
+  modalHeaderCloseButtonLabel: 'سكّر', chatInputToolbarAddButtonLabel: 'أرفق ملف', chatInputToolbarToolsButtonLabel: 'الأدوات',
+  chatInputToolbarStartTranscribeButtonLabel: 'سجّل بصوتك', chatInputToolbarCancelTranscribeButtonLabel: 'إلغاء', chatInputToolbarFinishTranscribeButtonLabel: 'خلصت',
+  assistantMessageToolbarReadAloudLabel: 'اقرأه بصوت', assistantMessageFeedbackCommentPlaceholder: 'أضف تعليق (اختياري)', assistantMessageFeedbackCommentSubmitLabel: 'أرسل التعليق',
+  attachmentRemoveButtonLabel: 'شيل المرفق', attachmentPreviewCloseButtonLabel: 'سكّر المعاينة', modalHeaderThreadsButtonLabel: 'المحادثات',
+  userMessageToolbarPreviousBranchLabel: 'السابق', userMessageToolbarNextBranchLabel: 'التالي', chatInputSlashMenuLabel: 'الأوامر', chatInputSlashMenuEmptyText: 'ما فيه أوامر',
+  sidebarLabel: 'مساعد Skilo',
 };
 const LABELS_EN = {
   modalHeaderTitle: 'Skilo assistant',

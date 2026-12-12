@@ -1,17 +1,19 @@
 ---
 import StyleIcon from './StyleIcon.astro';
-// iOS-style tab bar for phones (hidden from 768px, where the top navigation shows).
+// The tab bar: at the bottom on phones, a floating capsule at the top from 768px. Its links follow the main
+// navigation (explore, goals, connect, library); Connect shows from 768px so phones keep five tabs.
 const path = Astro.url.pathname;
 const tabs = [
   { href: '/', icon: 'home', en: 'Home', ar: 'الرئيسية', on: path === '/' },
   { href: '/explore/', icon: 'explore', en: 'Explore', ar: 'استكشف', line: true, on: /^\/(explore|skills|agents|mcp-servers|prompts|tools|commands|i|item|component)\//.test(path) },
-  { href: '/topics/', icon: 'topics', en: 'Topics', ar: 'المواضيع', on: /^\/(topics|goals|best|packs|categories|collections|for|arabic)\//.test(path) },
+  { href: '/goals/', icon: 'topics', en: 'Goals', ar: 'حسب هدفك', on: /^\/(topics|goals|best|packs|categories|collections|for|arabic)\//.test(path) },
+  { href: '/connect/', icon: 'link', en: 'Connect', ar: 'اربط MCP', wide: true, on: /^\/(connect|docs)\//.test(path) },
   { href: '/my-library/', icon: 'library', en: 'Library', ar: 'مكتبتي', on: /^\/(my-library|mine|compare)\//.test(path) },
 ];
 ---
 <nav class="ios-tabbar" aria-label="Main / الرئيسية">
   {tabs.map((t) => (
-    <a href={t.href} class:list={['ios-tab', { 'is-on': t.on, 'ios-tab-line': (t as any).line }]} aria-current={t.on ? 'page' : undefined}>
+    <a href={t.href} class:list={['ios-tab', { 'is-on': t.on, 'ios-tab-line': (t as any).line, 'ios-tab-wide': (t as any).wide }]} aria-current={t.on ? 'page' : undefined}>
       <StyleIcon name={t.icon} />
       <span class="ctm-en">{t.en}</span><span class="ctm-ar">{t.ar}</span>
     </a>

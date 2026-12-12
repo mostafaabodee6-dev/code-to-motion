@@ -201,7 +201,7 @@ const schemaData = JSON.stringify({
             <a href="/docs/" class="hover:text-[var(--color-text-primary)] transition-colors"><span class="ctm-en">Docs</span><span class="ctm-ar">التوثيق</span></a>
           </nav>
           <form id="skiloNews" class="skilo-news" novalidate>
-            <label for="skiloNewsEmail"><span class="ctm-en">New skills by email</span><span class="ctm-ar">وصلني جديد السكلز على الإيميل</span></label>
+            <label for="skiloNewsEmail"><span class="ctm-en">Skilo newsletter (coming soon)</span><span class="ctm-ar">نشرة Skilo بالإيميل (قريبًا)</span></label>
             <div class="skilo-news-row">
               <input id="skiloNewsEmail" type="email" required placeholder="name@example.com" dir="ltr" class="skilo-input" />
               <button type="submit" class="skilo-btn skilo-btn-main"><span class="ctm-en">Subscribe</span><span class="ctm-ar">اشترك</span></button>
@@ -235,7 +235,7 @@ const schemaData = JSON.stringify({
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())) { msg.textContent = t('اكتب إيميل صحيح.', 'Enter a valid email.'); return; }
         msg.textContent = t('جاري الاشتراك…', 'Subscribing…');
         const err = await subscribe(input.value);
-        msg.textContent = err ? t('ما قدرنا نسجلك، جرب بعد شوي.', 'Could not subscribe, try again soon.') : t('تم! بيوصلك الجديد أول بأول.', 'Done! You will get new skills first.');
+        msg.textContent = err ? t('ما قدرنا نسجلك، جرب بعد شوي.', 'Could not subscribe, try again soon.') : t('تم! بنرسل لك أول عدد لما تبدأ النشرة.', 'Done! We will email you when the newsletter starts.');
         if (!err) input.value = '';
       });
     </script>
