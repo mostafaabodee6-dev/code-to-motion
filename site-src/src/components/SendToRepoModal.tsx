@@ -205,7 +205,7 @@ export default function SendToRepoModal({ items, collectionName, onClose }: Prop
           ...Object.keys(files).map((f) => `- \`${f}\``),
           '',
           '---',
-          `Sent from [Skilo](https://app.aitmpl.com/my-components)`,
+          `Sent from [Skilo](https://skilo.site/)`,
         ].join('\n')
       );
 

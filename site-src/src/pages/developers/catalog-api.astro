@@ -37,7 +37,7 @@ const example = `{
   "schemaVersion": "1.1.0",
   "generatedAt": "2026-10-21T03:13:53Z",
   "source": "https://github.com/davila7/claude-code-templates",
-  "docs": "https://www.aitmpl.com/developers/catalog-api",
+  "docs": "https://skilo.site/developers/catalog-api",
   "count": 1,
   "components": [
     {
@@ -58,9 +58,9 @@ const example = `{
         "args": ["--agent", "development-team/frontend-developer"]
       },
       "urls": {
-        "page": "https://www.aitmpl.com/component/agents/development-team/frontend-developer",
+        "page": "https://skilo.site/component/agents/development-team/frontend-developer",
         "source": "https://github.com/davila7/claude-code-templates/blob/main/cli-tool/components/agents/development-team/frontend-developer.md",
-        "content": "https://www.aitmpl.com/component-content/agents/development-team/frontend-developer.json"
+        "content": "https://skilo.site/component-content/agents/development-team/frontend-developer.json"
       },
       "files": null,
       "scan": { "tool": "skillspector", "toolVersion": "2.12.0", "severity": "LOW", "score": 0, "scannedAt": "2026-10-17T20:36:45Z" },
@@ -70,24 +70,24 @@ const example = `{
 }`;
 
 const polling = `# 1. Cheap check (under 1 KB)
-curl -s https://www.aitmpl.com/api/v1/version.json
+curl -s https://skilo.site/api/v1/version.json
 
 # 2. Download the catalog only when sha256 changed since your last run
-curl -s https://www.aitmpl.com/api/v1/catalog.json -o catalog.json
+curl -s https://skilo.site/api/v1/catalog.json -o catalog.json
 
 # Or one type, with a conditional request
 curl -s -H 'If-None-Match: "<etag from the last response>"' \\
-  https://www.aitmpl.com/api/v1/catalog/skills.json`;
+  https://skilo.site/api/v1/catalog/skills.json`;
 ---
 
 <DashboardLayout
   title="Catalog API | Skilo"
-  description="The aitmpl.com catalog of Claude Code components as a versioned JSON API: endpoints, JSON Schema, fields, update cadence and stability policy."
+  description="The Skilo catalog of Claude Code components as a versioned JSON API: endpoints, JSON Schema, fields, update cadence and stability policy."
 >
   <TopBar />
   <ProsePage heading="Catalog API v1">
     <p>
-      The whole aitmpl.com catalog of Claude Code components (agents, commands, MCPs, settings, hooks, skills, loops and
+      The whole Skilo catalog of Claude Code components (agents, commands, MCPs, settings, hooks, skills, loops and
       mods) as static JSON with a published schema. No key, no sign-up, CORS open. Use it from scripts, indexers, editor
       extensions, mods or agents. This is the only part of the site's data with a stability promise: other JSON files the
       site serves (<code>/components.json</code>, <code>/components/&#123;type&#125;.json</code>, <code>/counts.json</code>,

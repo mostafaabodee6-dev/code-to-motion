@@ -79,7 +79,7 @@ export default function TrendingView() {
     });
   }, [data, activeType, period]);
 
-  const origin = typeof window === 'undefined' ? 'https://www.aitmpl.com' : window.location.origin;
+  const origin = typeof window === 'undefined' ? 'https://skilo.site' : window.location.origin;
   const hasInstallers = Boolean(data?.installers);
 
   // Only show a type filter once the data actually carries that bucket, so a

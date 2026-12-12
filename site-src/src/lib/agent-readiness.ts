@@ -43,7 +43,7 @@ There is no page at \`${safePath}\` on Skilo (Skilo).
 - Every page on the site: ${SITE}/sitemap.xml
 - Catalog data API (OpenAPI 3.1): ${SITE}/openapi.json
 - Component pages live at ${SITE}/component/{type}/{category}/{name}, for example ${SITE}/component/agents/development-team/frontend-developer
-- Documentation: https://docs.aitmpl.com
+- Documentation: ${SITE}/docs/
 `;
 }
 
@@ -107,11 +107,11 @@ ${typeLines}
 ## CLI
 
 - [npm package claude-code-templates](https://www.npmjs.com/package/claude-code-templates): \`${CLI_COMMAND}\` with --agent, --command, --skill, --hook, --mcp, --setting, --loop or --mod followed by a component path. Run without flags for an interactive picker.
-- [Batch installation guide](https://docs.aitmpl.com/guides/batch-installation)
+- [CLI guide](${SITE}/docs/cli/)
 
 ## Docs and source
 
-- [Documentation](https://docs.aitmpl.com)
+- [Documentation](${SITE}/docs/)
 - [GitHub repository](https://github.com/davila7/claude-code-templates): source of every component, issues and contributions.
 - [About](${SITE}/about)
 - [Privacy](${SITE}/privacy)
