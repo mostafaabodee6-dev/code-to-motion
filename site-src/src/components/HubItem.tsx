@@ -6,6 +6,7 @@ import ToolLogo from './ToolLogo';
 import ItemFeedback from './ItemFeedback';
 import QuickVote from './QuickVote';
 import { compareList, setCompareList } from '../lib/compare';
+import { getCounts, trackDownloads } from '../lib/ctm-supabase';
 
 function CopyBtn({ text, ar, label, onCopied }: { text: string; ar: boolean; label?: string; onCopied?: () => void }) {
   const [ok, setOk] = useState(false);
@@ -52,6 +53,11 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
   const [tool, setTool] = useState('claude-code');
   const [fav, setFav] = useState(false);
   const [copied, setCopied] = useState(false);
+  // how many visitors copied this item's install command (counted once per browser per day, Supabase ctm_downloads key hub/<id>)
+  const [copies, setCopies] = useState(0);
+  const dlKey = item ? `hub/${item.id}` : '';
+  useEffect(() => { if (dlKey) getCounts().then((c) => setCopies(c[dlKey]?.total ?? 0)).catch(() => {}); }, [dlKey]);
+  const installCopied = () => { setCopied(true); if (dlKey) trackDownloads([dlKey]).then(() => getCounts()).then((c) => setCopies(c[dlKey]?.total ?? 0)).catch(() => {}); };
   const [more, setMore] = useState(false);
   const narrow = useNarrow();
   const [raw, setRaw] = useState(false);
@@ -154,7 +160,8 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
             <a href="#use-h">{ar ? 'أداة ثانية أو طريقة ثانية' : 'Other tool or method'}</a>
           </div>
           <div className="hub-code hub-code-line"><pre dir="ltr" tabIndex={0}><code>{steps.find((x) => x.code)!.code}</code></pre>
-            <CopyBtn text={steps.find((x) => x.code)!.code!} ar={ar} label={ar ? 'انسخ أمر التثبيت' : 'Copy install command'} onCopied={() => setCopied(true)} /></div>
+            <CopyBtn text={steps.find((x) => x.code)!.code!} ar={ar} label={ar ? 'انسخ أمر التثبيت' : 'Copy install command'} onCopied={installCopied} /></div>
+          {copies > 0 && <p className="hub-small hub-copies">{ar ? `نسخ أمر التثبيت ${copies.toLocaleString('en')} ${copies === 1 ? 'مرة' : 'مرات'}` : `Install command copied ${copies.toLocaleString('en')} ${copies === 1 ? 'time' : 'times'}`}</p>}
           <QuickVote id={item.id} tool={toolObj?.id} ar={ar} show={copied} />
         </div>
       )}
@@ -231,7 +238,7 @@ export default function HubItem({ initialItem, initialMeta }: { initialItem?: It
               <li key={i}>
                 <p>{L(s.title, ar)}</p>
                 {s.steps && <ul>{s.steps.map((x, j) => <li key={j}>{L(x, ar)}</li>)}</ul>}
-                {s.code && <div className={`hub-code${s.code.includes('\n') ? '' : ' hub-code-line'}`}><pre dir="ltr" tabIndex={0}><code>{s.code}</code></pre><CopyBtn text={s.code} ar={ar} onCopied={() => setCopied(true)} /></div>}
+                {s.code && <div className={`hub-code${s.code.includes('\n') ? '' : ' hub-code-line'}`}><pre dir="ltr" tabIndex={0}><code>{s.code}</code></pre><CopyBtn text={s.code} ar={ar} onCopied={installCopied} /></div>}
                 {s.link && <a className="hub-btn hub-btn-soft" href={s.link} target="_blank" rel="noopener noreferrer">{ar ? 'افتح في المصدر' : 'Open at source'}</a>}
               </li>
             ))}

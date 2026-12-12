@@ -170,6 +170,54 @@
   ]
  },
  {
+  "id": "design",
+  "en": "Design better interfaces and brands",
+  "ar": "أبغى أصمم واجهات وهوية بصرية أحلى",
+  "den": "Skills for design systems, UI and UX writing, brand style and design hand-off, Figma connections and a UX agent. For designers who work with an AI tool.",
+  "dar": "سكلز لأنظمة التصميم وكتابة نصوص الواجهات والهوية البصرية وتسليم التصميم للمطور، مع ربط Figma ووكيل UX. للمصممين اللي يشتغلون مع أدوات الذكاء الاصطناعي.",
+  "slots": [
+   {
+    "type": "skill",
+    "q": "design",
+    "pin": [
+     "01-skill-skills-frontend-design-skill-md",
+     "87-skill-design-skills-design-system-skill-md",
+     "87-skill-design-skills-ux-copy-skill-md",
+     "87-skill-design-skills-design-handoff-skill-md",
+     "87-skill-design-skills-user-research-skill-md",
+     "87-skill-small-business-skills-brand-style-skill-md",
+     "90-skill-plugins-stitch-design-skills-generate-design-skill-md",
+     "96-skill-plugins-canva-skills-canva-design-feedback-skill-md"
+    ]
+   },
+   {
+    "type": "mcp",
+    "q": "figma",
+    "pin": [
+     "61-mcp-figma-context-mcp",
+     "09-mcp-devtools-figma-dev-mode"
+    ]
+   },
+   {
+    "type": "prompt",
+    "q": "design",
+    "pin": [
+     "20-prompt-data-patterns-create-design-system-system-md",
+     "20-prompt-data-patterns-review-design-system-md",
+     "20-prompt-data-patterns-create-logo-system-md"
+    ]
+   },
+   {
+    "type": "agent",
+    "q": "design",
+    "pin": [
+     "05-agent-agents-se-ux-ui-designer-agent-md",
+     "08-agent-plugins-pr-review-toolkit-agents-type-design-analyzer-md"
+    ]
+   }
+  ]
+ },
+ {
   "id": "documents",
   "en": "Make documents, slides and PDFs",
   "ar": "أبغى أسوي مستندات وعروض وملفات PDF",
