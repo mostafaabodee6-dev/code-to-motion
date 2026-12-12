@@ -1,13 +1,11 @@
 // Shared site navigation: the top bar (SkiloNav.astro) and the phone drawer (Sidebar.astro) use the same lists.
 export type NavLink = { href: string; en: string; ar: string };
+// Five main paths only; everything else sits under "More" so the bar stays readable on small screens.
 export const MAIN_NAV: NavLink[] = [
-  { href: '/connect/', en: 'Connect MCP', ar: 'اربط MCP' },
   { href: '/explore/', en: 'Explore', ar: 'استكشف' },
   { href: '/goals/', en: 'By goal', ar: 'حسب هدفك' },
   { href: '/best/', en: 'Best', ar: 'الأفضل' },
-  { href: '/new/', en: "What's new", ar: 'الجديد' },
-  { href: '/categories/', en: 'Categories', ar: 'التصنيفات' },
-  { href: '/packs/', en: 'Packs', ar: 'حزم جاهزة' },
+  { href: '/connect/', en: 'Connect MCP', ar: 'اربط MCP' },
   { href: '/my-library/', en: 'My Library', ar: 'مكتبتي' },
 ];
 export const MORE_NAV: Array<[string, NavLink[]]> = [
@@ -24,6 +22,9 @@ export const MORE_NAV: Array<[string, NavLink[]]> = [
     { href: '/powers/', en: 'Kiro Powers', ar: 'باورز Kiro' },
   ]],
   ['Browse|تصفح', [
+    { href: '/new/', en: "What's new", ar: 'الجديد' },
+    { href: '/categories/', en: 'Categories', ar: 'التصنيفات' },
+    { href: '/packs/', en: 'Packs', ar: 'حزم جاهزة' },
     { href: '/for/', en: 'By AI tool', ar: 'حسب أداتك' },
     { href: '/topics/', en: 'By topic', ar: 'حسب الموضوع' },
     { href: '/compare/', en: 'Compare', ar: 'قارن' },
