@@ -69,4 +69,13 @@ for k, (en, ar) in sections.items():
     make(out / f"{k}.png", f"{n} {en} for Claude Code" if n else f"{en} for Claude Code", ar + " لـ Claude Code", "SKILO / " + k.upper())
 make(out / "mine.png", "Made by Abdulrahman", "من صنع عبدالرحمن: سكلز وإيجنتس الموشن", "CODE TO MOTION WORKSHOP")
 make(out / "start.png", "New to Claude Code? Start here", "جديد على Claude Code؟ ابدأ من هنا", "SKILO / START")
+# one image per item type, for item pages (/i/<id>/); no counts, so they never go stale
+item_types = {"skill": ("Skill for AI tools", "سكل جاهز لأدوات الذكاء الاصطناعي"), "agent": ("Agent for Claude Code", "إيجنت جاهز لـ Claude Code"),
+              "mcp": ("MCP server", "خادم MCP يربط أداتك بالتطبيقات"), "command": ("Slash command", "أمر جاهز لـ Claude Code"),
+              "hook": ("Hook for Claude Code", "هوك لـ Claude Code"), "prompt": ("Ready prompt", "برومبت جاهز"),
+              "plugin": ("Plugin", "بلقن لأداتك"), "workflow": ("Ready workflow", "سير عمل جاهز"),
+              "instruction": ("Rules & instructions", "ملف تعليمات وقواعد"), "mod": ("Mod for Claude Code", "مود لـ Claude Code"),
+              "setting": ("Setting for Claude Code", "إعداد لـ Claude Code"), "template": ("Project template", "قالب مشروع جاهز")}
+for k, (en, ar) in item_types.items():
+    make(out / f"t-{k}.png", en, ar, "SKILO / " + k.upper())
 print("og images:", len(list(out.glob("*.png"))))

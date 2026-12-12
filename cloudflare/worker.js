@@ -171,6 +171,9 @@ function jsonLd(it, url) {
 
 const safeJSON = (o) => JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 
+// share image per item type (og/t-<type>.png, made by site-src/scripts/gen-og.py); other types keep the site image
+const OG_TYPES = new Set(['skill', 'agent', 'mcp', 'command', 'hook', 'prompt', 'plugin', 'workflow', 'instruction', 'mod', 'setting', 'template']);
+
 export function fillTemplate(tpl, it) {
   const url = `${SITE}/i/${it.id}/`;
   const t = TYPE[it.type] || [it.type, it.type];
@@ -183,6 +186,7 @@ export function fillTemplate(tpl, it) {
     .replace('SKILOSSRTOKEN', renderItem(it))
     .replace('SKILOJSONTOKEN', safeJSON(it))
     .replace('SKILOLDTOKEN', safeJSON(jsonLd(it, url)));
+  if (OG_TYPES.has(it.type)) html = html.replaceAll(`${SITE}/og/site.png`, `${SITE}/og/t-${it.type}.png`);
   // A near-copy of another item (same skill mirrored in another folder or source) points search engines at the
   // kept page with rel=canonical instead of noindex, so Google does not have to pick a canonical itself.
   const canon = typeof it.canon === 'string' && ID_RE.test(it.canon) && it.canon !== it.id ? it.canon : '';

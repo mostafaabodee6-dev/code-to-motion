@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 // Worker tests (node --test tests/worker.test.mjs): routing, item pages, escaping, SEO tags.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,6 +30,16 @@ test('template is filled and item JSON cannot close its script tag', () => {
   assert.ok(html.includes('<meta name="robots" content="noindex, follow">'));
   assert.equal((html.match(/<\/script>/g) || []).length, 2);
   assert.ok(renderItem(it).includes('T&lt;/script&gt;&lt;b&gt;'));
+});
+
+test('item pages use a share image for their type', () => {
+  const base = { id: 'a-b', name: 'n', title: 'T', description: 'd', tags: [], compat: {}, install: {}, content: null,
+    source: { id: '01', name: 'S', repo: 'o/r', path: 'p', url: 'https://github.com/o/r' }, license: { spdx: 'MIT' }, static: true };
+  const tpl = '<head><meta property="og:image" content="https://skilo.site/og/site.png"><meta name="twitter:image" content="https://skilo.site/og/site.png"></head>SKILOSSRTOKEN';
+  const mcp = fillTemplate(tpl, { ...base, type: 'mcp' });
+  assert.equal((mcp.match(/og\/t-mcp\.png/g) || []).length, 2); assert.ok(!mcp.includes('og/site.png'));
+  assert.ok(fs.existsSync(new URL('../og/t-mcp.png', import.meta.url)));
+  assert.ok(fillTemplate(tpl, { ...base, type: 'tutorial' }).includes('og/site.png'));
 });
 
 test('routes', async () => {
