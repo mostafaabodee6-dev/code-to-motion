@@ -406,6 +406,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://skilo.site/goals/design/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/goals/documents/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

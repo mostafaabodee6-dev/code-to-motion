@@ -42,11 +42,11 @@ Not a fit: general questions about Claude Code itself (use https://code.claude.c
 ## CLI
 
 - [npm package claude-code-templates](https://www.npmjs.com/package/claude-code-templates): `npx claude-code-templates@latest` with --agent, --command, --skill, --hook, --mcp, --setting, --loop or --mod followed by a component path. Run without flags for an interactive picker.
-- [Batch installation guide](https://docs.aitmpl.com/guides/batch-installation)
+- [CLI guide](https://skilo.site/docs/cli/)
 
 ## Docs and source
 
-- [Documentation](https://docs.aitmpl.com)
+- [Documentation](https://skilo.site/docs/)
 - [GitHub repository](https://github.com/davila7/claude-code-templates): source of every component, issues and contributions.
 - [About](https://skilo.site/about)
 - [Privacy](https://skilo.site/privacy)
