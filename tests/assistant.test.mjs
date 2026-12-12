@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../cloudflare/worker.js';
-import { thinkFilter, aiText, RUNTIME_INFO } from '../cloudflare/assistant.js';
+import { thinkFilter, fallbackAnswer, aiText, RUNTIME_INFO } from '../cloudflare/assistant.js';
 import { ASSETS, FAKE_AI } from './serve.mjs';
 
 const BASE = 'https://skilo.site';
@@ -53,10 +53,15 @@ test('other sites cannot use the endpoint; oversized and broken bodies are refus
 
 test('falls back to a short note when Workers AI is missing or fails', async () => {
   const noAi = textOf(await events(await run(input('ملفات pdf'), { env: { ASSETS } })));
-  assert.match(noAi, /المساعد غير مفعّل/);
+  assert.match(noAi, /المساعد مشغول/);
   const failing = { async run() { throw new Error('daily limit'); } };
   const ev = await events(await run(input('ملفات pdf'), { env: { ASSETS, AI: failing } }));
-  assert.match(textOf(ev), /حدّه المجاني/); assert.equal(ev.at(-1).type, 'RUN_FINISHED');
+  const t = textOf(ev);
+  // no model: the catalog matches still come back, as links to item pages
+  assert.match(t, /المساعد مشغول/); assert.match(t, /\(https:\/\/skilo\.site\/i\/[a-z0-9-]+\/\)/); assert.equal(ev.at(-1).type, 'RUN_FINISHED');
+  const en = textOf(await events(await run(input('pdf files'), { env: { ASSETS, AI: failing } })));
+  assert.match(en, /closest matches/);
+  assert.match(fallbackAnswer([], true), /ما لقيت نتائج/);
 });
 
 test('rate limit answers with a note instead of calling the model', async () => {

@@ -118,6 +118,25 @@ export async function handleCopilotRuntime(request, env, ctx) {
   return Response.json({ error: 'Not found' }, { status: 404 });
 }
 
+/** When no model can answer (free daily limit, busy, or empty reply), the catalog results still help:
+ *  a short list of the best matches with their links, in the visitor's language. */
+export function fallbackAnswer(found, ar) {
+  const list = (found || []).filter((r) => r && r.id && ID_RE.test(r.id)).slice(0, 5);
+  const search = 'https://skilo.site/explore/';
+  if (!list.length) return ar
+    ? `المساعد مشغول الحين، وما لقيت نتائج قريبة من سؤالك. جرّب كلمات ثانية أو ابحث مباشرة: ${search}`
+    : `The assistant is busy right now and I found no close matches. Try other words or search directly: ${search}`;
+  const clean = (t) => String(t || '').replace(/[\[\]\r\n]+/g, ' ').trim();
+  const lines = list.map((r) => {
+    const d = clean(ar ? (r.description_ar || r.description) : r.description).slice(0, 110);
+    return `- [${clean(r.title || r.id).slice(0, 80)}](https://skilo.site/i/${r.id}/)${d ? ` — ${d}` : ''}`;
+  });
+  return (ar
+    ? 'المساعد مشغول الحين، بس هذي أقرب النتائج لسؤالك من كتالوج Skilo:\n\n'
+    : 'The assistant is busy right now, but these are the closest matches in the Skilo catalog:\n\n')
+    + lines.join('\n') + (ar ? `\n\nتبي أكثر؟ ابحث هنا: ${search}` : `\n\nMore: ${search}`);
+}
+
 export async function handleAssistant(request, env, ctx) {
   const origin = request.headers.get('origin') || '';
   if (request.method === 'OPTIONS') return new Response(null, { status: 204 });
@@ -158,8 +177,6 @@ export async function handleAssistant(request, env, ctx) {
       }
       if (!lastUser.trim()) { await say(ar ? 'اكتب سؤالك عن السكلز أو أدوات الذكاء الاصطناعي.' : 'Ask me about skills, agents, MCP servers or prompts.'); return; }
       count('question');
-      if (!env.AI) { count('limit'); await say(ar ? 'المساعد غير مفعّل حالياً. تقدر تبحث من هنا: https://skilo.site/explore/' : 'The assistant is not enabled yet. You can search here: https://skilo.site/explore/'); return; }
-
       const url = new URL(request.url);
       let found = [];
       try { found = (await searchCatalog(env, url, { query: lastUser, limit: 8, _shards: 12 })).results || []; } catch { /* no usable words: answer without results */ }
@@ -167,6 +184,7 @@ export async function handleAssistant(request, env, ctx) {
       if (pm && ID_RE.test(pm[1]) && !found.some((r) => r.id === pm[1])) {
         try { const it = await getItem(env, url, pm[1]); found.unshift({ id: it.id, title: it.title || it.name, type: it.type, source: it.source?.name, license: it.license?.spdx, scan: it.scan?.s, description: it.description, description_ar: it.ar, url: `https://skilo.site/i/${it.id}/` }); } catch {}
       }
+      if (!env.AI) { count('limit'); await say(fallbackAnswer(found, ar)); return; }
       const messages = [{ role: 'system', content: systemPrompt(found.slice(0, 9), page) }, ...turns];
       // Qwen 3 thinks aloud unless told not to; the filter below also drops any <think> block.
       if (messages.at(-1)?.role === 'user') messages[messages.length - 1] = { role: 'user', content: messages.at(-1).content + ' /no_think' };
@@ -176,7 +194,7 @@ export async function handleAssistant(request, env, ctx) {
         try { stream = await env.AI.run(model, { messages, stream: true, max_tokens: 700, temperature: 0.4 }); break; }
         catch (e) { console.log(JSON.stringify({ assistant: 'model_failed', model, error: String(e?.message || e).slice(0, 200) })); }
       }
-      if (!stream) { count('limit'); await say(ar ? 'المساعد وصل حدّه المجاني لليوم، أو فيه ضغط. جرّب بعد شوي، أو ابحث مباشرة: https://skilo.site/explore/' : 'The assistant has reached its free limit for today or is busy. Try later, or search directly: https://skilo.site/explore/'); return; }
+      if (!stream) { count('limit'); await say(fallbackAnswer(found, ar)); return; }
 
       const id = uid(), f = thinkFilter(); let started = false, total = 0;
       const emit = async (t) => {
@@ -187,7 +205,7 @@ export async function handleAssistant(request, env, ctx) {
       for await (const piece of aiText(stream)) { await emit(f.push(piece)); if (total > 6000) break; }
       await emit(f.flush());
       if (started) { await send({ type: 'TEXT_MESSAGE_END', messageId: id }); count('answered'); }
-      else { count('no_answer'); await say(ar ? 'ما قدرت أكوّن رد. جرّب تكتب سؤالك بطريقة ثانية.' : "I couldn't form an answer. Try asking another way."); }
+      else { count('no_answer'); await say(fallbackAnswer(found, ar)); }
     } catch (e) {
       console.log(JSON.stringify({ assistant: 'error', error: String(e?.message || e).slice(0, 300) }));
       failed = true; count('error');
