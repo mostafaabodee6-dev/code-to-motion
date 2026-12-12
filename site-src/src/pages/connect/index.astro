@@ -36,7 +36,7 @@ export const prerender = true;
       {clients.map((c, i) => <article data-client-panel={c.id} hidden={i !== 0} class="connect-client-panel">
         <div class="connect-panel-head"><h3><span class="connect-num">2</span>{'link' in c ? <><span class="ctm-en">Add it in one click, or copy</span><span class="ctm-ar">أضفه بضغطة، أو انسخ</span></> : <><span class="ctm-en">Copy this into {c.name}</span><span class="ctm-ar">انسخ هذا في {c.name}</span></>}</h3><span class="connect-where" dir="ltr">{c.file}</span></div>
         {'link' in c && <a href={c.link} class="skilo-btn skilo-btn-main connect-open" data-one-click aria-disabled="true" tabindex="-1"><span class="ctm-en">Open in {c.name}</span><span class="ctm-ar">افتح في {c.name}</span></a>}
-        <div class="connect-code"><pre dir="ltr"><code>{c.code}</code></pre><button type="button" data-copy={c.code} class="connect-mini connect-code-copy"><span class="ctm-en">Copy</span><span class="ctm-ar">نسخ</span></button></div>
+        <div class="connect-code"><pre dir="ltr" tabindex="0"><code>{c.code}</code></pre><button type="button" data-copy={c.code} class="connect-mini connect-code-copy"><span class="ctm-en">Copy</span><span class="ctm-ar">نسخ</span></button></div>
         <p class="connect-help"><span class="ctm-en">{c.en}</span><span class="ctm-ar">{c.ar}</span></p>
         <div class="connect-links">
           {c.verify && <span class="connect-muted"><span class="ctm-en">Check with </span><span class="ctm-ar">تأكد بالأمر </span><code dir="ltr">{c.verify}</code></span>}
@@ -62,8 +62,8 @@ export const prerender = true;
       <section class="connect-card" aria-labelledby="prompt-title">
         <h2 id="prompt-title"><span class="ctm-en">Then let your AI pick skills</span><span class="ctm-ar">بعدها خلّ الذكاء الاصطناعي يختار لك</span></h2>
         <p><span class="ctm-en">Paste this in your tool. It looks at your project locally and asks before installing anything.</span><span class="ctm-ar">الصقه في أداتك. يشوف مشروعك على جهازك، ويستأذنك قبل ما يثبّت أي شي.</span></p>
-        <div class="connect-code connect-code-short ctm-en"><pre dir="ltr"><code>{discoveryEn}</code></pre><button type="button" data-copy={discoveryEn} class="connect-mini connect-code-copy">Copy</button></div>
-        <div class="connect-code connect-code-short ctm-ar"><pre dir="rtl"><code>{discoveryAr}</code></pre><button type="button" data-copy={discoveryAr} class="connect-mini connect-code-copy">نسخ</button></div>
+        <div class="connect-code connect-code-short ctm-en"><pre dir="ltr" tabindex="0"><code>{discoveryEn}</code></pre><button type="button" data-copy={discoveryEn} class="connect-mini connect-code-copy">Copy</button></div>
+        <div class="connect-code connect-code-short ctm-ar"><pre dir="rtl" tabindex="0"><code>{discoveryAr}</code></pre><button type="button" data-copy={discoveryAr} class="connect-mini connect-code-copy">نسخ</button></div>
       </section>
     </div>
 
@@ -111,7 +111,7 @@ export const prerender = true;
           <label><span class="ctm-en">Project folder (absolute path, stays here)</span><span class="ctm-ar">مسار مجلد مشروعك الكامل (يبقى هنا)</span><input id="local-project" maxlength="500" autocomplete="off" dir="ltr" placeholder="/Users/you/my-project" /></label>
         </div>
         <p id="local-status" class="connect-muted" role="status" aria-live="polite"></p>
-        <div class="connect-code"><pre id="local-config" dir="ltr" data-empty="1"># اكتب مسار مجلد مشروعك فوق، ويطلع الإعداد هنا
+        <div class="connect-code"><pre id="local-config" dir="ltr" data-empty="1" tabindex="0"># اكتب مسار مجلد مشروعك فوق، ويطلع الإعداد هنا
 # Type your project folder above; the configuration appears here</pre><button id="local-copy" class="skilo-btn skilo-btn-main" type="button" disabled><span class="ctm-en">Copy full local configuration</span><span class="ctm-ar">انسخ إعداد الربط المحلي</span></button></div>
         <details class="connect-more"><summary><span class="ctm-en">Package SHA-256 and notes</span><span class="ctm-ar">بصمة الحزمة وملاحظات</span></summary>
           <p id="local-package-hash" dir="ltr" style="overflow-wrap:anywhere"></p>
@@ -120,7 +120,7 @@ export const prerender = true;
         <h3 id="cli-title"><span class="ctm-en">Skilo CLI</span><span class="ctm-ar">أداة Skilo CLI</span></h3>
         <p><span class="ctm-en">Node.js 18+. Download it, review it, then run it locally. Every change asks for your approval.</span><span class="ctm-ar">يحتاج Node.js 18 أو أحدث. نزّلها وراجعها وشغّلها على جهازك. كل تغيير يطلب موافقتك.</span></p>
         <a class="skilo-btn" id="connect-cli" href="/cli/skilo.mjs" download="skilo.mjs" aria-disabled="true" tabindex="-1"><span class="ctm-en">Download official CLI</span><span class="ctm-ar">نزّل CLI الرسمي</span></a>
-        <div class="connect-code"><pre dir="ltr"><code>{`node skilo.mjs search pdf --tool claude-code
+        <div class="connect-code"><pre dir="ltr" tabindex="0"><code>{`node skilo.mjs search pdf --tool claude-code
 node skilo.mjs add 01-skill-skills-pdf-skill-md --tool claude-code --dry-run
 node skilo.mjs add 01-skill-skills-pdf-skill-md --tool claude-code
 node skilo.mjs check-updates
