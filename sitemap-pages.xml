@@ -226,11 +226,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://skilo.site/security/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/developers/catalog-api/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -8431,12 +8426,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://skilo.site/component/skills/development/dispatching-parallel-agents/</loc>
-    <lastmod>2025-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/component/skills/development/django-pro/</loc>
     <lastmod>2026-10-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -9277,12 +9266,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://skilo.site/component/skills/development/subagent-driven-development/</loc>
-    <lastmod>2025-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/component/skills/development/swarmvault/</loc>
     <lastmod>2026-04-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -9775,12 +9758,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://skilo.site/component/skills/enterprise-communication/slack-gif-creator/</loc>
-    <lastmod>2026-05-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/component/skills/enterprise-communication/telegram-bot-builder/</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -10105,12 +10082,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://skilo.site/component/skills/productivity/executing-plans/</loc>
-    <lastmod>2026-01-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/component/skills/productivity/file-organizer/</loc>
     <lastmod>2026-01-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -10363,12 +10334,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://skilo.site/component/skills/productivity/skill-creator/</loc>
-    <lastmod>2026-08-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/component/skills/productivity/skill-developer/</loc>
     <lastmod>2026-01-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -10399,20 +10364,8 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://skilo.site/component/skills/productivity/writing-plans/</loc>
-    <lastmod>2026-01-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/component/skills/productivity/writing-rules/</loc>
     <lastmod>2025-12-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/component/skills/productivity/writing-skills/</loc>
-    <lastmod>2026-01-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -11592,12 +11545,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://skilo.site/component/skills/security/webapp-testing/</loc>
-    <lastmod>2026-05-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/component/skills/security/windows-privilege-escalation/</loc>
     <lastmod>2026-01-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -11910,18 +11857,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://skilo.site/component/skills/utilities/using-superpowers/</loc>
-    <lastmod>2026-01-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/component/skills/utilities/web-artifacts-builder/</loc>
-    <lastmod>2026-05-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/component/skills/video/ffmpeg-skill/</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -12230,12 +12165,6 @@
   <url>
     <loc>https://skilo.site/component/skills/workflow-automation/github-automation/</loc>
     <lastmod>2026-10-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/component/skills/workflow-automation/github-workflow-automation/</loc>
-    <lastmod>2026-08-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
