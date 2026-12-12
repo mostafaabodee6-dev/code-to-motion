@@ -2,126 +2,202 @@
 import HubPage from '../../components/HubPage.astro';
 import { clients, endpoint, discoveryEn, discoveryAr } from '../../lib/connect-clients';
 export const prerender = true;
-// One-click links for the remote, read-only server (no sign-in, no keys).
-const remote = { type: 'http', url: 'https://skilo.site/mcp' };
-const cursorLink = `cursor://anysphere.cursor-deeplink/mcp/install?name=skilo&config=${Buffer.from(JSON.stringify(remote)).toString('base64')}`;
-const vscodeLink = `vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: 'skilo', ...remote }))}`;
 ---
-<HubPage title="Skilo Connect & AutoSkills — Connect MCP without sign-in" description="Connect your AI tool to Skilo. Discover relevant skills, review compatibility, licenses and security, and approve local installation. ربط Skilo واختيار السكلز بدون تسجيل دخول." en="Connect & AutoSkills" ar="اربط أداتك. واختَر السكلز المناسبة." introEn="One public catalog inside your AI tool. Discover, review, then approve. No Skilo account or API key." introAr="كتالوج Skilo داخل أداتك: اكتشف، راجع، ثم وافق. بدون حساب Skilo أو مفتاح API." canonical="https://skilo.site/connect/" wide>
+<HubPage title="Skilo Connect & AutoSkills — Connect MCP without sign-in" description="Connect your AI tool to Skilo. Discover relevant skills, review compatibility, licenses and security, and approve local installation. ربط Skilo واختيار السكلز بدون تسجيل دخول." en="Connect your AI tool" ar="اربط أداتك بـ Skilo" introEn="Search 27,000+ skills from inside Claude, Cursor, VS Code and more. Free, no account, no key." introAr="دوّر في أكثر من 27 ألف سكل من داخل Claude وCursor وVS Code وغيرها. مجاني، بدون حساب ولا مفتاح." canonical="https://skilo.site/connect/" wide>
   <div class="connect-shell">
-    <section class="connect-card connect-oneclick" aria-labelledby="oneclick-title">
-      <h2 id="oneclick-title"><span class="ctm-en">Add Skilo with one click</span><span class="ctm-ar">أضف Skilo بضغطة وحدة</span></h2>
-      <p><span class="ctm-en">The remote server is read-only: it searches the catalog and explains install plans. It never writes to your device and needs no account or key.</span><span class="ctm-ar">الخادم عن بُعد للقراءة بس: يدوّر في الكتالوج ويشرح خطة التثبيت. ما يكتب على جهازك أبدًا، وما يحتاج حساب ولا مفتاح.</span></p>
-      <div class="connect-oneclick-btns">
-        <a class="skilo-btn skilo-btn-main" href={cursorLink}><span class="ctm-en">Add to Cursor</span><span class="ctm-ar">أضفه لـ Cursor</span></a>
-        <a class="skilo-btn" href={vscodeLink}><span class="ctm-en">Add to VS Code</span><span class="ctm-ar">أضفه لـ VS Code</span></a>
+    <section class="connect-hero" aria-labelledby="hero-title">
+      <div class="connect-hero-top">
+        <h2 id="hero-title"><span class="ctm-en">Three steps, about a minute</span><span class="ctm-ar">ثلاث خطوات، تقريبًا دقيقة</span></h2>
+        <div class="connect-pill" id="connect-pill" data-state="checking">
+          <span class="connect-dot" aria-hidden="true"></span>
+          <span id="connect-health" role="status" aria-live="polite"><span class="ctm-en">Not checked yet.</span><span class="ctm-ar">لم يُفحص بعد.</span></span>
+          <button id="connect-check" class="connect-pill-btn" type="button"><span class="ctm-en">Check again</span><span class="ctm-ar">إعادة الفحص</span></button>
+        </div>
       </div>
-      <p class="hub-small"><span class="ctm-en">Listed in the official MCP Registry as </span><span class="ctm-ar">مسجّل في سجل MCP الرسمي باسم </span><a href="https://registry.modelcontextprotocol.io/v0/servers?search=site.skilo" target="_blank" rel="noopener noreferrer"><code dir="ltr">site.skilo/skilo</code></a>. <span class="ctm-en">Other tools: use the steps below with</span><span class="ctm-ar">الأدوات الثانية: اتبع الخطوات تحت بالرابط</span> <code dir="ltr">https://skilo.site/mcp</code>.</p>
-    </section>
-    <section class="connect-card" aria-labelledby="local-title">
-      <h2 id="local-title"><span class="ctm-en">Full local MCP — discover, install, update, remove</span><span class="ctm-ar">MCP المحلي الكامل — اكتشف وثبّت وحدّث واحذف</span></h2>
-      <p><span class="ctm-en">For local Codex and other desktop clients: the official Skilo process combines nine catalog tools with install_skill, update_skill, remove_skill, preview_local_change and list_installed_skills. It changes only the project directory you select, after a client form asks you to approve the exact plan. The remote URL below provides discovery and plans; it cannot write to your device.</span><span class="ctm-ar">لكودكس المحلي وعملاء الكمبيوتر: عملية Skilo الرسمية تجمع أدوات الكتالوج التسع مع هذي الأدوات: <code dir="ltr">install_skill</code>، <code dir="ltr">update_skill</code>، <code dir="ltr">remove_skill</code>، <code dir="ltr">preview_local_change</code>، <code dir="ltr">list_installed_skills</code>. تعدّل مجلد المشروع الذي تختاره فقط، بعد طلب موافقتك داخل نموذج من العميل على الخطة المحددة. الرابط البعيد أدناه يوفر البحث والخطط؛ لا يكتب على جهازك.</span></p>
-      <p><span class="ctm-en">Requires Node.js 20.19+, npm, a trusted desktop client with standard MCP form elicitation, and network access for catalog/package downloads. Without form support, writes are blocked; use the interactive CLI. Browser-only remote connectors do not run local processes. No Skilo sign-in.</span><span class="ctm-ar">يتطلب Node.js 20.19 أو أحدث، و npm، وعميل كمبيوتر موثوقًا يدعم نماذج الموافقة القياسية في MCP، وشبكة لتنزيل الحزمة والكتالوج. بدون دعم النموذج تُرفض الكتابة؛ استخدم CLI التفاعلي. الموصلات البعيدة داخل المتصفح لا تشغّل عمليات محلية. لا يحتاج حساب Skilo.</span></p>
-      <p id="local-package-health" role="status"><span class="ctm-en">Checking package availability and integrity…</span><span class="ctm-ar">جارٍ فحص توفر الحزمة وسلامتها…</span></p>
-      <div class="connect-fields">
-        <label><span class="ctm-en">Local client configuration</span><span class="ctm-ar">صيغة إعداد العميل المحلي</span><select id="local-client"><option value="codex">Codex · config.toml</option><option value="vscode">VS Code · mcp.json</option><option value="standard">Standard stdio · mcpServers</option></select></label>
-        <label><span class="ctm-en">Operating system</span><span class="ctm-ar">نظام التشغيل</span><select id="local-os"><option value="unix">macOS / Linux</option><option value="windows">Windows · untested / لم يُختبر</option></select></label>
-        <label><span class="ctm-en">Your actual absolute project directory (stays here)</span><span class="ctm-ar">مسار مجلد مشروعك الكامل الفعلي — يبقى هنا</span><input id="local-project" maxlength="500" autocomplete="off" dir="ltr" placeholder="/Users/you/my-project" /></label>
+      <ol class="connect-steps">
+        <li><a href="#client-title"><b>1</b><span class="ctm-en">Pick your tool</span><span class="ctm-ar">اختَر أداتك</span></a></li>
+        <li><a href="#client-title"><b>2</b><span class="ctm-en">Copy or one click</span><span class="ctm-ar">انسخ أو اضغط</span></a></li>
+        <li><a href="#test-title"><b>3</b><span class="ctm-en">Test it</span><span class="ctm-ar">جرّب الربط</span></a></li>
+      </ol>
+      <div class="connect-url">
+        <span class="connect-url-label"><span class="ctm-en">Server address</span><span class="ctm-ar">رابط الخادم</span></span>
+        <code dir="ltr">https://skilo.site/mcp</code>
+        <button type="button" class="connect-mini" data-copy="https://skilo.site/mcp"><span class="ctm-en">Copy</span><span class="ctm-ar">نسخ</span></button>
       </div>
-      <p id="local-status" role="status" aria-live="polite"></p>
-      <div class="connect-code"><pre id="local-config" dir="ltr" data-empty="1"># اكتب مسار مجلد مشروعك فوق، ويطلع الإعداد هنا
-# Type your project folder above; the configuration appears here</pre><button id="local-copy" class="skilo-btn skilo-btn-main" type="button" disabled><span class="ctm-en">Copy full local configuration</span><span class="ctm-ar">نسخ إعداد الربط المحلي الكامل</span></button></div>
-      <details><summary><span class="ctm-en">Verified package SHA-256</span><span class="ctm-ar">بصمة SHA-256 للحزمة المتحقق منها</span></summary><p id="local-package-hash" dir="ltr" style="overflow-wrap:anywhere"></p></details>
-      <p class="connect-muted"><span class="ctm-en">The configuration uses the verified package hosted by Skilo while npm registry publication is pending. --yes accepts the package download; it never approves skill changes. Lifecycle scripts are disabled. Local project paths are not saved or shared by this form. Unix SDK integration was tested; native clients and Windows are not certified.</span><span class="ctm-ar">الإعداد يستخدم الحزمة المتحقق منها المستضافة لدى Skilo إلى أن يُنشر الاسم في سجل npm. الخيار --yes يقبل تنزيل الحزمة ولا يوافق على تغييرات السكلز. سكربتات التثبيت معطّلة. هذا النموذج لا يحفظ أو يشارك مسار المشروع. اختُبر التكامل عبر SDK على Unix؛ العملاء الأصليون وWindows غير معتمدين باختبار كامل.</span></p>
+      <p class="connect-muted"><span class="ctm-en">Read-only: it searches the catalog and explains install plans, and never writes to your device. Listed in the official MCP Registry as </span><span class="ctm-ar">للقراءة بس: يدوّر في الكتالوج ويشرح خطة التثبيت، وما يكتب على جهازك أبدًا. مسجّل في سجل MCP الرسمي باسم </span><a href="https://registry.modelcontextprotocol.io/v0/servers?search=site.skilo" target="_blank" rel="noopener noreferrer"><code dir="ltr">site.skilo/skilo</code></a>.</p>
     </section>
-    <section class="connect-card connect-status" aria-labelledby="health-title">
-      <div><h2 id="health-title"><span class="ctm-en">Live server check</span><span class="ctm-ar">فحص الخادم الآن</span></h2>
-        <p id="connect-health" role="status" aria-live="polite"><span class="ctm-en">Not checked yet.</span><span class="ctm-ar">لم يُفحص بعد.</span></p>
-        <p class="connect-muted"><span class="ctm-en">This checks the server from this browser. It cannot detect a connection inside your editor.</span><span class="ctm-ar">الفحص من متصفحك للخادم؛ لا يثبت اتصال المحرر عندك.</span></p></div>
-      <button id="connect-check" class="skilo-btn" type="button"><span class="ctm-en">Check again</span><span class="ctm-ar">إعادة الفحص</span></button>
-    </section>
-    <div class="connect-steps"><span><b>01</b> <span class="ctm-en">Choose your tool</span><span class="ctm-ar">اختَر أداتك</span></span><span><b>02</b> <span class="ctm-en">Connect MCP</span><span class="ctm-ar">اربط MCP</span></span><span><b>03</b> <span class="ctm-en">Test in your tool</span><span class="ctm-ar">اختبر داخل أداتك</span></span></div>
+
     <section class="connect-card" aria-labelledby="client-title">
-      <h2 id="client-title"><span class="ctm-en">Choose your AI tool</span><span class="ctm-ar">أداة الذكاء الاصطناعي اللي تستخدمها</span></h2>
+      <h2 id="client-title"><span class="connect-num">1</span><span class="ctm-en">Pick your tool</span><span class="ctm-ar">اختَر أداتك</span></h2>
       <div class="connect-clients" role="group" aria-label="AI clients / أدوات الذكاء الاصطناعي">
         {clients.map((c, i) => <button type="button" class="connect-client" data-client={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.name}</button>)}
       </div>
       <noscript><p>JavaScript is needed for live checks and tool selection. / فعّل JavaScript للفحص واختيار الأداة.</p></noscript>
       {clients.map((c, i) => <article data-client-panel={c.id} hidden={i !== 0} class="connect-client-panel">
-        <div class="connect-panel-head"><h3>{c.name}</h3><span class="connect-tag"><span class="ctm-en">Client not tested end to end</span><span class="ctm-ar">العميل لم يُختبر بالكامل</span></span></div>
-        <p class="connect-muted" dir="ltr">{c.file}</p>
-        <div class="connect-code"><pre dir="ltr"><code>{c.code}</code></pre><button type="button" data-copy={c.code} class="skilo-btn"><span class="ctm-en">Copy</span><span class="ctm-ar">نسخ</span></button></div>
-        <p><span class="ctm-en">{c.en}</span><span class="ctm-ar">{c.ar}</span></p>
-        <div class="connect-links"><a href={c.docs} target="_blank" rel="noopener noreferrer"><span class="ctm-en">Official instructions ↗</span><span class="ctm-ar">التوثيق الرسمي ↗</span></a>
-          {'link' in c && <a href={c.link} class="skilo-btn" data-one-click aria-disabled="true" tabindex="-1"><span class="ctm-en">Open in {c.name}</span><span class="ctm-ar">افتح في {c.name}</span></a>}
+        <div class="connect-panel-head"><h3><span class="connect-num">2</span>{'link' in c ? <><span class="ctm-en">Add it in one click, or copy</span><span class="ctm-ar">أضفه بضغطة، أو انسخ</span></> : <><span class="ctm-en">Copy this into {c.name}</span><span class="ctm-ar">انسخ هذا في {c.name}</span></>}</h3><span class="connect-where" dir="ltr">{c.file}</span></div>
+        {'link' in c && <a href={c.link} class="skilo-btn skilo-btn-main connect-open" data-one-click aria-disabled="true" tabindex="-1"><span class="ctm-en">Open in {c.name}</span><span class="ctm-ar">افتح في {c.name}</span></a>}
+        <div class="connect-code"><pre dir="ltr"><code>{c.code}</code></pre><button type="button" data-copy={c.code} class="connect-mini connect-code-copy"><span class="ctm-en">Copy</span><span class="ctm-ar">نسخ</span></button></div>
+        <p class="connect-help"><span class="ctm-en">{c.en}</span><span class="ctm-ar">{c.ar}</span></p>
+        <div class="connect-links">
+          {c.verify && <span class="connect-muted"><span class="ctm-en">Check with </span><span class="ctm-ar">تأكد بالأمر </span><code dir="ltr">{c.verify}</code></span>}
+          <a href={c.docs} target="_blank" rel="noopener noreferrer"><span class="ctm-en">Official instructions ↗</span><span class="ctm-ar">التوثيق الرسمي ↗</span></a>
         </div>
-        {c.verify && <p class="connect-muted" dir="ltr">{c.verify}</p>}
       </article>)}
-      <p class="connect-muted"><span class="ctm-en">Configuration formats reviewed against official documentation on 3 Dec 2026. One-click links open the client's approval flow; they do not prove a connection. Merge JSON instead of replacing existing settings.</span><span class="ctm-ar">راجعنا الإعدادات مقابل التوثيق الرسمي في 3 ديسمبر 2026. روابط الربط تفتح نافذة الموافقة داخل الأداة ولا تعني نجاح الاتصال. ادمج JSON مع إعداداتك الحالية.</span></p>
+      <p class="connect-muted"><span class="ctm-en">Formats checked against each tool's documentation on 3 Dec 2026; not every tool is tested end to end. Merge JSON into your existing settings instead of replacing them.</span><span class="ctm-ar">راجعنا الإعدادات مع توثيق كل أداة في 3 ديسمبر 2026، وما كل أداة مختبرة بالكامل. ادمج JSON مع إعداداتك الحالية بدل ما تستبدلها.</span></p>
     </section>
-    <section class="connect-card" aria-labelledby="test-title">
-      <h2 id="test-title"><span class="ctm-en">03 — Test inside your selected tool</span><span class="ctm-ar">03 — اختبر داخل أداتك المختارة</span></h2>
-      <p><span class="ctm-en">Add the configuration in step 02, reopen your client, then paste this read-only test. Confirm only after the actual MCP call succeeds.</span><span class="ctm-ar">أضف إعداد الخطوة 02 وأعد فتح أداتك، ثم الصق اختبار القراءة فقط. أكّد النجاح بعد استجابة استدعاء MCP فعليًا.</span></p>
-      <button type="button" class="skilo-btn" id="client-test-copy"><span class="ctm-en">Copy test request</span><span class="ctm-ar">نسخ طلب الاختبار</span></button>
-      <button type="button" class="skilo-btn" id="client-confirm" disabled><span class="ctm-en">The test succeeded in my tool</span><span class="ctm-ar">الاختبار نجح عندي داخل الأداة</span></button>
-      <p id="client-test-status" role="status"><span class="ctm-en">No client test confirmed in this session.</span><span class="ctm-ar">لم تؤكد اختبار الأداة في هذه الجلسة.</span></p>
-      <details><summary><span class="ctm-en">Evidence and limits · 3 Dec 2026</span><span class="ctm-ar">أدلة الاختبار وحدوده · 3 ديسمبر 2026</span></summary>
-        <p><span class="ctm-en">Documentation: configuration formats reviewed; Windsurf schema remains unverified. Protocol: all nine AutoSkills tools tested on production with the official MCP SDK. Native clients: no complete end-to-end certification; Codex add/get/list configuration commands were checked only. Browser health is a separate live check.</span><span class="ctm-ar">التوثيق: تمت مراجعة صيغ الإعدادات؛ مخطط Windsurf لم يُتحقق منه. البروتوكول: اختُبرت أدوات AutoSkills التسع على الإنتاج باستخدام MCP SDK الرسمي. العملاء الأصليون: لا يوجد اعتماد اختبار كامل؛ اختُبرت أوامر إضافة وقراءة وعرض إعداد Codex فقط. فحص المتصفح للخادم منفصل.</span></p>
-      </details>
-    </section>
+
+    <div class="connect-pair">
+      <section class="connect-card" aria-labelledby="test-title">
+        <h2 id="test-title"><span class="connect-num">3</span><span class="ctm-en">Test it in your tool</span><span class="ctm-ar">جرّب الربط في أداتك</span></h2>
+        <p><span class="ctm-en">Reopen your tool, paste this read-only test, and check that a result comes back.</span><span class="ctm-ar">افتح أداتك من جديد، الصق طلب الاختبار (قراءة بس)، وتأكد إن فيه نتيجة رجعت.</span></p>
+        <div class="connect-row">
+          <button type="button" class="skilo-btn skilo-btn-main" id="client-test-copy"><span class="ctm-en">Copy test request</span><span class="ctm-ar">انسخ طلب الاختبار</span></button>
+          <button type="button" class="skilo-btn" id="client-confirm" disabled><span class="ctm-en">It worked</span><span class="ctm-ar">زبط عندي</span></button>
+        </div>
+        <p id="client-test-status" class="connect-muted" role="status"><span class="ctm-en">No client test confirmed in this session.</span><span class="ctm-ar">لم تؤكد اختبار الأداة في هذه الجلسة.</span></p>
+        <details class="connect-more"><summary><span class="ctm-en">What we tested · 3 Dec 2026</span><span class="ctm-ar">وش اختبرنا · 3 ديسمبر 2026</span></summary>
+          <p><span class="ctm-en">All nine AutoSkills tools were tested on production with the official MCP SDK. Native clients have no full end-to-end certification; only Codex add/get/list commands were checked. The Windsurf format is unverified.</span><span class="ctm-ar">اختبرنا أدوات AutoSkills التسع على الموقع الحي بمكتبة MCP الرسمية. الأدوات نفسها ما عندها اختبار كامل؛ فحصنا أوامر إضافة وعرض Codex بس. صيغة Windsurf ما تأكدنا منها.</span></p>
+        </details>
+      </section>
+      <section class="connect-card" aria-labelledby="prompt-title">
+        <h2 id="prompt-title"><span class="ctm-en">Then let your AI pick skills</span><span class="ctm-ar">بعدها خلّ الذكاء الاصطناعي يختار لك</span></h2>
+        <p><span class="ctm-en">Paste this in your tool. It looks at your project locally and asks before installing anything.</span><span class="ctm-ar">الصقه في أداتك. يشوف مشروعك على جهازك، ويستأذنك قبل ما يثبّت أي شي.</span></p>
+        <div class="connect-code connect-code-short ctm-en"><pre dir="ltr"><code>{discoveryEn}</code></pre><button type="button" data-copy={discoveryEn} class="connect-mini connect-code-copy">Copy</button></div>
+        <div class="connect-code connect-code-short ctm-ar"><pre dir="rtl"><code>{discoveryAr}</code></pre><button type="button" data-copy={discoveryAr} class="connect-mini connect-code-copy">نسخ</button></div>
+      </section>
+    </div>
+
     <section class="connect-card" aria-labelledby="auto-title">
-      <div class="connect-panel-head"><h2 id="auto-title">AutoSkills</h2><span class="connect-tag"><span class="ctm-en">No project upload</span><span class="ctm-ar">بدون رفع المشروع</span></span></div>
-      <p><span class="ctm-en">Preview recommendations with a few technology names. The form sends only what you type, and never reads local files.</span><span class="ctm-ar">جرّب الترشيحات بأسماء التقنيات. نرسل فقط النص الذي تكتبه هنا، ولا نقرأ ملفات جهازك.</span></p>
+      <div class="connect-panel-head"><h2 id="auto-title"><span class="ctm-en">Try recommendations here</span><span class="ctm-ar">جرّب الترشيحات هنا</span></h2><span class="connect-tag"><span class="ctm-en">No project upload</span><span class="ctm-ar">بدون رفع مشروعك</span></span></div>
+      <p><span class="ctm-en">Pick a preset or type your stack. Only what you type is sent.</span><span class="ctm-ar">اختر باقة جاهزة أو اكتب التقنيات اللي تستخدمها. نرسل بس اللي تكتبه.</span></p>
       <div class="connect-presets" role="group" aria-label="Project presets / باقات المشاريع">
-        <button type="button" class="skilo-btn" data-preset="next">Next.js</button><button type="button" class="skilo-btn" data-preset="expo">Expo</button><button type="button" class="skilo-btn" data-preset="remotion">Remotion</button><button type="button" class="skilo-btn" data-preset="design"><span class="ctm-en">UI & design</span><span class="ctm-ar">واجهات وتصميم</span></button>
+        <button type="button" class="connect-chip" data-preset="next">Next.js</button><button type="button" class="connect-chip" data-preset="expo">Expo</button><button type="button" class="connect-chip" data-preset="remotion">Remotion</button><button type="button" class="connect-chip" data-preset="design"><span class="ctm-en">UI & design</span><span class="ctm-ar">واجهات وتصميم</span></button>
       </div>
       <form id="autoskills-form">
         <div class="connect-fields">
-          <label><span class="ctm-en">Frameworks (comma separated)</span><span class="ctm-ar">الأطر — افصل بفاصلة</span><input name="frameworks" maxlength="200" placeholder="Next.js, React, Tailwind" /></label>
-          <label><span class="ctm-en">Languages (comma separated)</span><span class="ctm-ar">اللغات — افصل بفاصلة</span><input name="languages" maxlength="200" placeholder="TypeScript, Python" /></label>
-          <label><span class="ctm-en">Development tool</span><span class="ctm-ar">أداة التطوير</span><select name="tool">{clients.map(c => <option value={c.id}>{c.name}</option>)}</select></label>
+          <label><span class="ctm-en">Frameworks</span><span class="ctm-ar">الأطر</span><input name="frameworks" maxlength="200" placeholder="Next.js, React, Tailwind" /></label>
+          <label><span class="ctm-en">Languages</span><span class="ctm-ar">اللغات</span><input name="languages" maxlength="200" placeholder="TypeScript, Python" /></label>
+          <label><span class="ctm-en">Your tool</span><span class="ctm-ar">أداتك</span><select name="tool">{clients.map(c => <option value={c.id}>{c.name}</option>)}</select></label>
         </div>
-        <label><span class="ctm-en">Requirements (no secrets)</span><span class="ctm-ar">الاحتياجات — بدون أسرار</span><textarea name="requirements" maxlength="200" rows="2" placeholder="Testing, accessibility, deployment… / اختبارات، إتاحة، نشر…"></textarea></label>
+        <label><span class="ctm-en">What do you need? (no secrets)</span><span class="ctm-ar">وش تحتاج؟ (بدون أسرار)</span><textarea name="requirements" maxlength="200" rows="2" placeholder="Testing, accessibility, deployment… / اختبارات، إتاحة، نشر…"></textarea></label>
         <button type="submit" class="skilo-btn skilo-btn-main"><span class="ctm-en">Find my skills</span><span class="ctm-ar">رشّح لي السكلز</span></button>
       </form>
-      <p class="connect-muted"><span class="ctm-en">MCP connection support does not imply a local skill installation format. Clients without documented catalog compatibility may return no suggestions or blocked plans.</span><span class="ctm-ar">دعم ربط MCP لا يعني وجود صيغة تثبيت سكلز محلية. الأدوات بدون توافق موثق في الكتالوج قد ترجع بلا ترشيحات أو بخطة مرفوضة.</span></p>
       <p id="auto-status" role="status" aria-live="polite"></p><div id="auto-results"></div>
       <div class="connect-plan-actions">
         <p id="plan-selection" aria-live="polite"></p>
-        <button id="plan-prompt" type="button" class="skilo-btn skilo-btn-main"><span class="ctm-en">Copy request for my AI tool</span><span class="ctm-ar">نسخ الطلب لأداة الذكاء الاصطناعي</span></button>
-        <button id="plan-save" type="button" class="skilo-btn"><span class="ctm-en">Save locally</span><span class="ctm-ar">حفظ محلي</span></button>
-        <button id="plan-restore" type="button" class="skilo-btn"><span class="ctm-en">Restore saved</span><span class="ctm-ar">استرجاع المحفوظ</span></button>
-        <button id="plan-share" type="button" class="skilo-btn"><span class="ctm-en">Copy share link</span><span class="ctm-ar">نسخ رابط المشاركة</span></button>
-        <button id="plan-clear" type="button" class="skilo-btn"><span class="ctm-en">Delete saved plan</span><span class="ctm-ar">حذف الخطة المحفوظة</span></button>
-        <p class="connect-muted"><span class="ctm-en">Sharing includes your entered summary and up to 3 selected IDs in the URL fragment. Anyone with the link can read them. Never enter secrets. Local saving uses this browser only. Plans must be revalidated before installation; sharing never grants approval.</span><span class="ctm-ar">المشاركة تتضمن ملخصك ومعرّفات 3 اختيارات كحد أقصى في جزء الرابط. أي شخص معه الرابط يقرأها؛ لا تدخل أسرارًا. الحفظ في هذا المتصفح فقط. يلزم فحص الخطط مجددًا قبل التثبيت؛ المشاركة ليست موافقة.</span></p>
+        <div class="connect-row">
+          <button id="plan-prompt" type="button" class="skilo-btn skilo-btn-main"><span class="ctm-en">Copy request for my AI tool</span><span class="ctm-ar">انسخ الطلب لأداتك</span></button>
+          <button id="plan-save" type="button" class="connect-mini"><span class="ctm-en">Save</span><span class="ctm-ar">احفظ</span></button>
+          <button id="plan-restore" type="button" class="connect-mini"><span class="ctm-en">Restore</span><span class="ctm-ar">استرجع</span></button>
+          <button id="plan-share" type="button" class="connect-mini"><span class="ctm-en">Share link</span><span class="ctm-ar">رابط مشاركة</span></button>
+          <button id="plan-clear" type="button" class="connect-mini"><span class="ctm-en">Delete saved</span><span class="ctm-ar">احذف المحفوظ</span></button>
+        </div>
         <p id="plan-status" role="status" aria-live="polite"></p>
       </div>
-      <p class="connect-muted"><span class="ctm-en">Ranked by catalog matches, compatibility and quality; no language model. A recommendation is not a security approval.</span><span class="ctm-ar">الترتيب حسب التطابق والتوافق والجودة، بدون نموذج لغوي. الترشيح لا يعني اعتمادًا أمنيًا.</span></p>
+      <details class="connect-more"><summary><span class="ctm-en">How ranking, saving and sharing work</span><span class="ctm-ar">كيف الترتيب والحفظ والمشاركة</span></summary>
+        <p><span class="ctm-en">Ranked by catalog matches, compatibility and quality, with no language model. A recommendation is not a security approval. Saving stays in this browser. A share link carries your summary and up to 3 picks, readable by anyone with the link, and never grants approval. Tools without documented catalog support may return no suggestions.</span><span class="ctm-ar">الترتيب حسب التطابق والتوافق والجودة، بدون نموذج لغوي، والترشيح مو اعتماد أمني. الحفظ يبقى في متصفحك. رابط المشاركة فيه ملخصك و3 اختيارات بالكثير، وأي أحد معه الرابط يقدر يقرأه، وما يعني موافقة. الأدوات اللي ما لها توافق موثق ممكن ما ترجع ترشيحات.</span></p>
+      </details>
     </section>
-    <section class="connect-card" aria-labelledby="prompt-title">
-      <h2 id="prompt-title"><span class="ctm-en">Let your AI choose — with your approval</span><span class="ctm-ar">خلّ الذكاء الاصطناعي يختار — بموافقتك</span></h2>
-      <p><span class="ctm-en">After connecting, paste this into your AI tool. It inspects the project locally and requests approval for the exact installation plan.</span><span class="ctm-ar">بعد الربط، انسخ البرومبت لأداتك. تفحص المشروع محليًا وتطلب موافقتك على خطة التثبيت المحددة.</span></p>
-      <div class="connect-code ctm-en"><pre dir="ltr"><code>{discoveryEn}</code></pre><button type="button" data-copy={discoveryEn} class="skilo-btn">Copy prompt</button></div>
-      <div class="connect-code ctm-ar"><pre dir="rtl"><code>{discoveryAr}</code></pre><button type="button" data-copy={discoveryAr} class="skilo-btn">نسخ البرومبت</button></div>
-    </section>
-    <section class="connect-card" aria-labelledby="cli-title"><h2 id="cli-title"><span class="ctm-en">Local installation with Skilo CLI</span><span class="ctm-ar">التثبيت المحلي باستخدام Skilo CLI</span></h2>
-      <p><span class="ctm-en">Node.js 18+. Download the official CLI, review it, then run it locally. Each change needs your approval. The npm package returned 404 on 3 Dec 2026; npm installation is not advertised.</span><span class="ctm-ar">يتطلب Node.js 18 أو أحدث. نزّل CLI الرسمي وراجعه ثم شغّله محليًا. كل تغيير يحتاج موافقتك. حزمة npm رجعت 404 في 3 ديسمبر 2026، لذلك لا نعرض أمر تثبيت npm.</span></p>
-      <a class="skilo-btn" id="connect-cli" href="/cli/skilo.mjs" download="skilo.mjs" aria-disabled="true" tabindex="-1"><span class="ctm-en">Download official CLI</span><span class="ctm-ar">تنزيل CLI الرسمي</span></a>
-      <p class="connect-muted"><span class="ctm-en">Example: first review the dry run; installation, updates and removal ask again.</span><span class="ctm-ar">مثال: راجع المعاينة أولًا؛ التثبيت والتحديث والحذف يطلبون الموافقة.</span></p>
-      <div class="connect-code"><pre dir="ltr"><code>{`node skilo.mjs search pdf --tool claude-code
+
+    <details class="connect-card connect-advanced">
+      <summary><span class="ctm-en">For developers: full local MCP and the Skilo CLI</span><span class="ctm-ar">للمطورين: MCP المحلي الكامل وأداة Skilo CLI</span></summary>
+      <div class="connect-advanced-body">
+        <h3 id="local-title"><span class="ctm-en">Local MCP: discover, install, update, remove</span><span class="ctm-ar">MCP المحلي: اكتشف وثبّت وحدّث واحذف</span></h3>
+        <p><span class="ctm-en">Adds install_skill, update_skill, remove_skill, preview_local_change and list_installed_skills to the nine catalog tools. It changes only the project folder you choose, after your tool asks you to approve the exact plan. Needs Node.js 20.19+, npm and a desktop client with MCP form approval; without form support, writes are blocked. No Skilo sign-in.</span><span class="ctm-ar">يضيف أدوات التثبيت والتحديث والحذف والمعاينة (<code dir="ltr">install_skill</code>، <code dir="ltr">update_skill</code>، <code dir="ltr">remove_skill</code>، <code dir="ltr">preview_local_change</code>، <code dir="ltr">list_installed_skills</code>) فوق أدوات الكتالوج التسع. يعدّل بس مجلد المشروع اللي تختاره، بعد ما أداتك تطلب موافقتك على الخطة. يحتاج Node.js 20.19 أو أحدث وnpm وعميل كمبيوتر يدعم نماذج الموافقة في MCP؛ بدونها تنرفض الكتابة. ما يحتاج حساب Skilo.</span></p>
+        <p id="local-package-health" class="connect-muted" role="status"><span class="ctm-en">Checking package availability and integrity…</span><span class="ctm-ar">جارٍ فحص توفر الحزمة وسلامتها…</span></p>
+        <div class="connect-fields">
+          <label><span class="ctm-en">Client format</span><span class="ctm-ar">صيغة الإعداد</span><select id="local-client"><option value="codex">Codex · config.toml</option><option value="vscode">VS Code · mcp.json</option><option value="standard">Standard stdio · mcpServers</option></select></label>
+          <label><span class="ctm-en">Operating system</span><span class="ctm-ar">نظام التشغيل</span><select id="local-os"><option value="unix">macOS / Linux</option><option value="windows">Windows · untested / لم يُختبر</option></select></label>
+          <label><span class="ctm-en">Project folder (absolute path, stays here)</span><span class="ctm-ar">مسار مجلد مشروعك الكامل (يبقى هنا)</span><input id="local-project" maxlength="500" autocomplete="off" dir="ltr" placeholder="/Users/you/my-project" /></label>
+        </div>
+        <p id="local-status" class="connect-muted" role="status" aria-live="polite"></p>
+        <div class="connect-code"><pre id="local-config" dir="ltr" data-empty="1"># اكتب مسار مجلد مشروعك فوق، ويطلع الإعداد هنا
+# Type your project folder above; the configuration appears here</pre><button id="local-copy" class="skilo-btn skilo-btn-main" type="button" disabled><span class="ctm-en">Copy full local configuration</span><span class="ctm-ar">انسخ إعداد الربط المحلي</span></button></div>
+        <details class="connect-more"><summary><span class="ctm-en">Package SHA-256 and notes</span><span class="ctm-ar">بصمة الحزمة وملاحظات</span></summary>
+          <p id="local-package-hash" dir="ltr" style="overflow-wrap:anywhere"></p>
+          <p class="connect-muted"><span class="ctm-en">Uses the verified package hosted by Skilo while npm publication is pending. --yes accepts the package download; it never approves skill changes. Lifecycle scripts are disabled. Your project path is not saved or shared. Unix SDK integration was tested; native clients and Windows are not certified.</span><span class="ctm-ar">الإعداد يستخدم الحزمة المتحقق منها المستضافة لدى Skilo لين تنتشر في npm. الخيار --yes يقبل تنزيل الحزمة بس ولا يوافق على تغييرات السكلز. سكربتات التثبيت معطّلة. مسار مشروعك ما ينحفظ ولا ينرسل. اختبرنا التكامل على Unix؛ الأدوات نفسها وWindows غير معتمدة.</span></p>
+        </details>
+        <h3 id="cli-title"><span class="ctm-en">Skilo CLI</span><span class="ctm-ar">أداة Skilo CLI</span></h3>
+        <p><span class="ctm-en">Node.js 18+. Download it, review it, then run it locally. Every change asks for your approval.</span><span class="ctm-ar">يحتاج Node.js 18 أو أحدث. نزّلها وراجعها وشغّلها على جهازك. كل تغيير يطلب موافقتك.</span></p>
+        <a class="skilo-btn" id="connect-cli" href="/cli/skilo.mjs" download="skilo.mjs" aria-disabled="true" tabindex="-1"><span class="ctm-en">Download official CLI</span><span class="ctm-ar">نزّل CLI الرسمي</span></a>
+        <div class="connect-code"><pre dir="ltr"><code>{`node skilo.mjs search pdf --tool claude-code
 node skilo.mjs add 01-skill-skills-pdf-skill-md --tool claude-code --dry-run
 node skilo.mjs add 01-skill-skills-pdf-skill-md --tool claude-code
 node skilo.mjs check-updates
 node skilo.mjs update
 node skilo.mjs doctor
 node skilo.mjs remove 01-skill-skills-pdf-skill-md`}</code></pre></div>
-      <p><a href="/docs/autoskills/"><span class="ctm-en">Read the safety, privacy and troubleshooting guide →</span><span class="ctm-ar">دليل الأمان والخصوصية وحل المشاكل ←</span></a></p>
-    </section>
-    <p id="connect-copy-status" role="status" aria-live="polite"></p>
+        <p><a class="connect-link" href="/docs/autoskills/"><span class="ctm-en">Safety, privacy and troubleshooting guide →</span><span class="ctm-ar">دليل الأمان والخصوصية وحل المشاكل ←</span></a></p>
+      </div>
+    </details>
+    <p id="connect-copy-status" class="connect-toast" role="status" aria-live="polite"></p>
   </div>
 </HubPage>
 <style>
-.connect-presets{display:flex;flex-wrap:wrap;gap:10px}.connect-plan-actions{margin-top:20px}.connect-plan-actions button{margin:5px}:global(#auto-results label){display:flex;align-items:center;gap:10px}:global(#auto-results input[type=checkbox]){width:20px;height:20px}:global(.install-summary){margin-top:20px;border-top:1px solid var(--color-border);padding-top:16px}:global(.install-summary summary){cursor:pointer;color:var(--color-accent)}.connect-shell{display:grid;gap:24px;margin-top:28px;min-width:0}.connect-card{padding:clamp(18px,3vw,32px);border:1px solid var(--color-border);border-radius:20px;background:var(--color-surface-1);min-width:0}.connect-card h2{font-size:clamp(19px,2vw,25px);font-weight:700;margin-bottom:12px}.connect-card p{line-height:1.85;margin-block:12px}.connect-muted{color:var(--color-text-secondary);font-size:13px}.connect-status,.connect-panel-head,.connect-links{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.connect-status{background:var(--agentry-glow),var(--color-surface-1)}.connect-steps{display:flex;flex-wrap:wrap;gap:16px 30px;color:var(--color-text-secondary)}.connect-steps b{color:var(--color-accent);font-family:var(--font-mono);margin-inline-end:8px}.connect-clients{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.connect-client{padding:10px 14px;border:1px solid var(--color-border);border-radius:10px;cursor:pointer;background:var(--color-surface-2);font-size:14px}.connect-client[aria-pressed=true]{border-color:var(--color-accent);background:var(--color-accent-light);color:var(--color-text-primary)}.connect-client:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}.connect-client-panel h3{font-size:20px;font-weight:700}.connect-tag{font-size:12px;padding:5px 10px;background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:24px}.connect-code{margin-block:16px;position:relative;min-width:0}.connect-code pre{max-height:300px;overflow:auto;padding:18px;border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface-0);font:13px/1.9 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}.connect-code button{margin-top:10px}.connect-links a:not(.skilo-btn),.connect-card>p>a{color:var(--color-accent);text-decoration:underline}.connect-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.connect-card label{display:grid;gap:8px;font-size:14px;margin-block:16px}.connect-card input,.connect-card select,.connect-card textarea{width:100%;min-width:0;padding:12px;border:1px solid var(--color-border);border-radius:10px;color:var(--color-text-primary);background:var(--color-surface-0)}.connect-card textarea{resize:vertical}:global(#auto-results){display:grid;gap:14px}:global(#auto-results article){border:1px solid var(--color-border);border-radius:12px;padding:18px}:global(#auto-results a){color:var(--color-accent);text-decoration:underline}:global(#auto-results pre){white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}[aria-disabled=true]{opacity:.55;cursor:not-allowed}.connect-card code{overflow-wrap:anywhere;word-break:break-word}.connect-card{overflow-wrap:anywhere}@media(max-width:640px){.connect-fields{grid-template-columns:1fr}.connect-card{border-radius:14px}.connect-client{flex-grow:1}.connect-links{justify-content:flex-start}}
+.connect-shell{display:grid;gap:20px;margin:24px auto 0;min-width:0;max-width:980px}
+.connect-hero,.connect-card{padding:clamp(18px,3vw,30px);border:1px solid var(--color-border);border-radius:20px;background:var(--color-surface-1);min-width:0;overflow-wrap:anywhere}
+.connect-hero{background:var(--agentry-glow),var(--color-surface-1)}
+.connect-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.connect-hero h2,.connect-card h2{font-size:clamp(19px,2vw,24px);font-weight:700;display:flex;align-items:center;gap:10px;margin:0}
+.connect-card h2{margin-bottom:14px}
+.connect-card p,.connect-hero p{line-height:1.85;margin-block:10px}
+.connect-num{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--color-accent);color:#fff;font:700 14px/1 var(--font-mono)}
+.connect-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-0);font-size:13px;max-width:100%}
+.connect-dot{width:9px;height:9px;border-radius:50%;background:#d6a700;flex:none}
+.connect-pill[data-state=ok] .connect-dot{background:#16a34a}.connect-pill[data-state=fail] .connect-dot{background:#dc2626}
+.connect-pill-btn{padding:4px 10px;border-radius:999px;border:1px solid var(--color-border);background:var(--color-surface-2);font-size:12px;cursor:pointer;white-space:nowrap}
+.connect-steps{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.connect-steps a{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface-0);font-size:14px;font-weight:600;height:100%}
+.connect-steps b{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--color-accent-light);color:var(--color-accent);font:700 13px/1 var(--font-mono)}
+.connect-url{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px dashed var(--color-border);border-radius:12px;background:var(--color-surface-0)}
+.connect-url-label{font-size:13px;color:var(--color-text-secondary)}.connect-url code{font:600 14px var(--font-mono);flex:1;min-width:0}
+.connect-mini{padding:6px 12px;border:1px solid var(--color-border);border-radius:9px;background:var(--color-surface-2);font-size:13px;cursor:pointer;white-space:nowrap}
+.connect-mini:hover,.connect-pill-btn:hover,.connect-chip:hover{border-color:var(--color-accent)}
+.connect-muted{color:var(--color-text-secondary);font-size:13px}
+.connect-muted a,.connect-links a,.connect-link{color:var(--color-accent);text-decoration:underline}
+.connect-clients{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 0 18px;scrollbar-width:thin}
+.connect-client{flex:none;padding:9px 14px;border:1px solid var(--color-border);border-radius:999px;cursor:pointer;background:var(--color-surface-2);font-size:14px;white-space:nowrap}
+.connect-client[aria-pressed=true]{border-color:var(--color-accent);background:var(--color-accent);color:#fff}
+.connect-client:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+.connect-client-panel{border:1px solid var(--color-border);border-radius:16px;padding:16px;background:var(--color-surface-0)}
+.connect-panel-head,.connect-links{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.connect-client-panel h3{font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px}
+.connect-where{font-size:12px;color:var(--color-text-secondary);font-family:var(--font-mono)}
+.connect-open{display:inline-flex;margin-top:14px}
+.connect-code{margin-block:14px;position:relative;min-width:0}
+.connect-code pre{max-height:280px;overflow:auto;padding:16px;padding-inline-end:72px;border:1px solid var(--color-border);border-radius:12px;background:var(--color-surface-1);font:13px/1.8 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.connect-code-short pre{max-height:170px}
+.connect-code-copy{position:absolute;top:8px;inset-inline-end:8px}
+.connect-code pre[dir=ltr]+.connect-code-copy{right:8px;left:auto}
+#local-config{padding-inline-end:16px}.connect-code>#local-copy{margin-top:10px}
+.connect-help{font-size:14px}
+.connect-tag{font-size:12px;padding:5px 10px;background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:24px}
+.connect-pair{display:grid;gap:20px;min-width:0}
+.connect-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:12px}
+.connect-presets{display:flex;flex-wrap:wrap;gap:8px}
+.connect-chip{padding:8px 14px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-2);font-size:14px;cursor:pointer}
+.connect-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.connect-card label{display:grid;gap:6px;font-size:14px;margin-block:12px}
+.connect-card input,.connect-card select,.connect-card textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid var(--color-border);border-radius:10px;color:var(--color-text-primary);background:var(--color-surface-0)}
+.connect-card textarea{resize:vertical}
+.connect-more{margin-top:10px;font-size:14px}
+.connect-more summary,.connect-advanced>summary{cursor:pointer;color:var(--color-accent);font-weight:600}
+.connect-advanced>summary{font-size:16px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.connect-advanced>summary::-webkit-details-marker{display:none}
+.connect-advanced>summary::after{content:'+';font:600 20px/1 var(--font-mono)}.connect-advanced[open]>summary::after{content:'−'}
+.connect-advanced-body h3{font-size:17px;font-weight:700;margin-top:20px}
+:global(#auto-results){display:grid;gap:12px;margin-top:8px}
+:global(#auto-results article){border:1px solid var(--color-border);border-radius:12px;padding:16px;background:var(--color-surface-0)}
+:global(#auto-results a){color:var(--color-accent);text-decoration:underline;font-weight:600}
+:global(#auto-results pre){white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+:global(#auto-results label){display:flex;align-items:center;gap:10px}:global(#auto-results input[type=checkbox]){width:20px;height:20px}
+:global(.install-summary){margin-top:16px;border-top:1px solid var(--color-border);padding-top:14px}:global(.install-summary summary){cursor:pointer;color:var(--color-accent)}
+.connect-plan-actions{margin-top:12px}
+.connect-toast:empty{display:none}
+.connect-toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:60;padding:9px 16px;border-radius:999px;background:var(--color-text-primary);color:var(--color-surface-0);font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+@media(min-width:900px){.connect-pair{grid-template-columns:1fr 1fr}.connect-clients{flex-wrap:wrap;overflow:visible}}
+@media(max-width:640px){.connect-fields{grid-template-columns:1fr}.connect-hero,.connect-card{border-radius:16px}.connect-steps{grid-template-columns:1fr}.connect-steps a{padding:10px 12px}.connect-pill{width:100%;justify-content:space-between}.connect-open{display:flex;justify-content:center}}
 </style>
 <script>
   import { initConnect } from '../../lib/connect-browser';

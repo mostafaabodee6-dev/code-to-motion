@@ -9,7 +9,11 @@ async function rpc(name: string, args: Record<string, unknown>) {
   return result.result.structuredContent;
 }
 export function initConnect() {
-  const copy = async (value: string) => { await navigator.clipboard.writeText(value); document.querySelector('#connect-copy-status')!.textContent = tr('Copied.', 'تم النسخ.'); };
+  let toastTimer = 0;
+  const toast = (message: string) => { const el = document.querySelector('#connect-copy-status')!; el.textContent = message; clearTimeout(toastTimer); toastTimer = window.setTimeout(() => { el.textContent = ''; }, 2200); };
+  const copy = async (value: string) => { await navigator.clipboard.writeText(value); toast(tr('Copied.', 'تم النسخ.')); };
+  const pill = document.querySelector<HTMLElement>('#connect-pill');
+  const setState = (state: string) => { if (pill) pill.dataset.state = state; };
   const health = document.querySelector<HTMLElement>('#connect-health')!;
   const check = document.querySelector<HTMLButtonElement>('#connect-check')!;
   const cli = document.querySelector<HTMLAnchorElement>('#connect-cli')!;
@@ -20,7 +24,7 @@ export function initConnect() {
   document.querySelectorAll<HTMLAnchorElement>('[data-one-click],#connect-cli').forEach(a => a.addEventListener('click', e => { if (a.getAttribute('aria-disabled') === 'true') e.preventDefault(); }));
   const verify = async () => {
     check.disabled = true; ready = false; disableLinks(false); cli.setAttribute('aria-disabled', 'true'); cli.tabIndex = -1;
-    health.textContent = tr('Checking server and catalog…', 'جارٍ فحص الخادم والكتالوج…');
+    setState('checking'); health.textContent = tr('Checking server and catalog…', 'جارٍ فحص الخادم والكتالوج…');
     try {
       const response = await fetch('/mcp/health', { cache: 'no-store', signal: AbortSignal.timeout(12000) });
       if (!response.ok) throw new Error('unavailable');
@@ -32,9 +36,9 @@ export function initConnect() {
       if (!['search_skills','recommend_skills','get_skill','check_compatibility','scan_skill','install_plan','search_agents','search_prompts','check_updates'].every(n => tools.includes(n))) throw new Error('unavailable');
       ready = true; disableLinks(true);
       cli.setAttribute('aria-disabled', String(!data.cli?.download_available)); cli.tabIndex = data.cli?.download_available ? 0 : -1;
-      health.textContent = tr(`Server and catalog responded at ${new Date().toLocaleTimeString()}. Your editor connection is not checked.`, `الخادم والكتالوج استجابوا الساعة ${new Date().toLocaleTimeString('ar-SA')}. اتصال محررك لم يُفحص.`);
+      setState('ok'); health.textContent = tr(`Server and catalog responded · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`, `الخادم والكتالوج استجابوا · ${new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' })}`);
     } catch {
-      health.textContent = tr('Could not verify this server. Check your network and try again. Connection shortcuts and CLI download are disabled.', 'تعذر التحقق من الخادم. راجع الشبكة وأعد الفحص. روابط الربط السريع وتنزيل CLI معطلة.');
+      setState('fail'); health.textContent = tr('Could not verify the server. One-click links are off until it responds.', 'تعذر التحقق من الخادم. روابط الضغطة الوحدة معطّلة لين يرد.');
     } finally { check.disabled = false; }
   };
   check.addEventListener('click', verify);
@@ -45,9 +49,8 @@ export function initConnect() {
     if ([...select.options].some(o => o.value === button.dataset.client)) select.value = button.dataset.client!;
   }));
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(button => button.addEventListener('click', async () => {
-    const status = document.querySelector('#connect-copy-status')!;
-    try { await navigator.clipboard.writeText(button.dataset.copy || ''); status.textContent = tr('Copied.', 'تم النسخ.'); }
-    catch { status.textContent = tr('Copy failed. Select and copy the text manually.', 'تعذر النسخ. حدد النص وانسخه يدويًا.'); }
+    try { await navigator.clipboard.writeText(button.dataset.copy || ''); toast(tr('Copied.', 'تم النسخ.')); }
+    catch { toast(tr('Copy failed. Select and copy the text manually.', 'تعذر النسخ. حدد النص وانسخه يدويًا.')); }
   }));
   const planner = initPlan(copy);
   const form = document.querySelector<HTMLFormElement>('#autoskills-form')!;

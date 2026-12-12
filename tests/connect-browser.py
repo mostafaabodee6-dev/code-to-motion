@@ -16,6 +16,7 @@ with sync_playwright() as p:
  assert page.locator('#local-copy').is_disabled()
  posted=[]
  page.on('request',lambda request: posted.append(request.post_data or '') if request.method=='POST' else None)
+ page.locator('.connect-advanced > summary').click()
  page.locator('#local-project').fill('/private/project with spaces')
  assert page.locator('#local-copy').is_enabled()
  generated=page.locator('#local-config').inner_text()
