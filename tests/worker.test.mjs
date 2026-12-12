@@ -32,6 +32,18 @@ test('template is filled and item JSON cannot close its script tag', () => {
   assert.ok(renderItem(it).includes('T&lt;/script&gt;&lt;b&gt;'));
 });
 
+test('dollar patterns in item content are kept as text, not as replacement patterns', () => {
+  const it = { id: 'a-b', type: 'skill', name: 'n', title: 'Cost $& and $\' and $` and $1', description: 'Run "$"HOME" then $$', tags: [], compat: {}, install: {},
+    content: 'echo "$"PATH" $& $\' $`', source: { id: '01', name: 'S', repo: 'o/r', path: 'p', url: 'https://github.com/o/r' }, license: { spdx: 'MIT' }, static: true };
+  const tpl = '<html><head><title>SKILOTITLETOKEN</title><meta name="description" content="SKILODESCTOKEN"></head><body>SKILOSSRTOKEN<script type="application/json">SKILOJSONTOKEN</script><script type="application/ld+json">SKILOLDTOKEN</script></body></html>';
+  const html = fillTemplate(tpl, it);
+  assert.ok(!html.includes('TOKEN'));
+  assert.equal((html.match(/<title>/g) || []).length, 1);
+  assert.equal((html.match(/<body>/g) || []).length, 1);
+  assert.ok(html.includes('$&amp; and $'));
+  assert.equal(JSON.parse(html.match(/<script type="application\/json">([\s\S]*?)<\/script>/)[1]).content, it.content);
+});
+
 test('item pages use a share image for their type', () => {
   const base = { id: 'a-b', name: 'n', title: 'T', description: 'd', tags: [], compat: {}, install: {}, content: null,
     source: { id: '01', name: 'S', repo: 'o/r', path: 'p', url: 'https://github.com/o/r' }, license: { spdx: 'MIT' }, static: true };

@@ -179,20 +179,23 @@ export function fillTemplate(tpl, it) {
   const t = TYPE[it.type] || [it.type, it.type];
   const title = `${it.title || it.name} — ${t[1]} · Skilo`;
   const desc = ([it.ar, it.description].filter(Boolean).join(' ') || `${it.title || it.name} from ${it.source.name}.`).replace(/\s+/g, ' ').slice(0, 158);
+  // Function replacements: a string replacement would treat "$&", "$'" and "$`" inside item content as patterns
+  // (esc() turns a quote into &quot;, so any "$\"" in a skill becomes "$&quot;" and re-inserts the token).
+  const lit = (v) => () => v;
   let html = tpl
-    .replaceAll('SKILOTITLETOKEN', esc(title))
-    .replaceAll('SKILODESCTOKEN', esc(desc))
-    .replaceAll('SKILOIDTOKEN', it.id)
-    .replace('SKILOSSRTOKEN', renderItem(it))
-    .replace('SKILOJSONTOKEN', safeJSON(it))
-    .replace('SKILOLDTOKEN', safeJSON(jsonLd(it, url)));
+    .replaceAll('SKILOTITLETOKEN', lit(esc(title)))
+    .replaceAll('SKILODESCTOKEN', lit(esc(desc)))
+    .replaceAll('SKILOIDTOKEN', lit(it.id))
+    .replace('SKILOSSRTOKEN', lit(renderItem(it)))
+    .replace('SKILOJSONTOKEN', lit(safeJSON(it)))
+    .replace('SKILOLDTOKEN', lit(safeJSON(jsonLd(it, url))));
   if (OG_TYPES.has(it.type)) html = html.replaceAll(`${SITE}/og/site.png`, `${SITE}/og/t-${it.type}.png`);
   // A near-copy of another item (same skill mirrored in another folder or source) points search engines at the
   // kept page with rel=canonical instead of noindex, so Google does not have to pick a canonical itself.
   const canon = typeof it.canon === 'string' && ID_RE.test(it.canon) && it.canon !== it.id ? it.canon : '';
   if (!it.static && !canon) html = html.replace('<head>', '<head><meta name="robots" content="noindex, follow">');
   if (canon) html = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${SITE}/i/${canon}/"`);
-  if (it.local_page && it.source.url?.startsWith('/')) html = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${SITE}${esc(it.source.url)}"`);
+  if (it.local_page && it.source.url?.startsWith('/')) html = html.replace(/<link rel="canonical" href="[^"]*"/, lit(`<link rel="canonical" href="${SITE}${esc(it.source.url)}"`));
   return html;
 }
 
