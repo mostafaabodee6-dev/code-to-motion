@@ -12,11 +12,11 @@ with sync_playwright() as p:
  page.goto(BASE+'/connect/',wait_until='networkidle')
  page.locator('#connect-health').filter(has_text='الخادم والكتالوج استجابوا').wait_for()
  assert page.locator('#connect-cli').get_attribute('aria-disabled')=='false'
+ page.locator('.connect-advanced > summary').click()
  page.locator('#local-package-health').filter(has_text='الحزمة الرسمية 2.1.0 متاحة').wait_for()
  assert page.locator('#local-copy').is_disabled()
  posted=[]
  page.on('request',lambda request: posted.append(request.post_data or '') if request.method=='POST' else None)
- page.locator('.connect-advanced > summary').click()
  page.locator('#local-project').fill('/private/project with spaces')
  assert page.locator('#local-copy').is_enabled()
  generated=page.locator('#local-config').inner_text()

@@ -1,4 +1,4 @@
--- Skilo site review (Dec 2026). Not applied yet: run once, after the site-review-fixes branch is merged.
+-- Skilo site review (Dec 2026). Applied to the live database on 12 Dec 2026, after the site-review-fixes branch was merged.
 -- 1) Page views: stop counting automated browsers that open each page with a fresh profile.
 --    In the data, those show up as one address with dozens of visitor ids in a day (one id per page),
 --    while a person keeps the same id. A fourth new visitor id from the same address in a day is skipped.
@@ -40,6 +40,7 @@ end $function$;
 create or replace function public.ctm_log_assistant(p_kind text)
 returns void language sql set search_path to '' as $function$ select private.ctm_log_assistant(p_kind) $function$;
 revoke all on function private.ctm_log_assistant(text) from public;
+grant execute on function private.ctm_log_assistant(text) to anon, authenticated;   -- the public wrapper runs as the caller, like ctm_track_view
 grant execute on function public.ctm_log_assistant(text) to anon, authenticated;
 
 create or replace function private.ctm_view_stats()
