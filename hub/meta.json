@@ -1,43 +1,43 @@
 {
- "generated": 1797018124,
- "total": 27474,
+ "generated": 1797099743,
+ "total": 27496,
  "blocked": 0,
  "scan": {
-  "clean": 12554,
-  "unscanned": 14678,
+  "clean": 12559,
+  "unscanned": 14695,
   "warn": 242
  },
  "translations_folded": 965,
  "low_quality": 1149,
- "raw": 33720,
+ "raw": 33736,
  "by_type": {
   "agent": 893,
   "command": 534,
-  "example": 1230,
+  "example": 1234,
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7126,
+  "mcp": 7141,
   "mod": 51,
   "plugin": 306,
   "power": 29,
   "prompt": 3589,
   "setting": 88,
-  "skill": 12943,
+  "skill": 12946,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
   "workflow": 76
  },
  "by_category": {
-  "video-motion": 881,
+  "video-motion": 880,
   "design": 1306,
-  "ai": 9597,
-  "data": 1581,
-  "security": 2487,
-  "automation": 2911,
+  "ai": 9616,
+  "data": 1583,
+  "security": 2486,
+  "automation": 2912,
   "business": 1731,
-  "productivity": 2123,
+  "productivity": 2125,
   "education": 730,
   "development": 4080
  },
@@ -46,7 +46,7 @@
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 881
+   "count": 880
   },
   {
    "id": "design",
@@ -58,25 +58,25 @@
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9597
+   "count": 9616
   },
   {
    "id": "data",
    "en": "Data & Analytics",
    "ar": "البيانات والتحليل",
-   "count": 1581
+   "count": 1583
   },
   {
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 2487
+   "count": 2486
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2911
+   "count": 2912
   },
   {
    "id": "business",
@@ -88,7 +88,7 @@
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2123
+   "count": 2125
   },
   {
    "id": "education",
@@ -362,9 +362,9 @@
  "sources": 184,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 12175,
+ "indexable": 3299,
  "shards": 1024,
- "arabic": 3612,
+ "arabic": 3766,
  "reviewed": 0,
  "sources_ok": 180,
  "sources_error": 0

@@ -1,6 +1,6 @@
 {
  "summary": {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "registry_records": 184,
   "rows": 185,
   "states": {
@@ -9,40 +9,40 @@
    "NOTHING_ELIGIBLE": 6,
    "OK": 155
   },
-  "published_total": 27474,
+  "published_total": 27496,
   "blocked_by_scan": 0,
-  "raw_before_dedupe": 33720,
-  "discovered": 35007,
-  "eligible": 32755,
-  "published_sum": 27474,
-  "with_content": 12796,
-  "link_only": 14678,
-  "duplicates": 5281,
+  "raw_before_dedupe": 33736,
+  "discovered": 35023,
+  "eligible": 32771,
+  "published_sum": 27496,
+  "with_content": 12801,
+  "link_only": 14695,
+  "duplicates": 5275,
   "excluded": 1722,
   "translations_folded": 965,
   "pending_review": 1449,
   "by_type": {
    "agent": 893,
    "command": 534,
-   "example": 1230,
+   "example": 1234,
    "hook": 65,
    "instruction": 206,
    "loop": 18,
-   "mcp": 7126,
+   "mcp": 7141,
    "mod": 51,
    "plugin": 306,
    "power": 29,
    "prompt": 3589,
    "setting": 88,
-   "skill": 12943,
+   "skill": 12946,
    "template": 3,
    "tool": 105,
    "tutorial": 212,
    "workflow": 76
   },
   "scan": {
-   "clean": 12554,
-   "unscanned": 14678,
+   "clean": 12559,
+   "unscanned": 14695,
    "warn": 242
   }
  },
@@ -78,7 +78,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -105,13 +105,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 2,
-   "indexable_pages": 18,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 20
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -138,13 +138,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 10,
-   "indexable_pages": 34,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 44
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -175,7 +175,7 @@
    "by_type": {},
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "The SKILL.md open standard and its list of supporting tools; used for compatibility, not as a component source."
   },
@@ -202,13 +202,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 4,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 4
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Also provides the cross-tool installer (npx skills add) and each tool's skills folder."
   },
@@ -235,7 +235,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 7,
-   "indexable_pages": 910,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 493,
     "instruction": 197,
@@ -243,7 +243,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -270,13 +270,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 7,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 7
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -303,13 +303,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 4
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Its SKILL.md files sit in .gemini/skills and help develop Gemini CLI itself; they are excluded as internal."
   },
@@ -336,7 +336,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 7,
-   "indexable_pages": 117,
+   "indexable_pages": 0,
    "by_type": {
     "plugin": 57,
     "skill": 60,
@@ -345,7 +345,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -387,7 +387,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Already the base catalog of Skilo (components.json); linked to its existing pages."
   },
@@ -414,13 +414,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 5,
-   "indexable_pages": 4,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 9
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -453,7 +453,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -486,7 +486,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -513,13 +513,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 9,
-   "indexable_pages": 1580,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 1962
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": " Per-skill `source:` field decides reuse: original/community content is CC BY 4.0; third-party skills are copied only when the field names MIT/Apache, else linked."
   },
@@ -546,13 +546,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 849,
-   "indexable_pages": 4,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 858
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -579,13 +579,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 15,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 15
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -612,13 +612,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 7,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 7
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -645,7 +645,7 @@
    "excluded": 32,
    "translations_folded": 965,
    "pending_review": 6,
-   "indexable_pages": 609,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 428,
     "agent": 77,
@@ -655,7 +655,7 @@
     "untranslated placeholder": 32
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -682,13 +682,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 10,
-   "indexable_pages": 2490,
+   "indexable_pages": 0,
    "by_type": {
     "prompt": 3250
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -719,7 +719,7 @@
    "by_type": {},
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "A guide, not components: linked from Documentation."
   },
@@ -746,13 +746,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 260,
+   "indexable_pages": 0,
    "by_type": {
     "prompt": 265
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -779,13 +779,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 3,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 3
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -812,13 +812,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 2,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 2
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -836,22 +836,22 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 1923,
-   "eligible": 1923,
-   "published": 1841,
+   "discovered": 1930,
+   "eligible": 1930,
+   "published": 1853,
    "with_content": 0,
-   "link_only": 1841,
-   "duplicates": 82,
+   "link_only": 1853,
+   "duplicates": 77,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 5,
    "indexable_pages": 0,
    "by_type": {
-    "mcp": 1841
+    "mcp": 1853
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -869,22 +869,22 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 5054,
-   "eligible": 5054,
-   "published": 5006,
+   "discovered": 5055,
+   "eligible": 5055,
+   "published": 5009,
    "with_content": 0,
-   "link_only": 5006,
-   "duplicates": 48,
+   "link_only": 5009,
+   "duplicates": 46,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 3,
    "indexable_pages": 0,
    "by_type": {
-    "mcp": 5006
+    "mcp": 5009
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -915,7 +915,7 @@
    "by_type": {},
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Sustainable Use License: no workflows are copied. Its .agents/skills are internal to the n8n repo. Linked to n8n.io/workflows."
   },
@@ -948,7 +948,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No license file in the repo: indexed with links only, nothing copied."
   },
@@ -979,7 +979,7 @@
    "by_type": {},
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Modified Apache license and app platform code; its .agents/skills are internal. Linked only."
   },
@@ -1013,7 +1013,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1040,7 +1040,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 583,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 577,
     "plugin": 7,
@@ -1049,7 +1049,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1076,14 +1076,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 28,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 28,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1110,14 +1110,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 2,
-   "indexable_pages": 232,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 234,
     "plugin": 3
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1144,14 +1144,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 26,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 25,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1184,7 +1184,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No license file in this repository; Remotion's own license applies. Skills are indexed and linked, not copied."
   },
@@ -1211,14 +1211,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 25,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 25,
     "plugin": 2
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1245,13 +1245,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 2,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 2
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1278,7 +1278,7 @@
    "excluded": 13,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 214,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 203,
     "plugin": 17,
@@ -1289,7 +1289,7 @@
     "outside the published folders": 13
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Microsoft publishes its plugins under .github/plugins/."
   },
@@ -1316,7 +1316,7 @@
    "excluded": 72,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 10,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 11
    },
@@ -1326,7 +1326,7 @@
    "scope_excludes": [
     "^providers/"
    ],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Same repository as source 74 (stripe/agent-toolkit now serves it). Skills are imported once, here; provider copies are skipped."
   },
@@ -1353,7 +1353,7 @@
    "excluded": 1,
    "translations_folded": 0,
    "pending_review": 3,
-   "indexable_pages": 8,
+   "indexable_pages": 0,
    "by_type": {
     "example": 11
    },
@@ -1361,7 +1361,7 @@
     "contributor-only (hidden folder)": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1388,7 +1388,7 @@
    "excluded": 43,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 63,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "example": 61,
@@ -1399,7 +1399,7 @@
     "outside the published folders": 38
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1426,13 +1426,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 16,
+   "indexable_pages": 0,
    "by_type": {
     "example": 16
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1459,13 +1459,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 9,
+   "indexable_pages": 0,
    "by_type": {
     "tutorial": 19
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1492,14 +1492,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 69,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "example": 70
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1526,7 +1526,7 @@
    "excluded": 26,
    "translations_folded": 0,
    "pending_review": 6,
-   "indexable_pages": 25,
+   "indexable_pages": 0,
    "by_type": {
     "example": 29,
     "skill": 2
@@ -1535,7 +1535,7 @@
     "outside the published folders": 26
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1562,14 +1562,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 25,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "example": 26
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1596,14 +1596,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 5,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "example": 4
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1630,7 +1630,7 @@
    "excluded": 1,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 4,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "example": 3
@@ -1639,7 +1639,7 @@
     "outside the published folders": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1666,14 +1666,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 69,
+   "indexable_pages": 0,
    "by_type": {
     "example": 65,
     "skill": 6
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1700,14 +1700,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 2,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "example": 2
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1734,14 +1734,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 2,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "example": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1768,13 +1768,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 5,
-   "indexable_pages": 62,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 67
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1801,14 +1801,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 3,
-   "indexable_pages": 284,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "example": 319
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1835,13 +1835,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Haystack's examples live in deepset-ai/haystack-cookbook (not in the source list); only the framework entry is indexed."
   },
@@ -1868,14 +1868,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 4,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "example": 3
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1902,14 +1902,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 18,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "example": 18
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1936,7 +1936,7 @@
    "excluded": 37,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 6,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 1,
     "plugin": 1,
@@ -1946,7 +1946,7 @@
     "outside the published folders": 37
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -1982,7 +1982,7 @@
     "outside the published folders": 69
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Remotion License (source-available; companies above a size need a license). Indexed and linked only."
   },
@@ -2009,13 +2009,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2042,13 +2042,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2075,13 +2075,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "template": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "From the Adobe organization only its MCP server template is taken here. adobe/skills is source 95 (not repeated under 59)."
   },
@@ -2112,7 +2112,7 @@
    "by_type": {},
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "GPL-3.0 from v2.4.0 (earlier versions MIT): indexed and linked only."
   },
@@ -2139,13 +2139,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2178,7 +2178,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "GPL-3.0: indexed and linked only."
   },
@@ -2205,7 +2205,7 @@
    "excluded": 1,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 50,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "example": 56
@@ -2214,7 +2214,7 @@
     "outside the published folders": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2241,7 +2241,7 @@
    "excluded": 5,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 4,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 3,
     "skill": 2
@@ -2250,7 +2250,7 @@
     "outside the published folders": 5
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2277,13 +2277,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2310,14 +2310,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 18,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1,
     "skill": 18
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2344,7 +2344,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 2,
-   "indexable_pages": 64,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 63,
     "skill": 8
@@ -2353,7 +2353,7 @@
    "scope_excludes": [
     "/tests?/"
    ],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2380,13 +2380,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 7,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 17
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2413,7 +2413,7 @@
    "excluded": 1,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1
    },
@@ -2421,7 +2421,7 @@
     "outside the published folders": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2448,7 +2448,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 10,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1,
     "skill": 8,
@@ -2456,7 +2456,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2483,7 +2483,7 @@
    "excluded": 8,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 6,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1,
     "skill": 5,
@@ -2495,7 +2495,7 @@
    "scope_excludes": [
     "^plugins/(cursor|copilot|codex|antigravity|agent-plugins)/"
    ],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2522,13 +2522,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2555,13 +2555,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2588,13 +2588,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "stripe/agent-toolkit now serves the same repository as source 37 (stripe/ai). Only the MCP server entry is taken here; its skills are imported once under source 37."
   },
@@ -2621,13 +2621,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2654,13 +2654,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 18,
+   "indexable_pages": 0,
    "by_type": {
     "tutorial": 22
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2687,13 +2687,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 3,
-   "indexable_pages": 36,
+   "indexable_pages": 0,
    "by_type": {
     "example": 41
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2720,7 +2720,7 @@
    "excluded": 10,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 30,
+   "indexable_pages": 0,
    "by_type": {
     "tutorial": 30
    },
@@ -2728,7 +2728,7 @@
     "quiz, conclusion or community page": 10
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2761,7 +2761,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "CC BY-NC-SA 4.0: lessons are indexed and linked, not copied."
   },
@@ -2779,19 +2779,19 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 271,
-   "eligible": 247,
-   "published": 247,
-   "with_content": 247,
+   "discovered": 275,
+   "eligible": 251,
+   "published": 251,
+   "with_content": 251,
    "link_only": 0,
    "duplicates": 0,
    "excluded": 24,
    "translations_folded": 0,
    "pending_review": 9,
-   "indexable_pages": 211,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
-    "example": 238,
+    "example": 242,
     "skill": 7,
     "plugin": 1
    },
@@ -2799,7 +2799,7 @@
     "outside the published folders": 24
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2826,14 +2826,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 24,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "tutorial": 43
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2860,13 +2860,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 169,
+   "indexable_pages": 0,
    "by_type": {
     "example": 169
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2893,13 +2893,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 25,
+   "indexable_pages": 0,
    "by_type": {
     "example": 29
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2926,14 +2926,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 4,
-   "indexable_pages": 31,
+   "indexable_pages": 0,
    "by_type": {
     "example": 32,
     "skill": 4
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2960,13 +2960,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -2993,14 +2993,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 6,
-   "indexable_pages": 22,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "tutorial": 27
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3027,7 +3027,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 275,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 256,
     "plugin": 22,
@@ -3036,7 +3036,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3063,7 +3063,7 @@
    "excluded": 1,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 98,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 63,
     "plugin": 19,
@@ -3074,7 +3074,7 @@
     "contributor-only (hidden folder)": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Professional and educational finance workflows. Not investment advice and no guarantee of results."
   },
@@ -3101,14 +3101,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 30,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 32,
     "plugin": 6
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Community plugins listed by Anthropic. Being listed is not a safety review: each plugin is checked and licensed on its own."
   },
@@ -3135,13 +3135,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 16,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 16
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3168,7 +3168,7 @@
    "excluded": 63,
    "translations_folded": 0,
    "pending_review": 132,
-   "indexable_pages": 8,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 125,
     "agent": 14,
@@ -3180,7 +3180,7 @@
    "scope_excludes": [
     "^harness/"
    ],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No root license; each plugin's own LICENSE decides. harness/ copies are skipped."
   },
@@ -3207,14 +3207,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 6,
+   "indexable_pages": 0,
    "by_type": {
     "instruction": 4,
     "workflow": 3
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Windsurf rules are instructions and its workflows are Cascade workflows (run in Windsurf only)."
   },
@@ -3249,7 +3249,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Databricks License (LicenseRef-Databricks): metadata and links only, no text is copied."
   },
@@ -3276,14 +3276,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 44,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 44,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3310,7 +3310,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 193,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 188,
     "plugin": 20,
@@ -3318,7 +3318,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Some skills need Creative Cloud, Adobe services, OAuth or an MCP connection; check each skill's requirements."
   },
@@ -3345,14 +3345,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 26,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 26,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3389,7 +3389,7 @@
    "scope_excludes": [
     "^skills-figquery/"
    ],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No license file: skills are listed with a link, not copied."
   },
@@ -3420,7 +3420,7 @@
    "by_type": {},
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "A link list of Figma community plugins and widgets (not AI components). Used for discovery only; nothing imported."
   },
@@ -3447,7 +3447,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 35,
-   "indexable_pages": 12,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 44,
     "mcp": 1,
@@ -3456,7 +3456,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Replaces the older elevenlabs/elevenlabs-mcp (kept as history, not a separate source). No license file: skills are link-only."
   },
@@ -3483,7 +3483,7 @@
    "excluded": 1,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 18,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1,
     "skill": 16,
@@ -3494,7 +3494,7 @@
     "contributor-only (hidden folder)": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3521,14 +3521,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 7,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 7,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3555,13 +3555,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3588,7 +3588,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 23,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1,
     "skill": 21,
@@ -3596,7 +3596,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3632,7 +3632,7 @@
     "outside the published folders": 9
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3650,24 +3650,24 @@
    "enabled": true,
    "state": "OK",
    "sync_status": "ok",
-   "discovered": 33,
-   "eligible": 33,
-   "published": 18,
-   "with_content": 18,
+   "discovered": 35,
+   "eligible": 35,
+   "published": 19,
+   "with_content": 19,
    "link_only": 0,
-   "duplicates": 15,
+   "duplicates": 16,
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 17,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1,
-    "skill": 15,
+    "skill": 16,
     "plugin": 2
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3701,7 +3701,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "MPL-2.0 (file-level copyleft): skills are linked, not copied."
   },
@@ -3728,14 +3728,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 9,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 10,
     "plugin": 2
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3762,14 +3762,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 2,
-   "indexable_pages": 30,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 32,
     "plugin": 5
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Elastic marks parts of this as a technical preview; behaviour may change."
   },
@@ -3796,7 +3796,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 17,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 14,
     "plugin": 1,
@@ -3804,7 +3804,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3837,7 +3837,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "GPL-2.0-or-later: skills are linked, not copied."
   },
@@ -3864,7 +3864,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 6,
-   "indexable_pages": 2,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 3,
     "plugin": 4,
@@ -3872,7 +3872,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3899,13 +3899,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 11,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 11
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -3932,13 +3932,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 74,
-   "indexable_pages": 56,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 130
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "A catalog: each skill keeps its own license file and upstream."
   },
@@ -3971,7 +3971,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Guidelines are rules for Junie (.junie/guidelines.md), not skills. No license file: linked, not copied."
   },
@@ -3998,14 +3998,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 29,
-   "indexable_pages": 4,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 6,
     "power": 27
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Powers are Kiro bundles (POWER.md + MCP + steering), kept as their own type, not turned into skills."
   },
@@ -4032,7 +4032,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 6,
+   "indexable_pages": 0,
    "by_type": {
     "mcp": 1,
     "skill": 4,
@@ -4040,7 +4040,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4067,7 +4067,7 @@
    "excluded": 85,
    "translations_folded": 0,
    "pending_review": 2,
-   "indexable_pages": 51,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "skill": 52
@@ -4076,7 +4076,7 @@
     "outside the published folders": 85
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Only the skills shipped in skills/ are taken; the app and community add-ons are not imported."
   },
@@ -4103,14 +4103,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 12,
-   "indexable_pages": 174,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "skill": 185
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4128,24 +4128,24 @@
    "enabled": true,
    "state": "LINK_ONLY",
    "sync_status": "ok",
-   "discovered": 3374,
-   "eligible": 3370,
-   "published": 3370,
+   "discovered": 3376,
+   "eligible": 3372,
+   "published": 3372,
    "with_content": 0,
-   "link_only": 3370,
+   "link_only": 3372,
    "duplicates": 0,
    "excluded": 4,
    "translations_folded": 0,
    "pending_review": 3,
    "indexable_pages": 0,
    "by_type": {
-    "skill": 3370
+    "skill": 3372
    },
    "excluded_reasons": {
     "outside the published folders": 4
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "A discovery index of generated wrapper skills about upstream projects. Imported as metadata with links; each entry keeps its upstream. Not counted as indexable pages."
   },
@@ -4172,13 +4172,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 22,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 22
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4205,13 +4205,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 62,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 63
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4238,7 +4238,7 @@
    "excluded": 1,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 36,
+   "indexable_pages": 0,
    "by_type": {
     "prompt": 36
    },
@@ -4246,7 +4246,7 @@
     "index page": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4273,13 +4273,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 13,
+   "indexable_pages": 0,
    "by_type": {
     "prompt": 13
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4306,14 +4306,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 2,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 1,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4340,7 +4340,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 7,
+   "indexable_pages": 0,
    "by_type": {
     "tool": 1,
     "skill": 5,
@@ -4348,7 +4348,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "An atlas of Arabic AI models; its own skills and plugin are imported, the listed models are not counted as items."
   },
@@ -4375,14 +4375,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 12,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 11,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4409,14 +4409,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 36,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 35,
     "plugin": 2
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4443,14 +4443,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 2,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 1,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4477,14 +4477,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 17,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 16,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4511,7 +4511,7 @@
    "excluded": 14,
    "translations_folded": 0,
    "pending_review": 2,
-   "indexable_pages": 129,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 96,
     "plugin": 46,
@@ -4526,7 +4526,7 @@
     "burpsuite-project-parser",
     "firebase-apk-scanner"
    ],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "CC BY-SA 4.0: copies keep attribution and the same license. Defensive code-review, fuzzing and audit skills only; tools aimed at other people's apps are left out."
   },
@@ -4553,14 +4553,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 6,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 5,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Hosted MCP endpoint: https://mcp.resend.com/mcp (Resend API key required)."
   },
@@ -4587,14 +4587,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 7,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 6,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4627,7 +4627,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -4662,7 +4662,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -4695,7 +4695,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -4722,7 +4722,7 @@
    "excluded": 2,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 7,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 7,
     "plugin": 1
@@ -4732,7 +4732,7 @@
     "test, fixture or translation copy": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4759,14 +4759,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 3,
-   "indexable_pages": 9,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 11,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4793,14 +4793,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 14,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 14,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4858,13 +4858,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4891,14 +4891,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 9,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 8,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4934,7 +4934,7 @@
     "contributor-only (hidden folder)": 2
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -4961,13 +4961,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 31,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 31
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -4994,7 +4994,7 @@
    "excluded": 1,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 21,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 20,
     "plugin": 5
@@ -5003,7 +5003,7 @@
     "contributor-only (hidden folder)": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5030,13 +5030,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 53,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 54
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5063,7 +5063,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 34,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 32,
     "plugin": 1,
@@ -5071,7 +5071,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5105,7 +5105,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "MIT, but indexed only until each skill's license is checked."
   },
@@ -5132,14 +5132,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 36,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 36,
     "plugin": 2
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Community organisation, not marked official."
   },
@@ -5173,7 +5173,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied. Early release."
   },
@@ -5200,14 +5200,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 11,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 10,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5240,7 +5240,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Pipedream Source Available License: the component code is not copied; listed as a link."
   },
@@ -5273,7 +5273,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "MIT outside packages/ee (Enterprise license). Pieces are integrations, not skills; the piece READMEs are build notes, so one entry links to the catalog."
   },
@@ -5337,7 +5337,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -5364,13 +5364,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 30,
+   "indexable_pages": 0,
    "by_type": {
     "example": 32
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5403,7 +5403,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -5430,7 +5430,7 @@
    "excluded": 2,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 28,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 27,
     "plugin": 1
@@ -5442,7 +5442,7 @@
     "venice-characters",
     "^template/"
    ],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Character/persona catalog skill left out (it carries adult-content flags)."
   },
@@ -5476,7 +5476,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Indexed only until each skill's license is checked."
   },
@@ -5503,7 +5503,7 @@
    "excluded": 1,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 28,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 22,
     "plugin": 2,
@@ -5513,7 +5513,7 @@
     "contributor-only (hidden folder)": 1
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Some skills are marked experimental."
   },
@@ -5540,13 +5540,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 92,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 92
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5580,7 +5580,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Indexed only until each skill's license is checked."
   },
@@ -5607,7 +5607,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 11,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 6,
     "plugin": 1,
@@ -5615,7 +5615,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Hosted MCP endpoint: https://mcp.videodb.io/mcp (VideoDB API key required)."
   },
@@ -5649,7 +5649,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -5682,7 +5682,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5709,7 +5709,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 17,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 15,
     "plugin": 1,
@@ -5717,7 +5717,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5744,14 +5744,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 33,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 34,
     "plugin": 8
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5778,7 +5778,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 10,
-   "indexable_pages": 194,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 184,
     "plugin": 7,
@@ -5787,7 +5787,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5814,13 +5814,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 18,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 18
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5847,7 +5847,7 @@
    "excluded": 4,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 9,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 9,
     "plugin": 3
@@ -5856,7 +5856,7 @@
     "contributor-only (hidden folder)": 4
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5883,7 +5883,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 12,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 6,
     "plugin": 1,
@@ -5891,7 +5891,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5918,13 +5918,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 4,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 4
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -5958,7 +5958,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Indexed only until each skill's license is checked."
   },
@@ -5985,14 +5985,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 1,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 2,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -6026,7 +6026,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "No license file in this repository: skills are indexed and linked, not copied."
   },
@@ -6053,14 +6053,14 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 202,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 201,
     "plugin": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Docs under CC BY 4.0, code under MIT (LICENSE-CODE). Overlaps with source 116."
   },
@@ -6087,13 +6087,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 9,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 9
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -6120,7 +6120,7 @@
    "excluded": 1189,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 311,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 311
    },
@@ -6128,7 +6128,7 @@
     "unfilled template": 1189
    },
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "1,500 SKILL.md files, of which about 1,189 are unfilled templates (\"اكتب هنا…\"); those are excluded."
   },
@@ -6155,13 +6155,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 1,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 1
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -6188,13 +6188,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 35,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 35
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -6221,7 +6221,7 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 32,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 26,
     "plugin": 1,
@@ -6229,7 +6229,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
@@ -6256,13 +6256,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 4,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 4
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "Experimental."
   },
@@ -6295,7 +6295,7 @@
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": "License is per folder (LICENSE_SCOPE.md) and studies of other people's work are not relicensed: indexed only."
   },
@@ -6322,13 +6322,13 @@
    "excluded": 0,
    "translations_folded": 0,
    "pending_review": 0,
-   "indexable_pages": 13,
+   "indexable_pages": 0,
    "by_type": {
     "skill": 13
    },
    "excluded_reasons": {},
    "scope_excludes": [],
-   "last_success": "2026-12-11",
+   "last_success": "2026-12-12",
    "errors": [],
    "note": ""
   },
