@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import fs from 'node:fs';
 import path from 'node:path';
+import { buildMeta } from '../lib/hub-build';
 import { buildLlmsFullTxt, type CatalogEntry, type Counts } from '../lib/agent-readiness';
 
 export const prerender = true;
@@ -17,7 +18,7 @@ export const GET: APIRoute = () => {
   }
   // The catalog is the point of this file: let the build fail if it is missing.
   const components: CatalogEntry[] = read(path.join('api', 'v1', 'catalog.json')).components;
-  return new Response(buildLlmsFullTxt(counts, components), {
+  return new Response(buildLlmsFullTxt(counts, components, buildMeta().total), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 };

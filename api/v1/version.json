@@ -13,6 +13,6 @@
     "loops": 18,
     "mods": 51
   },
-  "catalog": "https://www.aitmpl.com/api/v1/catalog.json",
-  "docs": "https://www.aitmpl.com/developers/catalog-api"
+  "catalog": "https://skilo.site/api/v1/catalog.json",
+  "docs": "https://skilo.site/developers/catalog-api"
 }

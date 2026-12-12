@@ -1,26 +1,26 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Claude Code Templates catalog API",
+    "title": "Skilo catalog API",
     "version": "1.0.0",
-    "summary": "Read-only catalog of Claude Code components on aitmpl.com.",
-    "description": "Static JSON files that make up the aitmpl.com catalog of Claude Code components (agents, slash commands, skills, hooks, MCP server configurations, settings, loops and mods). Every endpoint is a plain GET with no authentication and CORS enabled; responses may be cached for up to 5 minutes and carry an ETag for conditional requests. To install a component, run `npx claude-code-templates@latest --{type} {category}/{name}` (for example `--agent development-team/frontend-developer`). Hooks, MCP servers and mods run code locally: read a component's content before installing it. The versioned endpoints under /api/v1/ are the stable contract (JSON Schema at /api/v1/schema.json, additive-only changes within v1, docs at https://www.aitmpl.com/developers/catalog-api). The other files are the site's own data, kept for compatibility, and may change without notice.",
+    "summary": "Read-only JSON data behind skilo.site: the Skilo catalog of AI skills and the Claude Code Templates collection.",
+    "description": "Static, read-only JSON files served by skilo.site. Every endpoint is a plain GET with no authentication and CORS enabled; responses may be cached for up to 5 minutes and carry an ETag for conditional requests.\n\nThe endpoints under /api/v1/ describe the Claude Code Templates collection (agents, slash commands, skills, hooks, MCP server configurations, settings, loops and mods, from github.com/davila7/claude-code-templates) that skilo.site mirrors at /component/. Install one with `npx claude-code-templates@latest --{type} {category}/{name}`. JSON Schema at /api/v1/schema.json, docs at https://skilo.site/developers/catalog-api.\n\nFor the full Skilo catalog (27,000+ skills, agents, MCP servers and prompts from open sources), use the MCP server at https://skilo.site/mcp or the CLI `npx getskilo`, documented at https://skilo.site/connect/ and https://skilo.site/docs/cli/.\n\nHooks, MCP servers and mods run code locally: read a component's content before installing it.",
     "license": {
       "name": "MIT",
       "url": "https://opensource.org/licenses/MIT"
     },
     "contact": {
-      "name": "Claude Code Templates",
-      "url": "https://github.com/davila7/claude-code-templates/issues"
+      "name": "Skilo",
+      "url": "https://github.com/mostafaabodee6-dev/code-to-motion/issues"
     }
   },
   "externalDocs": {
     "description": "Overview for AI agents",
-    "url": "https://www.aitmpl.com/llms.txt"
+    "url": "https://skilo.site/llms.txt"
   },
   "servers": [
     {
-      "url": "https://www.aitmpl.com"
+      "url": "https://skilo.site"
     }
   ],
   "security": [],
@@ -53,7 +53,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "https://www.aitmpl.com/api/v1/schema.json"
+                  "$ref": "https://skilo.site/api/v1/schema.json"
                 }
               }
             }
@@ -83,7 +83,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "https://www.aitmpl.com/api/v1/schema.json"
+                  "$ref": "https://skilo.site/api/v1/schema.json"
                 }
               }
             }
@@ -108,7 +108,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "https://www.aitmpl.com/api/v1/schema.json#/$defs/version"
+                  "$ref": "https://skilo.site/api/v1/schema.json#/$defs/version"
                 }
               }
             }

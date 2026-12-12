@@ -2,9 +2,9 @@
 // Smoke-checks the machine-readable surfaces of the site against a running
 // deployment: real 404s (HTML, Markdown, JSON), /llms.txt, /openapi.json and
 // the catalog API v1 (/api/v1/: static files, CORS, ETag revalidation).
-// Usage: node scripts/check-agent-endpoints.mjs [baseUrl]   (default https://www.aitmpl.com)
+// Usage: node scripts/check-agent-endpoints.mjs [baseUrl]   (default https://skilo.site)
 
-const base = (process.argv[2] || 'https://www.aitmpl.com').replace(/\/$/, '');
+const base = (process.argv[2] || 'https://skilo.site').replace(/\/$/, '');
 const missing = `/agent-check-${Date.now()}`;
 
 const checks = [

@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://www.aitmpl.com/api/v1/schema.json",
-  "title": "aitmpl.com catalog API v1",
-  "description": "The catalog of Claude Code components published at https://www.aitmpl.com/api/v1/catalog.json and /api/v1/catalog/{type}.json. The root schema describes those documents; $defs/version describes /api/v1/version.json. Within schemaVersion 1.x changes are additive only: consumers must ignore fields and type values they do not know.",
-  "$comment": "Docs: https://www.aitmpl.com/developers/catalog-api. Changelog: https://github.com/davila7/claude-code-templates/blob/main/docs/catalog-api/CHANGELOG.md",
+  "$id": "https://skilo.site/api/v1/schema.json",
+  "title": "Skilo catalog API v1",
+  "description": "The catalog of Claude Code components published at https://skilo.site/api/v1/catalog.json and /api/v1/catalog/{type}.json. The root schema describes those documents; $defs/version describes /api/v1/version.json. Within schemaVersion 1.x changes are additive only: consumers must ignore fields and type values they do not know.",
+  "$comment": "Docs: https://skilo.site/developers/catalog-api. Changelog: https://github.com/davila7/claude-code-templates/blob/main/docs/catalog-api/CHANGELOG.md",
   "$ref": "#/$defs/catalog",
   "$defs": {
     "schemaVersion": {
@@ -190,7 +190,7 @@
             "page": {
               "type": "string",
               "format": "uri",
-              "description": "The component's page on aitmpl.com."
+              "description": "The component's page on skilo.site."
             },
             "source": {
               "type": "string",

@@ -1,0 +1,11 @@
+{
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": { "name": "skilo", "title": "Skilo", "version": "2.0.0" },
+  "description": "Read-only search of the Skilo catalog: 27,000+ AI skills, agents, MCP servers, prompts and commands from open sources, with license, compatibility and security-scan details and install plans. It never writes to your device.",
+  "iconUrl": "https://skilo.site/logo.png",
+  "documentationUrl": "https://skilo.site/connect/",
+  "transport": { "type": "streamable-http", "endpoint": "https://skilo.site/mcp" },
+  "capabilities": { "tools": {} },
+  "authentication": { "required": false }
+}

@@ -240,7 +240,7 @@ export default function SkillSpectorReport({ result, snippets = [], componentTyp
           NVIDIA SkillSpector
         </a>
         {' '}or{' '}
-        <a href="/security" className="underline hover:text-[var(--color-text-primary)]">
+        <a href="/docs/security-scan/" className="underline hover:text-[var(--color-text-primary)]">
           how components are reviewed
         </a>
         .

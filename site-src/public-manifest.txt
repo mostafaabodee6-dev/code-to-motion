@@ -1,5 +1,5 @@
 .well-known/ai-catalog.json
-.well-known/funding-manifest-urls
+.well-known/mcp/server-card.json
 agentry-mascot.svg
 api/v1/catalog.json
 api/v1/catalog/agents.json

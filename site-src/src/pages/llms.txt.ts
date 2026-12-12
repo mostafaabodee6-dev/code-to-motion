@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import fs from 'node:fs';
 import path from 'node:path';
+import { buildMeta } from '../lib/hub-build';
 import { buildLlmsTxt, type Counts } from '../lib/agent-readiness';
 
 export const prerender = true;
@@ -13,7 +14,7 @@ export const GET: APIRoute = () => {
   } catch {
     // Counts are cosmetic here; the file stays useful without them.
   }
-  return new Response(buildLlmsTxt(counts), {
+  return new Response(buildLlmsTxt(counts, buildMeta().total), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 };

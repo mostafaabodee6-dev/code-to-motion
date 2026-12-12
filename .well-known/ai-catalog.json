@@ -2,9 +2,9 @@
   "specVersion": "1.0",
   "entries": [
     {
-      "identifier": "urn:air:aitmpl.com:mcp:aitmpl",
+      "identifier": "urn:air:skilo.site:mcp:skilo",
       "type": "application/mcp-server-card+json",
-      "url": "https://mcp.aitmpl.com/mcp/server-card"
+      "url": "https://skilo.site/.well-known/mcp/server-card.json"
     }
   ]
 }
