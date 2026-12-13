@@ -1,15 +1,15 @@
 {
- "generated": 1797099743,
- "total": 27496,
+ "generated": 1797184104,
+ "total": 27498,
  "blocked": 0,
  "scan": {
   "clean": 12559,
-  "unscanned": 14695,
+  "unscanned": 14697,
   "warn": 242
  },
  "translations_folded": 965,
  "low_quality": 1149,
- "raw": 33736,
+ "raw": 33738,
  "by_type": {
   "agent": 893,
   "command": 534,
@@ -17,13 +17,13 @@
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7141,
+  "mcp": 7134,
   "mod": 51,
   "plugin": 306,
   "power": 29,
   "prompt": 3589,
   "setting": 88,
-  "skill": 12946,
+  "skill": 12955,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
@@ -31,15 +31,15 @@
  },
  "by_category": {
   "video-motion": 880,
-  "design": 1306,
-  "ai": 9616,
+  "design": 1307,
+  "ai": 9613,
   "data": 1583,
-  "security": 2486,
-  "automation": 2912,
-  "business": 1731,
-  "productivity": 2125,
-  "education": 730,
-  "development": 4080
+  "security": 2490,
+  "automation": 2911,
+  "business": 1733,
+  "productivity": 2126,
+  "education": 729,
+  "development": 4079
  },
  "categories": [
   {
@@ -52,13 +52,13 @@
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1306
+   "count": 1307
   },
   {
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9616
+   "count": 9613
   },
   {
    "id": "data",
@@ -70,37 +70,37 @@
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 2486
+   "count": 2490
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2912
+   "count": 2911
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1731
+   "count": 1733
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2125
+   "count": 2126
   },
   {
    "id": "education",
    "en": "Education & Research",
    "ar": "التعليم والأبحاث",
-   "count": 730
+   "count": 729
   },
   {
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 4080
+   "count": 4079
   }
  ],
  "tools": [
