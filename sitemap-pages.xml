@@ -1346,6 +1346,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://skilo.site/publishers/zapier/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/publishers/yhoshan/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1406,12 +1411,12 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/remotion/</loc>
+    <loc>https://skilo.site/publishers/pulumi/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/pulumi/</loc>
+    <loc>https://skilo.site/publishers/remotion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1442,11 +1447,6 @@
   </url>
   <url>
     <loc>https://skilo.site/publishers/arab-agent-skills/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/publishers/zapier/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
