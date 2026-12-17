@@ -1,88 +1,88 @@
 {
- "generated": 1797431377,
- "total": 27522,
+ "generated": 1797501506,
+ "total": 27516,
  "blocked": 0,
  "scan": {
-  "clean": 12584,
+  "clean": 12578,
   "unscanned": 14699,
   "warn": 239
  },
  "translations_folded": 968,
  "low_quality": 1144,
- "raw": 33758,
+ "raw": 33752,
  "by_type": {
   "agent": 893,
   "command": 534,
-  "example": 1243,
+  "example": 1242,
   "hook": 65,
   "instruction": 206,
   "loop": 18,
-  "mcp": 7122,
+  "mcp": 7115,
   "mod": 51,
   "plugin": 308,
   "power": 29,
   "prompt": 3589,
   "setting": 88,
-  "skill": 12980,
+  "skill": 12982,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
   "workflow": 76
  },
  "by_category": {
-  "video-motion": 886,
-  "design": 1306,
-  "ai": 9610,
-  "data": 1585,
-  "security": 2484,
-  "automation": 2926,
-  "business": 1740,
+  "video-motion": 884,
+  "design": 1309,
+  "ai": 9605,
+  "data": 1586,
+  "security": 2485,
+  "automation": 2919,
+  "business": 1741,
   "productivity": 2128,
   "education": 732,
-  "development": 4078
+  "development": 4080
  },
  "categories": [
   {
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 886
+   "count": 884
   },
   {
    "id": "design",
    "en": "Design & Creativity",
    "ar": "التصميم والإبداع",
-   "count": 1306
+   "count": 1309
   },
   {
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9610
+   "count": 9605
   },
   {
    "id": "data",
    "en": "Data & Analytics",
    "ar": "البيانات والتحليل",
-   "count": 1585
+   "count": 1586
   },
   {
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 2484
+   "count": 2485
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2926
+   "count": 2919
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1740
+   "count": 1741
   },
   {
    "id": "productivity",
@@ -100,7 +100,7 @@
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 4078
+   "count": 4080
   }
  ],
  "tools": [
@@ -358,13 +358,13 @@
    "checked": "2026-12-02"
   }
  ],
- "review_queue": 1446,
+ "review_queue": 1447,
  "sources": 184,
  "hidden_by_review": 0,
  "rejected_by_review": 0,
- "indexable": 3286,
+ "indexable": 3278,
  "shards": 1024,
- "arabic": 3753,
+ "arabic": 3745,
  "reviewed": 0,
  "sources_ok": 180,
  "sources_error": 0
