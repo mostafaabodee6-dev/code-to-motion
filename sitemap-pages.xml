@@ -1301,6 +1301,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://skilo.site/publishers/fal-ai-community/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/publishers/cloudflare/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1317,11 +1322,6 @@
   </url>
   <url>
     <loc>https://skilo.site/publishers/anthropic-community-index/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/publishers/fal-ai-community/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1401,6 +1401,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://skilo.site/publishers/canva/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/publishers/venice-ai/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1412,11 +1417,6 @@
   </url>
   <url>
     <loc>https://skilo.site/publishers/pulumi/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/publishers/canva/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
