@@ -1131,17 +1131,17 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://skilo.site/publishers/affaan-m/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/publishers/anthropic/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://skilo.site/publishers/microsoft/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/publishers/affaan-m/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
