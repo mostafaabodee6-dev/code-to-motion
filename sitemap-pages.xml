@@ -1451,12 +1451,12 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/wordpress/</loc>
+    <loc>https://skilo.site/publishers/taskade/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/taskade/</loc>
+    <loc>https://skilo.site/publishers/wordpress/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
