@@ -1326,12 +1326,12 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/google-cloud/</loc>
+    <loc>https://skilo.site/publishers/sentry/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/sentry/</loc>
+    <loc>https://skilo.site/publishers/google-cloud/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1376,6 +1376,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://skilo.site/publishers/canva/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/publishers/convex/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1397,11 +1402,6 @@
   </url>
   <url>
     <loc>https://skilo.site/publishers/ollama/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/publishers/canva/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
