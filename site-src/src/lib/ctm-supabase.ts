@@ -329,9 +329,15 @@ export async function subscribe(email: string): Promise<string | null> {
 
 // Searches that found nothing: only the words go to Skilo (no user or IP), once per query per page view.
 const missSent = new Set<string>();
-export function logSearchMiss(q: string) {
+export async function logSearchMiss(q: string): Promise<boolean> {
   const v = q.trim().toLowerCase().replace(/\s+/g, ' ');
-  if (v.length < 2 || v.length > 80 || missSent.has(v)) return;
-  missSent.add(v);
-  try { sb().rpc('ctm_log_search_miss', { p_q: v }).then(() => {}, () => {}); } catch {}
+  // Explicit feedback only; reject likely emails, access tokens, URLs and phone numbers.
+  if (v.length < 2 || v.length > 80 || /@|https?:\/\/|\b[a-z0-9_-]{24,}\b|(?:\d[\s-]?){7,}/i.test(v)) return false;
+  if (missSent.has(v)) return true;
+  try {
+    const {error} = await sb().rpc('ctm_log_search_miss', {p_q:v});
+    if (error) return false;
+    missSent.add(v);
+    return true;
+  } catch { return false; }
 }

@@ -58,6 +58,7 @@ jobs:
           SKILO_URL=http://localhost:8799 node --test tests/cli.test.mjs tests/local-mcp.test.mjs
           node tests/prod/connect.mjs http://localhost:8799
           AXE_PATH=tests/prod/node_modules/axe-core/axe.min.js python3 tests/connect-browser.py http://localhost:8799
+          python3 tests/e2e.py http://localhost:8799 tests/prod/node_modules/axe-core/axe.min.js
       - name: Commit the tested generated pages
         run: |
           git config user.name 'github-actions[bot]'

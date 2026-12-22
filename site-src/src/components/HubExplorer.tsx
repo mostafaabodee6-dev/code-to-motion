@@ -164,13 +164,16 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
     // default browse order: best first, but take turns between sources so one publisher does not fill the page
     return defaultOrder(hits);
   }, [base, deferredQuery, type, cat, tool, src, rev, full, lic, sort, lang, weak]);
-  // a search that finds nothing (with no other filters) is counted, words only, after the user stops typing
-  useEffect(() => {
-    clearTimeout(missTimer.current);
-    if (q !== deferredQuery || !all || results.length || q.trim().length < 2 || type || cat || tool || src || lic || lang) return;
-    missTimer.current = setTimeout(() => import('../lib/ctm-supabase').then((m) => m.logSearchMiss(q)), 1500);
-    return () => clearTimeout(missTimer.current);
-  }, [all, results.length, q, deferredQuery]);
+  // Never send raw search terms automatically; they may contain private data.
+  async function shareMissingSearch() {
+    const value = q.trim();
+    if (value.length<2 || value.length>80) return;
+    if (!window.confirm(ar ? 'إرسال كلمات البحث لهذه المرة إلى فريق Skilo؟ لا ترسل معلومات شخصية أو مفاتيح سرية.' : 'Send these search words to Skilo for this request? Do not share personal information or secrets.')) return;
+    const { logSearchMiss } = await import('../lib/ctm-supabase');
+    const sent = await logSearchMiss(value);
+    setFeedbackSent(sent ? value : '');
+    if (!sent) window.alert(ar?'تعذر إرسال الاقتراح، أو احتوى على بيانات خاصة.':'Suggestion could not be sent, or contained private data.');
+  }
   const licenses = useMemo(() => {
     const c: Record<string, number> = {};
     (all || []).forEach((e) => { c[e.l] = (c[e.l] || 0) + 1; });
@@ -315,6 +318,7 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
       ) : results.length === 0 && all ? (
         <div className="hub-empty">
           <p>{ar ? 'ما لقينا نتائج.' : 'No results.'}</p>
+          {q.trim().length>=2&&q.trim().length<=80&&<button type="button" className="hub-btn hub-btn-soft" disabled={feedbackSent===q.trim()} onClick={()=>void shareMissingSearch()}>{feedbackSent===q.trim()?(ar?'تم إرسال الاقتراح':'Suggestion sent'):(ar?'اقترح إضافة نتائج لهذا البحث':'Suggest results for this search')}</button>}
           <button type="button" className="hub-reset" onClick={reset}>{ar ? 'مسح الفلاتر' : 'Clear filters'}</button>
         </div>
       ) : (

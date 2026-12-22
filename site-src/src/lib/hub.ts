@@ -35,12 +35,17 @@ export function getJSON<T>(file: string): Promise<T> {
     const pending = fetch(HUB + file).then((r) => {
       if (!r.ok) throw new Error(r.status + ' ' + file); return r.json();
     }).catch(error => {
-      cache.delete(file); // transient network errors must not poison future searches
+      if (cache.get(file) === pending) cache.delete(file); // do not evict a newer request
       throw error;
     });
     cache.set(file, pending);
+    // Keep catalog indexes hot but bound item-shard retention on long sessions.
+    const shards = [...cache.keys()].filter(k=>k.startsWith('items/'));
+    if (shards.length>48) cache.delete(shards[0]);
   }
-  return cache.get(file)!;
+  const hit = cache.get(file)!;
+  if (file.startsWith('items/')) { cache.delete(file); cache.set(file,hit); }
+  return hit;
 }
 export const getMeta = () => getJSON<Meta>('meta.json');
 export const TYPES = ['skill', 'prompt', 'agent', 'mcp', 'command', 'plugin', 'hook', 'setting', 'instruction', 'workflow', 'tool', 'mod', 'loop', 'template', 'example', 'tutorial', 'power'];

@@ -5,7 +5,7 @@
 - Remote library uses optimistic compare-and-swap on updated_at, explicit user filtering, account-switch guards and local edit merging. Deletion markers for prompts/history prevent resurrection.
 - Enforced CSP and frame denial for Cloudflare static and Worker-generated HTML; inline scripts and selected legacy CDNs are still allowed. Browser tests must validate admin, workshop, library and assistant; stricter hash/nonce policies can follow.
 - Installation assessment requires a clean matching scan, adds high-risk pattern checks, and still requires native approval. Static scanning is not malware certification.
-- Failed search asset fetches can retry; deferred search avoids blocking each keystroke. Fixed duplicate Arabic flag in search entry.
+- Failed search asset fetches can retry; deferred search avoids blocking each keystroke, item shard cache is bounded, fixed duplicate Arabic flag in search entry. Unsuccessful queries are no longer sent automatically: an explicit feedback action and basic sensitive-data filters protect privacy.
 - Workflow inputs are shell-safe; promotion uses fast-forward pushes and skips stale builds.
 
 ## Release
