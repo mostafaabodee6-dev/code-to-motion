@@ -1396,11 +1396,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://skilo.site/publishers/remotion/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://skilo.site/publishers/ollama/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1417,6 +1412,11 @@
   </url>
   <url>
     <loc>https://skilo.site/publishers/pulumi/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://skilo.site/publishers/remotion/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1516,6 +1516,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://skilo.site/publishers/clickhouse/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/publishers/xianyu110/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1527,11 +1532,6 @@
   </url>
   <url>
     <loc>https://skilo.site/publishers/mongodb/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/publishers/clickhouse/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
