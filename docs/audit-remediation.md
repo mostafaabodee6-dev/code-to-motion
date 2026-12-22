@@ -13,3 +13,6 @@ The static deployment root must be rebuilt from source. The branch build workflo
 
 ## Later
 Remove obsolete generated artifacts via a planned migration preserving public URLs, split large search shards, add visual regression/performance testing and publish only actual reviewed sources. Native applications, new monetization and redesign require separate product decisions; do not enable billing without authorization and a provider.
+
+## Dependency security gate
+The first audit detected Vite 6.4.5 (GHSA-p4f5-76q4-ffq7). The audit branch resolves the shared Vite peer to 8.4.5 and regenerates the lockfile with lifecycle scripts disabled, then requires the audit, build, and regression checks to pass before committing the generated files. Do not treat a missing audit response as a clean report. Remaining moderate advisories should receive separate compatibility testing.

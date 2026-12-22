@@ -33,6 +33,15 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22.23.5'
+      - name: Refresh the vulnerable Vite peer and lockfile (audit branch only)
+        if: github.ref == 'refs/heads/fix/audit-priority-20261222'
+        run: |
+          cd site-src
+          if node -e 'const p=require("./package.json"); process.exit(p.devDependencies?.vite === "8.4.5" ? 1 : 0)'; then
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev --save-exact vite@8.4.5
+          fi
+      - name: Block high and critical site dependencies
+        run: python3 tests/audit.py
       - name: Build the static site from reviewed source
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
