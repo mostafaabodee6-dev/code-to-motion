@@ -16,3 +16,9 @@ Remove obsolete generated artifacts via a planned migration preserving public UR
 
 ## Dependency security gate
 The first audit detected Vite 6.4.5 (GHSA-p4f5-76q4-ffq7). The audit branch resolves the shared Vite peer to 8.4.5 and regenerates the lockfile with lifecycle scripts disabled, then requires the audit, build, and regression checks to pass before committing the generated files. Do not treat a missing audit response as a clean report. Remaining moderate advisories should receive separate compatibility testing.
+
+## Pre-deployment checkpoint (2026-12-22)
+- The pre-change main and production commit is `06c011a76a6a741a174e5f321a456a16fa331284`, preserved and verified in `backup/pre-audit-20261222`. Keep this branch unchanged during rollout. This is a complete Git history/tree snapshot, **not** a backup of Supabase or any external service.
+- Before merging: validate the final generated site through Site checks, save/verify a private restorable backup of the actual Skilo database (including schema, auth and user library data), and test real account isolation, concurrent edits, guest data recovery and MCP against a separate staging environment. Do not use real users' production records for test writes. Confirm the deployed Cloudflare version and its rollback available before production promotion.
+- If there is an incident, use the previously verified Cloudflare deployment rollback and a normal reviewed revert on main (no force-push to production), then rerun checks; verify any library writes made during rollout before considering a database restore. Database restoration can discard new writes and should not be an automatic action.
+- A production database backup and live/staging verification are not confirmed at this checkpoint. Keep the PR open until those gates are met.
