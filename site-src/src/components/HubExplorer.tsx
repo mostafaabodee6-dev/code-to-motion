@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { getIndexProgressive, getMeta, search, defaultOrder, isAr, L, TYPE_LABEL, REVIEW_LABEL, entryUrl, toggleFav, lib, saveLib, setPreferredTool, type Entry, type Meta } from '../lib/hub';
 import ToolLogo from './ToolLogo';
 
@@ -150,26 +150,27 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
 
   // while the larger types still load, show what has arrived (same card sizes, so nothing jumps)
   const base = all || partialList;
+  const deferredQuery = useDeferredValue(q);
   const results = useMemo(() => {
     if (!base) return [];
     const pool = base.filter((e) => (!type || e.t === type) && (!cat || e.c === cat || (cat === 'none' && !e.c)) && (!tool || e.x.includes(tool))
       && (!src || e.s === src) && statusOk(e, rev) && (!full || e.f) && (!lic || e.l === lic) && (!preset.arabic || e.g)
-      && (weak || !e.w) && (!e.z || !!rev || weak || !!q.trim()) && (!lang || (lang === 'ar' ? e.g : !e.g)));
-    const hits = q.trim() ? search(pool, q, 100000) : pool;
+      && (weak || !e.w) && (!e.z || !!rev || weak || !!deferredQuery.trim()) && (!lang || (lang === 'ar' ? e.g : !e.g)));
+    const hits = deferredQuery.trim() ? search(pool, deferredQuery, 100000) : pool;
     // newest first: stable sort keeps the relevance/rank order inside the same day
     if (sort === 'new') return [...hits].sort((a, b) => (b.fs || 0) - (a.fs || 0));
     if (sort === 'updated') return [...hits].sort((a, b) => (b.up || 0) - (a.up || 0));
-    if (q.trim() || src) return hits;
+    if (deferredQuery.trim() || src) return hits;
     // default browse order: best first, but take turns between sources so one publisher does not fill the page
     return defaultOrder(hits);
-  }, [base, q, type, cat, tool, src, rev, full, lic, sort, lang, weak]);
+  }, [base, deferredQuery, type, cat, tool, src, rev, full, lic, sort, lang, weak]);
   // a search that finds nothing (with no other filters) is counted, words only, after the user stops typing
   useEffect(() => {
     clearTimeout(missTimer.current);
-    if (!all || results.length || q.trim().length < 2 || type || cat || tool || src || lic || lang) return;
+    if (q !== deferredQuery || !all || results.length || q.trim().length < 2 || type || cat || tool || src || lic || lang) return;
     missTimer.current = setTimeout(() => import('../lib/ctm-supabase').then((m) => m.logSearchMiss(q)), 1500);
     return () => clearTimeout(missTimer.current);
-  }, [all, results.length, q]);
+  }, [all, results.length, q, deferredQuery]);
   const licenses = useMemo(() => {
     const c: Record<string, number> = {};
     (all || []).forEach((e) => { c[e.l] = (c[e.l] || 0) + 1; });

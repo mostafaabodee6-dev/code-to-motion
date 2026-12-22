@@ -23,6 +23,7 @@ concurrency:
 
 jobs:
   sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -34,7 +35,13 @@ jobs:
         env:
           SKILO_CACHE: ${{ runner.temp }}/skilo-cache
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 sync/skilo_sync.py ${{ github.event.inputs.sources }}
+          SOURCE_IDS: ${{ github.event.inputs.sources }}
+        run: |
+          read -r -a sources <<< "$SOURCE_IDS"
+          for source in "${sources[@]}"; do
+            [[ "$source" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo "Invalid source ID"; exit 1; }
+          done
+          python3 sync/skilo_sync.py "${sources[@]}"
 
       - name: Validate output before publishing
         run: python3 sync/validate_hub.py
@@ -64,7 +71,13 @@ jobs:
           git config user.name "skilo-sync[bot]"
           git config user.email "skilo-sync@users.noreply.github.com"
           git commit -m "sync: update Skilo hub data"
-          git push
+          git push origin HEAD:main
 
       - name: Move production to the tested sync commit
-        run: git push origin "HEAD:refs/heads/production" --force
+        run: |
+          git fetch origin main
+          if [ "$(git rev-parse origin/main)" != "$(git rev-parse HEAD)" ]; then
+            echo "A newer main commit exists; skip stale promotion."
+            exit 0
+          fi
+          git push origin "HEAD:refs/heads/production"

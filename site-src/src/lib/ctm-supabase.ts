@@ -6,6 +6,7 @@
 //    from this site (RPC ctm_track_download / ctm_download_counts).
 // The publishable key is public by design; the database enforces access (RLS).
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
+import { setLibraryAccount, libraryScope } from './library-storage';
 
 export const SUPABASE_URL = 'https://jymqwpfiecacwzpkjmjc.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_O88OJ8myJEClZWvWmV_R2Q_XrDRrn-S';
@@ -68,11 +69,22 @@ export function initAuth() {
     addListener: (fn: Listener) => { listeners.add(fn); return () => listeners.delete(fn); },
   };
   w.Clerk = clerk;
+  let libraryTimer: ReturnType<typeof setTimeout> | undefined;
+  const scheduleLibrary = () => {
+    clearTimeout(libraryTimer);
+    if (!libraryScope().account) return;
+    libraryTimer = setTimeout(() => {
+      import('./library-sync').then(m => m.syncLibraryIfChanged()).catch(() => {});
+    }, 1200);
+  };
+  w.addEventListener('skilo-lib', scheduleLibrary);
   const apply = (user: User | null) => {
+    setLibraryAccount(user?.id ?? null);
     clerk.user = toClerkUser(user);
     clerk.session = user ? { getToken: async () => 'supabase' } : null;
     clerk.loaded = true;
     emit();
+    scheduleLibrary();
   };
   sb().auth.getSession().then(({ data }) => apply(data.session?.user ?? null));
   sb().auth.onAuthStateChange((_e, session) => {
