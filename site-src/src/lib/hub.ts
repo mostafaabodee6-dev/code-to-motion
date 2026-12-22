@@ -3,9 +3,10 @@
 // rendered with marked and then filtered by an allow-list sanitizer (xss), and nothing is executed.
 import { marked } from 'marked';
 import { FilterXSS } from 'xss';
+import { readLibrary, writeLibrary, type LibraryScope } from './library-storage';
 
 export type Entry = {
-  id: string; n: string; k: string; d: string; c: string | null; g: string[]; s: string; l: string; r: string;
+  id: string; n: string; k: string; d: string; c: string | null; s: string; l: string; r: string;
   x: string[]; h: number; u: string | null; o: 0 | 1; f: 0 | 1; t?: string; p?: 0 | 1; a?: string;
   w?: 0 | 1; /* weak entry: hidden from default results */ sc?: 0 | 1; /* scan found nothing */ q?: number; /* quality 0-100 */
   fs?: number; /* first seen by Skilo, days since 1970-01-01 */ up?: number; /* last change seen by Skilo */
@@ -30,8 +31,21 @@ export const HUB = '/hub/';
 
 const cache = new Map<string, Promise<any>>();
 export function getJSON<T>(file: string): Promise<T> {
-  if (!cache.has(file)) cache.set(file, fetch(HUB + file).then((r) => { if (!r.ok) throw new Error(r.status + ' ' + file); return r.json(); }));
-  return cache.get(file)!;
+  if (!cache.has(file)) {
+    const pending = fetch(HUB + file).then((r) => {
+      if (!r.ok) throw new Error(r.status + ' ' + file); return r.json();
+    }).catch(error => {
+      if (cache.get(file) === pending) cache.delete(file); // do not evict a newer request
+      throw error;
+    });
+    cache.set(file, pending);
+    // Keep catalog indexes hot but bound item-shard retention on long sessions.
+    const shards = [...cache.keys()].filter(k=>k.startsWith('items/'));
+    if (shards.length>48) cache.delete(shards[0]);
+  }
+  const hit = cache.get(file)!;
+  if (file.startsWith('items/')) { cache.delete(file); cache.set(file,hit); }
+  return hit;
 }
 export const getMeta = () => getJSON<Meta>('meta.json');
 export const TYPES = ['skill', 'prompt', 'agent', 'mcp', 'command', 'plugin', 'hook', 'setting', 'instruction', 'workflow', 'tool', 'mod', 'loop', 'template', 'example', 'tutorial', 'power'];
@@ -51,7 +65,7 @@ export function decode(f: SearchFile): Entry[] {
   return f.rows.map((r) => {
     const x: string[] = [];
     f.x.forEach((tool, i) => { if (r[9] & (1 << i)) x.push(tool); });
-    return { id: r[0], n: r[1], k: r[2] || r[1], d: r[3], t: f.t[r[4]], c: r[5] >= 0 ? f.c[r[5]] : null, g: [], s: f.s[r[6]], l: f.l[r[7]],
+    return { id: r[0], n: r[1], k: r[2] || r[1], d: r[3], t: f.t[r[4]], c: r[5] >= 0 ? f.c[r[5]] : null, s: f.s[r[6]], l: f.l[r[7]],
       r: f.r[r[8]], x, h: r[10], o: (r[11] & 1) as 0 | 1, f: ((r[11] >> 1) & 1) as 0 | 1, p: ((r[11] >> 2) & 1) as 0 | 1,
       v: ((r[11] >> 3) & 1) as 0 | 1, z: ((r[11] >> 4) & 1) as 0 | 1, g: ((r[11] >> 5) & 1) as 0 | 1, u: r[12] || null, a: r[13] || undefined, fs: r[14] || 0, up: r[15] || 0,
       w: ((r[11] >> 6) & 1) as 0 | 1, sc: ((r[11] >> 7) & 1) as 0 | 1, q: r[16] || 0 };
@@ -385,18 +399,26 @@ export function installFor(item: Item, tool: Tool): Install[] {
 }
 
 // ---------- My Library (this browser only) ----------
-export type Lib = { fav: Record<string, { n: string; t: string; h: number; at: number; v?: string }>; del?: Record<string, number>; hist: { id: string; n: string; t: string; h: number; at: number }[]; prompts: { id: string; title: string; text: string; at: number }[]; tool?: string };
-const KEY = 'skilo-library-v1';
+export type Lib = { fav: Record<string, { n: string; t: string; h: number; at: number; v?: string }>; del?: Record<string, number>; hist: { id: string; n: string; t: string; h: number; at: number }[]; histClearedAt?: number; prompts: { id: string; title: string; text: string; at: number }[]; promptDel?: Record<string, number>; tool?: string; toolChosen?: boolean };
 export function lib(): Lib {
-  try { const v = JSON.parse(localStorage.getItem(KEY) || ''); if (v && v.fav) return v; } catch {}
-  return { fav: {}, hist: [], prompts: [] };
+  const empty = (): Lib => ({ fav: {}, hist: [], prompts: [] });
+  const v = readLibrary(empty);
+  return v && v.fav && Array.isArray(v.hist) && Array.isArray(v.prompts) ? v : empty();
 }
-export function saveLib(l: Lib) { try { localStorage.setItem(KEY, JSON.stringify(l)); window.dispatchEvent(new Event('skilo-lib')); } catch {} }
+export function saveLib(l: Lib, scope?: LibraryScope): boolean { return writeLibrary(l, scope); }
+export function removePrompt(l: Lib, id: string) {
+  l.prompts = l.prompts.filter(p => p.id !== id);
+  l.promptDel = { ...l.promptDel, [id]: Date.now() };
+}
+export function clearHistory(l: Lib) {
+  l.hist = [];
+  l.histClearedAt = Date.now();
+}
 export function toggleFav(e: { id: string; n: string; t: string; h: number; v?: string }): boolean {
   const l = lib();
   if (l.fav[e.id]) removeFav(l, e.id);
   else { l.fav[e.id] = { n: e.n, t: e.t, h: e.h, at: Date.now(), ...(e.v ? { v: e.v } : {}) }; if (l.del) delete l.del[e.id]; }
-  saveLib(l); return !!l.fav[e.id];
+  return saveLib(l) ? !!l.fav[e.id] : !!lib().fav[e.id];
 }
 // A removal leaves a dated marker so syncing with the account does not bring the item back.
 export function removeFav(l: Lib, id: string) { delete l.fav[id]; l.del = { ...(l.del || {}), [id]: Date.now() }; }

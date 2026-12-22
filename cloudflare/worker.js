@@ -202,6 +202,10 @@ export function fillTemplate(tpl, it) {
 function withHeaders(res, extra = {}) {
   const r = new Response(res.body, res);
   r.headers.set('X-Content-Type-Options', 'nosniff');
+  if (/^text\/html/i.test(r.headers.get('content-type') || '')) {
+    r.headers.set('X-Frame-Options', 'DENY');
+    r.headers.set('Content-Security-Policy', "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://challenges.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https: wss:; frame-src 'self' https:; media-src 'self' blob: https:; worker-src 'self' blob:; form-action 'self' https://tally.so; manifest-src 'self'");
+  }
   r.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   r.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   r.headers.set('Strict-Transport-Security', 'max-age=31536000');

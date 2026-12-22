@@ -78,6 +78,9 @@ test('item page has real HTML, canonical, Open Graph and JSON-LD', async () => {
   assert.match(html, /<h1 dir="auto">PDF Processing Guide<\/h1>/);
   assert.ok(!/TOKEN/.test(html));
   assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(r.headers.get('x-frame-options'), 'DENY');
+  assert.match(r.headers.get('content-security-policy') || '', /frame-ancestors 'none'/);
+  assert.match(r.headers.get('content-security-policy') || '', /object-src 'none'/);
 });
 
 test('item Markdown tables render as tables, and the English description folds under an Arabic one', async () => {

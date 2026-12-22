@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { getIndexProgressive, getMeta, search, defaultOrder, isAr, L, TYPE_LABEL, REVIEW_LABEL, entryUrl, toggleFav, lib, saveLib, setPreferredTool, type Entry, type Meta } from '../lib/hub';
 import ToolLogo from './ToolLogo';
 
@@ -150,26 +150,30 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
 
   // while the larger types still load, show what has arrived (same card sizes, so nothing jumps)
   const base = all || partialList;
+  const deferredQuery = useDeferredValue(q);
   const results = useMemo(() => {
     if (!base) return [];
     const pool = base.filter((e) => (!type || e.t === type) && (!cat || e.c === cat || (cat === 'none' && !e.c)) && (!tool || e.x.includes(tool))
       && (!src || e.s === src) && statusOk(e, rev) && (!full || e.f) && (!lic || e.l === lic) && (!preset.arabic || e.g)
-      && (weak || !e.w) && (!e.z || !!rev || weak || !!q.trim()) && (!lang || (lang === 'ar' ? e.g : !e.g)));
-    const hits = q.trim() ? search(pool, q, 100000) : pool;
+      && (weak || !e.w) && (!e.z || !!rev || weak || !!deferredQuery.trim()) && (!lang || (lang === 'ar' ? e.g : !e.g)));
+    const hits = deferredQuery.trim() ? search(pool, deferredQuery, 100000) : pool;
     // newest first: stable sort keeps the relevance/rank order inside the same day
     if (sort === 'new') return [...hits].sort((a, b) => (b.fs || 0) - (a.fs || 0));
     if (sort === 'updated') return [...hits].sort((a, b) => (b.up || 0) - (a.up || 0));
-    if (q.trim() || src) return hits;
+    if (deferredQuery.trim() || src) return hits;
     // default browse order: best first, but take turns between sources so one publisher does not fill the page
     return defaultOrder(hits);
-  }, [base, q, type, cat, tool, src, rev, full, lic, sort, lang, weak]);
-  // a search that finds nothing (with no other filters) is counted, words only, after the user stops typing
-  useEffect(() => {
-    clearTimeout(missTimer.current);
-    if (!all || results.length || q.trim().length < 2 || type || cat || tool || src || lic || lang) return;
-    missTimer.current = setTimeout(() => import('../lib/ctm-supabase').then((m) => m.logSearchMiss(q)), 1500);
-    return () => clearTimeout(missTimer.current);
-  }, [all, results.length, q]);
+  }, [base, deferredQuery, type, cat, tool, src, rev, full, lic, sort, lang, weak]);
+  // Never send raw search terms automatically; they may contain private data.
+  async function shareMissingSearch() {
+    const value = q.trim();
+    if (value.length<2 || value.length>80) return;
+    if (!window.confirm(ar ? 'إرسال كلمات البحث لهذه المرة إلى فريق Skilo؟ لا ترسل معلومات شخصية أو مفاتيح سرية.' : 'Send these search words to Skilo for this request? Do not share personal information or secrets.')) return;
+    const { logSearchMiss } = await import('../lib/ctm-supabase');
+    const sent = await logSearchMiss(value);
+    setFeedbackSent(sent ? value : '');
+    if (!sent) window.alert(ar?'تعذر إرسال الاقتراح، أو احتوى على بيانات خاصة.':'Suggestion could not be sent, or contained private data.');
+  }
   const licenses = useMemo(() => {
     const c: Record<string, number> = {};
     (all || []).forEach((e) => { c[e.l] = (c[e.l] || 0) + 1; });
@@ -314,6 +318,7 @@ export default function HubExplorer({ preset = {}, showTypes = true, toolFirst =
       ) : results.length === 0 && all ? (
         <div className="hub-empty">
           <p>{ar ? 'ما لقينا نتائج.' : 'No results.'}</p>
+          {q.trim().length>=2&&q.trim().length<=80&&<button type="button" className="hub-btn hub-btn-soft" disabled={feedbackSent===q.trim()} onClick={()=>void shareMissingSearch()}>{feedbackSent===q.trim()?(ar?'تم إرسال الاقتراح':'Suggestion sent'):(ar?'اقترح إضافة نتائج لهذا البحث':'Suggest results for this search')}</button>}
           <button type="button" className="hub-reset" onClick={reset}>{ar ? 'مسح الفلاتر' : 'Clear filters'}</button>
         </div>
       ) : (
