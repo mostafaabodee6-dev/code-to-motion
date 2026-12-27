@@ -40,7 +40,13 @@
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "geist": "^1.7.2",
-    "satori": "^0.47.1",
+    "satori": "^0.67.1",
     "vite": "8.4.5"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }

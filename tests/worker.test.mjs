@@ -146,3 +146,9 @@ test('a near-copy points its canonical at the kept item and is not noindex', () 
   assert.ok(html.includes('<link rel="canonical" href="https://skilo.site/i/a-b/"'));
   assert.ok(html.includes('noindex'));
 });
+
+test('a malformed percent-escape in an item link is a 404, not a crash', async () => {
+  const env = { ASSETS: { fetch: async () => new Response('missing', { status: 404 }) } };
+  const res = await worker.fetch(new Request('https://skilo.site/i/%ZZ/'), env, { waitUntil() {} });
+  assert.equal(res.status, 404);
+});

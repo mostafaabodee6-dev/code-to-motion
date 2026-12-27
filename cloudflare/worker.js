@@ -264,7 +264,8 @@ export default {
     }
     const m = p.match(/^\/i\/([^/]+)(\/?)$/);
     if (m && (request.method === 'GET' || request.method === 'HEAD')) {
-      const id = decodeURIComponent(m[1]);
+      let id;
+      try { id = decodeURIComponent(m[1]); } catch { return notFound(env, url); }   // malformed %-escape
       if (!ID_RE.test(id)) return notFound(env, url);
       if (!m[2]) return Response.redirect(`${url.origin}/i/${id}/`, 301);
       return itemPage(request, env, ctx, url, id);

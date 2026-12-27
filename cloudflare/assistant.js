@@ -148,6 +148,7 @@ export async function handleAssistant(request, env, ctx) {
   let input;
   try { const raw = await request.text(); if (raw.length > MAX_BODY) return new Response('Too large', { status: 413 }); input = JSON.parse(raw); }
   catch { return new Response('Bad JSON', { status: 400 }); }
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return new Response('Bad JSON', { status: 400 });
   const threadId = String(input.threadId || uid()).slice(0, 80), runId = String(input.runId || uid()).slice(0, 80);
   const turns = (Array.isArray(input.messages) ? input.messages : [])
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant'))
