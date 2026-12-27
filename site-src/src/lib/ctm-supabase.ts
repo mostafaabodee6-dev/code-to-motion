@@ -6,6 +6,7 @@
 //    from this site (RPC ctm_track_download / ctm_download_counts).
 // The publishable key is public by design; the database enforces access (RLS).
 import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js';
+import { setLibraryAccount, libraryScope } from './library-storage';
 
 export const SUPABASE_URL = 'https://jymqwpfiecacwzpkjmjc.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_O88OJ8myJEClZWvWmV_R2Q_XrDRrn-S';
@@ -68,11 +69,22 @@ export function initAuth() {
     addListener: (fn: Listener) => { listeners.add(fn); return () => listeners.delete(fn); },
   };
   w.Clerk = clerk;
+  let libraryTimer: ReturnType<typeof setTimeout> | undefined;
+  const scheduleLibrary = () => {
+    clearTimeout(libraryTimer);
+    if (!libraryScope().account) return;
+    libraryTimer = setTimeout(() => {
+      import('./library-sync').then(m => m.syncLibraryIfChanged()).catch(() => {});
+    }, 1200);
+  };
+  w.addEventListener('skilo-lib', scheduleLibrary);
   const apply = (user: User | null) => {
+    setLibraryAccount(user?.id ?? null);
     clerk.user = toClerkUser(user);
     clerk.session = user ? { getToken: async () => 'supabase' } : null;
     clerk.loaded = true;
     emit();
+    scheduleLibrary();
   };
   sb().auth.getSession().then(({ data }) => apply(data.session?.user ?? null));
   sb().auth.onAuthStateChange((_e, session) => {
@@ -317,9 +329,15 @@ export async function subscribe(email: string): Promise<string | null> {
 
 // Searches that found nothing: only the words go to Skilo (no user or IP), once per query per page view.
 const missSent = new Set<string>();
-export function logSearchMiss(q: string) {
+export async function logSearchMiss(q: string): Promise<boolean> {
   const v = q.trim().toLowerCase().replace(/\s+/g, ' ');
-  if (v.length < 2 || v.length > 80 || missSent.has(v)) return;
-  missSent.add(v);
-  try { sb().rpc('ctm_log_search_miss', { p_q: v }).then(() => {}, () => {}); } catch {}
+  // Explicit feedback only; reject likely emails, access tokens, URLs and phone numbers.
+  if (v.length < 2 || v.length > 80 || /@|https?:\/\/|\b[a-z0-9_-]{24,}\b|(?:\d[\s-]?){7,}/i.test(v)) return false;
+  if (missSent.has(v)) return true;
+  try {
+    const {error} = await sb().rpc('ctm_log_search_miss', {p_q:v});
+    if (error) return false;
+    missSent.add(v);
+    return true;
+  } catch { return false; }
 }

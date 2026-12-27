@@ -51,4 +51,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Move production to the tested commit
-        run: git push origin "${GITHUB_SHA}:refs/heads/production" --force
+        run: |
+          git fetch origin main
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "A newer main commit exists; skip stale promotion."
+            exit 0
+          fi
+          git push origin "${GITHUB_SHA}:refs/heads/production"

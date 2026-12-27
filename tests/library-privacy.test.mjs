@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setLibraryAccount, libraryScope, sameLibraryScope, readLibrary, writeLibrary, legacyLibrary } from '../site-src/src/lib/library-storage.ts';
+import { mergeLib } from '../site-src/src/lib/library-model.ts';
+const m = new Map([['skilo-library-v1', JSON.stringify({secret:'legacy only'})]]);
+globalThis.localStorage = { getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v) };
+test('storage is isolated by account and guest; legacy is not imported', () => {
+  const empty = () => ({prompts:[]});
+  assert.deepEqual(readLibrary(empty), empty());
+  assert.equal(writeLibrary({prompts:['before auth']}), false);
+  setLibraryAccount('alice');
+  const old = libraryScope();
+  assert.deepEqual(readLibrary(empty), empty());
+  assert(writeLibrary({prompts:['alice private']}));
+  setLibraryAccount('bob');
+  assert(!sameLibraryScope(old));
+  assert.equal(writeLibrary({prompts:['stale']},old),false);
+  assert.deepEqual(readLibrary(empty),empty());
+  assert(writeLibrary({prompts:['bob private']}));
+  setLibraryAccount(null);
+  assert.deepEqual(readLibrary(empty),empty());
+  assert(legacyLibrary()?.includes('legacy only'));
+  setLibraryAccount('alice');
+  assert.deepEqual(readLibrary(empty),{prompts:['alice private']});
+});
+test('merged changes preserve deletions and simultaneous edits',()=>{
+  const empty = {fav:{},hist:[],prompts:[]};
+  const a={...empty,fav:{local:{n:'A',t:'skill',h:0,at:20}},promptDel:{removed:50},histClearedAt:30};
+  const b={...empty,fav:{remote:{n:'B',t:'skill',h:1,at:21}},prompts:[{id:'removed',title:'x',text:'old',at:40},{id:'kept',title:'y',text:'new',at:60}],hist:[{id:'old',n:'Old',t:'skill',h:0,at:10}]};
+  const merged=mergeLib(a,b);
+  assert.deepEqual(Object.keys(merged.fav).sort(),['local','remote']);
+  assert.equal(merged.fav.local.h,0);
+  assert.deepEqual(merged.prompts.map(p=>p.id),['kept']);
+  assert.deepEqual(merged.hist,[]);
+  const again=mergeLib(merged,b);
+  assert.deepEqual(again.prompts.map(p=>p.id),['kept']);
+});

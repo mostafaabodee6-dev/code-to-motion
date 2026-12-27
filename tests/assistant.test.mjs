@@ -91,3 +91,7 @@ test('reads both Workers AI and OpenAI-style stream chunks', async () => {
   const got = []; for await (const t of aiText(s)) got.push(t);
   assert.deepEqual(got, ['a', 'b']);
 });
+
+test('JSON that is not an object is refused instead of crashing', async () => {
+  for (const body of ['null', '5', '"x"', '[]']) assert.equal((await run(body)).status, 400);
+});
