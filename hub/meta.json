@@ -1,15 +1,15 @@
 {
- "generated": 1798542367,
- "total": 27739,
+ "generated": 1798627858,
+ "total": 27755,
  "blocked": 0,
  "scan": {
-  "clean": 12707,
-  "unscanned": 14784,
-  "warn": 248
+  "clean": 12710,
+  "unscanned": 14798,
+  "warn": 247
  },
  "translations_folded": 1003,
  "low_quality": 1150,
- "raw": 34053,
+ "raw": 34060,
  "by_type": {
   "agent": 966,
   "command": 535,
@@ -17,36 +17,36 @@
   "hook": 65,
   "instruction": 207,
   "loop": 18,
-  "mcp": 7138,
+  "mcp": 7144,
   "mod": 51,
   "plugin": 308,
   "power": 29,
   "prompt": 3589,
   "setting": 88,
-  "skill": 13099,
+  "skill": 13109,
   "template": 3,
   "tool": 105,
   "tutorial": 212,
   "workflow": 76
  },
  "by_category": {
-  "video-motion": 884,
+  "video-motion": 886,
   "design": 1318,
-  "ai": 9629,
+  "ai": 9636,
   "data": 1597,
-  "security": 2525,
-  "automation": 2920,
-  "business": 1766,
-  "productivity": 2139,
+  "security": 2529,
+  "automation": 2919,
+  "business": 1767,
+  "productivity": 2140,
   "education": 745,
-  "development": 4168
+  "development": 4170
  },
  "categories": [
   {
    "id": "video-motion",
    "en": "Video & Motion",
    "ar": "الفيديو والموشن",
-   "count": 884
+   "count": 886
   },
   {
    "id": "design",
@@ -58,7 +58,7 @@
    "id": "ai",
    "en": "Artificial Intelligence",
    "ar": "الذكاء الاصطناعي",
-   "count": 9629
+   "count": 9636
   },
   {
    "id": "data",
@@ -70,25 +70,25 @@
    "id": "security",
    "en": "Security & Quality",
    "ar": "الأمان والجودة",
-   "count": 2525
+   "count": 2529
   },
   {
    "id": "automation",
    "en": "Automation & Deployment",
    "ar": "الأتمتة والنشر",
-   "count": 2920
+   "count": 2919
   },
   {
    "id": "business",
    "en": "Business & Marketing",
    "ar": "الأعمال والتسويق",
-   "count": 1766
+   "count": 1767
   },
   {
    "id": "productivity",
    "en": "Productivity & Documents",
    "ar": "الإنتاجية والمستندات",
-   "count": 2139
+   "count": 2140
   },
   {
    "id": "education",
@@ -100,7 +100,7 @@
    "id": "development",
    "en": "Development",
    "ar": "البرمجة والتطوير",
-   "count": 4168
+   "count": 4170
   }
  ],
  "tools": [
