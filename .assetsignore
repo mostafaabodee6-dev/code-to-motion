@@ -40,3 +40,35 @@ scripts/
 
 # MCP Registry listing (published by .github/workflows/mcp-registry.yml)
 mcp-registry/
+
+# CODE TO MOTION workshop: kept in the repo, not published on skilo.site.
+# (kit/06, 07 and 09 stay published: the Skilo «من صنعي» page downloads them.)
+library.html
+workshop/
+arena/
+img/
+app.js
+catalog.js
+catalog_en.js
+ai.js
+ai_merge.js
+scenes.js
+extras.js
+extra.css
+modern.css
+final.mp4
+code-to-motion.zip
+kit/01-Workshop-Guide.zip
+kit/02-Starter-Project.zip
+kit/03-Final-Project.zip
+kit/04-Project-Checkpoints.zip
+kit/05-Remotion-Templates.zip
+kit/08-Prompt-Library.zip
+kit/09-Agent-Setup.zip
+kit/10-Sample-Assets.zip
+kit/11-Exercises.zip
+kit/12-Troubleshooting.zip
+kit/13-Challenge-Project.zip
+kit/14-Sample-Outputs.zip
+kit/CHEAT-SHEET.pdf
+kit/previews
