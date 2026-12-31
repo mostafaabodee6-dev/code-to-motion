@@ -434,7 +434,7 @@
 <url><loc>https://skilo.site/i/05-instruction-instructions-power-platform-connector-instructions-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-instruction-instructions-power-platform-mcp-development-instructions-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-instruction-instructions-powershell-instructions-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/05-instruction-instructions-powershell-pester-6-instructions-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/05-instruction-instructions-powershell-pester-6-instructions-md/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://skilo.site/i/05-instruction-instructions-prompt-instructions-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-instruction-instructions-python-mcp-server-instructions-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-instruction-instructions-qa-engineering-best-practices-instructions-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -475,7 +475,7 @@
 <url><loc>https://skilo.site/i/05-instruction-instructions-wordpress-instructions-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-github-skills-agentic-workflows-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-github-skills-code-review-skill-md/</loc><lastmod>2026-12-09</lastmod></url>
-<url><loc>https://skilo.site/i/05-skill-github-skills-create-canvas-extension-skill-md/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://skilo.site/i/05-skill-github-skills-create-canvas-extension-skill-md/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-acquire-codebase-knowledge-skill-md/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-acreadiness-assess-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-acreadiness-generate-instructions-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -555,7 +555,7 @@
 <url><loc>https://skilo.site/i/05-skill-skills-cli-mastery-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-cloud-design-patterns-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-code-exemplars-blueprint-generator-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/05-skill-skills-code-tour-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/05-skill-skills-code-tour-skill-md/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-codebase-memory-mcp-skill-md/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-codeql-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-comment-code-generate-a-tutorial-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -575,7 +575,7 @@
 <url><loc>https://skilo.site/i/05-skill-skills-copilot-instructions-blueprint-generator-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-copilot-pr-autopilot-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-copilot-sdk-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
-<url><loc>https://skilo.site/i/05-skill-skills-copilot-spaces-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
+<url><loc>https://skilo.site/i/05-skill-skills-copilot-spaces-skill-md/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-copilot-usage-metrics-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-cosmosdb-datamodeling-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/05-skill-skills-create-agentsmd-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -1266,12 +1266,12 @@
 <url><loc>https://skilo.site/i/111-skill-laravel-nightwatch-skills-configure-nightwatch-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/112-skill-prisma-cli-skill-md/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://skilo.site/i/112-skill-prisma-client-api-skill-md/</loc><lastmod>2026-12-11</lastmod></url>
-<url><loc>https://skilo.site/i/112-skill-prisma-compute-skill-md/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://skilo.site/i/112-skill-prisma-compute-skill-md/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://skilo.site/i/112-skill-prisma-database-setup-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/112-skill-prisma-driver-adapter-implementation-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/112-skill-prisma-mongodb-upgrade-skill-md/</loc><lastmod>2026-12-18</lastmod></url>
-<url><loc>https://skilo.site/i/112-skill-prisma-orm-setup-skill-md/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://skilo.site/i/112-skill-prisma-postgres-setup-skill-md/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://skilo.site/i/112-skill-prisma-orm-setup-skill-md/</loc><lastmod>2026-12-31</lastmod></url>
+<url><loc>https://skilo.site/i/112-skill-prisma-postgres-setup-skill-md/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://skilo.site/i/112-skill-prisma-postgres-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/112-skill-prisma-postgres-upgrade-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/112-skill-prisma-upgrade-v7-skill-md/</loc><lastmod>2026-12-11</lastmod></url>
@@ -1326,7 +1326,7 @@
 <url><loc>https://skilo.site/i/122-prompt-examples-files-data-excel-formula-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/122-prompt-examples-marketing-whatsapp-broadcast-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/123-prompt-prompts-claude-code-security-audit-md/</loc><lastmod>2026-12-02</lastmod></url>
-<url><loc>https://skilo.site/i/125-plugin-item/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://skilo.site/i/125-plugin-item/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://skilo.site/i/125-skill-skills-arabic-ai-advisor-skill-md/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-audio-transcriber-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://skilo.site/i/13-skill-plugins-agentic-awesome-skills-skills-copy-editing-skill-md/</loc><lastmod>2026-12-01</lastmod></url>
@@ -2082,7 +2082,7 @@
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-cloud-monitoring-metric-selection-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-cloud-monitoring-notification-channels-configuration-skill-md/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-cloud-monitoring-promql-query-skill-md/</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://skilo.site/i/31-skill-skills-cloud-cloud-network-insights-skill-md/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://skilo.site/i/31-skill-skills-cloud-cloud-network-insights-skill-md/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-cloud-operator-admin-setup-skill-md/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-cloud-operator-setup-skill-md/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-cloud-operator-share-context-skill-md/</loc><lastmod>2026-12-05</lastmod></url>
@@ -2165,7 +2165,7 @@
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-filestore-log-troubleshooting-skill-md/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-filestore-nfs-browser-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-global-frontend-configuration-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
-<url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-networking-observability-skill-md/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-networking-observability-skill-md/</loc><lastmod>2026-12-31</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-recipe-foundation-builder-skill-md/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-release-radar-skill-md/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://skilo.site/i/31-skill-skills-cloud-google-cloud-scc-query-skill-md/</loc><lastmod>2026-12-04</lastmod></url>
@@ -2658,7 +2658,6 @@
 <url><loc>https://skilo.site/i/80-skill-plugins-promptfoo-skills-promptfoo-provider-setup-skill-md/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://skilo.site/i/80-skill-plugins-promptfoo-skills-promptfoo-redteam-run-skill-md/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://skilo.site/i/80-skill-plugins-promptfoo-skills-promptfoo-redteam-setup-skill-md/</loc><lastmod>2026-12-30</lastmod></url>
-<url><loc>https://skilo.site/i/80-tool-promptfoo/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/81-tool-dspy/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/82-example-notebooks-ace-step-music-generation/</loc><lastmod>2026-12-02</lastmod></url>
 <url><loc>https://skilo.site/i/82-example-notebooks-animate-anyone/</loc><lastmod>2026-12-02</lastmod></url>
