@@ -1641,6 +1641,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://skilo.site/publishers/fly-io/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://skilo.site/publishers/inngest/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1682,11 +1687,6 @@
   </url>
   <url>
     <loc>https://skilo.site/publishers/notion/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://skilo.site/publishers/fly-io/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
